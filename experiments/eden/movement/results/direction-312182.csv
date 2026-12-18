@@ -1,0 +1,4 @@
+seed,case,name,mode,options,n,arrived,picked,ate,again,alive,late,mean_food,first_toward,pref0,pref59,pref255,food0,live0
+312182,0,A,moving,"{""scramble"": true}",1024,957,813,661,205,0,0,1.491211,270,0.746381,0.71103,,533,0
+312182,1,C,moving,"{""scramble"": true}",1024,957,813,660,202,0,0,1.482422,270,0.746381,0.71171,,533,0
+312182,2,B,moving,"{""scramble"": true}",1024,794,434,114,8,0,0,0.146484,263,-0.002673,-0.009888,,533,0

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>她会给自己定目标吗？ · 伊甸观察手记 001-J</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#233f37;--dim:#59685d;--line:#d9ddcd;--paper:#fffef7;--leaf:#227458;--rust:#af501f}
+body{margin:0;background:#f7f6ed;color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,94%);margin:auto;padding:16px 0 64px}
+#grove{margin-bottom:36px}
+#grove header,#grove .controls,#grove .times,#grove .status{display:flex;align-items:center;gap:10px}
+#grove header,#grove .status{justify-content:space-between}
+#grove header{font-size:14px;color:var(--leaf);letter-spacing:.1em;border-bottom:1px solid var(--line);padding-bottom:10px}
+#grove a{color:inherit;letter-spacing:0}
+#grove h1{margin:22px 0 8px;font:700 clamp(28px,4vw,48px)/1.3 "Songti SC",STSong,SimSun,serif;letter-spacing:.04em}
+#grove p{margin:0;color:var(--dim)}
+#grove .controls{margin:20px 0 16px;gap:16px;font-size:14px}
+#grove button{font:inherit;background:transparent;border:0;cursor:pointer;border-radius:24px;color:inherit;padding:8px 15px;white-space:nowrap}
+#grove button:hover{box-shadow:inset 0 0 0 1px var(--leaf)}
+#grove :focus-visible{outline:3px solid #174c9a;outline-offset:3px}
+#grove .times{border:1px solid #bccab9;border-radius:30px;gap:0;padding:3px;background:var(--paper)}
+#grove button[aria-pressed=true],#grove .play{background:var(--ink);color:white}
+#grove .play{display:flex;align-items:center;gap:7px;padding:10px 19px;justify-content:center}
+#grove input{flex:1;min-width:48px;accent-color:var(--leaf);cursor:pointer;height:36px}
+#grove .controls,#grove .status,#grove .jumps{flex-wrap:wrap}
+#grove .jumps{display:flex;gap:4px;font-size:14px}
+#grove .jumps button{padding:5px 10px;color:var(--leaf);background:#e6ecdc}
+#grove figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#grove svg{display:block;width:100%;max-height:49vh}
+#grove .branch{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:14px;margin-bottom:12px}
+#grove .branch span{color:var(--dim)}
+#grove figcaption{padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#grove output{font-weight:bold;color:var(--leaf)}
+#grove .action{flex:1}
+#grove .hands{color:var(--dim);font-size:14px}
+#grove .status{margin:16px 0 10px}
+#grove .controls{gap:6px;margin:12px 0}
+@media(max-width:740px){
+ #grove header{font-size:12px;letter-spacing:0}
+ #grove button{padding:7px 10px}
+ #grove .status{gap:8px}
+ #grove .controls input{flex-basis:100%;order:-1;margin:0}
+ #grove .controls{justify-content:center}
+ #grove figcaption{gap:6px 12px;padding:10px 14px;justify-content:space-between}
+ #grove .action{order:3;flex-basis:100%}
+ #grove svg{width:128%;margin-left:-14%}
+}
+</style>
+<main>
+<section id="grove">
+<header><span>伊甸观察手记　001-J</span><a href="../../childhood/results/伊甸园-001I.html">← 上一站 · 童年与好奇心</a></header>
+<h1>她会给自己定目标吗？</h1>
+<p><span class="island"></span> 号岛，同一个女孩，三种童年。她可以在林间空地自由走动，拿起或放下石头和木块。第 4、8 小时各用餐 10 分钟。</p>
+<div class="status">
+<div class="times" role="group" aria-label="童年"><button data-group="stable">稳定可控</button><button data-group="replay">跟随配餐</button><button data-group="change">反复改变</button></div>
+<div class="jumps" role="group" aria-label="用餐前后"></div>
+</div>
+<div class="branch"><div class="times" role="group" aria-label="第一餐时的变化"><button data-swap="0">篮子留在原处</button><button data-swap="1">吃饭时调换两篮</button></div><span id="branch-note"></span></div>
+<figure>
+<svg viewBox="0 0 1000 488" role="img" aria-label="林间空地上的女孩、红蓝篮子、木坡道与浅水">
+<defs>
+<radialGradient id="jl"><stop stop-color="#fff6ba"/><stop offset=".68" stop-color="#bed787"/><stop offset="1" stop-color="#789c69"/></radialGradient>
+<linearGradient id="jw" x2=".2" y2="1"><stop stop-color="#74bbb7"/><stop offset="1" stop-color="#bdebd7"/></linearGradient>
+<linearGradient id="jt" x2=".2" y2="1"><stop stop-color="#adc854"/><stop offset=".6" stop-color="#639849"/><stop offset="1" stop-color="#31674c"/></linearGradient>
+<linearGradient id="jg" x2=".6" y2="1"><stop stop-color="#fff2ba"/><stop offset="1" stop-color="#e3ca88"/></linearGradient>
+<g id="jtree">
+<ellipse rx="67" ry="21" fill="#234f38" opacity=".22"/>
+<path fill="#724630" d="M-27 3Q-10-8-15-80L16-80Q8-20 24 2L7-2 2 7-9 0Z"/>
+<path fill="#ad7346" d="M-18 0Q-8-8-13-72H-3L-7-9Z"/>
+<path fill="url(#jt)" d="M-59-64C-96-72-78-116-58-120Q-60-153-28-154C-8-205 50-180 50-144Q85-140 72-103C104-65 48-39 27-52Q-8-29-33-53Q-57-46-59-64"/>
+<path fill="#d7e575" opacity=".55" d="M-55-115Q-60-145-28-147Q-5-197 35-155Q5-165-6-136Q-30-140-36-119Z"/>
+<path fill="#275b41" opacity=".4" d="M-64-78Q-28-52-4-86Q20-74 39-99Q56-94 72-111Q67-68 34-73Q15-51-8-65Q-45-48-64-78"/>
+<path stroke="#e2e884" stroke-width="6" stroke-linecap="round" d="M-48-103l5 3m15-11 5-4m36-24 6 2m19 10 3 5"/>
+</g>
+<g id="jflower"><path d="M0 0Q-9-1-9-8L-1-3 0-13 2-5 9-10Q8-2 0 0" fill="#488248"/><path d="M0-11q-9 0-4-6q4-7 7 0q7 5-3 6" fill="currentColor"/><circle cy="-15" r="2" fill="#f4ae2d"/></g>
+<g id="jstone"><ellipse rx="18" ry="7" fill="#53381e" opacity=".22"/><path fill="#586474" d="M-16-4L-12-15-1-21 11-18 17-6 10 1-8 2Z"/><path fill="#98a5ae" d="M-16-4L-12-15-1-21 11-18 6-8-8-3Z"/><path fill="#d6dee1" d="M-12-15L-1-21 11-18 0-13Z"/></g>
+<g id="jwood"><ellipse rx="21" ry="7" fill="#53381e" opacity=".22"/><path fill="#a65222" d="M-18-22L18-22V-6L0 3-18-6Z"/><path fill="#e89236" d="M-18-22L0-13V3L-18-6Z"/><path fill="#ffd887" d="M-18-22L0-31 18-22 0-13Z"/><path stroke="#bf6925" fill="none" d="M-15-16l12 6m-8 1 7 3"/></g>
+<g id="jgirl">
+<ellipse rx="28" ry="9" fill="#4c3a28" opacity=".22"/>
+<path stroke="#ad6847" stroke-width="10" d="M-9-22V-5M9-22V-5"/>
+<path stroke="#50342e" stroke-width="10" stroke-linecap="round" d="M-10-4l-4 1M9-4l5 1"/>
+<path fill="#af4129" d="M-12-51L-23-18Q0-6 23-18L12-51Z"/>
+<path fill="#ed693c" d="M-12-51L-21-22Q-4-13 13-20L7-51Z"/>
+<path fill="#ffedb7" d="M-12-47Q-6-33 0-43Q7-33 13-47"/>
+<path stroke="#ffd19d" stroke-width="9" stroke-linecap="round" d="M-14-42l-9 14M14-42l9 14"/>
+<g fill="#573128"><circle cx="-25" cy="-64" r="11"/><circle cx="25" cy="-64" r="11"/><circle cy="-69" r="27"/></g>
+<ellipse cy="-65" rx="22" ry="20" fill="#ffcf98"/>
+<path fill="#643529" d="M-24-63Q-30-94 1-94Q29-92 24-62Q10-69 4-80Q-3-67-24-63"/>
+<path stroke="#975634" stroke-width="4" fill="none" stroke-linecap="round" d="M-18-78Q-14-86-5-88"/>
+<g fill="#442b27"><ellipse cx="-9" cy="-62" rx="2.4" ry="3.3"/><ellipse cx="9" cy="-62" rx="2.4" ry="3.3"/></g>
+<path stroke="#ad533e" stroke-width="1.7" fill="none" d="M-4-55q4 4 8 0"/>
+<path stroke="#ff946c" stroke-width="4" stroke-linecap="round" d="M-16-56h3m26 0h3"/>
+<path fill="#ffc442" d="M14-84l13-10-1 15 10 4-16 5Z"/>
+</g>
+</defs>
+<g class="land"></g><g class="actors"></g>
+</svg>
+<figcaption><output></output><span class="action"></span><span class="hands"></span></figcaption>
+</figure>
+<div class="controls"><button class="play">播放</button><button class="prev">上一步</button><button class="next">下一步</button><input type="range" min="0" step="1" aria-label="回放时间轴"></div>
+</section>
+<script>
+(()=>{
+const room=__ROOM__;
+const root=document.querySelector('#grove'), get=s=>root.querySelector(s);
+get('.island').textContent=room.island;
+const pos=i=>[500+(i%5-Math.floor(i/5))*68,105+(i%5+Math.floor(i/5))*37];
+const use=(id,x,y,s=1)=>`<use href="#j${id}" transform="translate(${x} ${y}) scale(${s})"/>`;
+let land='<rect width="1000" height="488" fill="url(#jl)"/>';
+let seed=170;
+const random=()=> (seed=seed*16807%2147483647)/2147483647;
+for(let i=0;i<590;i++){
+ const x=random()*1000,y=random()*488;
+ land+=`<ellipse cx="${x|0}" cy="${y|0}" rx="${3+random()*13|0}" ry="3" opacity=".25" fill="${i%3?'#fcf3ab':'#396c45'}"/>`;
+}
+for(let y=10;y<600;y+=75)for(let x=-10;x<1080;x+=93){
+ const a=x+random()*45,b=y+random()*36;
+ if(Math.abs(a-500)>Math.max(375,510-Math.abs(b-240)*1.52)||b<135&&Math.abs(a-500)>130+b*1.8)
+ land+=use('tree',a|0,b|0,.7+random()*.58);
+}
+for(let i=0;i<150;i++){
+ const x=random()*1000,y=random()*500;
+ if(Math.abs(x-500)/340+Math.abs(y-253)/185>1.05)
+ land+=`<g color="${['#fff8dd','#ff9177','#ffca36'][i%3]}">${use('flower',x|0,y|0,.5+random()*.5)}</g>`;
+}
+land+='<path d="M160 253L500 68 840 253V270L500 455 160 270Z" fill="#987144"/><path d="M160 253L500 438 840 253V262L500 447 160 262Z" fill="#b7bf59"/>';
+for(let i=0;i<25;i++){
+ const [x,y]=pos(i);
+ land+=`<g transform="translate(${x} ${y})"><path d="M-68 0L0-37 68 0 0 37Z" fill="url(#${i>=20?'jw':'jg'})" stroke="${i>=20?'#ace1ce':'#e2c886'}" stroke-width="1.5"/>`;
+ if(i>=20)land+='<path d="M-43 0q8 4 17 0m8 17q13 4 26 0M7-14q12 5 21 0" stroke="#edffff" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ else land+='<path stroke="#d5ac63" stroke-width="3" stroke-linecap="round" opacity=".6" d="M-34 4l3 1m8-4h2m34 14 6-2"/>';
+ land+='</g>';
+}
+land+='<g transform="matrix(68 37 -68 55 636 127)"><path fill="#84512c" d="M-.41 0H.41V2L-.41 1.45Z"/><path fill="#c88243" d="M-.41 0H.41V2H-.41Z"/>';
+for(let i=0;i<10;i++)land+=`<rect x="-.41" y="${i*.2}" width=".82" height=".174" fill="${i%2?'#e6a85e':'#f4bc73'}"/>`;
+land+='</g>';
+get('.land').innerHTML=land;
+const basket=color=>`<ellipse rx="33" ry="12" fill="#48321f" opacity=".22"/><path d="M-30-18L-24 0Q0 15 24 0L30-18Z" fill="${color}"/><path d="M-26-10Q0 5 26-10M-23-4Q0 10 23-4" fill="none" stroke="#fff" opacity=".35" stroke-width="2"/><ellipse cy="-18" rx="28" ry="10" fill="#5b3d31" stroke="${color}" stroke-width="6"/><ellipse cy="-18" rx="31" ry="13" fill="none" stroke="#ffefcb" stroke-width="2"/>`;
+let group='stable',index=room.jumps[0]?.i??0,timer;
+const range=get('input'),play=get('.play'),buttons=root.querySelectorAll('[data-group]');
+let swap=0;
+const branch=root.querySelectorAll('[data-swap]');
+const length=()=>swap ? room.swap[group].length+480 : room.groups[group].length;
+function render(){
+ const frames=swap?room.groups[group].slice(0,480).concat(room.swap[group]):room.groups[group];
+ branch.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.swap)===swap));
+ get('#branch-note').textContent=swap?'换位分支记录到第 8 小时。':'日常生活记录到第 12 小时。';
+ index=Math.max(0,Math.min(frames.length-1,index));
+ const [time,p,s,w,r,b,caption]=frames[index];
+ range.max=frames.length-1;
+ range.value=index;
+ get('.prev').disabled=index===0;
+ get('.next').disabled=index===frames.length-1;
+ buttons.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.group===group));
+ get('.jumps').querySelectorAll('button').forEach((b,i)=>{
+  const jump=room.jumps[i];
+  b.textContent=group==='stable'||![204,310].includes(jump.i)?jump.label:jump.i===204?'01:42:30':'02:35:30';
+ });
+ get('output').textContent=[Math.floor(time/3600),Math.floor(time/60)%60,time%60].map(v=>String(v).padStart(2,'0')).join(':');
+ get('.action').textContent=caption;
+ get('.hands').textContent='手中 · '+([s===-1?'石头':'',w===-1?'木块':''].filter(Boolean).join('、')||'空着');
+ let scene='';
+ for(const cell of [...new Set([p,s,w,r,b])].filter(c=>c>=0).sort((a,b)=>pos(a)[1]-pos(b)[1])){
+ const [x,y]=pos(cell),here=p===cell,hasBasket=r===cell||b===cell,both=s===cell&&w===cell;
+ const lift=cell===2?32:cell===7?12:0;
+ scene+=`<g transform="translate(${x} ${y-lift})">`;
+ if(here){
+ const dx=hasBasket||s===cell||w===cell?-26:0;
+ scene+=use('girl',dx,3,.91);
+ if(s===-1)scene+=use('stone',dx+19,-19,.73);
+ if(w===-1)scene+=use('wood',dx-19,-19,.73);
+ }
+ scene+=`<g transform="translate(${here?22:0} 7)">`;
+ if(r===cell)scene+=basket('#e44632');
+ if(b===cell)scene+=basket('#227ace');
+ if(s===cell)scene+=use('stone',both?-12:0,hasBasket?-12:0,both?.78:1);
+ if(w===cell)scene+=use('wood',both?12:0,hasBasket?-12:0,both?.78:1);
+ scene+='</g></g>';
+ }
+ get('.actors').innerHTML=scene;
+}
+function pause(){clearInterval(timer);timer=null;play.textContent='播放'}
+function seek(i){pause();index=i;render()}
+play.onclick=()=>{
+ if(timer)return pause();
+ if(index===length()-1)seek(0);
+ play.textContent='暂停';
+ timer=setInterval(()=>{index++;render();if(index===length()-1)pause()},460);
+};
+get('.prev').onclick=()=>seek(index-1);
+get('.next').onclick=()=>seek(index+1);
+range.oninput=()=>seek(range.valueAsNumber);
+buttons.forEach(btn=>btn.onclick=()=>{group=btn.dataset.group;seek(index)});
+branch.forEach(btn=>btn.onclick=()=>{swap=Number(btn.dataset.swap);seek(index<480||index>=960?499:index)});
+room.jumps.forEach(({label,i})=>{
+ const btn=document.createElement('button');
+ btn.textContent=label;btn.onclick=()=>seek(i);get('.jumps').append(btn);
+});
+render();
+})();
+</script>
+__FINDINGS__
+</main>
+</html>

@@ -1,0 +1,199 @@
+<style>
+#notes{--sky:#346da5;--rust:#a14e22;--mint:#28795e;--mute:#7d8278;max-width:1080px;margin:auto}
+#notes section{padding:36px 0;border-top:1px solid var(--line)}
+#notes section:first-child{padding-top:25px}
+#notes h2{font:700 clamp(24px,3.1vw,35px)/1.4 'Songti SC',SimSun,serif;margin:6px 0 14px}
+#notes h3{margin:0 0 8px;font-size:19px}
+#notes p{margin:8px 0 15px;max-width:53em;line-height:1.85}
+#notes .small,#notes small{color:var(--dim);font-size:14px;line-height:1.75}
+#notes .eyebrow{letter-spacing:.12em;color:var(--leaf);font-size:13px;font-weight:bold}
+#notes .switches{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#notes button{font:inherit;font-size:15px;cursor:pointer;color:var(--ink);background:var(--paper);border:1px solid #b8c8ba;padding:7px 15px;border-radius:26px}
+#notes button:hover{border-color:#266d5a}
+#notes button:focus-visible{outline:3px solid #266d5a;outline-offset:3px}
+#notes button[aria-pressed=true]{background:var(--ink);color:white}
+#notes .quad{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 16px}
+#notes .unit{border-top:5px solid var(--col);padding:12px 12px 6px 0}
+#notes .unit b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.3}
+#notes .tag{display:inline-block;width:.72em;height:.72em;background:var(--col);border-radius:50%;margin-right:6px}
+#notes .note{background:#e7efe1;padding:16px 22px;border-radius:12px}
+#notes .card{border:1px solid var(--line);border-radius:18px;background:#fffef7;padding:clamp(14px,2vw,24px);min-width:0}
+#notes .two{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+#notes .space{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#notes .big{font-size:clamp(21px,3vw,30px);font-weight:bold}
+#notes input{width:100%;margin:12px 0 8px;accent-color:var(--leaf);cursor:pointer}
+#notes .blocks{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:10px 0 18px}
+#notes .blocks button{background:var(--col);border-radius:5px;line-height:1;padding:0;aspect-ratio:1;color:#fff;font-size:13px;border:none}
+#notes .blocks button[aria-pressed=true]{outline:2px solid #233f37;outline-offset:2px}
+#notes .val{color:var(--sky);font-weight:bold}
+#notes .replay{padding:15px;background:#f4f4e8;border-radius:10px}
+#notes .replay p{margin:3px 0}
+#notes .line{display:grid;grid-template-columns:7em auto 5.2em;align-items:center;gap:12px;margin:12px 0;font-size:15px}
+#notes .line .bed{background:#e8ecdf;border-radius:8px;overflow:hidden;height:10px}
+#notes .line i{display:block;background:var(--col);height:100%;border-radius:8px}
+#notes .line b{text-align:right}
+#notes .chart{width:100%;display:block;margin-bottom:4px}
+#notes .chart circle{cursor:pointer}
+#notes a{color:var(--leaf);text-underline-offset:4px}
+#notes footer{border-top:1px solid var(--line);margin-top:20px;padding:24px 0;color:var(--dim)}
+#notes summary{cursor:pointer;font-weight:bold;margin:0 0 12px}
+@media(max-width:760px){
+ #notes .two{grid-template-columns:1fr;gap:12px}
+ #notes .quad{grid-template-columns:1fr 1fr}
+ #notes .unit{padding-top:6px}
+ #notes section{padding:24px 2px}
+ #notes .switches{gap:6px}
+ #notes button{padding:7px 11px;font-size:14px}
+ #notes .blocks button{font-size:11px}
+ #notes .line{grid-template-columns:6.5em auto 4.1em;gap:7px;font-size:14px}
+ #notes .note{padding:12px 15px}
+}
+</style>
+<div id="notes">
+<section>
+ <div class="eyebrow">01　｜　吃饱后的一个小时</div>
+ <h2>她学会了规律，会更想玩吗？</h2>
+ <p>5,614 人，各自面对三件玩具。她们每 5 秒选一次，想休息多久都可以。玩具不会带来食物，休息也不会让她们更饿。</p>
+ <div id="period" class="switches"><button data-k="hour">整个小时</button><button data-k="early">前 20 分钟</button><button data-k="late">最后 20 分钟</button></div>
+ <div class="quad" id="budget" aria-live="polite"></div>
+ <div class="note" id="mainResult"></div>
+ <p class="small">三件玩具的颜色只帮助我们追踪记录。实验中位置打乱，每个人都有自己的编号表。上面是她们实际给每件玩具的时间，占比包括休息。</p>
+</section>
+<section>
+ <div class="eyebrow">02　｜　回到 170 号岛</div>
+ <h2>上次按灯开门的她，今天在做什么？</h2>
+ <div class="two">
+  <div>
+   <p>她一上来就选了复杂玩具。第 1 次，屏幕上是 14 号，她按右键，右灯亮了。第 7 次又见到 14 号，她换成左键。</p>
+   <p>拖动时间，查看她的一小时。每个小格代表 5 秒，格子里写的是她选了哪件玩具。</p>
+   <div class="switches" id="jumps"><button data-at="1">第一次</button><button data-at="7">又见 14 号</button><button data-at="480">40 分钟时</button><button data-at="720">最后一次</button></div>
+   <small id="oneSum"></small>
+  </div>
+  <div class="card">
+   <div class="space"><b id="round"></b><span class="small" id="clock"></span></div>
+   <input type="range" min="1" max="720" value="7" id="story" aria-label="第几次选择">
+   <div id="cells" class="blocks"></div>
+   <div class="replay" id="event" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="eyebrow">03　｜　有人格外喜欢复杂玩具吗？</div>
+ <h2>平均数里藏着 562 个人</h2>
+ <p>比较开头 20 分钟里，复杂玩具比随机玩具多玩了多久。挑出差距最大的一成，回到进屋前，换四套新玩具重试。再把其中一件熟悉的玩具复制一份，只改其中一份的规律。她们愿意花更多时间重新学吗？</p>
+ <div class="two">
+  <div class="card">
+   <div class="switches" id="group"><button data-k="habit">换四套玩具</button><button data-k="twins">熟悉和重学</button><button data-k="network">交换旧经验</button></div>
+   <div id="groupPlot"></div>
+   <small id="groupUnit"></small>
+  </div>
+  <div id="groupNote" aria-live="polite"></div>
+ </div>
+</section>
+<section>
+ <div class="eyebrow">04　｜　把一半的编号悄悄改掉</div>
+ <h2>如果给她一点好奇心呢？</h2>
+ <p>从同一个小时结束的存档出发。原来的复杂玩具可能保持不变，可能换一套能学会的新规律，也可能变得随机。后两种里，每个编号第一次亮灯完全一样，重复按到这个编号时才有机会看出差别。</p>
+ <div class="switches" id="drive"><button data-k="none">保持原样</button><button data-k="error10">越意外越吸引</button><button data-k="gain10">越有进步越吸引</button><button data-k="gain40">加大进步的吸引力</button></div>
+ <div class="two">
+  <div class="card">
+   <b>她把多少时间给了这件玩具？</b>
+   <svg class="chart" id="lines" viewBox="0 0 444 242" role="img" aria-label="第二小时里每十分钟的玩具使用比例"></svg>
+   <input id="minute" aria-label="第二小时的第几个十分钟" type="range" min="0" max="5" value="1">
+   <div class="space small"><span>变化后第一个 10 分钟</span><span>最后 10 分钟</span></div>
+  </div>
+  <div>
+   <h3 id="windowTitle"></h3>
+   <div id="values"></div>
+   <div class="note" id="explain" aria-live="polite"></div>
+  </div>
+ </div>
+ <p class="small">“进步”取决于同一次亮灯前，她最近形成的判断比更新得较慢的判断准多少。后三个按钮都给了额外吸引力。所有人照常得到补给。</p>
+</section>
+<section>
+ <h2>这次看到了什么？</h2>
+ <p><b>她有自己的偏好。对学会一个新规律的持续兴趣，还需要更多证据。</b> 一部分人更愿意玩有规律的玩具，可一旦把两个同样有规律的玩具摆在一起，需要重学的那件并没有明显占上风。</p>
+ <details><summary>哪些能力是我们给她的？</summary>
+ <p>从上一轮的身体和个人网络接续，沿用她等一等还是马上行动的习惯。我们给了操作玩具的入口、按编号记住经历的能力和一定的随机尝试。玩哪件由她选择，按左键或右键由抽签决定。休息和玩耍的体力收支都为零。</p>
+ <p>每 10 分钟，研究者在她的记忆副本上检查全部 16 个编号。猜对率按两种按键等权计算。她看不到检查结果。网页上方是试玩，回放和曲线来自保存的实验记录。</p>
+ </details>
+</section>
+<footer><a href="../../causality/results/伊甸园-001G.html">001-G 灯与门</a>　·　<a href="../README.md">详细报告</a>　·　<a href="../REPRODUCE.md">怎样接着实验</a>　·　<a href="../../../../研究资料/自由玩耍与好奇心.md">论文笔记</a>　·　<a href="../../childhood/results/伊甸园-001I.html">下一站 · 三种童年 →</a></footer>
+</div>
+<script>
+(()=>{
+const data=__DATA__, $=id=>document.getElementById(id);
+const names=['简单玩具','复杂玩具','随机玩具','休息'], hue=['#267658','#396faa','#b65a23','#73796f'],pct=x=>(x*100).toFixed(2)+'%';
+function setup(id,start,render){
+ const buttons=$(id).querySelectorAll('button');
+ function select(k){buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));render(k)}
+ buttons.forEach(b=>b.onclick=()=>select(b.dataset.k));select(start);
+}
+function bar(title,v,c,scale=1,unit='%'){
+ return '<div class="line" style="--col:'+c+'"><span><i class="tag"></i>'+title+'</span><div class="bed"><i style="width:'+Math.min(100,100*Math.abs(v)/scale)+'%"></i></div><b>'+v.toFixed(2)+unit+'</b></div>'
+}
+setup('period','hour',k=>{
+ const mins=k==='hour'?60:20;
+ $('budget').innerHTML=data.time[k].map((v,i)=>'<div class="unit" style="--col:'+hue[i]+'"><span>'+names[i]+'</span><b>'+pct(v)+'</b><small>约 '+(v*mins).toFixed(1)+' 分钟</small></div>').join('');
+ const a=data.learn[k==='early'?1:5];
+ $('mainResult').innerHTML='到第 '+(k==='early'?20:60)+' 分钟，给她全部 16 个编号，复杂玩具平均能猜对 <b>'+pct(a[0])+'</b>，随机玩具只有 <b>'+pct(a[1])+'</b>。两件玩具得到的时间却差不多。';
+});
+const log=data.log, pad=x=>String(x).padStart(2,'0');
+$('oneSum').textContent=names.map((s,i)=>s+' '+log.filter(r=>r[0]===i).length+' 次').join('　');
+function story(k){
+ const [toy,cue,key,same,p]=log[k-1],s=k*5,first=12*Math.floor((k-1)/12),label=['简','繁','随','休'];
+ $('round').textContent='第 '+k+' 次选择';$('clock').textContent='结束时 '+pad(Math.floor(s/60))+':'+pad(s%60);$('story').value=k;
+ $('cells').innerHTML=log.slice(first,first+12).map(([a],i)=>'<button data-at="'+(first+i+1)+'" style="--col:'+hue[a]+'" aria-pressed="'+(first+i+1===k)+'" aria-label="第'+(first+i+1)+'次，'+names[a]+'">'+label[a]+'</button>').join('');
+ $('cells').querySelectorAll('button').forEach(b=>b.onclick=()=>story(+b.dataset.at));
+ let line=toy===3?'这一轮她没有按键，休息了 5 秒。':(cue+1)+' 号　按'+('左右'[key])+'键 → '+('左右'[same?key:1-key])+'灯亮';
+ const thought=toy===3?'下一次依然可以自由选择。':'按下前，她估计会亮同侧灯的概率约为 '+Math.round(p/2.5)+'%。';
+ $('event').innerHTML='<b style="color:'+hue[toy]+'">'+names[toy]+'</b><p>'+line+'</p><small>'+thought+'</small>';
+}
+$('jumps').querySelectorAll('button').forEach(b=>b.onclick=()=>story(+b.dataset.at));$('story').oninput=e=>story(+e.target.value);story(7);
+setup('group','habit',k=>{
+ let body,unit,note;
+ if(k==='habit'){
+  body=bar('最初筛选',data.people[0],hue[1],10,' 点')+bar('四次复测',data.people[1],hue[1],10,' 点');
+  unit='每次看前 20 分钟。点数是复杂比随机多占的百分点。';
+  note='<h3>换了位置和规律，偏好仍有一部分留了下来</h3><p>这 562 人起初平均多玩了约 110 秒。换到新玩具后，差距缩到约 25 秒。其余 5,052 人平均给随机玩具略多一点时间。</p>';
+ }else if(k==='twins'){
+  body=bar('需要重学',100*data.twins[0],hue[1],25)+bar('已经学会',100*data.twins[1],hue[0],25);
+  unit='两件都能学会。第三件简单玩具仍在，也可以休息。';
+  note='<h3>半小时里，两件只相差约半秒</h3><p>给两件玩具相同的熟悉程度，再把其中一件的 8 个编号反过来。这 562 人分给两件玩具的时间非常接近。</p>';
+ }else{
+  body=bar('保留旧网络',data.wiring.top_top,hue[1],3,' 点')+bar('换成对方的',data.wiring.other_top,hue[2],3,' 点')+bar('对方换上她的',data.wiring.top_other,hue[1],3,' 点');
+  unit='蓝色表示更常选复杂玩具，橙色表示更常选随机玩具。单位为百分点。';
+  note='<h3>偏好跟着旧网络走</h3><p>为每人配一个经历不同的伙伴。保留各自的身体和等待习惯，只交换上次生活留下的预测网络与个人记忆，再看同一套玩具。</p>';
+ }
+ $('groupPlot').innerHTML=body;$('groupUnit').textContent=unit;$('groupNote').innerHTML=note;
+});
+const labels=['新规律','变成随机','一直没变'],colors=[hue[1],hue[2],hue[0]];
+const stories={
+ none:'她能重新学会。与规律没变时相比，她分给这件玩具的时间变化很小。',
+ error10:'我们让猜错越多的玩具越吸引她。一直猜不准的随机反馈，留住了她。',
+ gain10:'我们让最近有进步的玩具更吸引她。她把更多时间给了新规律，熟练后逐渐减少。',
+ gain40:'放大同一份进步的影响，观察第 2 个和最后一个 10 分钟。她集中练了一阵，后来逐渐放下。'
+};
+let drive='none';
+function chart(){
+ const rows=data.switch[drive],j=+$('minute').value;
+ const x=i=>54+72*i,y=v=>204-264*v;
+ let out='';
+ for(let t of [0,20,40,60]){
+  out+='<path stroke="#dde2d6" d="M47 '+y(t/100)+'H426"/><text fill="#55685c" font-size="15" text-anchor="end" x="42" y="'+(5+y(t/100))+'">'+t+'%</text>';
+ }
+ out+='<rect x="'+(x(j)-12)+'" width="24" y="16" height="190" fill="#214e3c" opacity=".07" rx="9"/>';
+ rows.forEach((r,i)=>{out+='<text x="'+x(i)+'" y="230" text-anchor="middle" font-size="15" fill="#546358">'+(i+1)*10+'分</text>'});
+ for(let i of [2,1,0]){
+  out+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="3" stroke-linejoin="round" '+(i===2?'stroke-dasharray="6 5"':'')+' points="'+rows.map((r,k)=>x(k)+','+y(r[i])).join(' ')+'"/>';
+  out+=rows.map((r,k)=>'<circle data-j="'+k+'" cx="'+x(k)+'" cy="'+y(r[i])+'" r="'+(j===k?6.5:4)+'" fill="'+colors[i]+'" stroke="#fff" stroke-width="1.5"/>').join('');
+ }
+ $('lines').innerHTML=out;
+ $('lines').querySelectorAll('circle').forEach(c=>c.onclick=()=>{$('minute').value=c.dataset.j;chart()});
+ $('windowTitle').textContent='变化后第 '+(10*j)+' 至 '+(10*j+10)+' 分钟';
+ $('values').innerHTML=labels.map((s,i)=>bar(s,rows[j][i]*100,colors[i],70)).join('');
+ $('explain').textContent=stories[drive]+' 这段结束时，新规律的猜对率为 '+pct(rows[j][3])+'。';
+}
+setup('drive','none',k=>{drive=k;chart()});$('minute').oninput=chart;
+})();
+</script>

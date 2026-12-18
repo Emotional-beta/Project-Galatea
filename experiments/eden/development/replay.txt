@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伊甸观察手记 · 001-D</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143e37;--teal:#146f5e;--dim:#516b62;--paper:#fffef8;--line:#d6dfd4;--berry:#b03f45;--plum:#7745a3}
+body{margin:0;background:#f6f5eb;color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,92%);margin:auto;padding:clamp(16px,2.5vh,32px) 0 48px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Songti SC","STSong","SimSun",serif;line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(27px,3.3vw,44px);letter-spacing:.03em;margin:12px 0 5px}
+h2{font-size:clamp(23px,2.7vw,32px)}
+a,summary{color:var(--teal);text-underline-offset:5px}
+header,header span,.story,.heading,.reserve,.controls,.speed,.events,#marks,.fruit,#play{display:flex;align-items:center;gap:10px}
+header,.heading{justify-content:space-between}
+header{color:var(--teal);font-size:14px;font-weight:600;letter-spacing:.12em}
+header a{font-weight:400;text-decoration:none;letter-spacing:.02em}
+a:hover{text-decoration:underline}
+#lead{max-width:55em;color:var(--dim);font-size:clamp(15px,1.5vw,17px)}
+button,select,input,summary{font:inherit;color:inherit;cursor:pointer}
+button,select{font-size:15px;border:0;background:none;padding:0 13px;border-radius:9px;min-height:40px}
+button:hover,select:hover{background:#e8f0e6}
+:focus-visible{outline:3px solid #dd8e39;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+.viewer{margin:clamp(14px,2.5vh,24px) 0 0;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 35px #173c2807}
+.story{padding:14px 20px;gap:18px;background:#eef2e7;border-bottom:1px solid var(--line)}
+select{max-width:38%;background:var(--paper);border:1px solid #ccd8ca;font-weight:600;text-overflow:ellipsis}
+#intro{flex:1;font-size:15px}
+.fruit{white-space:nowrap;font-size:14px;font-weight:600;color:var(--berry);gap:7px}
+.fruit[data-color="1"]{color:var(--plum)}
+.fruit:before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffff9e 0 10%,transparent 14%),currentColor;box-shadow:inset 0 -3px 0 #30151920}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+article{display:grid;grid-template-rows:subgrid;grid-row:span 4}
+article+article{border-left:2px solid var(--paper);box-shadow:-1px 0 var(--line)}
+.heading{padding:11px 20px}
+.heading h3{font-size:18px;line-height:1.45;text-wrap:balance}
+.reserve{white-space:nowrap;color:var(--dim);font-size:14px;gap:5px}
+.reserve strong{font-size:18px;color:var(--teal);min-width:2em}
+.bar{height:7px;width:clamp(68px,8vw,120px);border-radius:10px;background:#e5ebdf;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:var(--teal)}
+.low strong{color:var(--berry)}
+.low .bar i{background:var(--berry)}
+.stage{position:relative;background:#9fdad6;height:clamp(238px,min(35vw,40svh),430px)}
+.island{position:absolute;inset:0}
+.held-badge{position:absolute;top:10px;left:12px;border-radius:22px;background:#fffef8ec;padding:3px 10px;pointer-events:none}
+.held-badge[hidden]{display:none}
+
+.ended .island{filter:grayscale(.7);opacity:.8}
+.caption{padding:12px 20px;line-height:1.6;min-height:calc(24px + 1.6em);font-weight:500}
+.caption span{margin-right:.6em;color:var(--teal);font-weight:600}
+
+.gain .caption{color:var(--teal);font-weight:600}
+.ended .caption{color:var(--dim)}
+.deck{border-top:1px solid var(--line);padding:14px 20px}
+.controls{font-size:14px}
+#play{justify-content:center;background:var(--teal);color:white;font-weight:600;min-width:88px;border-radius:24px;gap:6px}
+#play:hover{background:#105448}
+#time{font-size:16px;text-align:right;min-width:57px}
+#total{color:var(--dim);min-width:50px}
+#seek{flex:1;min-width:0;height:30px;margin:0;accent-color:var(--teal)}
+.speed{gap:1px;background:#edf1e8;padding:3px;border-radius:12px}
+.speed button{min-height:34px;font-size:14px;padding:0 10px}
+.speed button[aria-pressed=true]{background:var(--paper);color:var(--teal);font-weight:700;box-shadow:0 1px 4px #26423221}
+.events{margin-top:9px;font-size:14px;color:var(--dim)}
+#marks{flex-wrap:wrap;gap:2px 18px}
+#marks button{font-size:inherit;color:var(--teal);padding:0;border-radius:0;min-height:30px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#abc6ba}
+#marks button[aria-current=true]{font-weight:700;text-decoration-color:currentColor}
+#hint{margin-left:auto;font-size:13px;white-space:nowrap}
+.log{color:#8c4318;background:#fbefda;padding:7px 20px;font-size:14px}
+.log b{display:inline-block;margin-right:12px}
+.log span{display:inline-block}
+.phase{margin:12px 0 0;color:var(--dim);font-size:15px}
+@media(max-width:720px){
+ .log{padding:6px 10px;font-size:12px}
+ .log b,.log span{display:block}
+ .log span{min-height:3.3em}
+ .phase{font-size:14px}
+}
+details{padding:20px 0}
+summary{color:var(--teal)}
+details p{margin-top:10px}
+footer{max-width:960px;margin:18px auto 0;font-size:15px}
+@media(max-width:900px){
+ .story{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}
+ select{width:100%;max-width:100%}
+ #intro{grid-row:2;grid-column:1/-1}
+ #hint{display:none}
+ .controls{gap:5px}
+ button{padding:0 9px}
+ .heading{padding:11px 14px}
+ .heading h3{font-size:16px}
+ .caption{min-height:calc(24px + 3.2em);padding:12px 14px}
+}
+@media(max-width:720px){
+ main{width:94%;padding-top:12px}
+ header{font-size:12px;letter-spacing:.05em}
+ header span{gap:5px}
+ h1{font-size:clamp(22px,5.9vw,32px);letter-spacing:0;margin-top:9px}
+ #lead,#intro{font-size:14px;line-height:1.6}
+ .viewer{border-radius:16px;margin-top:12px}
+ .story{padding:10px 12px;gap:7px 10px}
+ .fruit{font-size:12px;gap:5px}
+ .fruit:before{width:11px;height:11px}
+ .held-badge{font-size:11px;left:5px;top:5px;padding:1px 6px}
+ select{font-size:14px;padding:0 5px;min-height:37px}
+ .heading{flex-direction:column;align-items:stretch;gap:3px;justify-content:space-between;padding:9px 10px 6px}
+ .heading h3{font-size:15px}
+ .reserve{font-size:12px}
+ .reserve strong{font-size:15px}
+ .bar{flex:1;height:6px}
+ .stage{height:clamp(135px,41vw,280px)}
+ .caption{padding:9px 10px;min-height:calc(18px + 3.2em);font-size:14px}
+ .deck{padding:6px 10px 10px}
+ .controls{display:grid;grid-template-columns:auto auto auto 1fr auto;gap:5px}
+ #time{grid-row:1;grid-column:1;font-size:14px;min-width:0;text-align:left}
+ #seek{grid-row:1;grid-column:2/5;width:100%}
+ #total{grid-row:1;grid-column:5;justify-self:end;min-width:0}
+ .speed{grid-column:4/6;justify-self:end}
+ #play{min-width:69px}
+ button,.speed button{padding:0 7px;font-size:13px}
+ .events{font-size:13px;margin:6px 3px 0}
+ #marks{gap:2px 15px}
+}
+@media(max-width:380px){
+ .heading{padding:7px 7px 5px}
+ .heading h3{font-size:14px}
+ .controls{gap:2px}
+ button,.speed button{padding:0 4px}
+ #play{min-width:61px}
+ .caption{min-height:calc(18px + 4.8em)}
+}
+</style>
+<main>
+ <header>
+  <span><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="#22775f" d="M14 23Q0 23 2 8q15 0 12 15M16 18Q13 3 29 2q1 16-13 16"/><path stroke="#22775f" d="M16 29q-3-12 7-19" fill="none" stroke-width="2"/><circle cx="24" cy="23" r="5" fill="#bd4749"/></svg>伊甸观察手记　001-D</span>
+  <a href="./伊甸园-001D.html">← 回到配餐实验</a>
+ </header>
+ <h1 id="title"></h1>
+ <p id="lead"></p>
+ <section class="viewer" aria-label="同一座岛，两种生活">
+  <div class="story">
+   <select id="life" aria-label="切换小岛故事"></select>
+   <p id="intro"></p>
+   <span class="fruit" id="fruit"></span>
+  </div>
+  <div class="pair" id="pair"></div>
+  <div class="deck">
+   <div class="controls">
+    <button id="play"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="icon"/></svg><span id="verb"></span></button>
+    <button id="start">从头</button>
+    <button id="next">下一秒</button>
+    <strong id="time"></strong>
+    <input type="range" id="seek" min="0" value="0" aria-label="回放时间（秒）">
+    <span id="total"></span>
+    <div class="speed" role="group" aria-label="播放速度"><button aria-pressed="true">1倍</button><button aria-pressed="false">4倍</button><button aria-pressed="false">16倍</button></div>
+   </div>
+   <div class="events">
+    <div id="marks" role="group" aria-label="跳到关键时刻"></div>
+    <span id="hint">拖动小岛转一转，滚轮缩放</span>
+   </div>
+  </div>
+ </section>
+ <p class="phase">两边从第 256 秒末分开生活。第 497 秒起果子恢复正常。第 561 秒起，第一次吃到通常有营养的果子会落空，随后恢复正常。</p>
+ <details><summary>怎样读这段回放？</summary>
+ <p>观察记录按吞下的时刻计数。她吃下后要等 3 秒才有消化反馈，过了 6 秒才会把体力变化和这一口联系起来。这段时间里，她还能继续拿果子。</p>
+ </details>
+</main>
+<template id="side">
+ <article>
+  <div class="heading">
+   <h3></h3>
+   <div class="reserve">体力 <strong></strong><div class="bar"><i></i></div></div>
+  </div>
+  <div class="stage"><div class="island" role="img"></div><span class="held-badge fruit" hidden></span></div>
+  <div class="log"><b></b><span></span></div>
+  <p class="caption"></p>
+ </article>
+</template>
+<script>__THREE__</script>
+<script>__SCENE__</script>
+<script>
+(() => {
+'use strict';
+const {title, lead, stories, notes} = __DATA__;
+const $ = id => document.getElementById(id);
+const fruits = ['红果','紫果'];
+const life = $('life'), seek = $('seek');
+document.title = title + ' · 伊甸 001-D';
+$('title').textContent = title;
+$('lead').textContent = lead;
+stories.forEach(({name}, i) => life.add(new Option(name, i)));
+
+function add(parent, tag, text = '', css = '') {
+  const element = document.createElement(tag);
+  element.className = css;
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function overhead(host) {
+  $('hint').textContent = '小岛俯视图';
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 320 320');
+  svg.style.cssText = 'width:100%;height:100%;display:block';
+  svg.innerHTML = '<rect x="12" y="18" width="296" height="294" rx="24" fill="#bb9569"/><rect x="12" y="12" width="296" height="296" rx="24" fill="#78b16a"/>' +
+    Array.from({length:25}, (_,i) => '<rect x="'+(21+i%5*56)+'" y="'+(21+Math.floor(i/5)*56)+'" width="54" height="54" rx="5" fill="'+(i%2?'#b0d978':'#bcdf85')+'"/>').join('') +
+    '<g class="food"><path d="M-8 0q-1-11 7-10M8 0q0-10 7-10" fill="none" stroke="#458340" stroke-width="4"/><circle cx="-8" r="8" fill="#ed3744"/><circle cx="8" r="8" fill="#8845cf"/></g>'+
+    '<g class="girl"><ellipse cy="12" rx="16" ry="5" fill="#63863f" opacity=".4"/><rect x="-10" y="0" width="20" height="14" rx="5" fill="#ea6e35"/><circle cy="-5" r="13" fill="#553228"/><ellipse cy="-2" rx="10" ry="8" fill="#ffc18d"/><path stroke="#492c29" stroke-width="3" d="M-4 -4v3M4 -4v3"/><circle class="held" cx="12" cy="7" r="6"/></g>';
+  host.replaceChildren(svg);
+  const food = svg.querySelector('.food'), girl = svg.querySelector('.girl'), held = svg.querySelector('.held');
+  return {show(f) {
+    const t = f.progress, x = f.prevX+(f.x-f.prevX)*t, y = f.prevY+(f.y-f.prevY)*t;
+    const offset = Math.max(0, 1-Math.hypot(x-f.foodX,y-f.foodY))*13;
+    food.setAttribute('transform','translate('+(48+56*f.foodX)+' '+(48+56*f.foodY+offset)+')');
+    girl.setAttribute('transform','translate('+(48+56*x)+' '+(48+56*y-offset*.75)+')');
+    held.setAttribute('fill',['#ed3744','#8845cf'][f.hand] || 'none');
+  }};
+}
+
+function panel() {
+  const root = $('side').content.firstElementChild.cloneNode(true);
+  $('pair').append(root);
+  const host = root.querySelector('.island');
+  let scene;
+  try { scene = window.createScene(host); }
+  catch { scene = overhead(host); }
+  return {root,host,scene,name:root.querySelector('h3'),energy:root.querySelector('strong'),
+    count:root.querySelector('.log b'),feedback:root.querySelector('.log span'),
+    bar:root.querySelector('i'),held:root.querySelector('.held-badge'),caption:root.querySelector('.caption')};
+}
+const panels = [panel(),panel()];
+let story, end, index, position, last, request, running = false, speed = 1;
+
+function describe(f, prev) {
+  if (f.energy <= 0) return '第 '+f.step+' 秒，体力耗尽，她的生命结束了。';
+  if (f.swallow) return '她吃下了'+fruits[prev.hand]+'。';
+  if (f.gain) return '刚才吃的果子消化了，体力回升。';
+  if (!f.step) return f.x === f.foodX && f.y === f.foodY ? '两种果子就在她脚边。' : '她站在岛中央，果子就在隔壁。';
+  if (f.picked) return '她拿起一颗'+fruits[f.hand]+'。';
+  if (f.action < 2) return prev.hand >= 0 ? '手里有果子，拿不了第二颗。' : '她伸出手，没够到'+fruits[f.action]+'。';
+  if (f.action === 2) return '她想吃一口，手里却是空的。';
+  if (f.action === 3) return prev.hand >= 0 ? '她放下了'+fruits[prev.hand]+'。' : '她松开空着的手。';
+  if (f.action === 4) return '她在原地等了一秒。';
+  if (f.x === prev.x && f.y === prev.y) return '到了岛边，这一步没走出去。';
+  const distance = a => Math.abs(a.x-a.foodX)+Math.abs(a.y-a.foodY);
+  if (!distance(f)) return '她走到了果子跟前。';
+  return distance(f) < distance(prev) ? '她朝果子走近了一格。' : '她走了一格，离果子更远了。';
+}
+
+function draw(p, i, progress) {
+  const n = Math.min(i,p.end);
+  if (p.current === p.end && n === p.end) return;
+  const f = p.frames[n], prev = p.frames[Math.max(0,n-1)];
+  if (n === p.end) progress = 1;
+  const food = f.swallow && progress < .5 ? prev : f;
+  p.scene.show({...f,prevX:prev.x,prevY:prev.y,prevHand:prev.hand,prevSleep:prev.sleep,foodX:food.foodX,foodY:food.foodY,progress});
+  if (p.current === n) return;
+  p.current = n;
+  p.root.className = f.energy <= 0 ? 'ended' : [f.gain?'gain':'', f.energy<20?'low':''].join(' ');
+  p.energy.textContent = f.energy;
+  p.held.hidden = f.hand < 0 || f.energy <= 0;
+  p.held.dataset.color = f.hand;
+  p.held.textContent = p.held.hidden ? '' : '手里是'+fruits[f.hand];
+  p.bar.style.width = f.energy/160*100+'%';
+  p.caption.textContent = describe(f,prev);
+  p.count.textContent = '观察到 '+f.count+' 次落空';
+  const at = p.lastOmission[n], age = n-at;
+  let status = '';
+  if (at >= 0) {
+    if (age < 3) status = f.energy <= 0 ? '未及消化' : '尚在消化';
+    else if (age < 6) status = f.energy <= 0 ? '没补到体力' : '没补到体力，仍在等待';
+    else status = '没补到体力，已记下';
+  }
+  p.feedback.textContent = at < 0 ? '吞下 3 秒后才有反馈' : '第 '+at+' 秒那颗 · '+status;
+}
+
+function render(i, progress = 1) {
+  panels.forEach(p => draw(p,i,progress));
+  if (index === i) return;
+  index = i;
+  seek.value = i;
+  $('time').textContent = i+' 秒';
+  $('next').disabled = i >= end;
+  for (const button of $('marks').children) button.setAttribute('aria-current',Number(button.value) === i);
+}
+function toggle(on) {
+  running = on;
+  cancelAnimationFrame(request);
+  $('verb').textContent = on ? '暂停' : index === end ? '重播' : '播放';
+  $('icon').setAttribute('d',on ? 'M3 1h4v14H3zM10 1h4v14h-4z' : 'M3 1L15 8 3 15Z');
+  if (on) {
+    position = index;
+    last = performance.now();
+    request = requestAnimationFrame(tick);
+  }
+}
+function jump(i) {
+  render(i);
+  toggle(false);
+}
+function tick(now) {
+  position += Math.max(0,now-last)*speed/1000;
+  last = now;
+  if (position >= end) return jump(end);
+  const i = Math.ceil(position);
+  render(i,1+position-i);
+  request = requestAnimationFrame(tick);
+}
+const usual=document.querySelector('.phase').textContent;
+function load() {
+  story = stories[life.selectedIndex];
+  $('fruit').dataset.color = story.color;
+  $('fruit').textContent = fruits[story.color]+'通常有营养';
+  index = -1;
+  $('intro').textContent = story.intro;
+  $('title').textContent = story.phase ? title : '如果连续几颗果子都没有用';
+  $('lead').textContent = story.phase ? lead : '同一座岛，两种成长经历。她自己找吃的，走路、拿取和吞咽都要消耗体力。';
+  document.querySelector('.phase').textContent=story.phase || usual;
+  panels.forEach((p,i) => {
+    const {frames,name} = story.sides[i];
+    p.name.textContent = name;
+    p.host.setAttribute('aria-label',name+'的小岛，橙衣居民和红紫两种果子');
+    p.frames = frames;
+    let latest = -1;
+    p.lastOmission = frames.map(f => {
+      if (f.omission) latest = f.step;
+      return latest;
+    });
+    p.current = -1;
+    const death = frames.findIndex(f => f.energy <= 0);
+    p.end = death < 0 ? frames.length-1 : death;
+  });
+  end = Math.max(...panels.map(p => p.end));
+  seek.max = end;
+  $('total').textContent = end+' 秒';
+  $('marks').replaceChildren();
+  for (const {step,label} of story.marks) {
+    if (step > end) continue;
+    const button = add($('marks'),'button',label);
+    button.value = step;
+    button.title = '跳到第 '+step+' 秒';
+    button.onclick = () => jump(step);
+  }
+  jump(Math.min(end,story.start || 0));
+}
+life.onchange = load;
+seek.oninput = () => jump(+seek.value);
+$('start').onclick = () => jump(0);
+$('next').onclick = () => jump(Math.min(index+1,end));
+$('play').onclick = () => {
+  if (running) return jump(index);
+  if (index === end) jump(0);
+  toggle(true);
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden && running) jump(index); });
+const speeds = document.querySelectorAll('.speed button');
+speeds.forEach(button => button.onclick = () => {
+  speed = parseInt(button.textContent,10);
+  speeds.forEach(b => b.setAttribute('aria-pressed',b===button));
+});
+load();
+
+for (const note of notes) add(document.querySelector('details'),'p',note);
+})();
+</script>
+</html>

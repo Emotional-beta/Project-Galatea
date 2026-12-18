@@ -1,0 +1,122 @@
+<style>
+#routes,.money{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#trip{flex:1;accent-color:var(--leaf);min-width:110px}
+#stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#stories article,.mini,.marknote{background:#eff3e8;border-radius:12px;padding:14px 17px}
+#stories article+article,.mini+.mini{background:#f9efdf}
+#stories h3,.mini h3{color:var(--leaf)}
+#stories strong,.mini strong{display:block;font:bold 22px/1.7 Georgia,"Microsoft YaHei",sans-serif}
+#stories p{font-size:14px}
+.gbar{display:grid;grid-template-columns:10em 1fr 5em;align-items:center;gap:12px;margin:8px 0}
+.gbar div{border-radius:9px;background:#eceee6;height:18px}
+.gbar i{display:block;background:#247858;height:100%;border-radius:9px;transition:width .25s}
+.gbar:nth-child(2) i{background:#c37837}
+.gbar:nth-child(3) i{background:#7385a3}
+.gbar:nth-child(4) i{background:#99a6a0}
+.gbar b{text-align:right;font-variant-numeric:tabular-nums}
+#coin{accent-color:var(--leaf);max-width:40vw}
+#study h2{margin-top:3px}
+#study small,footer{font-size:14px;color:var(--dim)}
+footer{padding:0 5px 12px}
+@media(max-width:760px){
+ #stories{grid-template-columns:1fr;gap:7px} #stories article{padding:8px 12px}
+ #stories strong{font-size:17px} #stories h3{font-size:15px}
+ .gbar{grid-template-columns:7.8em 1fr 4.4em;font-size:13px;gap:6px}
+ .money{gap:6px} .mini{padding:10px} #routes input{width:100%}
+}
+</style>
+<section class="block">
+<h2>第 68 趟，170 号岛的她第一次自己按灯</h2>
+<p>上一轮活下来的同一个人，从同样的身体和记忆出发，分别在三座岛上生活。前 24 趟没有开关。此后灯灭时，她可以试近门、绕远路，或先按灯再走近门。</p>
+<div class="toolbar" id="storyNav"><button data-n="24">还没有开关</button><button data-n="68">第一次点灯</button><button data-n="86">下一次分歧</button><button data-n="192">最后一趟</button></div>
+<div id="routes"><b id="num"></b><input id="trip" type="range" min="1" max="192" value="68" aria-label="查看第几趟"><span id="startLamp"></span></div>
+<div id="stories" aria-live="polite"></div>
+<p id="lived"></p>
+<p>只按灯，第二、三座岛上的结果每次都相同。想把这两座岛分开，还得撑开门看灯。</p>
+</section>
+<section class="block">
+<h2>没人让她试，她会自己动手吗？</h2>
+<p>她面前有三个食盒，只有一个有食物。每次换一台新装置，装置的类型决定食物在哪。她可以直接选食盒，也可以先做一两次试验。每次试验要花 1 点，食物值 10 点。她只从自己吃到或落空的结果学习。</p>
+<p>随机按钮会闪亮，却不能揭开答案。拖动进度，看看练过不同次数后，她第一步怎么选。</p>
+<div class="toolbar" id="firstNav"><button data-where="use">还可以选食盒</button><button data-where="locked">食盒已经选定</button></div>
+<div class="money"><label for="sessions">她练了多久</label><input id="sessions" type="range" min="0" max="4" value="4"><b id="times"></b></div>
+<div id="starting" aria-live="polite"></div>
+<p id="sumFirst"></p>
+</section>
+<section class="block" id="study">
+<h2>她愿意为一个答案付多少钱？</h2>
+<p>另开一组练习，第一步随机安排点灯或撑门，专门看她怎么选第二步。</p>
+<p>第一次免费。点灯没开门，或撑门没亮灯，都会剩下两种可能。此时换个动作就能分清，重复动作只能看到原来的结果。旁边还有个同价按钮，一半机会闪亮，猜不出食物在哪。</p>
+<div id="choiceNav" class="toolbar">
+<button data-kind="use">还可以选食盒</button><button data-kind="locked">食盒已选定</button><button data-kind="sham">读数随机</button><button data-kind="bonus">额外奖 3 点</button>
+</div>
+<p id="setup"></p>
+<div class="money"><label for="coin">再试一次的费用</label><input id="coin" type="range" min="0" max="4" step="1" value="2"><b id="fee"></b></div>
+<div id="bars" aria-live="polite"></div>
+<small>食物值 10 点。三种动作同价，停止免费。训练时每次操作收费 1 点。滑动上方刻度，只改变最后一次选择的费用。</small>
+</section>
+<section class="block">
+<h2>如果答案有趣，却帮不上忙呢？</h2>
+<p>把问题放回需要走路吃饭的岛上。两种情况都还有两个可能的答案。她可以花 1 秒试清楚。门撑只用来试锁，试完收回，不能用它取食。</p>
+<div class="pair">
+<div class="mini"><h3>撑门没亮灯</h3><p>还不知道点灯能否开近门。再试一次能帮她选路。</p><strong id="useful"></strong></div>
+<div class="mini"><h3>点灯没开门</h3><p>近门走不通，已经知道要绕路。再试只能弄清灯为什么会亮。</p><strong id="idle"></strong></div>
+</div>
+<p id="realChoices"></p>
+</section>
+<section class="block">
+<h2>看起来像好奇，也可能是旧习惯</h2>
+<p>换一个小神经网络，让能改选食盒和已经锁定食盒的练习交替出现。下面只看食盒已锁定、答案还有两种可能时的选择。改变以前能拿到食物时两枚键的用途，看她现在偏爱哪一个。</p>
+<div class="toolbar" id="mindNav"><button data-model="visible">过去按对能得到线索</button><button data-model="crossed">对调过去的两枚键</button><button data-model="isolated">从来没有用处</button></div>
+<div id="brainBars" aria-live="polite"></div>
+<p id="interpret"></p>
+<p class="marknote">这次她学会了为了将来的收获，主动花代价做试验。还没有看到她在排除旧习惯后，仍稳定地为答案本身付费。</p>
+</section>
+<details><summary>谁参加了实验？</summary>
+<p>沿用 001-F 第二版，两段童年都能活着走完最后一趟的共有 5,614 人。岛上保留原来的身体、推门和等待经验。食盒练习另起一套个人记忆，练习时有基本补给，只根据自己拿到的食物学习。额外奖 3 点是专门设置的对照。</p>
+<p>170 号岛展示的是成串遇到坏果的那段童年。逐趟记录和最后 48 趟的统计都来自她们走过的路。其余图表显示各人做选择的概率，再取平均。食盒练习保留了 8% 的随机尝试，所以更值得看的是她偏爱哪种操作。</p></details>
+<script>
+(()=>{
+const data=__DATA__, $=id=>document.getElementById(id), pct=n=>(n*100).toFixed(2)+'%';
+function buttons(id,key,selected){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===selected)))}
+function trip(t){
+ $('trip').value=t; $('num').textContent='第 '+t+' 趟';buttons('storyNav','n',String(t));
+ $('startLamp').textContent='出发时 · 灯'+(data.path[0][t-1][0]?'亮':'灭');
+ $('stories').innerHTML=['一 · 灯控制门','二 · 门控制灯','三 · 共同驱动'].map((s,i)=>{
+ const [lit,a,open,active,e,wait,ate]=data.path[Math.min(i,1)][t-1];
+ return '<article><h3>'+s+'</h3><strong>'+['直接走近门','绕远路','按灯再走近门'][a]+'</strong><p>'+(ate?'取到食物':'没能打开，空手回来')+' · 剩 '+e+' 点体力</p></article>';
+ }).join('');
+}
+$('trip').oninput=e=>trip(+e.target.value);
+$('storyNav').querySelectorAll('button').forEach(b=>b.onclick=()=>trip(+b.dataset.n));trip(68);
+$('lived').textContent='看全部 5,614 人最后 48 趟遇到灯灭的时候。第一座岛上，她们有 '+pct(data.life.lamp)+' 的时候会点灯，另两座各有 '+pct(data.life.indicator_or_common)+'。';
+function bars(id,values,labels){
+ $(id).innerHTML=labels.map((s,i)=>'<div class="gbar"><span>'+s+'</span><div><i style="width:'+pct(values[i])+'"></i></div><b>'+pct(values[i])+'</b></div>').join('');
+}
+let where='use';
+function first(){
+ const i=+$('sessions').value,v=data.start[where][i];
+ buttons('firstNav','where',where);$('times').textContent=[0,96,480,960,1920][i]+' 次';
+ bars('starting',v,['先点灯','先撑门','看随机闪光','直接结束']);
+ $('sumFirst').textContent='她有 '+pct(v[0]+v[1])+' 的机会主动点灯或撑门。'+(where==='use'?'接下来还能依据结果选择食盒。':'这次食盒已经锁定，知道了也不能换。');
+}
+$('firstNav').querySelectorAll('button').forEach(b=>b.onclick=()=>{where=b.dataset.where;first()});$('sessions').oninput=first;first();
+let kind='use';
+function show(){
+ buttons('choiceNav','kind',kind);
+ $('setup').textContent=({use:'先决定要不要再试，再选食盒。',locked:'食盒已经选定，再试也不能换。每台装置只用一次。',sham:'即使换操作，读到的也是独立的随机结果。',bonus:'食盒已经锁定。这次我们给能解开疑问的操作额外奖励 3 点。'})[kind];
+ const row=data.price[kind][+$('coin').value];$('fee').textContent=row.cost+' 点';
+ bars('bars',[row.other,row.repeat,row.flash,row.stop],['换一种操作','重复上次操作','看随机闪光','停止']);
+}
+$('choiceNav').querySelectorAll('button').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;show()});$('coin').oninput=show;show();
+$('useful').textContent=pct(data.field[1].other)+' 选择再试';
+$('idle').textContent=pct(data.field[0].other)+' 选择再试';
+$('realChoices').textContent='只剩疑问、已经知道怎么走时，她选择换个动作的概率和看随机闪光的 '+pct(data.field[0].flash)+' 几乎一样。';
+function brain(k){
+ buttons('mindNav','model',k);
+ bars('brainBars',data.brain[k],['现在能解开疑问','现在只会重复','随机闪光','停止']);
+ $('interpret').textContent=({visible:'以前有用的那枚键，今天仍更常被选中。',crossed:'这两枚键只在可以改选食盒的练习里接反了。眼下的装置完全没变，她的偏好却跟着翻转。',isolated:'只经历过已锁定的食盒，她对三种付费操作没有明显偏好。'})[k];
+}
+$('mindNav').querySelectorAll('button').forEach(b=>b.onclick=()=>brain(b.dataset.model));brain('visible');
+})();
+</script>

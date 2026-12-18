@@ -1,0 +1,21 @@
+{
+  "id": "eden-001e-v1",
+  "parent": "../development/baseline-001d-v1.json",
+  "original": [12301,12302,12303,12304,12305,12306,12307,12308],
+  "irregular": [12901,12902,12903,12904,12905,12906,12907,12908],
+  "n_eligible": [3242,3331],
+  "seeds_per_island": {"movement":505,"study":506,"choice":2,"practice":5,"learning":6,"light":81,"free_choice":97},
+  "room": {"practice_trials":6,"moves":4,"trip_seconds":8,"food_gain":10,"peak":160,"guided_A":7,"free":24},
+  "choice": {"beta":5,"lapse":0.2,"online_rate":0.12},
+  "third": {"width":8,"channels":6,"window":3,"door_lags":4,"parameters":121,"scenes":16,"attempts_each":64,"adam_lr":0.045,"passes":100},
+  "reference": "tied",
+  "learner": "same",
+  "candidate": {"name":"middle","replace_first":4,"closed_from_inclusive":27,"closed_to_inclusive":38},
+  "check": {
+    "same": [[684,2612],[652,2763]],
+    "opposite": [[2596,669],[2781,664]],
+    "middle": [[1032,2477],[964,2594]],
+    "middle_once_alive": [[3159,3002],[3224,3050]]
+  },
+  "story": {"seed":12301,"island":170}
+}

@@ -1,0 +1,7 @@
+cohort,model,initially_selective,switched_and_alive,alive_after_switch,unchanged_chose_other,unchanged_still_selective
+raw,B,539,320,494,0,326
+raw,table,510,317,493,0,270
+raw,A,0,0,0,0,0
+raw,C,0,0,0,0,0
+raw,clock,0,0,0,0,0
+replica,B,540,332,495,0,340

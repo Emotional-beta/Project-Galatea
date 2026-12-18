@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>果子换了地方，她还找得到吗？ · 伊甸 001-B</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143e37;--green:#177763;--muted:#537169;--line:#d9e0d6;--paper:#fffef8;--orange:#ce5b26}
+body{margin:0;background:#f6f5eb;color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,92%);margin:auto;padding:clamp(16px,3vh,36px) 0 64px}
+header,.line,.transport,.speed,.timeline,.choices{display:flex;align-items:center;gap:10px}
+header,.line{justify-content:space-between}
+header{font-size:14px;letter-spacing:.12em;color:var(--green);font-weight:600}
+header span{display:flex;align-items:center;gap:9px}
+header a{color:var(--muted);letter-spacing:.02em;text-decoration:none}
+h1,h2,.caption{font-family:"Songti SC","STSong","SimSun",serif;font-weight:700;line-height:1.35}
+h1{margin:clamp(10px,2vh,20px) 0 clamp(14px,2.6vh,28px);font-size:clamp(25px,3.6vw,47px);letter-spacing:.025em}
+h2{font-size:clamp(24px,3vw,34px);margin:0}
+p{margin:0}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--green)}
+button,select{background:transparent;border:1px solid transparent;border-radius:10px;min-height:40px;padding:0 13px;font-size:15px}
+button:hover,select:hover{background:#edf2e9}
+:focus-visible{outline:3px solid #e5974c;outline-offset:2px}
+button:disabled{opacity:.42;cursor:default}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,30%,364px);background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 12px 35px #263e2e08}
+.stage{position:relative;isolation:isolate;background:#9fdad6;min-height:clamp(355px,54svh,600px)}
+#scene{position:absolute;inset:0}
+#hint{position:absolute;left:16px;bottom:13px;pointer-events:none;color:#245950;background:#f3fff0cc;border-radius:20px;padding:4px 12px;font-size:13px}
+.record{display:flex;flex-direction:column;padding:clamp(18px,2.4vw,32px);gap:16px}
+select{width:100%;background:#f3f5ea;border-color:#dfe6da;border-radius:11px;font-weight:600;height:44px}
+#intro,.muted,.measure,.details{color:var(--muted);font-size:15px}
+.jumps{display:flex;gap:5px 12px;flex-wrap:wrap}
+.jumps button{border-bottom:1px dotted currentColor;border-radius:0;min-height:24px;padding:0;color:var(--green);font-size:14px}
+.lesson{margin:16px 0 24px;line-height:1.85;max-width:46em}
+.follow{padding:26px clamp(18px,3vw,36px);margin-top:32px;background:#e6eee1;border-radius:20px}
+.follow p{max-width:48em;margin:12px 0 18px}
+.follow button{background:var(--green);color:white;margin:4px 8px 0 0}
+.follow button:hover{background:#105948}
+.back{display:inline-block;margin:22px 0;color:var(--green)}
+.now{margin:auto 0;min-height:110px;padding:15px 0;border-block:1px solid var(--line)}
+.caption{font-size:22px}
+#hand{font-size:14px;color:var(--muted);margin-top:8px}
+.energy{font-size:14px}
+.energy strong{font-size:19px;color:var(--green)}
+.track{border-radius:10px;height:9px;background:#e8ece0;overflow:hidden;margin-top:8px}
+.fill{background:var(--green);height:100%;border-radius:inherit}
+#gain{color:var(--orange);margin-left:8px}
+.deck{grid-column:1/-1;border-top:1px solid var(--line);padding:13px 24px 17px}
+.timeline{font-size:14px;color:var(--muted)}
+.timeline span{width:56px;white-space:nowrap}
+.timeline span:last-child{text-align:right}
+#time{color:var(--ink);font-weight:bold}
+input{flex:1;min-width:0;margin:0;height:28px}
+.transport{margin-top:7px}
+.transport>button{display:flex;gap:5px;align-items:center;justify-content:center}
+#play{background:var(--green);color:white;min-width:100px;font-weight:600;border-radius:30px}
+#play:hover{background:#105948}
+.speed{margin-left:auto;gap:2px;background:#f0f2e9;padding:3px;border-radius:12px}
+.speed button{min-height:34px}
+button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #26423224;color:var(--green);font-weight:bold}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:32px 0 52px}
+.rules p{font-size:15px;color:var(--muted)}
+.rules b{display:block;font-size:17px;color:var(--ink);margin-bottom:5px}
+.rules b:before{content:"";display:inline-block;width:8px;height:8px;margin:0 10px 2px 0;background:#ec8746;border-radius:50%}
+#results{border-top:1px solid #becfc2;padding-top:36px;scroll-margin-top:16px}
+#summary{margin:12px 0 24px;max-width:48em}
+.choices{gap:8px;flex-wrap:wrap}
+.choices button{border-color:#cbd8ca;border-radius:30px}
+.choices button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink);box-shadow:none}
+.measure{margin:12px 0 18px}
+.row{display:grid;grid-template-columns:minmax(280px,43%) 1fr 75px;align-items:center;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.row .track{margin:0;height:16px;background:#e4e8db}
+.row strong{text-align:right;font:700 23px Georgia,serif}
+.row h3{margin:0 0 3px;font-size:17px}
+.row.best .fill{background:#df783e}
+.row.best strong{color:var(--orange)}
+details{border-top:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;color:var(--green)}
+details p{margin-top:10px}
+@media(max-width:760px){
+ main{width:94%;padding-top:12px}
+ header{font-size:12px;padding:0 5px}
+ h1{font-size:clamp(20px,6.25vw,31px);letter-spacing:0;margin:10px 0 14px;padding-left:4px}
+ .viewer{grid-template-columns:100%;border-radius:18px}
+ .record{display:contents}
+ select{grid-row:1;width:calc(100% - 24px);margin:9px 12px;height:40px}
+ .stage{grid-row:2;min-height:clamp(232px,39svh,420px)}
+ #hint{font-size:11px;bottom:6px;left:8px;padding:2px 7px}
+ .now{grid-row:3;min-height:0;padding:10px 14px 4px;border:0}
+ .caption{font-size:17px}
+ #hand{margin-top:2px;font-size:13px}
+ .energy{grid-row:4;display:flex;align-items:center;gap:12px;padding:0 14px 8px}
+ .energy .track{flex:1;margin:0}
+ .energy strong{font-size:16px}
+ .deck{grid-row:5;padding:4px 10px 11px}
+ .timeline{font-size:12px;gap:5px}
+ .timeline span{width:43px}
+ .transport{gap:2px;margin-top:3px}
+ button,.speed button{padding:0 7px;font-size:14px}
+ #play{min-width:72px}
+ .speed{gap:0}
+ #intro{grid-row:6;padding:11px 14px;border-top:1px solid var(--line);font-size:14px}
+ .jumps{grid-row:7;padding:0 14px 12px}
+ .rules{grid-template-columns:1fr;gap:16px;margin:24px 6px 32px}
+ #results{padding:24px 6px 0}
+ .choices{display:grid;grid-template-columns:1fr 1fr}
+ .row{grid-template-columns:1fr 60px;gap:8px}
+ .row>div:first-child{grid-column:1/-1}
+ .row strong{font-size:20px}
+ .row .track{height:12px}
+}
+@media(max-width:370px){button,.speed button{font-size:13px;padding:0 4px}#play{min-width:62px}}
+</style>
+<main>
+<header><span><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="#22775f" d="M14 23Q0 23 2 8q15 0 12 15M16 18Q13 3 29 2q1 16-13 16"/><path stroke="#22775f" d="M16 29q-3-12 7-19" fill="none" stroke-width="2"/><circle cx="24" cy="23" r="5" fill="#e7803e"/></svg>伊甸观察手记　001-B</span><a href="#results">看大家的结果 ↓</a></header>
+<h1>果子换了地方，她还找得到吗？</h1>
+<section class="viewer" aria-label="小岛生活回放">
+ <div class="stage"><div id="scene" role="img" aria-label="小岛上的居民和两种果子"></div><span id="hint">拖动转一转 · 滚轮或双指缩放</span></div>
+ <div class="record">
+  <select id="life" aria-label="选择一段人生"></select>
+  <p id="intro"></p>
+  <div class="jumps" id="jumps" aria-label="跳到关键时刻"></div>
+  <div class="now"><p class="caption" id="action"></p><p id="hand"></p></div>
+  <div class="energy"><div class="line"><span>能量<span id="gain"></span></span><span><strong id="energy"></strong> / 160</span></div><div class="track"><div class="fill" id="bar"></div></div></div>
+ </div>
+ <div class="deck">
+  <div class="timeline"><span id="time"></span><input type="range" aria-label="回放时间（秒）" min="0" id="seek" value="0"><span id="total"></span></div>
+  <div class="transport">
+   <button id="play"><svg width="15" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="icon"/></svg><span id="verb"></span></button>
+   <button id="start">从头</button><button id="next">下一步</button>
+   <div class="speed" role="group" aria-label="播放速度"><button aria-pressed="true">1倍</button><button aria-pressed="false">4倍</button><button aria-pressed="false">16倍</button></div>
+  </div>
+ </div>
+</section>
+<section class="rules">
+ <p><b>一座岛，住一个人</b>岛上有 5 × 5 格。她每秒做一件事，比如走一格、伸手拿果子，或等一等。</p>
+ <p><b>得先走到果子身边</b>红果和紫果长在同一格。她走进这一格才能拿到，一只手一次只能拿一颗。</p>
+ <p><b>吃下一颗，两种都搬家</b>两种果子会一起出现在她身旁随机一格。吃对了，3 秒后就能补充 10 点能量。</p>
+</section>
+<section id="results">
+ <h2>走到果子旁，离吃饱还有多远？</h2>
+ <p id="summary"></p>
+ <div class="choices" role="group" aria-label="选择想比较的人数"></div>
+ <p class="measure" id="measure"></p>
+ <div id="chart"></div>
+ <p class="lesson">知道要等 3 秒时，多回想几步，活下来的人就从 <b>39 人</b>增加到 <b>1,022 人</b>。我们也试过让消化时间在 2 到 4 秒之间变化。用同一种办法记录体力恢复，固定回想 3 秒前的动作有 <b>115 人</b>活下来，让她自己找原因则有 <b>524 人</b>活下来。</p>
+ <p class="lesson"><b>活下来了，她会挑果子吗？</b> 自己找原因的 685 人中，667 人到后来经常挑对。出生前练过的 A 和 C 全都活了下来，可它们吃进去的果子，平均只有一半有营养。</p>
+ <details class="details"><summary>这次观察是怎么做的？</summary></details>
+ <section class="follow">
+  <h2>如果明天开始，红果不管用了呢？</h2>
+  <p>我们让另一批人自己找原因。到第 256 秒，2,048 人里还有 824 人活着。继续按原来的规则，<b>672 人</b>能活到最后。把有营养的颜色对调，只有 <b>20 人</b>活到最后。</p>
+  <p>看看 119 号岛。两个版本的前 256 秒完全一样。她以前靠吃红果活了下来，现在还能改掉这个习惯吗？</p>
+  <button id="same">红果仍然有用</button><button id="swap">换成紫果有用</button>
+ </section>
+ <nav style="display:flex;justify-content:space-between;gap:0 16px;flex-wrap:wrap">
+  <a class="back" href="../../results/伊甸园-001A.html">← 回到 001-A　果子就在手边时</a>
+  <a class="back" href="../../adaptation/results/伊甸园-001C.html">前往 001-C　旧经验失效以后 →</a>
+ </nav>
+</section>
+</main>
+<script>__THREE__</script>
+<script>__SCENE__</script>
+<script>
+(() => {
+'use strict';
+const {stories, n, rows, notes} = __DATA__;
+const $ = id => document.getElementById(id);
+const fruit = ['红果','紫果'];
+const life = $('life'), seek = $('seek');
+stories.forEach(({name}, i) => life.add(new Option(name, i)));
+
+function overhead() {
+  const host = $('scene');
+  $('hint').textContent = '小岛俯视图';
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 320 320');
+  svg.style.cssText = 'width:100%;height:100%;display:block';
+  svg.innerHTML = '<rect x="12" y="18" width="296" height="294" rx="24" fill="#bb9569"/><rect x="12" y="12" width="296" height="296" rx="24" fill="#78b16a"/>' +
+    Array.from({length:25}, (_,i) => '<rect x="'+(21+i%5*56)+'" y="'+(21+Math.floor(i/5)*56)+'" width="54" height="54" rx="5" fill="'+(i%2?'#b0d978':'#bcdf85')+'"/>').join('') +
+    '<g id="pair"><path d="M-8 0q-1-11 7-10M8 0q0-10 7-10" fill="none" stroke="#458340" stroke-width="4"/><circle cx="-8" r="8" fill="#ed3744"/><circle cx="8" r="8" fill="#8845cf"/></g>'+
+    '<g id="girl"><ellipse cy="12" rx="16" ry="5" fill="#63863f" opacity=".4"/><rect x="-10" y="0" width="20" height="14" rx="5" fill="#ea6e35"/><circle cy="-5" r="13" fill="#553228"/><ellipse cy="-2" rx="10" ry="8" fill="#ffc18d"/><path stroke="#492c29" stroke-width="3" d="M-4 -4v3M4 -4v3"/><circle id="held" cx="12" cy="7" r="6"/></g>';
+  host.replaceChildren(svg);
+  return {show(f) {
+    const t = f.progress, x = f.prevX+(f.x-f.prevX)*t, y = f.prevY+(f.y-f.prevY)*t;
+    const offset = Math.max(0, 1-Math.hypot(x-f.foodX,y-f.foodY))*13;
+    $('pair').setAttribute('transform','translate('+(48+56*f.foodX)+' '+(48+56*f.foodY+offset)+')');
+    $('girl').setAttribute('transform','translate('+(48+56*x)+' '+(48+56*y-offset*.75)+')');
+    $('held').setAttribute('fill',['#ed3744','#8845cf'][f.hand] || 'none');
+  }};
+}
+let scene;
+try { scene = window.createScene($('scene')); }
+catch { scene = overhead(); }
+let story, frames, index, speed = 1, running = false, position, last, request;
+function describe(f, prev) {
+  if (f.step === 256 && story.start) return story.reverse ? '从现在起，只有紫果能补充能量。' : '红果跟以前一样有营养。';
+  if (!f.step) return f.x === f.foodX && f.y === f.foodY ? '两种果子就在她脚边。' : '她站在岛中央，果子就在隔壁。';
+  if (f.picked) return '她拿起了一颗'+fruit[f.hand]+'。';
+  if ('reaching' in f) return '她想拿'+fruit[f.reaching]+'，身体先向果子迈了一步。';
+  if (f.swallow) return '她吃下'+fruit[prev.hand]+'，两种果子又出现在她身旁。';
+  if (f.action < 2) return prev.hand >= 0 ? '她又伸手去拿，手里已经有果子了。' : '她伸出手，还够不到果子。';
+  if (f.action === 2) return '她想吃一口，手里却是空的。';
+  if (f.action === 3) return prev.hand >= 0 ? '她放下了'+fruit[prev.hand]+'。' : '她松开空着的手。';
+  if (f.action === 4) return '她在原地等了一秒。';
+  if (f.x === prev.x && f.y === prev.y) return '到了岛边，这一步没走出去。';
+  const d = a => Math.abs(a.x-a.foodX)+Math.abs(a.y-a.foodY);
+  if (!d(f)) return '她走到了两种果子跟前。';
+  return d(f) < d(prev) ? '她朝果子走近了一格。' : '她走了一格，离果子更远了。';
+}
+function render(i, progress = 1) {
+  const f = frames[i], prev = frames[Math.max(0,i-1)];
+  const food = f.swallow && progress < .5 ? prev : f;
+  scene.show({...f,prevX:prev.x,prevY:prev.y,prevHand:prev.hand,foodX:food.foodX,foodY:food.foodY,progress});
+  if (index === i) return;
+  index = i;
+  seek.value = i;
+  $('time').textContent = f.step+' 秒';
+  $('action').textContent = describe(f,prev);
+  const good = story.reverse && i >= 256 ? 1-story.food : story.food;
+  $('hand').textContent = f.energy <= 0 ? '能量耗尽，她的生命在这里结束。' : f.gain ? '刚才吃下的'+fruit[frames[i-4].hand]+'消化了，补回 10 点能量。' :
+    (f.hand < 0 ? '手里空空' : '手里拿着'+fruit[f.hand])+' · '+fruit[good]+'能帮她补充能量';
+  $('energy').textContent = f.energy;
+  $('gain').textContent = f.gain ? '消化 +10' : '';
+  $('bar').style.width = f.energy/1.6+'%';
+  $('bar').style.background = f.energy < 20 ? 'var(--orange)' : '';
+  $('next').disabled = i >= frames.length-1;
+}
+function toggle(on) {
+  running = on;
+  cancelAnimationFrame(request);
+  $('verb').textContent = on ? '暂停' : index === frames.length-1 ? '重播' : '播放';
+  $('icon').setAttribute('d', on ? 'M3 1h4v14H3zM10 1h4v14h-4z' : 'M3 1L15 8 3 15Z');
+  if (on) {
+    position = index;
+    last = performance.now();
+    request = requestAnimationFrame(tick);
+  }
+}
+function jump(i) {
+  render(i);
+  toggle(false);
+}
+function tick(now) {
+  position += Math.max(0,now-last)*speed/1000;
+  last = now;
+  if (position >= frames.length-1) return jump(frames.length-1);
+  const i = Math.ceil(position);
+  render(i, 1+position-i);
+  request = requestAnimationFrame(tick);
+}
+function load() {
+  story = stories[life.selectedIndex];
+  frames = story.frames;
+  index = -1;
+  $('intro').textContent = story.intro;
+  seek.max = frames.length-1;
+  $('total').textContent = frames.at(-1).step+' 秒';
+  $('jumps').replaceChildren();
+  const landmarks = story.start ? [['分岔点',256], ['下一口',frames.findIndex(f=>f.step>256&&f.swallow)],['看结局',frames.length-1]] : [['拿到第一颗',frames.findIndex(f=>f.picked)],['第一次吃',frames.findIndex(f=>f.swallow)],['补回能量',frames.findIndex(f=>f.gain)],['看结局',frames.length-1]];
+  for(const [label,idx] of landmarks) {
+    if(idx<0) continue;
+    const b=add($('jumps'),'button',label);
+    b.onclick=()=>jump(idx);
+  }
+  jump(story.start || 0);
+}
+for(const [id, offset] of [['same',2],['swap',1]]) {
+  $(id).onclick=()=>{life.selectedIndex=stories.length-offset;load();document.querySelector('.viewer').scrollIntoView({block:'start'});};
+}
+life.onchange = load;
+seek.oninput = () => jump(+seek.value);
+$('start').onclick = () => jump(0);
+$('next').onclick = () => jump(Math.min(index+1,frames.length-1));
+$('play').onclick = () => {
+  if (running) return jump(index);
+  if (index === frames.length-1) jump(0);
+  toggle(true);
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden && running) jump(index); });
+const speeds = document.querySelectorAll('.speed button');
+speeds.forEach(button => button.onclick = () => {
+  speed = parseInt(button.textContent,10);
+  speeds.forEach(b => b.setAttribute('aria-pressed',b===button));
+});
+load();
+
+function add(parent, tag, text, css = '') {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  el.className = css;
+  parent.append(el);
+  return el;
+}
+const measures = [
+  ['alive','活到最后','到了第 512 秒，身体里还有能量。每条横线代表 2,048 人。'],
+  ['arrived','找到果子','至少一次走进了果子所在的格子。'],
+  ['picked','拿到过','至少有一次，她成功把果子拿到了手里。'],
+  ['ate','吃对过','至少吃过一颗能补充能量的果子。'],
+  ['again','多次吃对','吃下过至少 3 颗能补充能量的果子，不必连续。']
+];
+const choices = document.querySelector('.choices');
+const fmt = n=>n.toLocaleString('en-US');
+$('summary').textContent = '最初让 '+fmt(n)+' 人自己摸索。'+fmt(rows[0].arrived)+' 人走到了果子旁，'+fmt(rows[0].picked)+' 人拿到过，只有 '+rows[0].ate+' 人吃对过。能吃对至少三次的，只剩 '+rows[0].again+' 人。';
+function showMeasure(key, description, active) {
+  for (const b of choices.children) b.setAttribute('aria-pressed', b === active);
+  $('measure').textContent = description;
+  $('chart').replaceChildren();
+  const top = Math.max(...rows.map(r => r[key]));
+  for (const r of rows) {
+    const line = add($('chart'),'div','','row'+(top && r[key] === top ? ' best' : ''));
+    const label = add(line,'div','');
+    add(label,'h3',r.name);
+    add(label,'p',r.detail,'muted');
+    add(add(line,'div','','track'),'div','','fill').style.width = 100*r[key]/n+'%';
+    add(line,'strong',fmt(r[key]));
+  }
+}
+for (const [key,name,description] of measures) {
+  const b = add(choices,'button',name);
+  b.onclick = () => showMeasure(key,description,b);
+}
+choices.firstChild.click();
+for (const note of notes) add(document.querySelector('details'),'p',note);
+document.querySelector('details').hidden = !notes.length;
+})();
+</script>
+</html>

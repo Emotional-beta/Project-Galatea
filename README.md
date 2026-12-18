@@ -15,11 +15,43 @@ ta并非为了成为你的“朋友”而存在，ta在另一个世界里有自�
 
 但是这个网络却反应了这个人的一生。
 
-但是目前项目只根据已有论文，有大概的技术方向，还没有任何实际的实验或代码。
+**当前进度**　[她独自生活到第 44 天](experiments/eden/wishes/README.md)。给她回想经历和规划路线的能力后，她能自己挑选物件和落点，吃睡过后接着做。她为什么愿意出发，又为什么做完就把木块推走？[001-Q 回放](experiments/eden/wishes/results/伊甸园-001Q.html) · [第 45 天接续方法](experiments/eden/wishes/REPRODUCE.md) · [从生理舒适到个人偏好](研究资料/从生理舒适到个人偏好.md)
+
+代码、报告、交互回放、汇总表和接续存档在本仓库。打开回放时请将 HTML 下载到本地，用浏览器打开。[前 30 天的日记](experiments/eden/days/results/伊甸园-001O.html) · [609 号离线运行包](experiments/eden/days/results/Galatea-609.zip)
+
+批量实验记录见 [001-Q 数据附件](https://github.com/Emotional-beta/Project-Galatea/releases/tag/eden-data-001q)。按需要下载同一前缀的所有 ZIP 文件，逐个解压到项目根目录即可恢复原路径。play、childhood、purpose、days、wishes 分别对应自由玩耍、童年、物体操作、连续作息和自选目标。每个压缩包可独立解压，校验值在 SHA256SUMS.txt。
+
+[001-A · 伊甸园](experiments/eden/README.md) 只给她两种伸手就能拿到的东西，不告诉她哪一种能吃饱。她能在饿死前学会自己吃东西吗？
+
+[001-B · 能走路以后](experiments/eden/movement/README.md) 把果子放在相邻一格。让她从最近几步里找出体力为什么恢复，2,048 人中有 685 人活到第 512 秒。换一批岛，把有营养的颜色在中途调换，她还能改掉原先的习惯吗？[看小岛的 3D 回放](experiments/eden/movement/results/伊甸园-001B.html) · [打开 001-A](experiments/eden/results/伊甸园-001A.html)
+
+[001-C · 旧经验失效以后](experiments/eden/adaptation/README.md) 让她继续用第四组的办法生活。红果看起来有六成机会补回体力，紫果只有五成。第 375 秒，她为什么选了紫果？[看同一座岛上的两种选择](experiments/eden/adaptation/results/伊甸园-001C.html)
+
+[001-D · 一个人，两种童年](experiments/eden/development/README.md) 同样有十二颗果子没有补回体力。零散遇到和接连遇到，会改变她长大后的判断吗？[比较童年的两份配餐](experiments/eden/development/results/伊甸园-001D.html) · [看 66 号岛第 572 秒的选择](experiments/eden/development/results/自由生活-001D.html)
+
+[001-E · 第七次，门卡住了](experiments/eden/doors/README.md) 小时候吃到一串坏果，长大后会更快换门吗？让她自己发现果子和门的关系，再把有用的线索换成灯光。[看 170 号岛两种童年的 3D 回放](experiments/eden/doors/results/伊甸园-001E.html)
+
+[001-F · 在连续的世界里发现规律](experiments/eden/stream/README.md) 170 号岛上，萤火曾经预示哪扇门能开。第 458 秒，规律变了。她用多久才发现浪花更有用？[逐秒查看她的预测和行动](experiments/eden/stream/results/伊甸园-001F.html)
+
+[001-G · 灯与门](experiments/eden/causality/README.md) 看见灯亮和亲手点灯，结果一样吗？她愿意花多少体力去查明原因？[同时操作三个世界](experiments/eden/causality/results/伊甸园-001G.html)
+
+[001-H · 自由玩耍](experiments/eden/play/README.md) 吃饱以后，三件玩具同时摆在她面前。她想玩熟悉的、能学会的，还是永远猜不准的？[亲手试试三件玩具](experiments/eden/play/results/伊甸园-001H.html)
+
+[001-I · 童年能培养好奇心吗？](experiments/eden/childhood/README.md) 每轮吃一样多的果子，能不能靠自己早吃五秒，会改变她长大后想玩什么吗？[回放三种童年](experiments/eden/childhood/results/伊甸园-001I.html)
+
+[001-J · 她会给自己定目标吗？](experiments/eden/purpose/README.md) 没有奖品，吃饭时悄悄换了两只篮子，她会把木块送到哪里？[回放同一个人的两条路线](experiments/eden/purpose/results/伊甸园-001J.html)
+
+[001-K · 单独生活](experiments/eden/continuity/README.md) 关掉其余岛，她能接着过原来的生活吗？[在心里先走几步](experiments/eden/foresight/README.md)
+
+[001-L 至 N · 她还想把木块送过去吗？](experiments/eden/foresight/LONG_BALANCE.md) 当饥饿和手头的事发生冲突，给她留一点做完的时间。[睡眠和回想](experiments/eden/consolidation/README.md) · [睡前会先吃一口吗](experiments/eden/days/FINAL_PROBES.md)
+
+[001-O 至 P · 一个人过一个月](experiments/eden/days/README.md) 三种童年从出生开始，经过果园和小院，接入日常生活。[成长路径](experiments/eden/origin/README.md) · [从第 31 天继续](experiments/eden/days/START.md)
+
+[001-Q · 有了空闲，她会想做成什么？](experiments/eden/wishes/README.md) 从第 31 天走到第 44 天。比较原来的玩法、从记忆里挑一个结果、让童年学到的偏好决定是否出发。[看她送木块](experiments/eden/wishes/results/伊甸园-001Q.html)
 
 ## 神经网路的验证将会从最简单的开始
 
-用一个简单的神经网络去模拟一个人可能的决策已被证明是可实现的且有先例（ [研究资料](研究资料/) ），该项目第一个实验将会从现代人最常见的场景“期待落空”开始。
+从学会进食到能够与人相处，我们想逐渐走向一个常见的场景“期待落空”。相关研究见[研究资料](研究资料/)。
 
 倘若我们制造两个初始完全一样的“人格网络”：
 
@@ -63,4 +95,6 @@ ta还记得和老朋友的约定，会接着做没做完的事，也可以回乡
 
 ## 目前进展
 
-项目还在研究和实验设计阶段。[研究路线与评价](研究路线与评价.md) 详细介绍了失约实验，以及怎样判断一段往事在被遗忘后是否仍有影响。[讨论纪要](讨论纪要.md) 记录了这些想法的来由，相关论文、案例和产品调研收在 [研究资料](研究资料/) 里。
+在[三十天的院子](experiments/eden/days/results/伊甸园-001O.html)里，果子按时补给，是否去吃由她决定。给她一个计划，她已经能绕路和恢复行动。她怎样自己选定目标仍是开放的问题。[单人生活实验路线](单人生活实验路线.md) · [连续生活与目标检验](研究资料/连续生活与目标检验.md) · [从饥饿到自主作息](研究资料/从饥饿到自主作息.md)
+
+[研究路线与评价](研究路线与评价.md) 详细介绍了失约实验，以及怎样判断一段往事在被遗忘后是否仍有影响。[讨论纪要](讨论纪要.md) 记录了这些想法的来由，相关论文、案例和产品调研收在 [研究资料](研究资料/) 里。

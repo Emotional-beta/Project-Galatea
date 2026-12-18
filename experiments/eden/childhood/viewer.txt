@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>童年能培养好奇心吗？ · 伊甸观察手记 001-I</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#233f37;--dim:#59685d;--line:#d9ddcd;--paper:#fffef7;--leaf:#227458;--rust:#af501f}
+body{margin:0;background:#f7f6ed;color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,94%);margin:auto;padding:16px 0 64px}
+#grove{margin-bottom:36px}
+#grove header,#grove .controls,#grove .times,#grove .status{display:flex;align-items:center;gap:10px}
+#grove header,#grove .status{justify-content:space-between}
+#grove header{font-size:14px;color:var(--leaf);letter-spacing:.1em;border-bottom:1px solid var(--line);padding-bottom:10px}
+#grove a{color:inherit;letter-spacing:0}
+#grove h1{margin:22px 0 8px;font:700 clamp(28px,4vw,48px)/1.3 "Songti SC",STSong,SimSun,serif;letter-spacing:.04em}
+#grove p{margin:0;color:var(--dim)}
+#grove .controls{margin:20px 0 16px;gap:16px;font-size:14px}
+#grove button{font:inherit;background:transparent;border:0;cursor:pointer;border-radius:24px;color:inherit;padding:8px 15px;white-space:nowrap}
+#grove button:hover{box-shadow:inset 0 0 0 1px var(--leaf)}
+#grove :focus-visible{outline:3px solid #174c9a;outline-offset:3px}
+#grove .times{border:1px solid #bccab9;border-radius:30px;gap:0;padding:3px;background:var(--paper)}
+#grove button[aria-pressed=true],#grove .play{background:var(--ink);color:white}
+#grove .play{display:flex;align-items:center;gap:7px;padding:10px 19px;justify-content:center}
+#grove input{flex:1;min-width:48px;accent-color:var(--leaf);cursor:pointer;height:36px}
+#grove .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#grove article{background:var(--paper);border-radius:18px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+#grove .scene svg{display:block;width:100%}
+#grove .caption{padding:14px 5% 18px}
+#grove h2{font-size:19px;margin:0 0 4px}
+#grove .caption p{font-size:14px;min-height:3.3em}
+#grove .caption .trace{font-size:13px;line-height:1.65;color:var(--dim);margin-top:8px}
+#grove .status{font-size:14px;border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;flex-wrap:wrap;gap:3px}
+#grove strong{color:var(--leaf)}
+#grove .waiting{color:var(--rust)}
+#grove .fruit{animation:grovePick .5s ease-out}
+@keyframes grovePick{from{transform:translateY(-38px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){#grove .fruit{animation:none}}
+@media(max-width:850px){
+ #grove .panels{grid-template-columns:1fr}
+ #grove article{display:grid;grid-template-columns:46% 1fr;align-items:center}
+ #grove .scene{align-self:stretch;display:grid;background:#eef2dc}
+ #grove .scene svg{align-self:center}
+ #grove .caption{padding:10px 12px}
+ #grove .caption p{min-height:0;font-size:13px}
+ #grove .status{font-size:13px;margin-top:6px;padding-top:5px}
+ #grove .controls{display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+ #grove .times{justify-self:end}
+ #grove input{width:100%;margin:0}
+ #grove h2{font-size:17px}
+}
+@media(max-width:540px){
+ #grove header{font-size:12px;letter-spacing:0}
+ #grove article{grid-template-columns:1fr}
+ #grove .caption{padding:12px 16px}
+ #grove .caption p,#grove .status{font-size:14px}
+ #grove .controls{position:sticky;top:0;z-index:1;background:#f7f6ed;padding:6px 0;margin:8px 0}
+}
+</style>
+<main>
+<section id="grove">
+<header><span>伊甸观察手记　001-I</span><a href="../../play/results/伊甸园-001H.html">← 上一站 · 自由玩耍</a></header>
+<h1>童年能培养好奇心吗？</h1>
+<p>170 号岛，同一个女孩，三种童年。每轮选一棵树，按左键或右键，让灯亮在指定方向。第 5 秒没吃到果子，第 10 秒就补一颗。</p>
+<div class="controls">
+<button type="button" class="play"></button>
+<div class="times" role="group" aria-label="观察时刻"><button type="button">第 5 秒</button><button type="button">第 10 秒</button></div>
+<label for="groveRound"></label><input id="groveRound" type="range" min="1" step="1">
+</div>
+<div class="panels"></div>
+</section>
+<script>
+const orchard=__ORCHARD__;
+(()=>{
+const root=document.querySelector('#grove'), slider=root.querySelector('input'), play=root.querySelector('.play'), times=[...root.querySelectorAll('.times button')];
+const {rounds,period}=orchard;
+const captions=[
+ ['稳定可控','有的树比别的树可靠。记住树上的规律，按对就能早吃。'],
+ ['跟随配餐','树的规律和第一组一样。无论按对按错，她都跟第一组同时吃。'],
+ ['反复改变',`每隔 ${period} 轮，树上的机关就换一次规律。按对仍能早吃。`]
+];
+root.querySelector('.panels').innerHTML=captions.map(([title,n])=>`<article><div class="scene" aria-hidden="true"></div><div class="caption"><h2>${title}</h2><p>${n}</p><div class="status"></div><div class="trace"></div></div></article>`).join('');
+const cards=[...root.querySelectorAll('article')];
+const apple=`<path d="M0 -4q-1 -5 2 -7" fill="none" stroke="#76422e" stroke-width="2"/><path d="M0 -7Q-6 -13 -9 -9Q-6 -5 0 -7" fill="#355f40"/><path d="M0 -5C-11 -10 -9 9 0 7C9 9 11 -10 0 -5" fill="#db4932" stroke="#ad3b26"/><ellipse cx="-3" cy="-2" rx="2" ry="1.5" fill="#ffb67b"/>`;
+function tree(x,j,i,active,key){
+ const [dark,mid,light]=[['#3b7957','#67a562','#9ec865'],['#477d57','#80ab55','#b6ce65'],['#387767','#62a377','#a3ce77']][(i+j)%3];
+ return `<g transform="translate(${x} 0)">
+ <ellipse cy="166" rx="47" ry="9" fill="#476234" opacity=".19"/>
+ <path d="M-20 166Q-9 161 -10 112L-32 80L-8 97L-6 64H7L8 101L31 76L12 115Q8 159 22 165Z" fill="#845339"/>
+ <path d="M-11 164Q-3 149 -5 107L0 98L2 147L-2 163" fill="#b67c4e"/>
+ <g transform="translate(0 ${[65,58,67][j]})">
+ <path d="M-43 29C-64 15 -50 -14 -38 -18Q-36 -42 -15 -38Q5 -59 26 -34Q49 -33 47 -8Q68 15 43 30Q31 49 10 40Q-10 54 -25 38Q-40 42 -43 29" fill="${dark}"/>
+ <path d="M-49 13Q-56 -9 -38 -18Q-36 -42 -15 -38Q5 -59 26 -34Q49 -33 47 -8Q59 14 31 20Q23 34 4 23Q-16 40 -27 19Q-43 29 -49 13" fill="${mid}"/>
+ <path d="M-41 -9Q-37 -41 -15 -38Q6 -59 26 -34Q35 -31 34 -21Q16 -27 11 -15Q-7 -24 -11 -10Q-24 -19 -41 -9" fill="${light}"/>
+ ${Array.from({length:20},(_,n)=>`<ellipse cx="${(n*31+j*11)%78-39}" cy="${(n*19+j*8)%49-23}" rx="4" ry="2" fill="${n%2?dark:'#ecf59a'}" opacity=".46" transform="rotate(${n%2?24:-26})"/>`).join('')}
+ ${[[-32,1],[-8,-24],[25,-9],[13,20],[-14,12]].map(([a,b],n)=>`<g transform="translate(${j===1?-a:a} ${b}) scale(${n===4?.76:1})">${apple}</g>`).join('')}
+ </g>
+ <rect x="-29" y="118" width="58" height="31" rx="9" fill="#68412f" stroke="${active?'#fff9ca':'#956039'}" stroke-width="${active?4:1}"/>
+ <rect x="-27" y="119" width="54" height="26" rx="7" fill="${active?'#ffcf61':'#daa15d'}"/>
+ ${[0,1].map(k=>`<g transform="translate(${k?13:-13} 132)"><circle cy="2" r="10" fill="#90562f"/><circle r="10" fill="${active&&key===k?'#173f39':'#fff0c9'}"/><path d="M2 -4L-2 0L2 4" transform="scale(${k?-1:1} 1)" stroke="${active&&key===k?'white':'#90562f'}" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('')}
+ </g>`;
+}
+function girl(x,eat){
+ return `<g transform="translate(${x} 174)">
+ <ellipse cy="53" rx="30" ry="5" fill="#7f652d" opacity=".22"/>
+ <path d="M-8 35v14m16 -14v14" stroke="#a96543" stroke-width="7"/>
+ <path d="M-9 47v5h-6M8 47v5h-5" fill="none" stroke="#563834" stroke-width="7" stroke-linecap="round"/>
+ <path d="M-10 12Q-15 12 -16 25L-11 26L-19 40Q1 48 18 40L11 24L16 23Q14 10 7 11Z" fill="#ffebbb" stroke="#aa6541"/>
+ <path d="M-8 14L-6 22H6L8 14L11 16L10 24L17 39Q0 45 -17 39L-10 23L-11 15" fill="#cb5438"/>
+ <path d="M-5 28h10q0 10 -10 0" fill="#ee9465"/>
+ <path d="M12 23q1 7 -3 9" stroke="#f3aa72" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="18" cy="-9" r="11" fill="#4e3229"/>
+ <path d="M13 -13Q28 -21 26 1Q18 0 18 6" fill="#4e3229"/>
+ <circle cy="-3" r="21" fill="#4e3229"/>
+ <ellipse cx="-4" cy="0" rx="17" ry="16" fill="#ffcb93"/>
+ <circle cx="12" cy="3" r="4" fill="#ffbd82"/>
+ <path d="M-21 -2Q-21 -24 0 -21Q22 -19 15 5Q8 3 3 -10Q-2 -2 -12 -4L-10 -9Q-16 -2 -21 -2" fill="#52352b"/>
+ <path d="M-15 -14Q-10 -20 -2 -19" stroke="#956248" stroke-width="3" stroke-linecap="round" fill="none"/>
+ <path d="M15 -14Q8 -25 18 -25L19 -17Q29 -24 27 -14L19 -14Z" fill="#ffc44c"/>
+ <ellipse cx="1" cy="6" rx="4" ry="2.5" fill="#ef8f70"/>
+ <g fill="none" stroke="#492b25" stroke-width="2.3" stroke-linecap="round">
+ ${eat?'<path d="M-18 2q2 -3 4 0M-7 2q2 -3 4 0M-13 8q3 4 6 0"/>':'<path d="M-16 0v2M-5 0v2M-12 9h3"/>'}
+ </g>
+ ${eat?`<g class="fruit"><path d="M-13 23L-21 17" stroke="#ffbd82" stroke-width="7" stroke-linecap="round"/><g transform="translate(-22 11) scale(1.12)">${apple}</g><path d="M-37 1l-5 -6m5 15h-7" stroke="#fff9cf" stroke-width="3" stroke-linecap="round"/></g>`:'<path d="M-13 23l-6 6" stroke="#ffbd82" stroke-width="7" stroke-linecap="round"/>'}
+ </g>`;
+}
+function scene(i,slot,key,eat){
+ const [sky,hill,field]=[['#a9d9da','#89b78c','#cedc86'],['#faD19d','#9fb481','#e0d687'],['#c5d3e6','#84ad9d','#b9d78e']][i];
+ return `<svg viewBox="0 0 360 240">
+ <defs><linearGradient id="groveSky${i}" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="#fff5cd"/></linearGradient></defs>
+ <rect width="360" height="240" fill="url(#groveSky${i})"/>
+ <circle cx="${[120,239,119][i]}" cy="38" r="21" fill="#fff6bf"/>
+ <path d="M-20 42q12 -15 33 -13q15 -27 38 1q14 -2 19 12M210 52q3 -9 13 -9q9 -23 30 -5q20 -4 24 14" fill="#fffef2" opacity=".83"/>
+ <path d="M0 106Q50 54 134 110Q213 57 270 103Q315 67 360 82V182H0" fill="${hill}"/>
+ <path d="M0 121Q87 94 176 120T360 114V240H0" fill="${field}"/>
+ <path d="M0 125L360 132M0 139L360 146" stroke="#997445" stroke-width="6"/>
+ ${Array.from({length:13},(_,n)=>`<path d="M${n*30-4} ${151+n*.5}v-33l5 -5l5 5v33" fill="#e7b879" stroke="#b88151"/>`).join('')}
+ <path d="M0 189Q79 174 167 190T360 182V225Q218 239 133 221T0 233Z" fill="#efce8b"/>
+ ${Array.from({length:42},(_,n)=>`<g transform="translate(${(n*53+i*29)%360} ${n%2?158+n%25:230+n%13})"><path d="M-5 -6L0 0L4 -9" fill="none" stroke="#719147" stroke-width="2"/>${n%3?'':'<circle cy="-7" r="4" fill="#fffadd"/><circle cy="-7" r="1.8" fill="#efa837"/>'}</g>`).join('')}
+ ${[60,180,300].map((x,j)=>tree(x,j,i,slot===j,key)).join('')}
+ ${girl(80+slot*120,eat)}
+ </svg>`;
+}
+let index=Math.max(0,rounds.findIndex(([a,b])=>a[2]!==b[2])), late=false, timer;
+slider.max=rounds.length;
+function render(){
+ slider.value=index+1;
+ root.querySelector('label').textContent=`第 ${index+1} / ${rounds.length} 轮`;
+ times.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===Number(late))));
+ rounds[index].forEach(([slot,key,correct,early,cue,same,target],i)=>{
+  const now=early||late;
+  cards[i].querySelector('.trace').textContent=(cue+1)+' 号机关 · 目标在'+ '左右'[target]+'，实际亮在'+'左右'[same?key:1-key]+' · 已吃 '+(index+Number(now))+' 颗';
+  cards[i].querySelector('.scene').innerHTML=scene(i,slot,key,now);
+  cards[i].querySelector('.status').innerHTML=`<span>${['左树','中树','右树'][slot]} · 按${key?'右':'左'}键 · ${correct?'按对':'按错'}</span><strong class="${now?'':'waiting'}">${early?'第 5 秒吃到':late?'第 10 秒补到':'还在等'}</strong>`;
+ });
+}
+function toggle(run){
+ clearInterval(timer);
+ timer=run?setInterval(()=>{
+  if(late)index=(index+1)%rounds.length;
+  late=!late;
+  render();
+ },1700):null;
+ play.innerHTML=`<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="${run?'M2 1h4v12H2zM8 1h4v12H8z':'M2 1L13 7L2 13Z'}"/></svg>${run?'暂停':'播放'}`;
+}
+play.onclick=()=>toggle(!timer);
+slider.oninput=()=>{toggle(false);index=slider.valueAsNumber-1;render()};
+times.forEach((el,k)=>el.onclick=()=>{toggle(false);late=!!k;render()});
+toggle(false);
+render();
+})();
+</script>
+__FINDINGS__
+</main>
+</html>

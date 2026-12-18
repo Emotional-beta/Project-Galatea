@@ -1,0 +1,42 @@
+{
+  "id": "eden-001a-b-v1",
+  "description": "001-A 起点，沿用配置，每一生重新初始化。步数保留原单位。",
+  "world": {
+    "delay": 3,
+    "grace": 60,
+    "initial": 60,
+    "nutrition": 10,
+    "early_cost": 0.5,
+    "cost": 1,
+    "immediate_steps": 0,
+    "jitter": 0
+  },
+  "body": {
+    "target": 80,
+    "energy_max": 160,
+    "death_at": 0,
+    "reward_divisor": 10
+  },
+  "policy": {
+    "type": "Neural",
+    "width": 16,
+    "alpha": 0.01,
+    "gamma": 0.95,
+    "lam": 0.97,
+    "epsilon": 0.4,
+    "scale": 0.001
+  },
+  "sampling": {
+    "n": 1024,
+    "horizon": 512,
+    "seeds": [
+      20261218,
+      28122026
+    ],
+    "survivors": [
+      1022,
+      1018
+    ]
+  },
+  "reference": "B_d3_g60_e60_f0_r0_t512_n10"
+}
