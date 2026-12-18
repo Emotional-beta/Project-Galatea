@@ -1,0 +1,18 @@
+{
+  "stable": {
+    "seconds_30d": 5.554561000004469,
+    "array_bytes": 1722,
+    "archive_bytes": 10068
+  },
+  "replay": {
+    "seconds_30d": 5.464343999999983,
+    "array_bytes": 1722,
+    "archive_bytes": 10056
+  },
+  "change": {
+    "seconds_30d": 5.439568899993901,
+    "array_bytes": 1722,
+    "archive_bytes": 10062
+  },
+  "shared_bytes": 51492
+}

@@ -1,0 +1,138 @@
+<style>
+#observe{max-width:1090px;margin:36px auto;color:#233f37;--blue:#3a6b9a;--apricot:#b56230;--sage:#28785c}
+#observe section,#observe footer{padding:34px 0;border-top:1px solid var(--line)}
+#observe h2{font:700 clamp(24px,3vw,34px)/1.5 SimSun,serif;margin:6px 0 12px}
+#observe p{max-width:54em;line-height:1.9;margin:8px 0 16px}
+#observe .num{color:var(--sage);letter-spacing:.12em;font-size:14px;font-weight:bold}
+#observe .modes{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0;align-items:center}
+#observe button{cursor:pointer;font:inherit;white-space:normal;padding:7px 15px;background:var(--paper);border-radius:30px;color:inherit;border:1px solid #bbcabb;font-size:15px}
+#observe button:hover{border-color:#36836b}
+#observe button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#observe .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 14px}
+#observe .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+#observe .panel{background:var(--paper);border-radius:18px;border:1px solid var(--line);padding:clamp(13px,2vw,24px);min-width:0}
+#observe .ribbon{background:#e6eee0;border-radius:13px;line-height:1.85;padding:14px 20px;margin-top:16px}
+#observe .quiet,#observe small{color:#54695b;font-size:14px}
+#observe table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+#observe th{font-size:15px;line-height:1.4}
+#observe th:first-child,#observe td:first-child{text-align:left}
+#observe td,#observe th{padding:14px 8px;border-bottom:1px solid #dfdfcf;position:relative}
+#observe td{font-size:clamp(15px,1.7vw,20px)}
+#observe td:first-child{font-size:16px}
+#observe td span{display:block;height:5px;background:var(--col);margin:5px 0 0 auto;border-radius:6px}
+#observe .alt{font-size:14px;margin-top:14px}
+#observe .plot{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;margin:20px 0 2px;gap:6px}
+#observe .barcol{text-align:center;font-size:15px}
+#observe .barcol i{display:block;width:66%;background:#559376;margin:7px auto;border-radius:7px 7px 0 0}
+#observe .barcol:last-child i{background:#205841}
+#observe .tile{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+#observe .tile div{background:#ecf0e2;padding:12px 2px;border-radius:12px}
+#observe .tile b{display:block;font-size:clamp(18px,2.2vw,28px);font-weight:600}
+#observe a{color:var(--sage);text-underline-offset:4px}
+#observe details{margin-top:20px}
+#observe summary{font-weight:bold;cursor:pointer}
+#observe .chartline{display:grid;grid-template-columns:6em auto 4.6em;gap:8px;align-items:center;margin:11px 0}
+#observe .meter{height:11px;border-radius:16px;background:#e3e9dc;overflow:hidden}
+#observe .meter i{display:block;height:100%;background:var(--col);border-radius:16px}
+#observe .chartline b{text-align:right}
+@media(max-width:740px){#observe{margin:18px auto}#observe section{padding:22px 0}#observe .two{grid-template-columns:1fr;gap:12px}#observe .row{gap:0}#observe .modes{margin:10px 0}#observe button{font-size:14px;padding:7px 12px}#observe td,#observe th{font-size:13px;padding:12px 2px}#observe td:first-child{font-size:13px}#observe .barcol{font-size:13px}#observe .tile{font-size:13px;gap:5px}#observe .tile b{font-size:18px}}
+@media(max-width:380px){#observe td,#observe th,#observe td:first-child{font-size:12px}#observe .panel{padding:10px}#observe .chartline{font-size:14px}}
+</style>
+<div id="observe">
+<section>
+ <div class="num">01　从果园到玩具房</div>
+ <h2>长大后，她把时间给了谁？</h2>
+ <p>16,384 人，每人都从同一个起点经历三种童年。进屋后不再挨饿。她可以挑一件玩具，或者什么都不做。先自由玩一小时，再给她三件原本同样熟悉的玩具。</p>
+ <div class="row">
+  <div id="hour" class="modes"><button data-k="first">第一小时 · 三件新玩具</button><button data-k="second">第二小时 · 同样熟悉</button></div>
+  <div id="span" class="modes"><button data-k="early">前 20 分钟</button><button data-k="late">后 20 分钟</button><button data-k="full">整小时</button></div>
+ </div>
+ <p id="rules" class="quiet"></p>
+ <table id="budget" aria-label="各组的时间分配"></table>
+ <div class="ribbon" id="explain" aria-live="polite"></div>
+ <details><summary>给反复改变组也配一个同桌，再看看</summary>
+  <p>这个同桌吃到每颗果子的时刻，和第三组逐轮相同。她自己按对或按错都不影响吃饭。还有一组从小没有学过这些机关，直接来到玩具房。</p>
+  <table class="alt" id="extra" aria-label="额外参照"></table>
+ </details>
+</section>
+<section>
+ <div class="num">02　为什么要让她有时间学会？</div>
+ <h2>多给她几轮练习，成年后的偏好就变了</h2>
+ <div class="two">
+  <div class="panel"><b>比同桌多给规律的时间</b><div class="plot" id="pace"></div><div class="quiet" style="text-align:center">每隔多少轮换一次规律</div></div>
+  <div><p>三棵树的规律每 80 轮换一次，她刚换完时约有一半按对。到换下一次之前，已经有约三分之二按对了。如果让规律多维持一阵，长大后她会更偏爱能学会的玩具。</p>
+  <p class="quiet">先算复杂玩具比随机玩具多占的时间，再减掉同一份配餐下同桌的差值。看第一小时最后 20 分钟，单位为百分点。</p>
+  <p>第二小时里，她仍常选熟悉的那件。偏爱有规律的东西，和偏爱需要重新学的东西，在这里分开了。</p></div>
+ </div>
+</section>
+<section>
+ <div class="num">03　另一个实验 · 愿不愿意等六秒</div>
+ <h2>知道答案没有用，她还想看一眼吗？</h2>
+ <p>另让 8,192 人从小面对两盏灯。一盏能告诉她食物藏在哪，另一盏随机闪。查一次要等 6 秒，也可以跳过。成年后食物不再受选择影响。先看过 24 次示范，再由她自己决定按哪一枚键。</p>
+ <div class="two">
+  <div><b>童年里，可靠灯的按键</b><div id="wiring" class="modes"><button data-k="stationary">始终固定</button><button data-k="rotate">每小时重新抽</button></div>
+   <b>成年后，可靠灯的按键</b><div id="flip" class="modes"><button data-k="0">仍在原位</button><button data-k="1">换到另一边</button></div>
+   <div id="familiar" class="modes"><button data-k="unknown">答案还不知道</button><button data-k="known">已经知道答案</button></div>
+  </div>
+  <div class="panel"><b>童年题目规律稳定，成年前 30 次怎么选</b><div class="tile" id="keyResult" style="margin-top:12px"></div><p id="keyText" class="quiet"></p></div>
+ </div>
+</section>
+<section>
+ <div class="num">04　再把灯反过来</div>
+ <h2>永远指反方向的灯，也能告诉她答案</h2>
+ <p>只有左、右两个答案。灯要是每次都指错，照着反方向找就行。这次换一套能学两种指法的选择模型，小时候题目和按键都会变。成年后仍有 24 次示范，之后不再提示她对错。</p>
+ <div class="two"><div>
+  <b>小时候看过什么样的灯？</b><div id="training" class="modes"><button data-k="direct">只见过正向</button><button data-k="mixed">正反都见过</button></div>
+  <b>眼前的灯指向哪边？</b><div id="signal" class="modes"><button data-k="direct">总指正确答案</button><button data-k="inverse">总指相反答案</button></div>
+  <div id="age" class="modes"><button data-k="1">第一次</button><button data-k="30">前 30 次</button><button data-k="600">第 121–600 次</button></div>
+ </div>
+ <div class="panel"><b>面对新题时，她怎么选？</b><div id="lamp"></div><small>成年按键留在原位与换位各算一半。每次等待都占用这轮的空闲时间。</small></div></div>
+ <div class="ribbon">她能把“遇到不懂的事先查一查”的习惯带到新地方。能持续多久、愿意看哪盏灯，都受童年练习方式影响。没有后续收益时，这种偏好很快减弱。</div>
+</section>
+<section>
+ <h2>这次最值得留下什么？</h2>
+ <p>保留三种童年的存档。稳定可控的童年让她更愿意接近有规律的东西，接触过不同提示方式也会改变她查线索的习惯。目前还看不出她会长久地为了学习本身，选择需要重新摸索的那件玩具。</p>
+ <details><summary>她从出生就有什么能力？</summary><p>我们给了她选树、操作、记住编号和随机尝试的能力。她自己从结果中学习。成年后由她挑玩具，按左还是按右由抽签决定。玩和休息的体力变化都是零。</p><p>换灯实验另起一套个人记忆。她能分辨有没有见过题目，也能统计每盏灯和答案的吻合程度。最后一项还允许她根据示范反向解读灯光。她自己学习什么时候选择哪种提示。</p></details>
+</section>
+<footer><a href="../../play/results/伊甸园-001H.html">001-H 自由玩耍</a>　·　<a href="../README.md">完整报告</a>　·　<a href="../REPRODUCE.md">复现与接续</a>　·　<a href="../../../../研究资料/童年经历与自主探索.md">论文笔记</a></footer>
+</div>
+<script>
+(()=>{
+ const d=__DATA__, $=id=>document.getElementById(id), pct=x=>x.toFixed(2)+'%',colors=['#408360','#3e75a5','#c07136','#7e8374'];
+ const state={hour:'second',span:'early',wiring:'stationary',flip:'1',familiar:'unknown',training:'mixed',signal:'inverse',age:'30'};
+ function bind(id,draw){
+   const els=$(id).querySelectorAll('button');
+   function select(k){state[id]=k;els.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.k===k)));draw()}
+   els.forEach(el=>el.onclick=()=>select(el.dataset.k));select(state[id]);
+ }
+ function budget(){
+  const first=state.hour==='first',time=d.times[state.hour][state.span],mins=state.span==='full'?60:20;
+  const headers=first?['简单','复杂','随机','休息']:['熟悉','重学','随机','休息'];
+  $('rules').textContent=first?'简单玩具按哪边亮哪边。复杂玩具要记住 16 个编号。随机玩具每次独立抽签，猜中的机会是一半。':'三件都带着原来复杂玩具的记忆。一件照旧，一件换掉一半编号的规律，第三件从各编号第二次起随机亮灯。';
+  function table(id,rows){
+   $(id).innerHTML='<thead><tr><th>童年</th>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([key,label])=>'<tr><td>'+label+'</td>'+time[key].map((v,i)=>'<td>'+pct(v)+'<span style="width:'+v*1.8+'%;--col:'+colors[i]+'"></span></td>').join('')+'</tr>').join('')+'</tbody>';
+  }
+  table('budget',[['stable','稳定可控'],['replay','跟随配餐'],['change','反复改变']]);
+  table('extra',[['shadow','第三组同桌'],['untrained','直接入场']]);
+  const v=time.stable;
+  const seconds=Math.round((v[first?1:0]-v[first?2:1])*mins*.6);
+  $('explain').textContent='稳定组平均把 '+pct(v[1])+' 的时间给了'+(first?'复杂玩具。复杂比随机多玩了':'需要重学的玩具。熟悉的那件比这件多玩了')+'约 '+seconds+' 秒。'+(first?'试试切到第二小时，看她会不会追着新规律走。':'她更愿意回到已经摸清规律的玩具。');
+ }
+ bind('hour',budget);bind('span',budget);
+ $('pace').innerHTML=d.pace.map((v,i)=>'<div class="barcol"><b>+'+v.toFixed(2)+'</b><i style="height:'+v*46+'px"></i>'+['80','160','320','480','不变'][i]+'</div>').join('');
+ function keys(){
+  const r=d.rotation[state.wiring+state.flip+'_30'],a=r['hint_'+state.familiar],b=r['noise_'+state.familiar];
+  $('keyResult').innerHTML=[a,b,100-a-b].map((v,i)=>'<div>'+['可靠灯','随机灯','跳过'][i]+'<b style="color:'+colors[[1,2,3][i]]+'">'+pct(v)+'</b></div>').join('');
+  $('keyText').textContent='每人平均花约 '+Math.round((a+b)*1.8)+' 秒看提示。'+(state.familiar==='known'?'她已见过每题的答案。':state.flip==='0'?'这次可靠灯还在童年最后一次的位置。':state.wiring==='stationary'?'她更常按以前有用的键，哪怕它现在只会随机闪。':'她又找到了可靠灯，即使按键换了位置。');
+ }
+ ['wiring','flip','familiar'].forEach(id=>bind(id,keys));
+ function light(){
+  const a=d.lamp[state.training+'_'+state.signal+'_'+state.age];
+  $('lamp').innerHTML=['signal','noise','skip'].map((k,i)=>{
+   const v=a[k+'_unknown'];
+   return '<div class="chartline"><span>'+[state.signal==='direct'?'正向灯':'反向灯','随机灯','跳过'][i]+'</span><div class="meter"><i style="--col:'+colors[i+1]+';width:'+v+'%"></i></div><b>'+pct(v)+'</b></div>';
+  }).join('');
+ }
+ ['training','signal','age'].forEach(id=>bind(id,light));
+})();
+</script>

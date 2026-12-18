@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自由玩耍 · 伊甸观察手记 001-H</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#233f37;--dim:#59685d;--line:#d9ddcd;--paper:#fffef7;--leaf:#227458;--rust:#af501f}
+body{margin:0;background:#f7f6ed;color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,94%);margin:auto;padding:16px 0 64px}
+#bench{margin-bottom:36px}
+#bench header,#bench .intro,#bench .actions,#bench .note{display:flex;align-items:center;gap:10px}
+#bench header,#bench .intro,#bench .note{justify-content:space-between}
+#bench header{font-size:14px;color:var(--leaf);letter-spacing:.1em;border-bottom:1px solid var(--line);padding-bottom:10px}
+#bench .intro{margin:21px 0;flex-wrap:wrap}
+#bench h1{margin:0 0 4px;font:700 clamp(32px,4vw,48px)/1.3 "Songti SC",STSong,SimSun,serif;letter-spacing:.06em}
+#bench p{margin:0;color:var(--dim)}
+#bench button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+#bench button:focus-visible{outline:3px solid #174c9a;outline-offset:3px}
+#bench .actions button{border:1px solid #bfcabf;border-radius:24px;background:var(--paper);padding:9px 16px;display:flex;align-items:center;gap:6px;font-size:14px}
+#bench .actions svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bench .actions button:hover{border-color:var(--ink)}
+#bench .actions button[aria-pressed=true],#bench #rest{background:var(--ink);color:white;border-color:var(--ink)}
+#bench .desk{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(164deg,#fae4be,#edc799 78%,#e6ba84);border-radius:23px;box-shadow:inset 0 -5px 0 #c99765,inset 0 -8px 0 #ffffff47,inset 0 0 0 1px #9b632b25}
+#bench .grain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.24}
+#toys{display:grid;grid-template-columns:repeat(3,1fr);padding:clamp(20px,3vw,40px) 3% clamp(26px,3vw,39px)}
+#bench .toy{text-align:center;min-width:0}
+#bench .shell{position:relative;width:94%;max-width:315px;margin:0 auto 12px;filter:drop-shadow(4px 10px 6px #73441944) drop-shadow(1px 3px 1px #693d2133)}
+#bench .shell svg{display:block;width:100%;overflow:visible}
+#bench .key{position:absolute;border:0;top:51%;width:38%;height:37%;border-radius:50%;padding:0;background:transparent}
+#bench .key:first-of-type{left:10%}
+#bench .key:last-of-type{right:10%}
+#bench .key svg{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+#bench .cap{transition:transform .1s}
+#bench .key:hover .cap{filter:brightness(1.05)}
+#bench .key:active .cap,#bench .key.down .cap{transform:translateY(6px)}
+#bench .lit{opacity:0;transition:opacity .12s}
+#bench .on .lit{opacity:1}
+#bench .read{display:inline-block;color:#583b24;font-size:clamp(13px,1.3vw,16px);padding:3px 13px;border-radius:20px;background:#fff8e396}
+#bench .rule{margin:12px auto 0;color:#4e321d;font-size:14px;max-width:21em;padding:0 6px}
+#bench .rule b{display:block;font-size:17px}
+#bench .note{padding:13px 5px 0;font-size:14px;flex-wrap:wrap}
+#bench #tally{color:var(--leaf);font-weight:600}
+#bench .sleep .shell{filter:grayscale(.65) brightness(.85)}
+#bench .sleep button{cursor:default}
+@media(max-width:680px){
+ #bench .intro{margin:16px 0;gap:15px;font-size:14px}
+ #bench .actions{gap:6px}
+ #bench .actions button{font-size:13px;padding:8px 10px;gap:4px}
+ #toys{padding-inline:0}
+ #bench .shell{width:100%}
+ #bench .key{width:44%;height:41%}
+ #bench .key:first-of-type{left:6%}
+ #bench .key:last-of-type{right:6%}
+ #bench .key svg{width:86%;left:7%}
+ #bench .read{font-size:12px;padding:2px 5px}
+ #bench .rule{font-size:12px}
+ #bench .note{font-size:13px;gap:4px}
+}
+</style>
+<body>
+<main>
+<section id="bench" aria-label="自由玩耍">
+ <header><span>伊甸观察手记　001-H</span><a style="color:inherit;letter-spacing:0" href="../../causality/results/伊甸园-001G.html">← 上一站 · 灯与门</a></header>
+ <div class="intro">
+  <div><h1>自由玩耍</h1><p>挑一件玩具，按左键或右键。看着编号，猜猜哪盏灯会亮？</p></div>
+  <div class="actions">
+   <button id="swap"><svg viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>换位置</button>
+   <button id="reveal" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓规律</span></button>
+   <button id="rest" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>休息</span></button>
+  </div>
+ </div>
+ <div class="desk">
+  <svg class="grain" aria-hidden="true"><defs>
+   <pattern id="woodH" width="670" height="150" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke="#ae723c" stroke-width=".8">
+     <path d="M0 8C215 8 288 30 448 16S588 8 670 8M0 12C215 12 288 37 448 20S588 12 670 12M0 38C202 38 310 52 495 39S560 38 670 38M0 90C168 90 199 70 390 80S547 90 670 90M0 101C149 101 188 72 399 88S585 101 670 101M0 137Q88 137 190 127T411 127T670 137"/>
+     <ellipse cx="162" cy="62" rx="86" ry="6"/><ellipse cx="175" cy="62" rx="43" ry="3"/>
+    </g>
+    <path d="M0 31Q218 31 330 37T670 31M0 106C230 106 246 82 399 96S585 106 670 106M0 142H670" stroke="#fffae5" stroke-width="3" fill="none"/>
+   </pattern>
+  </defs><rect width="100%" height="100%" fill="url(#woodH)"/></svg>
+  <div id="toys"></div>
+ </div>
+ <div class="note"><p>桌上的机关取自 170 号岛。灯光保留上一次的结果，屏幕显示下一次的编号。</p><span id="tally" role="status">已按 0 次</span></div>
+</section>
+<script>
+(()=>{
+ const q=s=>document.querySelector('#bench '+s), row=q('#toys');
+ const reverse=__REVERSE__, draw=()=>1+Math.floor(Math.random()*16);
+ let count=0, sleeping=false;
+ const toys=[
+  ['松绿','简单','按哪边，哪边亮。','#a7ead1','#4da989','#20604f'],
+  ['杏橙','随机','每次随机亮一边。','#ffcb8b','#f08c4c','#a24728'],
+  ['雾蓝','复杂','编号为 '+reverse.join('、')+' 时亮另一边，其余亮同边。','#bbe2ff','#71a3df','#35598e']
+ ];
+ __ORDER__.forEach(i=>{
+  const [name,type,rule,high,mid,low]=toys[i];
+  const box=document.createElement('div'), id='toyH'+i;
+  let n=draw();
+  box.className='toy';
+  const gradient=(key,a,b)=>`<linearGradient id="${id+key}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const lamps=[76,224].map(x=>`<g class="lamp" transform="translate(${x} 88)">
+    <circle r="30" fill="white" opacity=".33" cy="2"/><circle r="30" fill="${low}"/>
+    <circle r="26" fill="url(#${id}rim)"/><circle r="21" fill="url(#${id}glass)"/>
+    <g class="lit"><circle r="52" fill="url(#${id}halo)"/><circle r="21" fill="#fff669"/><circle r="16" fill="#fffed8"/></g>
+    <ellipse rx="10" ry="5" transform="translate(-5 -10) rotate(-22)" fill="white" opacity=".63"/>
+   </g>`).join('');
+  const keys=['左','右'].map((side,j)=>`<button class="key" aria-label="${name}玩具${side}键">
+   <svg viewBox="0 0 114 108" aria-hidden="true">
+    <ellipse cx="57" cy="58" rx="50" ry="47" fill="white" opacity=".25"/>
+    <ellipse cx="57" cy="55" rx="50" ry="47" fill="${low}"/>
+    <ellipse cx="57" cy="57" rx="45" ry="42" fill="#ad9068"/>
+    <g class="cap"><ellipse cx="57" cy="49" rx="45" ry="42" fill="url(#${id}key)" stroke="#fffbea" stroke-width="2"/>
+     <path d="M64 34 48 49 64 64" transform="${j?'translate(114 0) scale(-1 1)':''}" stroke="${low}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+   </svg></button>`).join('');
+  box.innerHTML=`<div class="shell">
+   <svg viewBox="0 0 300 286" role="img" aria-label="${name}玩具">
+    <defs>
+     ${gradient('face',high,mid)}${gradient('side',mid,low)}
+     ${gradient('key','#fffef2','#f6e4c3')}${gradient('rim','#fff9dc','#cbb995')}
+     ${gradient('glass','#635c49','#b1a98b')}
+     <radialGradient id="${id}halo"><stop stop-color="#ffff96"/><stop offset="1" stop-color="#ffdb43" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="10" y="22" width="280" height="255" rx="65" fill="url(#${id}side)"/>
+    <rect x="10" y="6" width="280" height="253" rx="65" fill="url(#${id}face)" stroke="${mid}" stroke-width="2"/>
+    <path d="M17 72Q20 13 79 13H219Q267 13 279 53" fill="none" stroke="white" opacity=".39" stroke-width="5" stroke-linecap="round"/>
+    <g fill="${low}" opacity=".55">${[136,150,164].map(x=>`<circle cx="${x}" cy="31" r="3"/>`).join('')}</g>
+    ${lamps}
+    <rect x="111" y="54" width="78" height="72" rx="17" fill="white" opacity=".36"/>
+    <rect x="111" y="51" width="78" height="72" rx="17" fill="${low}"/>
+    <rect x="115" y="55" width="70" height="64" rx="14" fill="#243933"/>
+    <text class="number" x="150" y="102" font-family="monospace" font-weight="bold" font-size="45" text-anchor="middle" fill="#e9ffcb">${n}</text>
+   </svg>${keys}</div>
+   <div class="read" aria-live="polite">${name} · 待玩</div>
+   <div class="rule" hidden><b>${type}</b>${rule}</div>`;
+  row.append(box);
+  const keysEl=box.querySelectorAll('button'), lights=box.querySelectorAll('.lamp');
+  keysEl.forEach((key,j)=>key.onclick=()=>{
+   if(sleeping)return;
+   const out=i===1?Number(Math.random()<.5):i===2&&reverse.includes(n)?1-j:j;
+   lights.forEach((l,k)=>l.classList.toggle('on',out===k));
+   box.querySelector('.read').textContent=n+'号 · '+'左右'[j]+' → '+'左右'[out]+'亮';
+   key.classList.add('down');
+   setTimeout(()=>key.classList.remove('down'),140);
+   n=draw();
+   box.querySelector('.number').textContent=n;
+   q('#tally').textContent='已按 '+(++count)+' 次';
+  });
+ });
+ q('#swap').onclick=()=>row.append(row.firstElementChild);
+ q('#reveal').onclick=()=>{
+  const show=q('.rule').hidden;
+  row.querySelectorAll('.rule').forEach(el=>el.hidden=!show);
+  q('#reveal').setAttribute('aria-pressed',show);
+  q('#reveal span').textContent=show?'收起规律':'揭晓规律';
+ };
+ q('#rest').onclick=()=>{
+  sleeping=!sleeping;
+  row.classList.toggle('sleep',sleeping);
+  row.querySelectorAll('button').forEach(el=>el.disabled=sleeping);
+  q('#rest').setAttribute('aria-pressed',sleeping);
+  q('#rest span').textContent=sleeping?'继续玩':'休息';
+  q('#rest path').setAttribute('d',sleeping?'M6 4v16l13-8Z':'M8 5v14M16 5v14');
+  q('#tally').textContent=(sleeping?'休息中 · ':'')+'已按 '+count+' 次';
+ };
+})();
+</script>
+__FINDINGS__
+</main>
+</body>
+</html>

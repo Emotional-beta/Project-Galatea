@@ -1,0 +1,16 @@
+{
+  "id": "eden-001f-v1",
+  "parent": "../doors/baseline-001e-v1.json",
+  "inherited": "middle",
+  "start": "pre_departure",
+  "cohorts": {"first":[12301,12302,12303,12304,12305,12306,12307,12308],"new":[12901,12902,12903,12904,12905,12906,12907,12908]},
+  "world": {"seed_offset":170000,"duration":1024,"flip":0.32,"noise":0.03,"lag":[3,15],"switch":[432,592]},
+  "stream": {"horizon":2,"limit":15,"decay":0.98,"minimum_mass":24,"alarm_limit":4,"alarm_wrong":0.55,"alarm_recovery":0.25},
+  "candidate": {"world":"change","latch_visible":false,"knows_other_gate":false,"choice":"learn","return_after_failure":3,"extra_rest":5,"return_after_success":8},
+  "mixed": {"seed_offset":481000,"duration":2048,"changes":5,"lag_pool":[2,16],"loss_retention":0.97},
+  "replay":{"seed":12301,"island":170,"arm":1,"switch":458,"first_alarm":461},
+  "counts":{
+    "first":{"n":3242,"detect":[2976,2974],"touch_learn":[2887,2884]},
+    "new":{"n":3331,"detect":[3024,3037],"touch_learn":[2942,2952],"mixed_learn":[3167,3170]}
+  }
+}

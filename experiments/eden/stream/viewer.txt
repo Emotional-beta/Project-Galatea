@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岛上的线索 · 伊甸观察手记 001-F</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193e34;--dim:#53685c;--line:#d8decc;--paper:#fffef7;--leaf:#227458;--rust:#af501f}
+body{margin:0;background:#f6f5eb;color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,94%);margin:auto;padding:16px 0 64px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Songti SC",STSong,SimSun,serif;line-height:1.36;text-wrap:balance}
+h1{font-size:clamp(29px,4vw,45px);letter-spacing:.035em;margin:14px 0 6px}
+h2{font-size:clamp(22px,2.4vw,29px)}
+h3{font-size:17px;color:var(--accent)}
+p{color:var(--dim)}
+
+header,.toolbar,.timeline,.readout,.caption,.summary{display:flex;align-items:center;gap:10px}
+header,.caption,.summary{justify-content:space-between}
+header{font-size:14px;letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:10px;color:var(--leaf)}
+section,details{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:16px 0;overflow:hidden}
+.block,details{padding:22px 2.4%}
+.block>*+*,details>*+*{margin-top:12px}
+table{border-collapse:collapse;width:100%;text-align:right}
+td,th{border-bottom:1px solid var(--line);padding:7px}
+td:first-child,th:first-child{text-align:left}
+button,select,summary,input{font:inherit;cursor:pointer}
+button,select{border:1px solid #bbc9b6;border-radius:9px;min-height:38px;padding:5px 12px;background:var(--paper);color:var(--ink);font-size:14px;max-width:100%}
+button:hover,select:hover{border-color:var(--leaf)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],#play{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #e59248;outline-offset:2px}
+.pair,.grid,.insight{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.toolbar{padding:12px 1.5%;flex-wrap:wrap;background:#edf0e4}
+#chapter{display:contents}
+#chapter button{font-size:14px}
+.grid{grid-template-columns:minmax(0,2.08fr) minmax(324px,1fr);padding:14px 1.5% 0;gap:18px}
+#stage{position:relative;background:#bce4dc;border-radius:14px;overflow:hidden;align-self:center}
+canvas{width:100%;display:block;aspect-ratio:1.91}
+.readout{position:absolute;inset:10px 12px auto;justify-content:space-between}
+.readout span,#move{font-size:14px;font-weight:600;background:#fffff2eb;padding:4px 10px;border-radius:7px}
+#move{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap}
+aside{display:flex;flex-direction:column;justify-content:center;gap:8px}
+small,.caption,#note{color:var(--dim);font-size:13px}
+#strip{display:grid;grid-template-columns:3.5em repeat(16,1fr);gap:3px 2px;font-size:14px;align-items:center}
+#strip b{font-weight:500}
+#strip i{display:grid;place-items:center;font:600 11px/1 Arial;height:clamp(18px,1.9vw,24px);border-radius:4px;background:#eeefe6;color:#385d4b}
+#strip i.on{background:#639f7d;color:white}
+#strip i.doorA{background:#d4ece8;color:#265d5c}
+#strip i.doorB{background:#f5dbca;color:#8f421f}
+#strip i.mark{outline:2px solid #d67a27;outline-offset:-1px}
+#strip i:last-of-type{font-weight:bold}
+#strip i.now{box-shadow:inset 0 0 0 1.5px #173d34}
+#strip i.blank{background:transparent}
+#strip span{grid-column:span 8;font-size:12px;color:var(--dim)}
+#strip span:last-child{text-align:right}
+.timeline{padding:14px 1.5%;flex-wrap:wrap}
+#play{width:84px}
+#seek{flex:1;min-width:0;accent-color:var(--leaf)}
+#clock{font:600 15px monospace}
+.insight{padding:0 1.5% 14px}
+.insight article{border-radius:12px;padding:13px 16px;background:#edf3e7}
+.insight article+article{background:#faf0df}
+.insight h3{font-size:15px;color:var(--leaf)}
+.insight article+article h3,#alarm{color:#9d4819}
+.insight p{font-size:14px}
+.insight strong{display:block;font-size:18px;margin:4px 0}
+#note{padding:0 2% 14px}
+@media(max-width:900px){
+.grid{grid-template-columns:1fr;padding:10px 2% 0;gap:10px}
+aside{padding:0 5px}
+.insight{padding:0 2% 12px}
+#strip i{height:17px}
+}
+@media(max-width:670px){
+header{font-size:12px}
+h1{font-size:28px}
+body{font-size:15px}
+.pair,.insight{grid-template-columns:1fr;gap:8px}
+.toolbar,.timeline{gap:6px;padding:9px 2%}
+.toolbar>b{display:none}
+button,select,#chapter button{min-height:35px;font-size:13px;padding:4px 7px}
+#stage{padding-top:28px;padding-bottom:26px}
+.readout{inset:5px 6px auto}
+.readout span,#move{font-size:12px;padding:2px 6px}
+#move{bottom:5px}
+#clock{font-size:12px;order:4;margin-left:auto}
+#play{width:62px}
+#prev,#next{padding-inline:5px}
+#seek{order:5;flex:1 0 95%;height:20px}
+.timeline select{padding-inline:3px;width:58px}
+#strip{font-size:12px;gap:2px}
+.insight article{padding:10px 12px}
+.insight strong{font-size:16px}
+table{font-size:13px}
+td,th{padding:4px}
+}
+</style>
+<main>
+<header><b>伊甸观察手记　001-F</b><a href="../../doors/results/伊甸园-001E.html" style="color:inherit">← 门的实验</a><span id="island"></span></header>
+<h1>哪条线索，能让她猜中门？</h1>
+<p>岛上每秒都在变。她每 8 秒从中间出发，走到门前要 2 秒。途中，岛上的规律悄悄换了一次。</p>
+<section id="replay">
+<div class="toolbar"><b>跳到片段</b><div id="chapter"></div></div>
+<div class="grid">
+<div id="stage">
+<div class="readout"><span id="turn"></span><span id="energy"></span></div>
+<div id="move"></div>
+</div>
+<aside>
+<div class="summary"><h3>岛上这 16 秒</h3><small>每格 1 秒，深绿表示出现</small></div>
+<div id="strip"></div>
+<div class="caption"><span>门上亮绿灯，此刻就能推开</span><b id="gate"></b></div>
+</aside>
+</div>
+<div class="timeline">
+<button id="play"></button><button id="prev" aria-label="上一秒">−1 秒</button><button id="next" aria-label="下一秒">+1 秒</button>
+<input id="seek" type="range" min="0" step=".01" aria-label="回放时间">
+<span id="clock"></span>
+<select id="speed" aria-label="播放速度"><option value=".5">0.5 倍</option><option value="1" selected>1 倍</option><option value="2">2 倍</option><option value="4">4 倍</option><option value="8">8 倍</option><option value="16">16 倍</option></select>
+</div>
+<div class="insight">
+<article><div class="summary"><h3>她现在的猜测</h3><small id="alarm"></small></div><strong id="guess"></strong><p id="reason"></p></article>
+<article><div class="summary"><h3>岛上的实况</h3><small id="phase"></small></div><strong id="truth"></strong><p id="cause"></p></article>
+</div>
+<p id="note">她每秒都猜一次。只有出发时才选门，还会参考过去推门的经验，再按概率抽签。所以她有时会走向把握较小的那扇门。</p>
+</section>
+__FINDINGS__
+<p><a style="color:var(--leaf)" href="../../causality/results/伊甸园-001G.html">下一轮 · 她自己点亮灯，门会开吗？ →</a></p>
+</main>
+<script>__THREE__</script>
+<script>
+'use strict';
+const data=__DATA__;
+const $=s=>document.querySelector(s);
+const clamp=x=>Math.max(0,Math.min(1,x));
+function makeIsland(host){
+  const T=THREE;
+  const renderer=new T.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  const scene=new T.Scene(),camera=new T.OrthographicCamera(-6,6,3.14,-3.14,.1,60);
+  camera.position.set(0,12,18);
+  camera.lookAt(0,.48,0);
+  scene.background=new T.Color(0xbce4dc);
+  scene.add(new T.HemisphereLight(0xfff9e6,0xc2d5dc,1.85));
+  const sun=new T.DirectionalLight(0xfff1d8,2.1);
+  sun.position.set(-5,10,4);
+  sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:24});
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.normalBias=.018;
+  scene.add(sun);
+  const {PI,sin,abs}=Math;
+  const group=(parent,x=0,y=0,z=0)=>{
+    const g=new T.Group();
+    g.position.set(x,y,z);
+    parent.add(g);
+    return g;
+  };
+  const materials=new Map();
+  const rock=new T.DodecahedronGeometry(1),soft=new T.IcosahedronGeometry(1,2);
+  const stick=new T.CylinderGeometry(.8,1,1,9),cube=new T.BoxGeometry();
+  function shape(parent,geometry,color,x,y,z,w=1,h=1,d=1){
+    if(!materials.has(color)) materials.set(color,new T.MeshStandardMaterial({color,roughness:.91}));
+    const m=new T.Mesh(geometry,materials.get(color));
+    m.position.set(x,y,z);
+    m.scale.set(w,h,d);
+    m.castShadow=m.receiveShadow=true;
+    parent.add(m);
+    return m;
+  }
+  const disk=new T.CylinderGeometry(1,1,1,48);
+  shape(scene,disk,0xe9bb77,0,-.36,0,5.45,.48,3.82);
+  shape(scene,disk,0xa6c967,0,-.11,0,5.38,.22,3.75);
+  shape(scene,disk,0xe8cd91,0,.017,0,4.86,.035,1.24);
+  shape(scene,disk,0xffe5a9,0,.05,0,.9,.04,.88);
+  for(const s of [-1,1]){
+    for(let i=0;i<8;i++){
+      const x=s*(.45+i*.54),z=(i%2?-1:1)*(2.95-.067*i*i/2);
+      const h=.24+(i*7%5)*.09;
+      shape(scene,rock,i%3?0x609b57:0x87b451,x,h*.39,z,h,h*.86,h*.91);
+      if(i%2===0)shape(scene,soft,i%4?0xffb441:0xfff1c3,x,h*1.2,z+.1,.12,.12,.12);
+    }
+    for(const [x,z,h] of [[3.5,-1.98,1.32],[1.02,-2.52,.85]]){
+      shape(scene,stick,0x845337,s*x,h*.4,z,.12,h*.84,.12);
+      shape(scene,rock,0x42875c,s*x,h,z,.66*h,.73*h,.59*h);
+      shape(scene,rock,0x75ac50,s*x-.22,h*1.4,z,.46*h,.46*h,.46*h);
+    }
+    for(let i=0;i<7;i++)shape(scene,soft,0xe2fff1,s*(4+i%3*.75),-.54,(i-3)*1.3,.24,.016,.045);
+  }
+  function fruit(parent){
+    const f=group(parent);
+    shape(f,soft,0xea4a29,0,0,0,.27,.26,.26);
+    shape(f,rock,0x4f973b,.08,.28,0,.16,.065,.085).rotation.z=.44;
+    return f;
+  }
+  function badge(letter){
+    const c=document.createElement('canvas');
+    c.width=c.height=128;
+    const g=c.getContext('2d');
+    g.fillStyle='#fff4c9';g.beginPath();g.arc(64,64,60,0,7);g.fill();
+    g.fillStyle='#273d32';g.font='bold 90px Arial';g.textAlign='center';g.fillText(letter,64,97);
+    const map=new T.CanvasTexture(c);
+    map.colorSpace=T.SRGBColorSpace;
+    return new T.SpriteMaterial({map});
+  }
+  const labels=[badge('A'),badge('B')];
+  const gates=[-1,1].map(s=>{
+    const frame=group(scene,s*2.52,0,0);
+    frame.rotation.y=-s*.94;
+    for(const a of [-1,1]){
+      shape(frame,cube,0x804428,a*.84,1.18,0,.19,2.36,.36);
+      shape(frame,cube,0xb27344,a*.84,.17,0,.3,.34,.49);
+    }
+    shape(frame,cube,0x9a5830,0,2.4,0,2.08,.24,.47);
+    const panel=group(frame,-s*.75,0,0);
+    const slabs=[];
+    for(let i=0;i<4;i++)slabs.push(shape(panel,cube,0x337878,s*(.186+i*.375),1.16,0,.36,2.2,.15));
+    for(const y of [.36,1.95])shape(panel,cube,0x613c26,s*.75,y,.093,1.48,.135,.08);
+    shape(panel,soft,0xffc656,s*1.28,1,.167,.116,.116,.116);
+    const tag=new T.Sprite(labels[0]);tag.scale.setScalar(.75);tag.position.set(0,3.07,.25);tag.renderOrder=3;frame.add(tag);
+    const food=fruit(scene);food.position.set(s*4.25,.62,0);
+    shape(scene,disk,0xbc7c44,s*4.25,.18,0,.48,.35,.48);
+    return {panel,slabs,tag,food,s};
+  });
+    const hero = group(scene);
+    const body = group(hero, 0, 0.43);
+    const torso = group(body);
+    const skin = 0xffbf8b, coat = 0xe96a34, hair = 0x4c3028, pants = 0x354c62;
+    shape(torso, stick, coat, 0, 0.238, 0, 0.258, 0.44, 0.189);
+    shape(torso, soft, coat, 0, 0.395, 0, 0.254, 0.144, 0.176);
+    shape(torso, stick, 0xfdb642, 0, 0.47, 0, 0.19, 0.089, 0.193);
+    shape(torso, cube, 0x86472f, 0, 0.269, -0.206, 0.356, 0.407, 0.184);
+    shape(torso, cube, 0xc17d47, 0, 0.371, -0.247, 0.384, 0.176, 0.151);
+    shape(torso, cube, 0xe5b172, 0, 0.265, -0.326, 0.082, 0.116, 0.026);
+    for (const side of [-1, 1]) {
+      shape(torso, cube, 0x805036, side * 0.155, 0.33, 0.117, 0.045, 0.305, 0.059).rotation.z = -side * 0.14;
+    }
+
+    const head = group(body, 0, 0.745);
+    shape(head, soft, skin, 0, 0, 0.028, 0.313, 0.335, 0.299);
+    shape(head, soft, hair, 0, 0.103, -0.059, 0.356, 0.337, 0.334);
+    shape(head, rock, hair, -0.105, 0.237, 0.177, 0.248, 0.159, 0.161).rotation.z = 0.26;
+    shape(head, rock, hair, 0.181, 0.217, 0.165, 0.163, 0.145, 0.143);
+    shape(head, soft, hair, -0.013, 0.308, -0.267, 0.199, 0.188, 0.181);
+    for (const side of [-1, 1]) {
+      shape(head, soft, skin, side * 0.296, -0.03, 0.009, 0.056, 0.078, 0.05);
+      shape(head, soft, 0xf48f72, side * 0.177, -0.082, 0.258, 0.046, 0.024, 0.019);
+    }
+    shape(head, soft, 0x9e543a, 0, -0.115, 0.307, 0.043, 0.015, 0.012);
+
+    const eyes = [-1, 1].map(side =>
+      shape(head, soft, 0x33251e, side * 0.114, -0.004, 0.303, 0.026, 0.046, 0.022));
+    const legs = [], arms = [];
+    for (const side of [-1, 1]) {
+      const leg = group(body, side * 0.114, 0.04, 0);
+      shape(leg, stick, pants, 0, -0.168, 0, 0.106, 0.36, 0.099);
+      shape(leg, soft, 0x55392a, 0, -0.371, 0.04, 0.118, 0.107, 0.171);
+
+      legs.push(leg);
+      const arm = group(body, side * 0.243, 0.407, 0);
+      shape(arm, soft, coat, 0, -0.089, 0, 0.098, 0.156, 0.097);
+      shape(arm, stick, skin, 0, -0.265, 0, 0.065, 0.196, 0.064);
+      shape(arm, soft, skin, 0, -0.361, 0, 0.077, 0.082, 0.076);
+
+      arms.push(arm);
+    }
+
+  hero.scale.setScalar(1.25);
+  const held=fruit(scene);
+  const crop=fruit(scene);crop.position.set(3.79,1.56,-1.4);
+  const lamp=group(scene,-1.65,0,-1.76);
+  shape(lamp,stick,0x694329,0,.72,0,.064,1.44,.064);
+  shape(lamp,disk,0x425a4b,0,1.49,0,.24,.08,.24);
+  const glass=shape(lamp,stick,0xf7cc73,0,1.25,0,.18,.38,.18);
+  const light=new T.PointLight(0xffce4b,3,2.5);
+  light.position.set(0,1.24,.21);lamp.add(light);
+  const bell=group(scene,1.72,1.4,-1.76);
+  shape(scene,stick,0x704626,2,.76,-1.76,.054,1.52,.054);
+  shape(scene,cube,0x704626,1.79,1.47,-1.76,.55,.07,.1);
+  shape(bell,new T.CylinderGeometry(.1,.24,.36,16),0xec9820,0,-.2,0);
+  shape(bell,soft,0x926331,0,-.4,0,.075,.075,.075);
+  const indicators=gates.map(({tag})=>{
+    const bulb=shape(tag.parent,soft,0x32534d,0,2.35,.29,.16,.16,.16);
+    bulb.material=bulb.material.clone();
+    return bulb;
+  });
+  const drops=new Float32Array(3*180);
+  const rainGeo=new T.BufferGeometry();
+  rainGeo.setAttribute('position',new T.BufferAttribute(drops,3));
+  const rain=new T.LineSegments(rainGeo,new T.LineBasicMaterial({color:0x458cb4,transparent:true,opacity:.72}));
+  rain.frustumCulled=false;
+  scene.add(rain);
+  const sparks=[],leaves=[],foam=[];
+  for(let i=0;i<12;i++){
+    const dot=shape(scene,soft,0xffed45,0,0,0,.052,.052,.052);
+    dot.material.emissive.setHex(0xffdf24);
+    sparks.push(dot);
+    leaves.push(shape(scene,rock,0x55863d,0,0,0,.115,.035,.058));
+    foam.push(shape(scene,soft,0xf4ffff,0,0,0,.28,.07,.08));
+  }
+  function weather({signals:a,time}){
+    rain.visible=!!a[0];
+    if(a[0]){
+      for(let i=0;i<90;i++){
+        const x=i*7.37%12-6,y=4-((time*5+i*.83)%5),z=i*3.27%8-4;
+        drops.set([x,y,z,x+.055,y+.19,z],i*6);
+      }
+      rainGeo.attributes.position.needsUpdate=true;
+    }
+    sun.intensity=a[0]?1.35:2.1;
+    bell.rotation.z=a[1]?.63*sin(time*19):0;
+    light.visible=!!a[2];
+    glass.material.emissive.setHex(a[2]?0xffffa2:0);
+    glass.material.color.setHex(a[2]?0xffe566:0x647767);
+    for(let i=0;i<12;i++){
+      leaves[i].visible=!!a[3];
+      leaves[i].position.set((i*2.66+time*3)%10-5,.77+.45*sin(time*3+i),1.7+i%3*.25);
+      leaves[i].rotation.z=.55*sin(i+time*7);
+      sparks[i].visible=!!a[4];
+      sparks[i].position.set(2.52*sin(i*72+time*.42),.7+.59*sin(i+time*2),-1.2+.79*sin(time+i*48));
+      const angle=i*PI/12;
+      foam[i].visible=!!a[5];
+      foam[i].position.set(5.73*Math.cos(angle),-.42+.15*sin(time*5+i),4.08*sin(angle));
+      foam[i].rotation.y=angle-PI/2;
+    }
+    indicators.forEach((bulb,i)=>bulb.material.emissive.setHex((i^data.side)===a[6]?0x4cff82:0));
+    crop.visible=!!a[7];
+  }
+  const paints=[0x377f80,0xb55638].map(color=>new T.MeshStandardMaterial({color}));
+  host.append(renderer.domElement);
+  return v=>{
+    weather(v);
+    const w=host.clientWidth;
+    if(renderer.getSize(new T.Vector2()).x!==w)renderer.setSize(w,Math.round(w/1.91),false);
+    gates.forEach(({s,panel,tag,slabs,food},i)=>{
+      const k=i^v.side;
+      tag.material=labels[k];
+      slabs.forEach(m=>m.material=paints[k]);
+      panel.rotation.y=s===v.dir?s*(v.swing*1.95+v.jiggle):0;
+      food.visible=s===v.dir&&v.swing>0&&v.t<4;
+    });
+    hero.position.set(v.x,.09,0);
+    hero.rotation.y=v.face*1.34;
+    body.position.y=.43+.058*abs(v.step);
+    
+    head.rotation.x=v.take*.14;
+    legs.forEach((leg,i)=>{
+      leg.rotation.x=(i?1:-1)*v.step*.67;
+      arms[i].rotation.x=-leg.rotation.x-v.take*1.95;
+    });
+    held.visible=v.has;
+    held.position.set(v.x+v.dir*.52,1.04+clamp(v.t-4)*.42,.18);
+    renderer.render(scene,camera);
+  };
+}
+function makeFlat(host){
+  const c=document.createElement('canvas');
+  c.width=1146;c.height=600;host.append(c);
+  const g=c.getContext('2d');
+  function oval(x,y,w,h,color){
+    g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill();
+  }
+  function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+  return v=>{
+    box(0,0,1146,600,'#bce4dc');
+    oval(573,356,522,208,'#deb478');oval(573,328,522,204,'#abca75');oval(573,339,464,84,'#efcf94');
+    for(const s of [-1,1]){
+      const x=573+s*243,a=Number(s>0)^v.side,active=s===v.dir;
+      oval(x+s*91,197,83,82,'#5f9356');oval(x+s*130,226,57,51,'#84ad55');
+      box(x-55,126,110,216,'#784532');
+      box(x-43,140,86,202,'#ffeab5');
+      box(x-43+(active?90*v.jiggle:0),140,86*(active?1-v.swing:1),202,a?'#b55638':'#377f80');
+      oval(x,112,42,42,'#fff4c9');g.textAlign='center';g.font='bold 60px Arial';g.fillStyle='#193e34';g.fillText(a?'B':'A',x,132);
+      oval(x,170,13,13,a===v.signals[6]?'#50ff83':'#32534d');
+      if(s===1&&v.signals[7])oval(x+130,218,24,24,'#e5461b');
+      if(active&&v.swing>0&&v.t<4)oval(x+s*155,298,27,27,'#e54a27');
+    }
+    if(v.signals[0])for(let i=0;i<90;i++)box(i*471%1146,(i*311+v.time*420)%600,2,17,'#629bbe');
+    if(v.signals[1])oval(735+15*Math.sin(v.time*16),149,21,23,'#e99c24');
+    if(v.signals[2])oval(420,149,22,23,'#fff87c');
+    for(let i=0;i<9;i++){
+      if(v.signals[3])oval((i*117+v.time*231)%980+75,360+27*Math.sin(i+v.time*3),11,5,'#67923b');
+      if(v.signals[4])oval(414+i*42,239+44*Math.sin(i+v.time*3),6,6,'#fff864');
+      if(v.signals[5])oval(235+i*85,544+9*Math.sin(i+v.time*4),31,6,'#fff');
+    }
+    g.save();g.translate(573+v.x*95,355);
+    
+    for(const s of [-1,1])box(s*(14+v.step*10)-8,-55,17,55,'#354c62');
+    oval(0,-77,37,48,'#e96a34');oval(-6,-155,23,23,'#4c3028');
+    oval(0,-131,43,44,'#4c3028');oval(0,-119,37,32,'#ffbf8b');
+    for(const s of [-1,1])oval(s*13+v.face*11,-122,4,6,'#382727');
+    if(v.has)oval(v.dir*43,-84-32*(v.t-4),24,24,'#e54a27');
+    g.restore();
+  };
+}
+
+const names=['雨','铃声','灯光','风','萤火','浪花','能开','熟果'];
+const frameAt=t=>data.frames[t],end=data.frames.length-1;
+const gate=b=>b?'B':'A';
+const seek=$('#seek'),play=$('#play');
+let time=data.chapters[0].t,playing=false,last,previous=-1,draw;
+try{draw=makeIsland($('#stage'))}catch(error){draw=makeFlat($('#stage'))}
+$('#island').textContent=data.island+' 号岛';
+seek.max=end;
+const chapters=data.chapters.map(({t,title})=>{
+  const button=document.createElement('button');
+  button.textContent=title;
+  button.onclick=()=>go(t);
+  $('#chapter').append(button);
+  return button;
+});
+function motion(index,t){
+  const r=data.trips[index],dir=(Number(r.alt)^data.side)?1:-1;
+  const out=clamp(t)+(r.open?clamp(t-2):0);
+  const back=r.open?clamp(t-5)+clamp(t-6):clamp(t-2.32);
+  const walking=t<1||(r.open?t>=2&&t<3||t>=5&&t<7:t>=2.32&&t<3.32);
+  const face=t===0||t>=(r.open?7:3.32)?0:back>0?-dir:dir;
+  const swing=r.open?clamp((t-2)*4)*clamp((6.6-t)*2):0;
+  const jiggle=!r.open&&t>=2&&t<2.32?.096*Math.sin((t-2)*40):0;
+  const take=Math.max(clamp((t-1)*2)*clamp((2.36-t)*3),r.open?clamp((t-3)*2)*clamp((5.35-t)*3):0);
+  const door=gate(r.alt)+' 门';
+  const state=t<1?'走向 '+door:t<2?'正在推 '+door:
+    !r.open?door+'没开，'+(t<3.32?'空手返回':'在中间等下一趟'):
+    door+'开了，'+(t<3?'走进去':t<4?'伸手摘果':t<5?'拿到果子':t<7?'吃完返回':'回到中间');
+  return {t,x:dir*(out-back)*1.81,dir,face,swing,jiggle,take,side:data.side,state,
+    step:walking?Math.sin((t-(!r.open&&back?2.32:0))*Math.PI*4):0,has:r.open&&t>=4&&t<5,
+    time,signals:frameAt(Math.floor(time)).x};
+}
+function historyAt(now,source,when){
+  let html='';
+  for(let k=0;k<8;k++){
+    html+='<b>'+names[k]+'</b>';
+    for(let t=now-15;t<=now;t++){
+      if(t<0){html+='<i class="blank"></i>';continue}
+      const value=frameAt(t).x[k];
+      const title=t+' 秒 · '+(k===6?gate(value)+' 门能开':(value?'有':'没有')+names[k]);
+      const cls=(k===6?'door'+gate(value):value?'on':'')+(t===now?' now':'')+(k===source&&t===when?' mark':'');
+      html+='<i class="'+cls+'" title="'+title+'" aria-label="'+title+'">'+(k===6?gate(value):value?'●':'')+'</i>';
+    }
+  }
+  $('#strip').innerHTML=html+'<b></b><span>'+(now<15?'':now-15+' 秒')+'</span><span>现在 · '+now+' 秒</span>';
+}
+function fact(k,t){
+  const x=frameAt(t).x[k];
+  return k===6?gate(x)+' 门能开':(x?'有':'没有')+names[k];
+}
+function ruleText(k,delay,sign){
+  return '往前数 '+delay+' 秒，'+(k===6?'B 门能开':'有'+names[k])+'就猜 '+gate(sign===1)+'，否则猜 '+gate(sign!==1)+'。';
+}
+function explain(now){
+  const f=frameAt(now),target=now+2,changed=target>=data.at;
+  const rule=changed?data.next:data.old,when=target-rule.delay;
+  historyAt(now,rule.source,when);
+  $('#gate').textContent=gate(f.x[6])+' 门能开';
+  $('#energy').textContent='体力 '+Number(f.energy.toFixed(1));
+  $('#clock').textContent=now+' / '+end+' 秒';
+  $('#prev').disabled=now===0;
+  $('#next').disabled=now===end;
+  $('#alarm').textContent=f.alarm?'接连猜偏，重新找线索':'';
+  const p=Math.round(f.p*100);
+  $('#guess').textContent=target+' 秒时　A '+(100-p)+'%　B '+p+'%';
+  $('#reason').textContent=f.src<0?'她还没找出稳定的线索。':'她从 '+target+' 秒'+ruleText(f.src,f.lag,f.sign);
+  $('#phase').textContent='第 '+data.at+' 秒换规律 · '+(changed?'换后':'换前');
+  $('#truth').textContent=target>end?'回放到这里结束':target+' 秒时　'+gate(frameAt(target).x[6])+' 门能开';
+  const clue=when>=0?'橙框里的 '+when+' 秒，'+fact(rule.source,when)+'。':'';
+  const expected=when>=0&&Boolean(frameAt(when).x[rule.source])===(rule.sign===1);
+  const exception=when>=0&&target<=end&&expected!==Boolean(frameAt(target).x[6]);
+  $('#cause').textContent=clue+'看 '+rule.delay+' 秒前的'+names[rule.source]+'，通常有就开 '+gate(rule.sign===1)+'，没有就开 '+gate(rule.sign!==1)+'。'+
+    (exception?'这次例外。':'');
+  const selected=Math.max(...data.chapters.filter(c=>c.t<=now).map(c=>c.t));
+  chapters.forEach((button,j)=>button.setAttribute('aria-pressed',selected===data.chapters[j].t));
+}
+function render(){
+  const now=Math.floor(time),index=Math.min(Math.floor(time/8),data.trips.length-1);
+  const v=motion(index,time-index*8);
+  seek.value=time;
+  $('#move').textContent=v.state;
+  $('#turn').textContent='第 '+(index+1)+' 趟';
+  play.textContent=playing?'Ⅱ 暂停':time===end?'▶ 重播':'▶ 播放';
+  if(previous!==now){explain(now);previous=now}
+  draw(v);
+}
+let request;
+function go(t){
+  cancelAnimationFrame(request);
+  playing=false;
+  time=Math.max(0,Math.min(end,t));
+  render();
+}
+function tick(stamp){
+  time=Math.min(end,time+Math.min(.25,(stamp-last)/1000)*Number($('#speed').value));
+  last=stamp;
+  playing=time<end;
+  render();
+  if(playing)request=requestAnimationFrame(tick);
+}
+play.onclick=()=>{
+  if(playing)return go(time);
+  if(time===end)time=0;
+  last=performance.now();
+  playing=true;
+  render();
+  request=requestAnimationFrame(tick);
+};
+seek.oninput=()=>go(Number(seek.value));
+$('#prev').onclick=()=>go(Math.floor(time)-1);
+$('#next').onclick=()=>go(Math.floor(time)+1);
+window.addEventListener('resize',render);
+render();
+</script>
+</html>

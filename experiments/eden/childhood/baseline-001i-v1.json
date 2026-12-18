@@ -1,0 +1,14 @@
+{
+  "id": "eden-001i-v1",
+  "body": "../adaptation/baseline-001c-v1.json",
+  "decision_structure": "../play/baseline-001h-v1.json",
+  "inherited_adult_weights": false,
+  "birth": {"method":"initialize(seed, 'half', True, 1024)","energy":60,"personal_network":"doors.learn.initial","prior_context":"zero","prior_value":"zero"},
+  "cohorts": {"first":[12301,12302,12303,12304,12305,12306,12307,12308],"new":[12901,12902,12903,12904,12905,12906,12907,12908]},
+  "n": {"per_seed":1024,"paired":16384,"hint_per_seed":512},
+  "child": {"arms":["stable","replay","change","shadow"],"steps":960,"period":80,"sweep":[80,160,320,480,960],"seconds":10,"early":5,"late":10,"trees":[1,0.8,0.5],"flip":8,"cue_count":16,"button_lapse":0.06,"tree_lapse":0.06,"update":0.12,"random_prefix":511},
+  "adult": {"activity_seconds":5,"steps_per_room":720,"first_world":101,"second_world":102,"delayed_world":103,"evaluation":240,"positive_control_gain":40},
+  "checkpoints": {"child":"results/child-{seed}.npz","start_adult":"grow.enter(seed,arm)","after_first_hour":"free_play.resume_adult(seed,arm)","after_first_hour_file":"results/adult-{arm}-{seed}.npz"},
+  "replay": {"seed":12301,"island":170,"round":3},
+  "hints": {"steps":1200,"seconds":60,"cost_seconds":6,"edit_period":120,"rotation_period":60,"demonstrations":24,"feature_width":12}
+}

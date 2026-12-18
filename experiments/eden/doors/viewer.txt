@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门的实验 · 伊甸观察手记 001-E</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193e34;--dim:#53685c;--line:#d8decc;--paper:#fffef7;--leaf:#227458;--rust:#af501f}
+body{margin:0;background:#f6f5eb;color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1110px,94%);margin:auto;padding:16px 0 64px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Songti SC",STSong,SimSun,serif;line-height:1.36;text-wrap:balance}
+h1{font-size:clamp(29px,4vw,45px);letter-spacing:.035em;margin:14px 0 6px}
+h2{font-size:clamp(22px,2.4vw,29px)}
+h3{font-size:17px;color:var(--accent)}
+p{color:var(--dim)}
+header,.row,.controls,.line,.switch,.timeline{display:flex;align-items:center;gap:10px}
+header,.row,.line{justify-content:space-between}
+header{font-size:14px;letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:10px;color:var(--leaf)}
+section,details{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:16px 0;overflow:hidden}
+button,select,summary,input{font:inherit;cursor:pointer}
+button,select{border:1px solid #bbc9b6;border-radius:9px;min-height:40px;padding:5px 12px;background:var(--paper);color:var(--ink);font-size:15px;max-width:100%}
+button:hover,select:hover{border-color:var(--leaf)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],#play{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #e59248;outline-offset:2px}
+.row,.controls{flex-wrap:wrap}
+.row{background:#ebf0e2;padding:12px 2%}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#stage{padding:14px 1.6% 0}
+article,.stats{--accent:var(--leaf)}
+article+article,.stats+.stats{--accent:var(--rust)}
+.line{padding:0 5px 7px;font-size:14px}
+canvas{width:100%;aspect-ratio:1.91;display:block;border-radius:12px;background:#bbe3df}
+.state{padding:7px 5px 0;font-weight:bold;min-height:34px}
+.history{display:grid;grid-template-columns:repeat(31,1fr);gap:2px;margin:5px 0}
+.history span{background:#efeee4;text-align:center;font:bold 11px/21px Arial;border-radius:3px}
+.history .yes{background:#d3e7cf}
+.history .no{color:#963818;background:#fbd6bd;text-decoration:line-through}
+.history .now{outline:2px solid var(--ink)}
+.timeline,.controls,footer{padding:6px 2%}
+.timeline{margin-top:10px}
+input{min-width:0;flex:1;accent-color:var(--leaf)}
+#turn{min-width:70px}
+.controls select{margin-left:auto}
+footer,small{font-size:14px;color:var(--dim)}
+footer{padding-bottom:14px}
+a{color:var(--leaf)}
+#case{margin:12px 2% 0}
+.score{font:bold 24px Georgia;color:var(--leaf)}
+.block,details{padding:20px 2.5%}
+.block p,details p{margin:8px 0}
+.switch{margin:15px 0;flex-wrap:wrap}
+.stats{padding:12px 16px;background:#f6f5eb;border-radius:12px}
+.value{font:bold 34px/1.45 Georgia;color:var(--accent)}
+.track{height:10px;background:#e2e4d7;overflow:hidden;border-radius:8px;margin-bottom:10px}
+.track i{display:block;background:var(--accent);height:100%;transition:width .25s}
+table{font-size:15px;width:100%;border-collapse:collapse;margin-top:10px}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.selected{background:#e8efde}
+summary{font-weight:bold;color:var(--leaf)}
+@media(max-width:760px){
+body{font-size:15px}
+main{padding-top:10px}
+#stage,.block,details{padding:12px}
+#stage{grid-template-columns:1fr;gap:8px;padding-bottom:0}
+.line,.state{padding:2px;font-size:14px;min-height:0}
+canvas{max-height:30vh;object-fit:contain}
+.history{margin:2px 0}
+.history span{line-height:15px;font-size:10px}
+.controls,.timeline,.pair{gap:6px}
+.controls button,.controls select{padding:3px 8px;font-size:14px}
+.stats{padding:9px}
+.stats small{font-size:12px;display:block}
+table{font-size:13px}
+td,th{padding:8px 3px}
+.row{gap:6px}
+.value{font-size:28px}
+h3{font-size:15px}
+}
+</style>
+<main>
+<header><b>伊甸观察手记 · 001-E</b><a href="../../development/results/伊甸园-001D.html">← 两种童年</a></header>
+<h1>第七次，门卡住了</h1>
+<p>同一个人，两种童年。小时候吃的同一种果子，64 颗里都有 12 颗没能补回体力。一边零散出现，一边每次连着三颗。</p>
+<p>长大后，她连续六次打开 A 门拿到食物，第七次却空手而归。<strong>第八次，她会换去 B 门吗？</strong></p>
+<section>
+<div class="row"><h2>两种童年，同一座岛</h2><select id="story" aria-label="切换回放记录"></select></div>
+<p id="case"></p>
+<div class="pair" id="stage"></div>
+<div class="timeline"><b id="turn"></b><input type="range" id="seek" min="1" aria-label="跳到第几次"><small id="clock"></small></div>
+<div class="controls">
+<button id="play">▶ 播放</button><button id="prev">上一次</button><button id="next">下一次</button>
+<button id="again">重看第 8 次</button><button id="start">从头看</button>
+<select id="speed" aria-label="播放速度"><option value="1">1 倍</option><option value="2">2 倍</option><option value="4" selected>4 倍</option><option value="8">8 倍</option></select>
+</div>
+<footer><span id="rule"></span> 每格记一次选门，划掉表示没打开。体力在每次结束时更新。</footer>
+</section>
+<section class="block">
+<h2>第八次，换去 B 门的概率有多大？</h2>
+<p id="sample"></p>
+<select id="group" aria-label="查看实验组"></select>
+<p id="context"></p>
+<div class="switch"><b>第七次 A 门</b><button id="normal">正常打开</button><button id="fail">卡住了</button></div>
+<div id="compare" class="pair" aria-live="polite"></div>
+<p id="effect"></p>
+</section>
+<section class="block">
+<h2>果子和灯光，哪条线索值得信？</h2>
+<p>给第三组再看一盏灯。每段里，64 颗果子有 12 颗没用，灯也恰好熄灭 12 次。我们把两种记录都交给她，让她猜门会不会开。</p>
+<div class="switch"><button id="fruit">过去果子能预示门的规律</button><button id="light">过去灯光能预示门的规律</button></div>
+<p>单独把一种经历从零散换成成串，看看门卡住对她换门的影响会增加多少。</p>
+<div class="pair" id="clues"></div>
+<p>哪条线索过去管用，长大后她就更依赖哪一条。练习时她只看见两段经历和开门的结果。</p>
+</section>
+<section class="block">
+<h2>她为什么一直推一扇打不开的门？</h2>
+<p>第三组原来遇到的门最多连续卡三次，总会恢复。到了正式测试，B 门一直关着，她有时还在等它恢复。我们只改了 16 扇练习门中的 4 扇，让每扇门的 12 次故障集中在中间连续发生。</p>
+<p>正式测试里，A 只卡一次，B 一直关着。第 31 次结束时，每边的 3,242 人里还有多少人活着？</p>
+<table><thead><tr><th>过去的门</th><th>零散坏果</th><th>成串坏果</th></tr></thead><tbody id="survival"></tbody></table>
+<p>两次练习里，门打不开的总次数一样。见过长时间的故障，她学会了更早放弃一直打不开的门。</p>
+<button id="long">回到 170 号岛，看见过长故障的她</button>
+<p><a href="../../stream/results/伊甸园-001F.html">下一轮 · 她能从萤火和浪花中发现开门的规律吗？ →</a></p>
+</section>
+<details>
+<summary>各组的结果和计算方法</summary>
+<p>先看第七次卡住后，换门概率比正常时提高多少。再用成串组的变化减去零散组的变化。正数表示成串组更容易因卡门而换门。表中单位均为百分点。</p>
+<table><thead><tr><th>实验组</th><th>零散</th><th>成串</th><th>相差</th><th>95% 区间</th></tr></thead><tbody id="effects"></tbody></table>
+<p>每个人先用两扇练习门摸索六次，找到开门动作。正式开始后，前七次都走向 A 门，第八次自己选时，还没试过这扇 B 门。每次用 8 秒，消耗 8 点体力，吃到食物能补回 10 点，上限 160 点。</p>
+<p>第三组里，她根据吃果子后的体力变化和最近几次开门结果，猜下一次门能不能打开。我们把哪片果园和哪扇练习门属于同一段经历告诉了她。两者有没有关系，由她自己学。练过的版本把个人记录反复用了 100 轮。</p>
+<p>在另外 3,331 人身上，把坏果改成两颗、三颗或五颗连着出现。过去规律相同的组依然更快换门，过去规律相反的组仍然朝反方向变化。</p>
+</details>
+</main>
+<script>__THREE__</script>
+<script>
+'use strict';
+const data=__DATA__;
+const $=s=>document.querySelector(s);
+const names=['零散坏果','成串坏果'];
+const panels=names.map(name=>{
+  const el=document.createElement('article');
+  el.innerHTML='<div class="line"><h3>'+name+'</h3><span></span></div><div class="island"></div><div class="state"></div><div class="history" aria-hidden="true"></div>';
+  $('#stage').append(el);
+  const host=el.querySelector('.island');
+  let draw;
+  try{draw=makeIsland(host)}catch(err){draw=makeFlat(host)}
+  return {draw,energy:el.querySelector('span'),state:el.querySelector('.state'),history:el.querySelector('.history')};
+});
+const clamp=x=>Math.max(0,Math.min(1,x));
+function makeIsland(host){
+  const T=THREE;
+  const renderer=new T.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  const scene=new T.Scene(),camera=new T.OrthographicCamera(-6,6,3.14,-3.14,.1,60);
+  camera.position.set(0,12,18);
+  camera.lookAt(0,.48,0);
+  scene.background=new T.Color(0xbce4dc);
+  scene.add(new T.HemisphereLight(0xfff9e6,0xc2d5dc,1.85));
+  const sun=new T.DirectionalLight(0xfff1d8,2.1);
+  sun.position.set(-5,10,4);
+  sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:24});
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.normalBias=.018;
+  scene.add(sun);
+  const {PI,sin,abs}=Math;
+  const group=(parent,x=0,y=0,z=0)=>{
+    const g=new T.Group();
+    g.position.set(x,y,z);
+    parent.add(g);
+    return g;
+  };
+  const materials=new Map();
+  const rock=new T.DodecahedronGeometry(1),soft=new T.IcosahedronGeometry(1,2);
+  const stick=new T.CylinderGeometry(.8,1,1,9),cube=new T.BoxGeometry();
+  function shape(parent,geometry,color,x,y,z,w=1,h=1,d=1){
+    if(!materials.has(color)) materials.set(color,new T.MeshStandardMaterial({color,roughness:.91}));
+    const m=new T.Mesh(geometry,materials.get(color));
+    m.position.set(x,y,z);
+    m.scale.set(w,h,d);
+    m.castShadow=m.receiveShadow=true;
+    parent.add(m);
+    return m;
+  }
+  const disk=new T.CylinderGeometry(1,1,1,48);
+  shape(scene,disk,0xe9bb77,0,-.36,0,5.45,.48,3.82);
+  shape(scene,disk,0xa6c967,0,-.11,0,5.38,.22,3.75);
+  shape(scene,disk,0xe8cd91,0,.017,0,4.86,.035,1.24);
+  shape(scene,disk,0xffe5a9,0,.05,0,.9,.04,.88);
+  for(const s of [-1,1]){
+    for(let i=0;i<8;i++){
+      const x=s*(.45+i*.54),z=(i%2?-1:1)*(2.95-.067*i*i/2);
+      const h=.24+(i*7%5)*.09;
+      shape(scene,rock,i%3?0x609b57:0x87b451,x,h*.39,z,h,h*.86,h*.91);
+      if(i%2===0)shape(scene,soft,i%4?0xffb441:0xfff1c3,x,h*1.2,z+.1,.12,.12,.12);
+    }
+    for(const [x,z,h] of [[3.5,-1.98,1.32],[1.02,-2.52,.85]]){
+      shape(scene,stick,0x845337,s*x,h*.4,z,.12,h*.84,.12);
+      shape(scene,rock,0x42875c,s*x,h,z,.66*h,.73*h,.59*h);
+      shape(scene,rock,0x75ac50,s*x-.22,h*1.4,z,.46*h,.46*h,.46*h);
+    }
+    for(let i=0;i<7;i++)shape(scene,soft,0xe2fff1,s*(4+i%3*.75),-.54,(i-3)*1.3,.24,.016,.045);
+  }
+  function fruit(parent){
+    const f=group(parent);
+    shape(f,soft,0xea4a29,0,0,0,.27,.26,.26);
+    shape(f,rock,0x4f973b,.08,.28,0,.16,.065,.085).rotation.z=.44;
+    return f;
+  }
+  function badge(letter){
+    const c=document.createElement('canvas');
+    c.width=c.height=128;
+    const g=c.getContext('2d');
+    g.fillStyle='#fff4c9';g.beginPath();g.arc(64,64,60,0,7);g.fill();
+    g.fillStyle='#273d32';g.font='bold 90px Arial';g.textAlign='center';g.fillText(letter,64,97);
+    const map=new T.CanvasTexture(c);
+    map.colorSpace=T.SRGBColorSpace;
+    return new T.SpriteMaterial({map});
+  }
+  const labels=[badge('A'),badge('B')];
+  const gates=[-1,1].map(s=>{
+    const frame=group(scene,s*2.52,0,0);
+    frame.rotation.y=-s*.94;
+    for(const a of [-1,1]){
+      shape(frame,cube,0x804428,a*.84,1.18,0,.19,2.36,.36);
+      shape(frame,cube,0xb27344,a*.84,.17,0,.3,.34,.49);
+    }
+    shape(frame,cube,0x9a5830,0,2.4,0,2.08,.24,.47);
+    const panel=group(frame,-s*.75,0,0);
+    const slabs=[];
+    for(let i=0;i<4;i++)slabs.push(shape(panel,cube,0x337878,s*(.186+i*.375),1.16,0,.36,2.2,.15));
+    for(const y of [.36,1.95])shape(panel,cube,0x613c26,s*.75,y,.093,1.48,.135,.08);
+    shape(panel,soft,0xffc656,s*1.28,1,.167,.116,.116,.116);
+    const tag=new T.Sprite(labels[0]);tag.scale.setScalar(.85);tag.position.set(0,2.78,.25);tag.renderOrder=3;frame.add(tag);
+    const food=fruit(scene);food.position.set(s*4.25,.62,0);
+    shape(scene,disk,0xbc7c44,s*4.25,.18,0,.48,.35,.48);
+    return {panel,slabs,tag,food,s};
+  });
+    const hero = group(scene);
+    const body = group(hero, 0, 0.43);
+    const torso = group(body);
+    const skin = 0xffbf8b, coat = 0xe96a34, hair = 0x4c3028, pants = 0x354c62;
+    shape(torso, stick, coat, 0, 0.238, 0, 0.258, 0.44, 0.189);
+    shape(torso, soft, coat, 0, 0.395, 0, 0.254, 0.144, 0.176);
+    shape(torso, stick, 0xfdb642, 0, 0.47, 0, 0.19, 0.089, 0.193);
+    shape(torso, cube, 0x86472f, 0, 0.269, -0.206, 0.356, 0.407, 0.184);
+    shape(torso, cube, 0xc17d47, 0, 0.371, -0.247, 0.384, 0.176, 0.151);
+    shape(torso, cube, 0xe5b172, 0, 0.265, -0.326, 0.082, 0.116, 0.026);
+    for (const side of [-1, 1]) {
+      shape(torso, cube, 0x805036, side * 0.155, 0.33, 0.117, 0.045, 0.305, 0.059).rotation.z = -side * 0.14;
+    }
+
+    const head = group(body, 0, 0.745);
+    shape(head, soft, skin, 0, 0, 0.028, 0.313, 0.335, 0.299);
+    shape(head, soft, hair, 0, 0.103, -0.059, 0.356, 0.337, 0.334);
+    shape(head, rock, hair, -0.105, 0.237, 0.177, 0.248, 0.159, 0.161).rotation.z = 0.26;
+    shape(head, rock, hair, 0.181, 0.217, 0.165, 0.163, 0.145, 0.143);
+    shape(head, soft, hair, -0.013, 0.308, -0.267, 0.199, 0.188, 0.181);
+    for (const side of [-1, 1]) {
+      shape(head, soft, skin, side * 0.296, -0.03, 0.009, 0.056, 0.078, 0.05);
+      shape(head, soft, 0xf48f72, side * 0.177, -0.082, 0.258, 0.046, 0.024, 0.019);
+    }
+    shape(head, soft, 0x9e543a, 0, -0.115, 0.307, 0.043, 0.015, 0.012);
+
+    const eyes = [-1, 1].map(side =>
+      shape(head, soft, 0x33251e, side * 0.114, -0.004, 0.303, 0.026, 0.046, 0.022));
+    const legs = [], arms = [];
+    for (const side of [-1, 1]) {
+      const leg = group(body, side * 0.114, 0.04, 0);
+      shape(leg, stick, pants, 0, -0.168, 0, 0.106, 0.36, 0.099);
+      shape(leg, soft, 0x55392a, 0, -0.371, 0.04, 0.118, 0.107, 0.171);
+
+      legs.push(leg);
+      const arm = group(body, side * 0.243, 0.407, 0);
+      shape(arm, soft, coat, 0, -0.089, 0, 0.098, 0.156, 0.097);
+      shape(arm, stick, skin, 0, -0.265, 0, 0.065, 0.196, 0.064);
+      shape(arm, soft, skin, 0, -0.361, 0, 0.077, 0.082, 0.076);
+
+      arms.push(arm);
+    }
+
+  hero.scale.setScalar(1.25);
+  const held=fruit(scene);
+  const paints=[0x377f80,0xb55638].map(color=>new T.MeshStandardMaterial({color}));
+  host.append(renderer.domElement);
+  return v=>{
+    const w=host.clientWidth;
+    if(renderer.getSize(new T.Vector2()).x!==w)renderer.setSize(w,Math.round(w/1.91),false);
+    gates.forEach(({s,panel,tag,slabs,food},i)=>{
+      const k=i^v.side;
+      tag.material=labels[k];
+      slabs.forEach(m=>m.material=paints[k]);
+      panel.rotation.y=s===v.dir?s*(v.swing*1.95+v.jiggle):0;
+      food.visible=s===v.dir&&v.swing>0&&v.t<4;
+    });
+    hero.position.set(v.x,.09,0);
+    hero.rotation.y=v.face*1.34;
+    body.position.y=.43+.058*abs(v.step);
+    body.rotation.z=v.dead?1.45:0;
+    head.rotation.x=v.dead?.5:v.take*.14;
+    legs.forEach((leg,i)=>{
+      leg.rotation.x=(i?1:-1)*v.step*.67;
+      arms[i].rotation.x=-leg.rotation.x-v.take*1.95;
+    });
+    held.visible=v.has;
+    held.position.set(v.x+v.dir*.52,1.04+clamp(v.t-4)*.42,.18);
+    renderer.render(scene,camera);
+  };
+}
+function makeFlat(host){
+  const c=document.createElement('canvas');
+  c.width=1146;c.height=600;host.replaceChildren(c);
+  const g=c.getContext('2d');
+  function oval(x,y,w,h,color){
+    g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill();
+  }
+  function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+  return v=>{
+    box(0,0,1146,600,'#bce4dc');
+    oval(573,356,522,208,'#deb478');oval(573,328,522,204,'#abca75');oval(573,339,464,84,'#efcf94');
+    for(const s of [-1,1]){
+      const x=573+s*243,a=Number(s>0)^v.side,active=s===v.dir;
+      oval(x+s*91,197,83,82,'#5f9356');oval(x+s*130,226,57,51,'#84ad55');
+      box(x-55,126,110,216,'#784532');
+      box(x-43,140,86,202,'#ffeab5');
+      box(x-43+(active?90*v.jiggle:0),140,86*(active?1-v.swing:1),202,a?'#b55638':'#377f80');
+      oval(x,112,42,42,'#fff4c9');g.textAlign='center';g.font='bold 60px Arial';g.fillStyle='#193e34';g.fillText(a?'B':'A',x,132);
+      if(active&&v.swing>0&&v.t<4)oval(x+s*155,298,27,27,'#e54a27');
+    }
+    g.save();g.translate(573+v.x*95,355);
+    if(v.dead)g.rotate(1.45);
+    for(const s of [-1,1])box(s*(14+v.step*10)-8,-55,17,55,'#354c62');
+    oval(0,-77,37,48,'#e96a34');oval(-6,-155,23,23,'#4c3028');
+    oval(0,-131,43,44,'#4c3028');oval(0,-119,37,32,'#ffbf8b');
+    for(const s of [-1,1])oval(s*13+v.face*11,-122,4,6,'#382727');
+    if(v.has)oval(v.dir*43,-84-32*(v.t-4),24,24,'#e54a27');
+    g.restore();
+  };
+}
+const story=$('#story'),seek=$('#seek'),group=$('#group');
+let current,index,elapsed,playing=false,last,frame;
+function motion(arm){
+  const i=Math.min(index,arm.length-1),r=arm[i];
+  const energy=i?arm[i-1].e:current.energy;
+  const t=Math.min(index===i?elapsed:8,energy);
+  const dead=!r.alive&&t>=energy;
+  const dir=(Number(r.alt)^current.side)?1:-1;
+  const out=clamp(t)+(r.open?clamp(t-2):0);
+  const back=r.open?clamp(t-5)+clamp(t-6):clamp(t-2);
+  const walking=t<1||(t>=2&&t<3)||(r.open&&t>=5&&t<7);
+  const face=t===0||t>=(r.open?7:3)?0:back>0?-dir:dir;
+  const swing=r.open?clamp((t-1.74)*3.85)*clamp((6.6-t)*2):0;
+  const jiggle=!r.open&&t>1.74&&t<2.23?.096*Math.sin(t*45):0;
+  const take=Math.max(clamp((t-1)*2)*clamp((2.36-t)*3),r.open?clamp((t-3)*2)*clamp((5.35-t)*3):0);
+  const door=r.alt?'B':'A';
+  let state=t===0?(index<7?'准备走向 A 门':'站在中点，准备选门'):
+    t<1?'走向 '+door+' 门':t<2?'尝试打开 '+door+' 门':
+    !r.open?door+' 门没开，'+(t<3?'空手返回':'在中点等待'):
+    door+' 门打开了，'+(t<3?'走进去':t<4?'伸手取食':t<5?'拿到食物':t<7?'吃完返回':'回到中点');
+  if(dead)state='第 '+(i+1)+' 次体力耗尽';
+  return {t,x:dir*(out-back)*1.81,dir,face,swing,jiggle,take,side:current.side,dead,state,
+    step:walking?Math.sin(t*Math.PI*4):0,has:r.open&&t>=4&&t<5,energy:dead||t>=8?r.e:energy};
+}
+function render(){
+  $('#turn').textContent='第 '+(index+1)+' 次';
+  seek.value=index+1;
+  $('#clock').textContent=Math.floor(elapsed)+' / 8 秒';
+  $('#play').textContent=playing?'Ⅱ 暂停':elapsed>=8?'▶ 重播':'▶ 播放';
+  $('#prev').disabled=index===0;
+  $('#next').disabled=index+1>=Number(seek.max);
+  panels.forEach((p,k)=>{
+    const arm=current.arms[k],v=motion(arm);
+    p.draw(v);
+    p.energy.textContent='体力 '+Number(v.energy.toFixed(1));
+    p.state.textContent=v.state;
+    const key=index+'-'+(elapsed>=2);
+    if(p.history.dataset.key!==key){
+      p.history.dataset.key=key;
+      p.history.innerHTML=arm.map((r,j)=>{
+        const known=j<index||(j===index&&elapsed>=2);
+        return '<span class="'+(known?r.open?'yes':'no':'')+(j===index?' now':'')+'">'+(known?r.alt?'B':'A':'')+'</span>';
+      }).join('');
+    }
+  });
+}
+function tick(now){
+  elapsed+=Math.min(.15,(now-last)/1000)*Number($('#speed').value);
+  last=now;
+  if(elapsed>=8){
+    if(index+1<Number(seek.max)){elapsed-=8;index++}
+    else{elapsed=8;playing=false}
+  }
+  render();
+  if(playing)frame=requestAnimationFrame(tick);
+}
+function jump(i,run=false){
+  cancelAnimationFrame(frame);
+  index=i;elapsed=0;playing=run;last=performance.now();render();
+  if(run)frame=requestAnimationFrame(tick);
+}
+$('#play').onclick=()=>{
+  if(elapsed>=8)return jump(0,true);
+  playing=!playing;last=performance.now();
+  if(playing)frame=requestAnimationFrame(tick);else cancelAnimationFrame(frame);
+  render();
+};
+$('#prev').onclick=()=>jump(index-1);
+$('#next').onclick=()=>jump(index+1);
+$('#again').onclick=()=>jump(7,true);
+$('#start').onclick=()=>jump(0,true);
+seek.oninput=()=>jump(Number(seek.value)-1);
+window.addEventListener('resize',render);
+const contexts={
+  split:'果子和门的经验分开学。',
+  tied:'判断门能不能打开时，沿用判断果子的办法。',
+  cold:'她第一次经历先吃果子、再试门，刚开始学着用这两段经历预测下一次门能不能开。',
+  same:'过去练过 16 段。每段先吃 64 轮果子，再试门 64 次。坏果零散时，卡门也零散。坏果成串时，卡门也成串。',
+  random:'过去练过 16 段。每段先吃 64 轮果子，再试门 64 次。坏果和卡门出现的规律彼此无关。',
+  opposite:'过去练过 16 段。每段先吃 64 轮果子，再试门 64 次。坏果零散时，卡门成串，反过来也一样。',
+  middle:'16 扇练习门中，4 扇曾连续卡住 12 次，其余 12 扇卡门和坏果的规律相同。'
+};
+let mode='fail';
+const pct=n=>n.toFixed(2)+'%';
+const diff=(row,i)=>row.fail[i]-row.normal[i];
+const signed=n=>(n>0?'+':'')+n.toFixed(2);
+function compare(){
+  const r=data.rows.find(x=>x.id===group.value);
+  $('#context').textContent=contexts[r.id];
+  for(const key of ['normal','fail'])$('#'+key).setAttribute('aria-pressed',key===mode);
+  $('#compare').innerHTML=names.map((name,i)=>
+    '<div class="stats"><h3>'+name+'</h3><div class="value">'+pct(r[mode][i])+'</div><div class="track"><i style="width:'+r[mode][i]+'%"></i></div>'+
+    '<small>正常 '+pct(r.normal[i])+'　卡住 '+pct(r.fail[i])+'</small></div>').join('');
+  $('#effect').textContent='卡住后，零散组换门概率变化 '+signed(diff(r,0))+' 个百分点，成串组变化 '+signed(diff(r,1))+' 个百分点。';
+  $('#effects').innerHTML=data.rows.map(x=>'<tr class="'+(x===r?'selected':'')+'"><td>'+x.title+'</td><td>'+signed(diff(x,0))+'</td><td>'+signed(diff(x,1))+'</td><td>'+signed(x.gap)+'</td><td>'+x.lo.toFixed(2)+' 至 '+x.hi.toFixed(2)+'</td></tr>').join('');
+}
+function clues(k){
+  ['fruit','light'].forEach((id,i)=>$('#'+id).setAttribute('aria-pressed',k===i));
+  $('#clues').innerHTML=['只改变坏果的顺序','只改变灯灭的顺序'].map((label,i)=>'<div class="stats">'+label+'<br><span class="score">'+data.cues[2*k+i].toFixed(2)+'</span> 个百分点</div>').join('');
+}
+$('#fruit').onclick=()=>clues(0);
+$('#light').onclick=()=>clues(1);
+clues(0);
+$('#survival').innerHTML=['最多连卡三次','见过连卡十二次'].map((v,i)=>'<tr><td>'+v+'</td>'+data.practice.slice(2*i,2*i+2).map(n=>'<td>'+n.toLocaleString('zh-CN')+' 人</td>').join('')+'</tr>').join('');
+$('#sample').textContent='把 '+data.n.toLocaleString('zh-CN')+' 人各自选 B 门的概率取平均。切换第七次的结果，看看两边各变了多少。';
+data.rows.forEach(r=>group.add(new Option(r.title,r.id)));
+group.onchange=compare;
+for(const key of ['normal','fail'])$('#'+key).onclick=()=>{mode=key;compare()};
+data.stories.forEach((s,i)=>story.add(new Option(s.title,i)));
+function loadStory(){
+  current=data.stories[story.selectedIndex];
+  $('#case').textContent=contexts[current.id]+' 第七次卡住后，她估计 A 下次能开的机会分别是 '+current.q.map(v=>v.toFixed(1)+'%').join(' 和 ')+'。';
+  seek.max=Math.max(...current.arms.map(a=>a.length));
+  panels.forEach(p=>delete p.history.dataset.key);
+  $('#rule').textContent=current.island+' 号岛 · '+(current.mode==='once'?'A 门只卡一次，之后 A 开、B 关。':'从第七次起，A 门一直关，B 门能打开。');
+  group.value=current.id;
+  compare();jump(7);
+}
+const first=data.stories.findIndex(s=>s.id==='same');
+story.selectedIndex=first>=0?first:Math.max(0,data.stories.findIndex(s=>s.id==='cold'));
+story.onchange=loadStory;
+$('#long').onclick=()=>{story.selectedIndex=data.stories.findIndex(s=>s.id==='middle');mode='fail';loadStory();story.closest('section').scrollIntoView();};
+loadStory();
+</script>
+</html>

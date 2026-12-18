@@ -1,0 +1,16 @@
+{
+  "id": "eden-001b-v1",
+  "parent": "../baseline-001a-b-v1.json",
+  "body": {"initial": 60, "grace": 60, "early_cost": 0.5, "cost": 1, "delay": 3, "nutrition": 10},
+  "world": {"mode": "moving", "shape": [5, 5], "birth": [2, 2], "seconds_per_step": 1},
+  "main_seeds": [312181, 312182],
+  "held_out_seeds": [412181, 412182],
+  "n": 1024,
+  "horizon": 512,
+  "policies": [
+    {"name": "B", "factory": "make", "options": {}, "archive": "main", "case": 2, "alive": [0, 0]},
+    {"name": "both", "factory": "MemoryNet", "options": {"timing": "aligned", "lag": 3, "replay": 6}, "archive": "memory-net", "case": 5, "alive": [534, 488]},
+    {"name": "both", "factory": "EventNet", "options": {"rule": "history", "replay": 6}, "archive": "memory-net-events", "case": 2, "alive": [346, 339]}
+  ],
+  "pretrained": {"A_C": ["move.pt", "move2.pt", "move3.pt"], "seeds": [1701, 1702, 1703]}
+}

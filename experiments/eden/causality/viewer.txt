@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灯与门 · 伊甸观察手记 001-G</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193e34;--dim:#53685c;--line:#d8decc;--paper:#fffef7;--leaf:#227458;--rust:#af501f}
+body{margin:0;background:#f6f5eb;color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,94%);margin:auto;padding:16px 0 64px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Songti SC",STSong,SimSun,serif;line-height:1.36;text-wrap:balance}
+h1{font-size:clamp(29px,4vw,45px);letter-spacing:.035em;margin:14px 0 6px}
+h2{font-size:clamp(22px,2.4vw,29px)}
+h3{font-size:17px;color:var(--accent)}
+p{color:var(--dim)}
+
+header,.toolbar,.timeline,.readout,.caption,.summary{display:flex;align-items:center;gap:10px}
+header,.caption,.summary{justify-content:space-between}
+header{font-size:14px;letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:10px;color:var(--leaf)}
+section,details{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:16px 0;overflow:hidden}
+.block,details{padding:22px 2.4%}
+.block>*+*,details>*+*{margin-top:12px}
+table{border-collapse:collapse;width:100%;text-align:right}
+td,th{border-bottom:1px solid var(--line);padding:7px}
+td:first-child,th:first-child{text-align:left}
+button,select,summary,input{font:inherit;cursor:pointer}
+button,select{border:1px solid #bbc9b6;border-radius:9px;min-height:38px;padding:5px 12px;background:var(--paper);color:var(--ink);font-size:14px;max-width:100%}
+button:hover,select:hover{border-color:var(--leaf)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],#play{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #e59248;outline-offset:2px}
+.pair,.grid,.insight{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+header a{color:inherit;letter-spacing:0}
+.toolbar{flex-wrap:wrap}
+#worlds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#worlds article{border-radius:14px;background:#eef2e5;overflow:hidden}
+#worlds canvas{display:block;width:100%;aspect-ratio:1.44;background:linear-gradient(#a0d7d8,#cff0e0)}
+#worlds h3,#worlds p{padding:8px 12px}
+#worlds p{color:var(--ink);font-weight:bold}
+#phase{color:var(--leaf);font-size:15px}
+@media(max-width:760px){
+.pair,#worlds{grid-template-columns:1fr;gap:6px}
+#worlds article{display:grid;grid-template-columns:46% 1fr;align-items:center}
+#worlds canvas{grid-area:1/1/3/2}
+#worlds h3,#worlds p{font-size:14px;padding:3px 7px}
+#worlds h3{align-self:end}#worlds p{align-self:start}
+.toolbar{gap:5px}.toolbar button{padding:4px 8px}
+.block{overflow:auto}table{font-size:14px}header{letter-spacing:0}
+}
+</style>
+<main>
+<header><b>伊甸观察手记　001-G</b><a href="../../stream/results/伊甸园-001F.html">← 岛上的线索</a></header>
+<h1>灯与门</h1>
+<p>灯亮时，她总能推开门。要是她自己把灯按亮呢？</p>
+<section class="block">
+<h2>亲手试一试</h2>
+<p>这是三个小世界的规则演示。你能看到各自的规则，她看不到门闩，也看不到第三座岛上的隐藏装置。</p>
+<div class="toolbar" id="experiments">
+<button>自然变化</button><button>只按亮灯</button><button>只撑开门</button>
+<button disabled>重放</button><button>重置</button>
+</div>
+<p id="phase" aria-live="polite"></p>
+<div id="worlds" aria-live="polite"></div>
+<p>自然变化时，三座岛看起来一样。只改动一样东西，再看另一样会不会跟着变，就能分清谁控制谁。</p>
+</section>
+<script>__THREE__</script>
+<script>
+(()=>{
+const host=document.querySelector('#worlds'),phase=document.querySelector('#phase'),buttons=document.querySelectorAll('#experiments button');
+const cards=['一 · 灯控制门','二 · 门控制灯','三 · 隐藏装置控制两者'].map(name=>{
+ const node=document.createElement('article');
+ node.innerHTML='<h3>'+name+'</h3><canvas width="720" height="500" aria-hidden="true"></canvas><p></p>';
+ host.append(node);
+ return {ctx:node.querySelector('canvas').getContext('2d'),label:node.querySelector('p')};
+});
+function model(T){
+ const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
+ renderer.setSize(720,500);
+ const scene=new T.Scene(),cam=new T.OrthographicCamera(-4.32,4.32,3,-3,.1,60);
+ cam.position.set(4,9,19);cam.lookAt(0,1,0);
+ scene.add(new T.HemisphereLight(0xfff9e9,0xbbc2b5,1.65));
+ const sun=new T.DirectionalLight(0xffedce,2);sun.position.set(-4,8,5);scene.add(sun);
+ const put=(parent,obj,x,y,z)=>{parent.add(obj);obj.position.set(x,y,z);return obj};
+ const group=(p,x,y,z)=>put(p,new T.Group(),x,y,z);
+ const mesh=(p,c,x,y,z,g)=>put(p,new T.Mesh(g,new T.MeshStandardMaterial({color:c})),x,y,z);
+ const box=(p,c,x,y,z,w,h,d)=>mesh(p,c,x,y,z,new T.BoxGeometry(w,h,d));
+ const ball=(p,c,x,y,z,r)=>mesh(p,c,x,y,z,new T.SphereGeometry(r,24,16));
+ const drum=(p,c,x,y,z,r,h,b=r)=>mesh(p,c,x,y,z,new T.CylinderGeometry(r,b,h,48));
+ const wood=0x703e2b,gold=0xe8ae47,iron=0x28494a;
+ drum(scene,0xb57849,0,-.38,0,3.83,.55,3.5).scale.z=.73;
+ drum(scene,0x94bc65,0,-.1,0,3.86,.23).scale.z=.73;
+ for(let i=0;i<7;i++)drum(scene,0xe8cc94,-2.1+i*.63,.03,.95-i*.1,.39,.04).scale.z=.75;
+ for(const [x,z] of [[-2.9,-.36],[-1.2,-1.8],[2.85,.6],[.1,-1.95],[-1,1.95]]){
+  for(let i=0;i<3;i++)ball(scene,[0x46845b,0x5ba968,0x86bf59][i],x+i*.22,.13,z+i*.09,.31-i*.04);
+  ball(scene,0xffed99,x+.22,.4,z+.16,.085);
+ }
+ const frame=group(scene,1.58,0,-.58);
+ for(const side of [-1,1]){
+  box(frame,wood,side*.94,1.36,0,.22,2.72,.37);
+  box(frame,iron,side*.94,.17,0,.3,.34,.43);
+ }
+ box(frame,wood,0,2.7,0,2.26,.24,.46);
+ box(frame,0x386962,0,2.87,0,2.47,.13,.62);
+ const door=group(frame,.82,0,0);
+ for(let i=0;i<5;i++)box(door,0xb45b32,-.164-i*.328,1.31,0,.32,2.53,.16);
+ for(const y of [.29,2.34])box(door,wood,-.82,y,.1,1.63,.17,.1);
+ ball(door,gold,-1.35,1.18,.2,.115);
+ const prop=box(frame,0xffb43d,.69,.13,-1.36,.62,.26,.36);
+ const lamp=group(scene,-2.15,0,-.4);
+ drum(lamp,iron,0,.1,0,.36,.2,.45);
+ drum(lamp,iron,0,1,0,.078,1.85);
+ drum(lamp,gold,0,1.76,0,.36,.12);
+ const glass=drum(lamp,0x809898,0,2.16,0,.34,.7,.29);
+ for(const i of [-1,1])box(lamp,iron,i*.29,2.15,.12,.045,.77,.05);
+ drum(lamp,iron,0,2.63,0,.12,.29,.52);ball(lamp,gold,0,2.83,0,.1);
+ box(lamp,iron,0,1.08,.14,.36,.4,.18);
+ const key=box(lamp,gold,0,1.08,.26,.2,.23,.11);
+ const glow=put(lamp,new T.PointLight(0xffbb39,0,5),0,2.1,.54);
+ const girl=group(scene,0,0,0);
+ const legs=[-.15,.15].map(x=>ball(girl,iron,x,.155,0,.17));
+ drum(girl,0xd34f33,0,.58,0,.22,.67,.38);
+ ball(girl,0xffdaab,0,1.19,0,.43);
+ ball(girl,wood,0,1.34,-.12,.452);
+ for(const side of [-1,1]){
+  ball(girl,wood,side*.41,1.26,-.15,.17);
+  ball(girl,iron,side*.15,1.21,.397,.042);
+ }
+ drum(girl,gold,0,1.58,0,.56,.07);drum(girl,0xffcc66,0,1.71,0,.29,.23,.4);
+ const arms=[-.28,.28].map(x=>ball(girl,0xffdaab,x,.79,.12,.127));
+ return (ctx,s)=>{
+  girl.position.set(s.x,s.bob,s.z);girl.rotation.y=s.turn;
+  arms.forEach(a=>{a.position.z=.14+s.reach*.49;a.position.y=.75+s.reach*.37});
+  legs[0].position.z=s.step;legs[1].position.z=-s.step;
+  door.rotation.y=-s.open*1.4;prop.visible=s.prop;
+  glass.material.emissive.setHex(s.light?0xffd754:0);glow.intensity=s.light?6:0;
+  key.rotation.x=s.light?.4:-.4;
+  renderer.render(scene,cam);ctx.drawImage(renderer.domElement,0,0);
+ };
+}
+function flat(c,s){
+ const rect=(color,...r)=>{c.fillStyle=color;c.fillRect(...r)};
+ const oval=(color,x,y,w,h=w)=>{c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fill()};
+ oval('#b48754',360,345,330,129);oval('#a4c874',360,322,330,124);
+ rect('#674830',410,76,180,245);rect('#b7dfd5',429,97,142,224);
+ rect('#b86237',429+s.open*115,97,142-s.open*115,224);
+ oval('#ffd273',451+s.open*115,205,10);
+ if(s.prop)rect('#ffbd3c',530,305,50,22);
+ rect('#29484b',149,170,15,156);rect('#29484b',110,83,92,98);
+ rect(s.light?'#ffe154':'#8b9b99',118,94,76,76);rect('#ffc362',137,221,36,24);
+ const x=360+s.x*94,y=345+s.z*36-s.bob*100;
+ oval('#cf5637',x,y-44,34,53);oval('#ffdbb3',x,y-107,45);
+ oval('#f4b54b',x,y-142,57,12);oval('#273e35',x+13,y-105,5);
+ oval('#ffdbb3',x+Math.sin(s.turn)*(31+s.reach*28),y-64-s.reach*32,13);
+}
+let draw=flat;
+try{draw=model(window.THREE)}catch(e){console.warn(e)}
+let mode=-1,bright=false,raf;
+const ramp=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+function play(next,replay=false){
+ cancelAnimationFrame(raf);
+ if(next===0&&!replay)bright=mode===0?!bright:true;
+ mode=next;
+ buttons[3].disabled=mode<0;
+ buttons.forEach((b,i)=>{if(i<3)b.setAttribute('aria-pressed',i===mode)});
+ const start=performance.now();
+ function tick(now){
+  const t=matchMedia('(prefers-reduced-motion: reduce)').matches?5:(now-start)/1000;
+  const active=mode>=0,press=mode===1,brace=mode===2,walk=active?ramp(t,press?1.35:.55,2.8):0;
+  const touch=press?ramp(t,.15,.8)*(1-ramp(t,1.1,1.65)):0;
+  const push=active?ramp(t,2.73,3.12)*(1-ramp(t,3.4,3.85)):0;
+  const trial=active&&t>=3.12;
+  const msg=!active?'先点「自然变化」，再点一次就能看到另一种情况。':trial?'再试一次，比较三座岛的灯和门。':brace?'她走到门前，用门撑把门打开。':press&&t<1.35?'她伸手按下灯的开关。':'她走到门前，试着推一推。';
+  if(phase.textContent!==msg)phase.textContent=msg;
+  cards.forEach(({ctx,label},i)=>{
+   const light=mode===0?bright:press?t>=.87:brace&&i===1&&trial;
+   const pass=brace||mode===0&&bright||press&&i===0;
+   const open=trial&&pass?ramp(t,3.12,3.72):0;
+   const step=walk>0&&walk<1?Math.sin(t*17):0;
+   const through=!brace&&pass?ramp(t,3.73,4.7):0;
+   const state={light,open,prop:brace&&open>.8,x:-1.69+walk*2.87+through*.37-touch*.19,z:1.13-walk*.97-through*1.53-touch*.77,step:step*.16,bob:Math.abs(step)*.08,turn:touch*3.4+walk*1.55+ramp(walk,.8,1)*1.59,reach:touch+push};
+   ctx.clearRect(0,0,720,500);
+   try{draw(ctx,state)}catch(e){draw=flat;draw(ctx,state)}
+   const result=(light?'灯亮':'灯灭')+' · '+(!trial?'门关着':brace?'门已撑开':pass?'推开了':'推不开');
+   if(label.textContent!==result)label.textContent=result;
+  });
+  if(active&&t<4.75)raf=requestAnimationFrame(tick);
+ }
+ tick(start);
+}
+buttons.forEach((b,i)=>b.onclick=()=>play(i===3?mode:i===4?-1:i,i===3));
+play(-1);
+})();
+</script>
+__FINDINGS__
+<p><a href="../../play/results/伊甸园-001H.html">下一站 · 到 001-H 试试三件玩具 →</a></p>
+</main>
+</html>

@@ -1,0 +1,35 @@
+{
+  "id": "eden-001g-v1",
+  "parent": "../stream/baseline-001f-v1.json",
+  "inherited": "change_learn",
+  "handoff": "finish_pending_trip_and_wait_after_1024",
+  "cohorts": {
+    "first": [12301,12302,12303,12304,12305,12306,12307,12308],
+    "new": [12901,12902,12903,12904,12905,12906,12907,12908]
+  },
+  "paired": {"first":2776,"new":2838,"all":5614},
+  "rng": ["509","seed","channel"],
+  "worlds": ["switch","indicator","common"],
+  "body": {
+    "source": "results/start-{seed}.npz",
+    "after_192": "results/end-{seed}.npz",
+    "loader": "continuation.resume(seed, arm, kind)",
+    "filter": "alive.all(axis=0)",
+    "arms": ["scattered","clustered"],
+    "candidate": "mark",
+    "outings": 192, "without_switch": 24, "late": 48,
+    "one_second_energy": 1, "cap": 160, "meal": 10,
+    "switch_cost": 1, "A_open": 8, "A_blocked": 3, "B": 10,
+    "failed_wait": 5, "temperature": 0.48, "lapse": 0.06
+  },
+  "field": {"visits":640,"B":12,"query_cost":1,"temperature":0.32,"lapse":0.08},
+  "separate_food_tasks": {
+    "candidate": "no_free_move",
+    "source": "results/free-memory-{seed}.npz",
+    "trials": 1920, "max_tests":2, "cost":1, "food":10,
+    "query_temperature":0.48, "tray_temperature":0.08, "lapse":0.08,
+    "order_channel":31, "used_device_channels":[42,43], "used_second_channels":[90,91],
+    "one_free_move": {"source":"results/seek-memory-{seed}.npz","trials":960}
+  },
+  "replay":{"seed":12301,"arm":1,"index":170,"first_switch":68,"compare":86}
+}

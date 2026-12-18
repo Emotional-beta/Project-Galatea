@@ -1,0 +1,13 @@
+band,arm,assigned,deaths,common,mean_change
+low,awake,187,7,179,0.872
+low,learn,187,8,179,-2.089
+low,cheap_learn,187,0,179,2.411
+low,awake_learn,187,0,179,5.372
+mid,awake,171,0,171,-0.269
+mid,learn,171,0,171,-3.135
+mid,cheap_learn,171,0,171,0.693
+mid,awake_learn,171,0,171,2.33
+full,awake,62,0,62,0.548
+full,learn,62,0,62,1.226
+full,cheap_learn,62,0,62,0.21
+full,awake_learn,62,0,62,-0.919

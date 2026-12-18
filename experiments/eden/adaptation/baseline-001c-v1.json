@@ -1,0 +1,19 @@
+{
+  "id": "eden-001c-v1",
+  "parent": "../movement/baseline-001b-v1.json",
+  "parent_policy": {"name": "both", "factory": "EventNet", "options": {"rule": "history", "replay": 6}},
+  "n": 1024,
+  "seconds_per_step": 1,
+  "schedule": {"stream": 761, "after_inclusive": [288, 383], "followup": 256},
+  "forecast": {"prior": 1, "mix": 0.9, "margin": 0.02, "min_associations": 3, "energy_below": 80},
+  "general": "half",
+  "seeds": [713301, 713302, 713303, 713304],
+  "independent_seeds": [913301, 913302, 913303, 913304],
+  "policies": {
+    "original": {"model": null, "predict": [1, [22, 9, 12, 21]], "birth": [1, [22, 9, 12, 21]]},
+    "half": {"model": {"retain": 0.5, "horizon": 1}, "predict": [26, [157, 161, 150, 162]], "birth": [7, [184, 179, 189, 190]]},
+    "fast": {"model": {"retain": 0.25, "horizon": 1}, "predict": [36, [208, 238, 210, 220]], "birth": [11, [245, 262, 253, 253]]},
+    "slow6": {"model": {"retain": 0.8, "horizon": 6}, "predict": [21, [143, 152, 138, 154]], "birth": [5, [173, 167, 173, 187]]},
+    "cp1": {"model": {"hazard": 0.05, "slots": 12, "horizon": 1}, "change": [25, [143, 157, 166, 146]]}
+  }
+}

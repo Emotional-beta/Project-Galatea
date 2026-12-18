@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伊甸观察手记 · 001-D</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193e34;--leaf:#227458;--rust:#ae4b1d;--dim:#53685c;--line:#d8decc;--paper:#fffef7}
+body{margin:0;background:#f6f5eb;color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1060px,93%);margin:auto;padding:20px 0 52px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Songti SC",STSong,SimSun,serif;line-height:1.36;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,46px);letter-spacing:.04em}
+h2{font-size:clamp(22px,2.4vw,29px)}
+h3{font-size:18px}
+header,.row,.legend,.hero,.switch{display:flex;align-items:center;gap:12px}
+header,.row,.hero{justify-content:space-between}
+header{font-size:14px;color:var(--leaf);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:10px}
+a,summary{color:var(--leaf);text-underline-offset:4px}
+.hero{margin:12px 0 16px;position:relative}
+.hero p{margin-top:4px;font-size:17px}
+.twig{width:184px;flex:none;transform:rotate(-4deg)}
+p,.legend{color:var(--dim)}
+button,select,summary{cursor:pointer;font:inherit}
+button,select{background:var(--paper);color:var(--ink);padding:6px 12px;border:1px solid #bdcbb9;border-radius:8px;font-size:15px;min-height:40px}
+select{max-width:100%}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover,select:hover{border-color:var(--leaf)}
+:focus-visible{outline:3px solid #e59248;outline-offset:3px}
+section,details{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:16px 0}
+.row{flex-wrap:wrap;padding:15px 28px;background:#ecf0e3}
+.legend{font-size:14px;gap:5px;flex-wrap:wrap}
+.legend svg{width:20px;height:23px}
+.legend svg:nth-child(2){margin-left:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+article{padding:15px 28px 20px;--accent:var(--leaf)}
+article+article{border-left:1px dashed #cbd4bf;--accent:var(--rust)}
+article h3,.value{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(16,1fr);gap:6px 3px;margin-top:9px}
+.grid svg{width:100%;max-height:29px}
+.switch{gap:6px}
+.row p{margin-top:3px;font-size:15px}
+.value{font:600 clamp(32px,4.4vw,52px)/1.25 Georgia,serif}
+.meter{background:#e8ebdf;height:10px;border-radius:6px;overflow:hidden;margin:7px 0}
+.meter i{display:block;background:var(--accent);height:100%;border-radius:inherit}
+.summary{padding:12px 28px;background:#faf1df;color:#713e1e}
+.block,details{padding:24px 28px}
+.block>p{margin:6px 0 15px}
+table{width:100%;border-collapse:collapse;text-align:right}
+th,td{padding:9px 5px;border-bottom:1px solid #e6eadc}
+th:first-child{text-align:left}
+thead th:nth-child(2){color:var(--leaf)}
+thead th:nth-child(3){color:var(--rust)}
+.fade{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 72px;gap:12px;align-items:center;margin-top:8px}
+.fade b{text-align:right}
+.fade .meter{position:relative;--accent:var(--rust)}
+.fade i{position:absolute}
+.fade .meter:after{content:"";position:absolute;height:100%;width:1px;background:#627860;left:var(--zero)}
+summary{font-weight:bold}
+details p{margin-top:12px}
+@media(min-width:761px) and (max-height:880px){
+main{padding-top:10px}
+.hero{margin:8px 0}
+.twig{width:150px}
+section{margin:10px 0}
+.row{padding-block:10px}
+article{padding-block:9px 12px}
+.grid{gap:3px;margin-top:5px}
+.grid svg{max-height:25px}
+.summary{padding-block:8px}
+}
+@media(max-width:760px){
+main{padding-top:12px}
+.twig{display:none}
+.hero p,body{font-size:15px}
+.row,.block,details{padding:14px}
+.row{gap:8px}
+.legend{width:100%}
+.grid{grid-template-columns:repeat(8,1fr);gap:4px 2px}
+.grid svg{max-height:24px}
+article{padding:12px}
+.summary{padding:12px 14px}
+h3{font-size:16px}
+header,.legend,table{font-size:13px}
+.switch{width:100%}
+button{flex:1}
+select{max-width:58%;font-size:13px;padding:4px}
+th,td{padding:8px 2px}
+.fade{gap:5px;font-size:14px}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="full" viewBox="0 0 24 28">
+<path d="M12 9Q10 1 2 2Q4 9 12 9M12 8Q13 1 21 1Q20 7 12 8" fill="#51825b"/>
+<path d="M12 10Q12 6 15 4" fill="none" stroke="#425a38" stroke-width="1.6"/>
+<path d="M12 9C24 5 26 24 13 26C1 28 -3 6 12 9Z" fill="#f5a456" stroke="#ac5928" stroke-width="1.3"/>
+<path d="M6 16Q6 13 9 12" stroke="#fff2bd" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="empty" viewBox="0 0 24 28">
+<path d="M12 9Q12 3 18 2M12 9C24 5 26 24 13 26C1 28 -3 6 12 9ZM8 17H16" fill="none" stroke="#65786a" stroke-width="2" stroke-linecap="round"/>
+</symbol>
+</defs>
+</svg>
+<main>
+<header><a href="../../adaptation/results/伊甸园-001C.html">← 001-C</a><b>伊甸观察手记 · 001-D</b><a href="./自由生活-001D.html">3D 回放 →</a></header>
+<div class="hero">
+<div><h1>一个人，两种童年</h1><p>同一种果子都有十二次没能补回体力。坏果零散出现，或是接连出现，会影响她长大后的选择吗？</p></div>
+<svg class="twig" viewBox="0 0 200 96" aria-hidden="true">
+<path d="M5 86Q70 34 194 18M88 42Q124 45 139 68M45 60L62 27" stroke="#6e6739" stroke-width="3" fill="none"/>
+<path d="M72 48Q77 0 134 6Q110 36 72 48M44 63Q12 61 5 24Q45 31 44 63M140 29Q172 25 195 59Q153 57 140 29" fill="#618956"/>
+<path d="M65 51Q49 48 21 93Q59 91 65 51M135 54Q170 56 176 91Q137 84 135 54" fill="#93aa62"/>
+<path d="M72 48L110 17M44 63L18 36M140 29L183 52M65 51L35 82M135 54L165 79" stroke="#f7ebbb" fill="none"/>
+<use href="#full" x="41" y="1" width="39" height="48"/>
+<use href="#full" x="85" y="30" width="53" height="62"/>
+<use href="#full" x="122" y="9" width="34" height="46"/>
+</svg>
+</div>
+<section>
+<div class="row">
+<h2>童年的 64 次配餐</h2>
+<div class="legend"><svg><use href="#full"/></svg>52 次有营养 <svg><use href="#empty"/></svg>12 次落空</div>
+<select aria-label="查看不同岛上的配餐顺序" id="island"></select>
+</div>
+<div class="pair">
+<article><h3>零散落空</h3><p>每次只落空一颗</p><div class="grid"></div></article>
+<article><h3>成串落空</h3><p>每次接连落空三颗</p><div class="grid"></div></article>
+</div>
+<p style="padding:0 3% 15px;font-size:14px">按行从左到右读。图中只看同一种果子，最后八颗都有营养。换岛只切换这张配餐图。</p>
+<div class="row">
+<div><h2>长大后，下一次会换果子吗？</h2><p>新果园的前六颗同色果都补了体力。第七颗呢？</p></div>
+<div class="switch" role="group" aria-label="第七颗果子"><button data-mode="normal">仍有营养</button><button data-mode="once">落空了</button></div>
+</div>
+<div aria-live="polite">
+<p id="caption" style="padding:14px 3% 0"></p>
+<div class="pair">
+<article><h3>零散落空组</h3><div class="value"></div><div class="meter"><i></i></div></article>
+<article><h3>成串落空组</h3><div class="value"></div><div class="meter"><i></i></div></article>
+</div>
+<p class="summary"></p>
+</div>
+</section>
+<section class="block">
+<h2>她在担心什么？</h2>
+<p>小时候有 12 次吃下这种果子却没恢复体力。左边 12 次过后，下一颗都管用。右边有 8 次，下一颗仍然没用。</p>
+<p id="guess"></p>
+</section>
+<section class="block">
+<h2>再自己选 24 次，多少人还活着？</h2>
+<p id="aliveText"></p>
+<table><thead><tr><th>从第七颗起</th><th>零散落空组</th><th>成串落空组</th></tr></thead><tbody id="alive"></tbody></table>
+<h3 style="margin-top:22px">如果还得自己走过去、摘下来、吃下去呢？</h3>
+<p>仍然是刚才那批人。从吃完第七颗那一刻起，让她自己行动，再看 256 秒。</p>
+<table><thead><tr><th>从第七颗起</th><th>零散落空组</th><th>成串落空组</th></tr></thead><tbody id="moving"></tbody></table>
+<p>在这次配餐实验里，只坏一颗时，早点放弃会吃亏。以后一直换成另一种果子有营养时，早点试另一种就有利。</p>
+</section>
+<section class="block" id="fade">
+<h2>共同经历越久，童年的影响会淡去吗？</h2>
+<p>长大后，两组先在同一座果园里再吃几轮，每轮两色各一颗，原来有效的颜色约八成时候能补充体力。然后再到新果园测试。</p>
+<p>一次落空让改选概率上升了多少？下图用成串组的增幅减去零散组的增幅，单位为百分点。</p>
+</section>
+<section class="block">
+<h2>如果从小就自己找吃的呢？</h2>
+<p id="freeText"></p>
+<table><thead><tr><th>自由生活</th><th>零散落空组</th><th>成串落空组</th></tr></thead><tbody id="free"></tbody></table>
+<p>这一组仍按 001-C 的办法自己生活。连着几颗果子没有补回体力，很多人没能撑到下一次进食。</p>
+</section>
+<section class="block">
+<h2>只换掉学来的判断，会发生什么？</h2>
+<p>又换一批岛。这次让她边找食物边学。成年后保持同样的体力、位置和近期记录，分别用两种童年里学来的判断挑果子。</p>
+<p id="transfer"></p>
+<p>在 66 号岛上，两边直到第 571 秒都做了完全相同的事。下一秒，她们伸手拿了不同的果子。</p>
+<a href="./自由生活-001D.html" style="display:inline-block;margin-top:14px">去 66 号岛看 3D 回放 →</a>
+</section>
+<section class="block">
+<h2>从出生起就让她靠新本领选果子，行吗？</h2>
+<p id="young"></p>
+<p>我们把原来的判断保留四分之三，给新本领四分之一的分量。再换一批 8,192 人，每座岛随机安排坏果出现的时间，看看有多少人能长大。</p>
+<table><thead><tr><th>活到第 560 秒</th><th>原来的办法</th><th>两种办法合用</th></tr></thead><tbody id="adults"></tbody></table>
+<p>零散落空时，八批里每一批都有更多人长大。成串落空时，两种办法的差别还不明确。下一轮会保留这两种起点。</p>
+</section>
+<p><a href="../../doors/results/伊甸园-001E.html">下一轮 · 到 170 号岛看看，门卡住了她会怎么办？ →</a></p>
+<details><summary>实验怎样进行？</summary>
+<p>同一个人从相同状态走过两种童年。每轮配餐都吃两种颜色的果子，各吃一颗，恰好一颗补充体力。两边每轮获得的体力一样。</p>
+<p>配餐时，每个人多了一个小型预测网络。它根据自己吃下果子后的体力变化，学习相邻几次结果的关系。换到新果园时，新果子的记录从空白开始，预测网络保留。</p>
+<p>第七颗吃完后，先计算每个人下一次改拿另一色的概率，再取全组平均。只落空一次和永久对调在这一刻经历相同。</p>
+</details>
+</main>
+<script>
+const data={"n":3242,"examples":[{"id":"第 1 批 · 3 号岛","scattered":[1,1,0,1,1,1,0,1,0,1,1,1,1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,1],"runs":[1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1]},{"id":"第 2 批 · 0 号岛","scattered":[1,0,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,0,1,1,1,1,1,1,1,1,0,1,0,1,1,0,1,1,1,1,1,1,1,1],"runs":[1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1]},{"id":"第 3 批 · 0 号岛","scattered":[1,0,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,0,1,0,1,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1,1,1,1],"runs":[1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1]},{"id":"第 4 批 · 6 号岛","scattered":[1,0,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,1,0,1,0,1,1,1,0,1,1,1,1,1,1,1,1,0,1,0,1,1,1,0,1,1,1,1,1,1,1,1],"runs":[1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1]},{"id":"第 5 批 · 7 号岛","scattered":[1,1,1,1,1,0,1,1,0,1,1,0,1,1,1,1,1,0,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,1],"runs":[1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1]},{"id":"第 6 批 · 6 号岛","scattered":[1,1,0,1,1,1,0,1,0,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1,1,1,1],"runs":[1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1]},{"id":"第 7 批 · 2 号岛","scattered":[1,1,0,1,1,0,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1,1,1,1,1,1,1,1],"runs":[1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1]},{"id":"第 8 批 · 0 号岛","scattered":[1,1,1,1,1,0,1,1,0,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,0,1,1,1,1,1,1,1,1,0,1,0,1,1,0,1,1,1,1,1,1,1,1],"runs":[1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1]}],"young":{"half":3518,"adult":3518,"birth":2661},"adults":{"scatter":[1712,1835],"cluster":[710,693]},"free":[3459,1575,720],"fade":[{"label":"0 轮","value":53.5087760886604},{"label":"8 轮","value":43.92790361811481},{"label":"16 轮","value":34.45113485657324},{"label":"32 轮","value":20.480543833421315},{"label":"64 轮","value":9.192361099936097},{"label":"128 轮","value":3.3745246708510983},{"label":"256 轮","value":1.0367279540284233}],"notes":["本次有 8,192 人从 001-C 的起点出生。3,429 人活到第 256 秒。清空手中物、等消化结束后，有 3,242 人剩余体力至少 16 点，进入配餐。两种童年里她们都完成了配餐。","配餐期间每轮 10 秒。小网络一次看同一种果子最近四次是否补充体力，学习预测下一次。新果园的两种果子没有以前的进食记录。这个网络由我们加入，每个人独自学习。","第七颗以后，她每隔 8 秒自己选一次颜色，拿取与吃下由实验安排，至多 24 次。自由找果子的对照把走路、拿取和吞咽交还给原网络，观察 256 秒。两张表用的终点不同。","自由生活在第 257 至 496 秒按吃到原有效颜色的次数安排六次失效，随后 64 秒照常。回放第一段用新增的预测网络选择颜色，后四段沿用 001-C 原有的办法。","换判断时，每人两个成年身体分别比较两套经验，最后每人取平均。没有等到下一次拿取的人也计入分母。"],"transfer":[507,6.31163708086785,19.32938856015779],"scattered":{"normal":24.193377954466918,"once":26.936873100842273,"alive":[3222,3130,3041],"moving":[2407,2118,1730],"estimate":82.39670302465002},"runs":{"normal":23.61523013965956,"once":79.86750137469531,"alive":[3226,2977,3194],"moving":[2452,1670,2312],"estimate":14.547102056637303}};
+const $=s=>document.querySelector(s);
+const groups=[data.scattered,data.runs];
+const count=n=>n.toLocaleString('zh-CN');
+const island=$('#island');
+data.examples.forEach((ex,i)=>island.add(new Option(ex.id,i)));
+function draw(){
+  const ex=data.examples[island.selectedIndex];
+  document.querySelectorAll('.grid').forEach((grid,i)=>{
+    const seq=i?ex.runs:ex.scattered;
+    grid.innerHTML=seq.map((ok,k)=>`<svg viewBox="0 0 24 28"><title>第 ${k+1} 颗，${ok?'有营养':'落空'}</title><use href="#${ok?'full':'empty'}"/></svg>`).join('');
+  });
+}
+island.onchange=draw;
+draw();
+const buttons=document.querySelectorAll('button[data-mode]');
+function choose(mode){
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('#caption').textContent=`第七颗${mode==='once'?'落空':'仍有营养'}后，全部 ${count(data.n)} 人下一次改拿另一色果子的平均概率`;
+  document.querySelectorAll('.value').forEach((el,i)=>{
+    const p=groups[i][mode];
+    el.textContent=p.toFixed(1)+'%';
+    el.nextElementSibling.firstElementChild.style.width=p+'%';
+  });
+  const gap=data.runs[mode]-data.scattered[mode];
+  $('.summary').textContent=Math.abs(gap)<.05?'两组的平均改选概率相同。':`成串落空组的平均改选概率比零散落空组${gap>0?'高':'低'} ${Math.abs(gap).toFixed(1)} 个百分点。`;
+}
+buttons.forEach(b=>b.onclick=()=>choose(b.dataset.mode));
+choose('once');
+function row(id,label,a,b){
+  const tr=$(id).insertRow();
+  tr.appendChild(document.createElement('th')).textContent=label;
+  for(const n of [a,b])tr.insertCell().textContent=count(n)+' 人';
+}
+$('#aliveText').textContent=`每组从同样的 ${count(data.n)} 人开始。永久对调后，只有另一色果子能补充体力。`;
+$('#guess').textContent='在新果园吃到第七颗坏果后，左边估计原来那种果子下一颗还有 '+groups[0].estimate.toFixed(1)+'% 的机会补回体力。右边只估了 '+groups[1].estimate.toFixed(1)+'%。';
+['一直有营养','只落空一次','两色永久对调'].forEach((label,i)=>{
+  for (const name of ['alive','moving']) row('#'+name,label,...groups.map(g=>g[name][i]));
+});
+const [start,a,b]=data.free;
+const [pairs,left,right]=data.transfer;
+$('#young').textContent='同一批 8,192 人，用原来的办法，有 '+data.young.half.toLocaleString('zh-CN')+' 人活到第 256 秒。从出生起就把选颜色的决定全交给新网络，只有 '+data.young.birth.toLocaleString('zh-CN')+' 人活到这时。';
+for(const [arm,title] of [['scatter','零散落空'],['cluster','成串落空']]){
+ const row=$('#adults').insertRow();
+ row.insertCell().textContent=title;
+ for(const n of data.adults[arm])row.insertCell().textContent=n.toLocaleString('zh-CN')+' 人';
+}
+$('#transfer').textContent='只有两种童年都能长大的 '+pairs+' 人进入这项比较。等六秒后，看下一次拿取。与正常进食相比，落空一次让换果子的人占比上升了多少？用零散经历学来的判断，增加 '+left.toFixed(1)+' 个百分点。用成串经历学来的判断，增加 '+right.toFixed(1)+' 个百分点。';
+$('#freeText').textContent=`另一次实验里，${count(start)} 人从第 256 秒开始自己找果子吃。到成年时，两组能继续做选择的人数已经不同。`;
+row('#free','活到成年',a,b);
+row('#free','成年前去世',start-a,start-b);
+const values=data.fade.map(d=>d.value);
+const lo=Math.min(0,...values),hi=Math.max(0,...values),scale=100/(hi-lo||1);
+$('#fade').hidden=!values.length;
+for(const {label,value} of data.fade){
+  const el=document.createElement('div');
+  el.className='fade';
+  el.innerHTML=`<span></span><div class="meter" style="--zero:${-lo*scale}%"><i style="left:${(Math.min(0,value)-lo)*scale}%;width:${Math.abs(value)*scale}%"></i></div><b>${value.toFixed(1)}</b>`;
+  el.firstChild.textContent=label;
+  $('#fade').append(el);
+}
+for(const note of data.notes)$('details').appendChild(document.createElement('p')).textContent=note;
+</script>
+</html>
+

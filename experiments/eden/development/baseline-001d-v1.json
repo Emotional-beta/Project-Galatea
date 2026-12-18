@@ -1,0 +1,28 @@
+{
+  "id": "eden-001d-v1",
+  "parent": "../adaptation/baseline-001c-v1.json",
+  "inherited": "half",
+  "islands_per_batch": 1024,
+  "predictor": {"width": 8, "lags": 4, "learning_rate": 0.12, "beta": 5, "lapse": 0.2, "parameters": 49},
+  "controlled": {
+    "seeds": [12301,12302,12303,12304,12305,12306,12307,12308],
+    "entry_second": 260, "min_energy": 16, "rounds": 64, "last_equal": 8,
+    "fresh_prior_successes": 6, "decisions": 24, "seconds_each": 8,
+    "eligible": [413,411,390,412,370,409,424,413],
+    "alt_after_miss": {"scattered": 878, "runs": 2586},
+    "survival": {"scattered": [3222,3130,3041], "runs": [3226,2977,3194]}
+  },
+  "natural": {
+    "seeds": [12201,12202,12203,12204,12205,12206,12207,12208],
+    "replication": [12501,12502,12503,12504,12505,12506,12507,12508],
+    "begin": 256, "end": 496, "adult": 560, "last": 816,
+    "scatter": [3,6,9,12,15,18], "cluster": [4,5,6,16,17,18],
+    "shared_adults": [487,507]
+  },
+  "probe_seeds": [12401,12402,12403,12404,12405,12406,12407,12408],
+  "frequency_seeds": [12601,12602,12603,12604,12605,12606,12607,12608],
+  "rule_seeds": [12701,12702,12703,12704,12705,12706,12707,12708],
+  "replica_seeds": [12801,12802,12803,12804,12805,12806,12807,12808],
+  "candidate": {"name": "mixed", "from_birth": true, "half_share": 0.75, "neural_share": 0.25},
+  "replica_adults": {"scatter": {"half": 1712, "mixed": 1835}, "cluster": {"half": 710, "mixed": 693}}
+}

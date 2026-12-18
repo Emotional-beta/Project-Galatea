@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>她能在饿死前学会吃东西吗？ · 伊甸园 001-A</title>
+<style>
+:root {
+  --paper:#faf8f1; --ink:#243736; --teal:#12605a; --copper:#a4492e;
+  --muted:#5b6a64; --line:#d6d8cc; --wash:#f0efe5;
+  --book: Georgia, "Songti SC", STSong, SimSun, serif;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; color:var(--ink); background:var(--paper);
+  font:15px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+main { width:min(1140px,91%); margin:auto; padding:28px 0 44px }
+h1,h2,p,figure { margin:0 }
+h1,h2 { font-family:var(--book); line-height:1.35 }
+h1 { font-size:clamp(29px,3.1vw,43px); letter-spacing:.025em }
+h2 { font-size:22px }
+.mast,.row,.options,.legend,.values,.conditions { display:flex; align-items:center; gap:14px }
+.row,.mast,.values { justify-content:space-between }
+.mast { color:var(--teal); border-bottom:1px solid var(--teal); padding-bottom:14px; letter-spacing:.13em; font-size:13px }
+.brand { display:flex; align-items:center; gap:12px }
+.brand::before {
+  content:""; width:35px; height:17px; border:1px solid; border-radius:50%; transform:rotate(-24deg);
+  background:radial-gradient(circle,var(--copper) 3px,transparent 3.5px)
+}
+.brand span { font:italic 15px var(--book); letter-spacing:.04em }
+header { padding:30px 0 22px; border-bottom:1px solid var(--line) }
+.note,footer { color:var(--muted); font-size:14px }
+header p { margin-top:12px; font-size:18px; line-height:1.8 }
+header b { font-size:1.16em }
+.setup { padding:22px 0; flex-wrap:wrap }
+.setup p { margin-top:6px; max-width:35em }
+.story { font-size:16px; line-height:1.9; margin:10px 0 16px }
+details { margin-top:30px; border-block:1px solid var(--teal) }
+details[open] { padding-bottom:20px }
+summary { font-weight:600; cursor:pointer; padding:16px 0; color:var(--teal); font-size:17px }
+summary:hover { background:var(--wash) }
+details[open] summary { border-bottom:1px solid var(--line) }
+.conditions { gap:26px }
+.caption { display:block; font-size:13px; color:var(--muted); margin-bottom:6px }
+.options { gap:0; background:var(--wash); border-radius:5px; padding:3px; white-space:nowrap; font-size:14px }
+.options label { position:relative; cursor:pointer; flex:1; text-align:center }
+.options input { position:absolute; opacity:0; width:1px; height:1px }
+.options span { display:block; padding:5px 14px; border-radius:3px }
+.options input:checked + span { background:var(--teal); color:white }
+.options input:focus-visible + span,select:focus-visible,svg:focus-visible { outline:2px solid var(--copper); outline-offset:3px }
+.options input:not(:checked) + span:hover { background:#e5e5d8 }
+.spread { display:grid; grid-template-columns:minmax(0,1fr) 335px; border-block:1px solid var(--line); padding:26px 0; gap:30px }
+figure { min-width:0 }
+select { color:var(--copper); background:transparent; border:0; border-bottom:1px solid; font:inherit; cursor:pointer; padding:2px }
+.legend { margin:17px 0 4px; font-size:14px; flex-wrap:wrap; gap:8px 20px }
+.legend span { display:inline-flex; align-items:center; gap:7px }
+.b { color:var(--teal) }
+.other { color:var(--copper) }
+.legend .b::before,.legend .other::before { content:""; width:22px; border-top:3px solid }
+.legend .other::before { border-top-style:dashed }
+#time { margin-left:auto; color:var(--muted) }
+#plot { display:block; width:100%; height:254px; cursor:crosshair; touch-action:pan-y; overflow:visible }
+#plot text { fill:var(--muted); font-size:12px }
+figcaption { margin-top:6px; font-size:13px; color:var(--muted) }
+aside { border-left:1px solid var(--line); padding-left:30px }
+.values { margin:18px 0 12px; gap:8px }
+.values > div { flex:1; line-height:1.5 }
+.values > div:last-child { text-align:right }
+.values strong { display:block; font:normal 40px/1.35 var(--book) }
+.values small { color:var(--muted); font-size:14px }
+#gap { background:#e7eee7; padding:9px 12px; color:var(--teal); text-align:center; font-size:14px }
+h3 { font-size:15px; margin:21px 0 9px; font-weight:600 }
+.bar { display:grid; grid-template-columns:62px 1fr 54px; gap:10px; align-items:center; text-align:right; margin:6px 0; font-size:14px }
+.track { background:#e5e5da; height:9px }
+.track i { display:block; height:100%; background:var(--teal) }
+.bar:not(.active) i { background:#95afa6 }
+.active { color:var(--teal); font-weight:600 }
+#change { margin-top:12px; font-size:14px }
+section { margin-top:30px }
+section .note { margin:7px 0 14px }
+table { width:100%; border-collapse:collapse; text-align:right; font-size:15px }
+th,td { border-bottom:1px solid var(--line); padding:9px 12px; white-space:nowrap }
+thead th { color:var(--muted); font-weight:400; font-size:13px; border-top:1px solid var(--line) }
+th:first-child { text-align:left; padding-left:0 }
+tbody th { font-weight:500 }
+tbody tr:hover { background:var(--wash) }
+tbody tr.b th,tbody tr.other th { font-weight:700 }
+td span { position:relative; display:inline-block; min-width:63px; padding:0 5px }
+td span::before { content:""; position:absolute; right:0; bottom:0; width:var(--p); height:3px; background:#82a89d }
+.other td span::before { background:#cd876c }
+td:nth-child(2) { font-weight:600 }
+footer { display:grid; grid-template-columns:1fr 1fr; gap:18px 44px; margin-top:24px }
+footer h3 { color:var(--ink); margin:0 0 5px }
+footer p + p { margin-top:6px }
+footer > p:last-child { grid-column:1/-1; font-size:12px; border-top:1px solid var(--line); padding-top:12px }
+@media(max-width:1020px) {
+  .spread { grid-template-columns:minmax(0,1fr) 285px; gap:18px }
+  aside { padding-left:18px }
+  .values strong { font-size:34px }
+  .options span { padding-inline:10px }
+  .conditions { gap:12px }
+  th,td { padding-inline:6px }
+}
+@media(max-width:870px) {
+  header { padding:22px 0 }
+  header p { font-size:16px }
+  .spread { grid-template-columns:1fr; padding:19px 0 }
+  aside { border:0; border-top:1px solid var(--line); padding:20px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:28px }
+  h3 { margin-top:0 }
+  .values { margin:10px 0 }
+  .values strong { font-size:32px }
+}
+@media(max-width:740px) {
+  main { padding-top:18px }
+  .brand span { display:none }
+  .mast { letter-spacing:.06em }
+  h2 { font-size:19px }
+  .conditions { width:100%; justify-content:space-between; gap:6px; flex-wrap:wrap }
+  .conditions > div { flex:1 0 auto }
+  figure .row { flex-wrap:wrap; gap:10px }
+  .options { font-size:13px }
+  .options span { padding:6px 9px }
+  .legend { font-size:13px; gap:6px 12px }
+  #plot { height:220px }
+  aside,footer { grid-template-columns:1fr; gap:18px }
+  table,tbody { display:block }
+  thead { display:none }
+  tr { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); gap:9px; padding:12px 0 }
+  tbody th { grid-column:1/-1; font-weight:600 }
+  th,td { border:none; padding:0; text-align:left; font-size:15px }
+  td::before { content:attr(data-label); display:block; font-size:12px; color:var(--muted); font-weight:400 }
+  td span { padding-left:0 }
+  td span::before { left:0 }
+  section { margin-top:20px }
+  section .note { font-size:13px }
+  footer { border-top:1px solid var(--line); padding-top:18px }
+}
+@media(max-width:420px) {
+  .options span { padding-inline:6px }
+  .legend span { gap:4px }
+  .legend .b::before,.legend .other::before { width:15px }
+  .legend { gap:5px 8px }
+  #time { margin-left:0 }
+  .mast { font-size:12px }
+}
+.example { border-bottom:1px solid var(--line); padding:0 0 24px; margin-top:24px }
+.journey { display:grid; grid-template-columns:minmax(0,1fr) minmax(310px,34%); gap:32px }
+.journey .legend { margin:0 }
+#energy { width:100%; height:205px; display:block; touch-action:pan-y; cursor:crosshair }
+#energy text { fill:var(--muted); font-size:12px }
+.example button {
+  background:transparent; border:1px solid var(--line); border-radius:4px; color:var(--teal);
+  font:inherit; font-size:14px; min-height:36px; padding:4px 10px; cursor:pointer
+}
+.example button:enabled:hover,.example button[aria-pressed=true] { background:var(--teal); color:white }
+.example button:disabled { opacity:.45; cursor:default }
+.scrub { display:flex; align-items:center; gap:10px; margin-top:6px }
+#step { min-width:0; flex:1; accent-color:var(--teal); height:34px; cursor:pointer }
+#stepNumber { font:22px var(--book); color:var(--teal) }
+.episode { border-left:1px solid var(--line); padding-left:24px }
+#actions { margin-top:8px }
+#actions div { border-top:1px solid var(--line); padding:10px 0 }
+#actions b { font:26px var(--book) }
+#actions small { color:var(--muted); display:block; font-size:14px }
+.milestones { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:0 0 18px }
+.milestones button { text-align:left; padding:9px 16px; font-size:16px; line-height:1.6 }
+.milestones small { display:block; font-size:13px }
+#scene { margin-top:10px; line-height:1.75 }
+.pairNote { margin-top:18px; padding:14px 18px; background:#e7eee7; font-size:15px; line-height:1.85 }
+.pairNote b { color:var(--teal) }
+.outcome { display:grid; grid-template-columns:255px 1fr 98px; gap:16px; align-items:center; margin:12px 0 }
+.outcome .track { height:13px }
+.outcome b { text-align:right; font-size:17px; color:var(--teal) }
+.outcome:nth-child(2) i { background:#799d91 }
+.outcome:last-child i { background:var(--copper) }
+.outcome:last-child b { color:var(--copper) }
+#results { margin:16px 0 22px }
+#choice { margin-bottom:6px }
+@media(max-width:870px) {
+  .journey { grid-template-columns:1fr; gap:12px }
+  .episode { border:0; padding:0 }
+  #actions { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+  #actions .row { align-items:start; flex-direction:column; gap:3px }
+  .journey button { padding:5px 8px }
+  .milestones button { padding:8px; font-size:14px }
+}
+@media(max-width:650px) {
+  h1 { font-size:clamp(22px,6.4vw,29px); letter-spacing:0 }
+  .milestones { grid-template-columns:repeat(2,1fr) }
+  .milestones small { display:inline; margin-right:.6em }
+  .story { font-size:15px }
+  .outcome { grid-template-columns:1fr auto; gap:4px 8px; font-size:14px }
+  .outcome b { font-size:15px }
+  .outcome .track { grid-row:2; grid-column:1/-1; height:9px }
+  .pairNote { padding:12px }
+  .conditions > div { flex-basis:100% }
+  .setup { padding:16px 0 }
+  table td::before { white-space:normal }
+}
+@media(max-width:370px) {
+  .milestones small { display:block }
+  #actions b { font-size:22px }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="mast"><div class="brand">伽拉忒亚计划 <span>Project Galatea</span></div><a style="color:inherit" href="../movement/results/伊甸园-001B.html">看她走路找果子　001-B →</a></div>
+<header>
+  <h1>她能在饿死前学会吃东西吗？</h1>
+  <p id="answer"></p>
+</header>
+<section class="example">
+  <h2>第一口，她吃了甲</h2>
+  <p class="story">她伸手就能拿到甲、乙两种果子。只有一种能补充体力，没人告诉她是哪一种。拿起果子算一步，吞下去又是一步。每一步都消耗体力，用完就会饿死。<br>
+  两座岛上各有一个起点完全相同的她。一座岛上甲有营养，另一座岛上乙有营养。吃对了，要过 3 步才恢复体力。</p>
+  <div class="milestones" id="jumps" aria-label="跳到故事中的这一步">
+    <button value="4"><small>第 4 步</small>拿起甲</button>
+    <button value="7"><small>第 7 步</small>吞下甲</button>
+    <button value="10"><small>第 10 步</small>体力有了差别</button>
+    <button value="12"><small>第 12 步</small>做出不同选择</button>
+  </div>
+  <div class="journey">
+    <figure>
+      <div class="legend"><strong>体力</strong><span class="b">甲有营养</span><span class="other">乙有营养</span></div>
+      <svg id="energy" role="img" aria-label="两个世界每步结束时的体力"></svg>
+      <div class="scrub">
+        <button id="back">上一步</button>
+        <input id="step" type="range" min="1" max="512" value="10" aria-label="编号 0 的行动步数">
+        <button id="next">下一步</button>
+      </div>
+      <figcaption>点图上的位置查看那一步，拖动滑块可以看完全部 512 步。每次显示 32 步。</figcaption>
+    </figure>
+    <div class="episode">
+      <div class="row"><strong id="stepNumber"></strong><span>行动前后的体力</span></div>
+      <div id="actions" aria-live="polite"></div>
+      <p id="scene"></p>
+    </div>
+  </div>
+  <p id="paired" class="pairNote"></p>
+</section>
+<section>
+  <h2>为什么要记得几步前做过什么？</h2>
+  <p class="story">体力回升时，她正在放下乙。要是只看眼前这一步，她可能会更常放下乙。要是还能记得刚才吞过甲，身体的变化就有机会影响她下次吃什么。</p>
+  <p>我们让三组从同样的起点出发，每组 <span id="sample"></span> 个，看看有多少能活到第 512 步。</p>
+  <div id="results"></div>
+  <p id="choice"></p>
+  <p class="note" id="setting"></p>
+</section>
+<details id="more">
+<summary>想看更详细的数据</summary>
+<div class="row setup">
+  <div><h2>换个条件，结果会怎样？</h2><p class="note">这里的选择只改变下方的图和表。每组都从出生重新开始。选 0 步表示吃下去就生效，或一出生就按正常速度消耗体力。</p></div>
+  <div class="conditions">
+    <div><span class="caption">吃下后过几步起效</span><div id="delay" class="options" role="group" aria-label="吃下后过几步起效"></div></div>
+    <div><span class="caption">出生后前几步体力消耗减半</span><div id="grace" class="options" role="group" aria-label="出生后前几步体力消耗减半"></div></div>
+  </div>
+</div>
+<div class="spread">
+  <figure>
+    <div class="row">
+      <div id="metric" class="options" role="group" aria-label="曲线指标"></div>
+      <label>和谁比 <select id="compare"></select></label>
+    </div>
+    <div class="legend">
+      <span class="b">边活边学的 B <b id="bRate"></b></span>
+      <span class="other" id="otherRate"></span>
+      <span id="time"></span>
+    </div>
+    <svg id="plot" role="slider" tabindex="0" aria-label="按左右方向键查看采样步数" aria-valuemin="1" aria-valuemax="512"></svg>
+    <figcaption id="chartNote"></figcaption>
+  </figure>
+  <aside>
+    <div>
+      <h2>活到最后的有多少？</h2>
+      <div class="values" id="values"></div>
+      <p id="gap"></p>
+    </div>
+    <div>
+      <h3>体力消耗减半多久，B 活得最好？</h3>
+      <div id="bars"></div>
+      <p id="change"></p>
+    </div>
+  </aside>
+</div>
+<section>
+  <div class="row">
+    <h2>九种做法放在一起看</h2>
+    <div class="options" id="unit" role="group" aria-label="表格显示单位"></div>
+  </div>
+  <p class="note" id="tableNote"></p>
+  <table aria-label="不同策略的终点指标" aria-describedby="tableNote">
+    <thead><tr><th scope="col">做法</th><th>活到最后</th><th>经常挑对</th><th>补过一次</th><th>补过两次</th><th>首次补充中位步数</th><th>存活率差¹</th></tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+</section>
+<footer>
+  <div><h3>怎样算经常挑对？</h3>
+  <p>她要活到第 512 步，最后 128 步里至少吃下 8 个有营养的果子，而且吃下的果子里至少四分之三有营养。</p>
+  <p>补过一次、两次，分别指体力至少得到过一次、两次补充。把得到过补充的个体按第一次恢复体力的时间排好，中间的位置就是中位步数。</p>
+  <p>开头的故事取自编号 0 的 B。每次出生有 60 点体力，平时每步消耗 1 点，消耗减半时每步用掉 0.5 点。吃对一个果子能补回 10 点。</p></div>
+  <div><h3>A、B、C 有什么不同？</h3>
+  <p>B 一出生就从随机权重开始学。冻结 B 一辈子保持出生时的习惯。B 关闭资格迹后，体力的变化只直接影响刚做的那一步，较早的动作收不到这次直接反馈。</p>
+  <p>A 和 C 出生前都练过，沿用同一份约 650 万步的预训练结果，训练起点为 1701。出生后 A 保持原有习惯，C 还能调整最后一层的选择。</p>
+  <p>简单表格记录每种处境下各个动作的好坏。策略梯度直接调整做出各个动作的概率。随机组每次从五种动作里等概率选一个。</p></div>
+  <p id="source"></p>
+</footer>
+</details>
+</main>
+<script>
+"use strict";
+const {n,seed,steps,cells,example} = __TRIAL_DATA__;
+const names = {
+  B:"边活边学的 B", frozen:"冻结 B", no_trace:"B 关闭资格迹", table:"简单表格", actor:"策略梯度",
+  A:"练过的 A", C:"继续学的 C", random:"随机选动作", clock:"两种轮流吃"
+};
+const $ = id => document.getElementById(id);
+const count = x => x.toLocaleString("zh-CN");
+const pct = x => x === n ? "100%" : x === 0 ? "0%" : (100*x/n).toFixed(1)+"%";
+const delta = x => (x>0?"+":x<0?"−":"")+(100*Math.abs(x)/n).toFixed(1);
+const state = {delay:3, grace:120, metric:0, compare:"frozen", unit:0};
+function options(id, labels) {
+  for (const [key, text] of Object.entries(labels)) {
+    const label = document.createElement("label");
+    label.innerHTML = `<input type="radio" name="${id}" value="${key}"><span>${text}</span>`;
+    const input = label.firstElementChild;
+    input.checked = +key === state[id];
+    input.onchange = () => { state[id] = +key; render(); };
+    $(id).append(label);
+  }
+}
+options("delay", {0:"0 步",3:"3 步",8:"8 步"});
+options("grace", {0:"0 步",60:"60 步",120:"120 步"});
+options("metric", ["还活着","补过一次","补过两次"]);
+options("unit", ["比例","人数"]);
+for (const [key,name] of Object.entries(names)) {
+  if (key !== "B") $("compare").add(new Option(name,key));
+}
+$("compare").onchange = e => { state.compare = e.target.value; render(); };
+const cell = (key, grace=state.grace) => cells[key][state.delay+"/"+grace];
+const alive = (key, grace) => cell(key,grace).curves[0].at(-1);
+const gain = key => alive(key,120)-alive(key,0);
+function story() {
+  const survivors = key => count(alive(key));
+  $("answer").innerHTML = `<b class="b">能。</b> 每组 ${count(n)} 个，出生后边活边学的有 <b class="b">${survivors("B")}</b> 个活到最后。一直保持出生时习惯的，只有 <b class="other">${survivors("frozen")}</b> 个。`;
+  $("sample").textContent = count(n);
+  const groups = [
+    ["B","每一步都能学，还能联系前几步"],
+    ["no_trace","每次只给刚做的那一步反馈"],
+    ["frozen","一辈子保持出生时的习惯"]
+  ];
+  $("results").innerHTML = groups.map(([key,label]) => `<div class="outcome">
+    <span>${label}</span><span class="track"><i style="width:${100*alive(key)/n}%"></i></span>
+    <b>${survivors(key)} 个</b></div>`).join("");
+  $("choice").innerHTML = `<strong>活下来的都会挑果子吗？</strong> 边活边学的这一组，有 ${count(cell("B").selective)} 个活到最后，还经常挑中有营养的果子。另一组每 10 步固定把甲、乙各吃一个，完全用不着挑，${survivors("clock")} 个也全活了下来。`;
+  $("setting").textContent = `上面讲的是食物过 3 步起效、出生后前 120 步体力消耗减半的结果。把减半时间缩短到前 60 步，边活边学的这一组有 ${count(alive("B",60))} 个活到最后。`;
+}
+story();
+function summary() {
+  const key = state.compare;
+  $("values").innerHTML = ["B",key].map(k => `<div class="${k==="B"?"b":"other"}">${names[k]}
+    <strong>${pct(alive(k))}</strong><small>${count(alive(k))} / ${count(n)}</small></div>`).join("");
+  $("gap").textContent = "B 与对照相差 "+delta(alive("B")-alive(key))+" 个百分点";
+  $("bars").innerHTML = [0,60,120].map(g => `<div class="bar ${state.grace===g?"active":""}">
+    <span>${g} 步</span><span class="track"><i style="width:${100*alive("B",g)/n}%"></i></span>
+    <span>${pct(alive("B",g))}</span></div>`).join("");
+  $("change").textContent = `120 步 − 0 步　${delta(gain("B"))} 个百分点`;
+}
+function table() {
+  $("tableNote").textContent = `消化用 ${state.delay} 步，出生后体力消耗减半 ${state.grace} 步。每组出生时有 ${count(n)} 个。¹ 存活率差按消耗减半 120 步 − 0 步计算，单位为百分点。`;
+  const labels = ["活到最后","经常挑对","补过一次","补过两次"];
+  $("body").innerHTML = Object.keys(names).map(k => {
+    const {curves,selective,median} = cell(k);
+    const values = [alive(k),selective,curves[1].at(-1),curves[2].at(-1)];
+    const rates = values.map((v,i) => `<td data-label="${labels[i]}"><span style="--p:${100*v/n}%">${state.unit?count(v):pct(v)}</span></td>`).join("");
+    return `<tr class="${k==="B"?"b":k===state.compare?"other":""}"><th scope="row">${names[k]}</th>${rates}
+      <td data-label="首次补充中位步数">${median??"—"}</td><td data-label="存活率差¹">${delta(gain(k))}</td></tr>`;
+  }).join("");
+}
+const plot = $("plot");
+let index = steps.length-1;
+let bounds;
+function chart() {
+  const width = plot.clientWidth, height = plot.clientHeight;
+  if (!width) return;
+  const left = 41, right = width-14, top = 15, bottom = height-28;
+  const x = step => left+(right-left)*step/512;
+  const y = v => bottom-(bottom-top)*v/n;
+  const lines = ["B",state.compare].map(k => cell(k).curves[state.metric]);
+  bounds = {left,right,x,y,lines};
+  const ticks = width<490 ? [0,128,256,384,512] : [0,64,128,192,256,320,384,448,512];
+  let svg = "";
+  if (state.grace) svg += `<rect x="${left}" y="${top}" width="${x(state.grace)-left}" height="${bottom-top}" fill="#e9ede2"/>`;
+  for (const p of [0,25,50,75,100]) {
+    const row = y(p*n/100);
+    svg += `<path d="M${left} ${row} H${right}" stroke="#d2d5ca"/>
+      <text x="${left-7}" y="${row+4}" text-anchor="end">${p}%</text>`;
+  }
+  for (const t of ticks) {
+    svg += `<text x="${x(t)}" y="${bottom+20}" text-anchor="middle">${t}</text>`;
+  }
+  for (const [i,line] of lines.entries()) {
+    const points = line.map((v,j) => x(steps[j])+","+y(v)).join(" ");
+    svg += `<polyline points="${points}" fill="none" stroke="${i?"var(--copper)":"var(--teal)"}"
+      stroke-width="${i?2.5:3}" stroke-linejoin="round" stroke-dasharray="${i?"7 4":"none"}"/>`;
+  }
+  plot.innerHTML = svg+'<g id="cursor"></g>';
+  inspect(index);
+  $("chartNote").textContent = (state.grace?`浅色区是体力消耗减半的前 ${state.grace} 步。`:"每一步都按正常速度消耗体力。")
+    + (state.metric ? `线条表示到这一步为止，至少补充过${state.metric===1?"一":"两"}次体力的比例。` : "")
+    + `每组都按出生时的 ${count(n)} 个计算。`;
+}
+function inspect(i) {
+  const {x,y,lines} = bounds;
+  index = i;
+  const step = steps[i], px = x(step);
+  const [b,other] = lines.map(line => line[i]);
+  $("time").textContent = "第 "+step+" 步";
+  $("bRate").textContent = pct(b);
+  $("otherRate").innerHTML = names[state.compare]+" <b>"+pct(other)+"</b>";
+  plot.setAttribute("aria-valuenow",step);
+  plot.setAttribute("aria-valuetext",`第 ${step} 步，B ${pct(b)}，${names[state.compare]} ${pct(other)}`);
+  $("cursor").innerHTML = `<path d="M${px} ${y(n)} V${y(0)}" stroke="#839088" stroke-dasharray="3 4"/>
+    <circle cx="${px}" cy="${y(b)}" r="5" fill="var(--teal)" stroke="var(--paper)" stroke-width="1.5"/>
+    <circle cx="${px}" cy="${y(other)}" r="3.5" fill="var(--copper)" stroke="var(--paper)" stroke-width="1.5"/>`;
+}
+plot.onpointermove = plot.onpointerdown = e => {
+  const {left,right} = bounds;
+  const step = (e.clientX-plot.getBoundingClientRect().left-left)*512/(right-left);
+  inspect(steps.reduce((best,t,i) => Math.abs(t-step)<Math.abs(steps[best]-step)?i:best,0));
+};
+plot.onpointerleave = e => { if (e.pointerType==="mouse") inspect(steps.length-1); };
+plot.onkeydown = e => {
+  const last = steps.length-1;
+  const target = {ArrowLeft:index-1, ArrowRight:index+1, ArrowDown:index-1, ArrowUp:index+1, Home:0, End:last}[e.key];
+  if (target !== undefined) {
+    e.preventDefault();
+    inspect(Math.max(0,Math.min(target,last)));
+  }
+};
+function render() {
+  summary();
+  table();
+  chart();
+}
+$("source").textContent = `伊甸园 001-A　·　基础种子 ${seed}　·　各组按世界编号配对　·　曲线连接原始采样点，横轴为出生后的步数`;
+render();
+$("more").ontoggle = () => { if ($("more").open) chart(); };
+new ResizeObserver(chart).observe(plot);
+
+const energy = $("energy"), slider = $("step");
+const items = ["甲","乙"];
+const scenes = {
+  4:"她第一次拿起了甲。手里只能拿一个果子。",
+  7:"她吞下了甲。两个世界里，她的体力都还在往下掉。",
+  8:"她已经拿起了乙。上一口吃下去的甲还没有起效。",
+  10:"两边都在放下乙。三步前吃的甲现在才起效，只有甲有营养的那边补回了 10 点体力。",
+  12:"她第一次做出了不同的选择。甲有营养时她拿起了乙，乙有营养时她拿起了甲。"
+};
+function describe(record,i) {
+  const hand = record.hand[i], action = record.action[i];
+  if (action < 2) return hand<0?"拿起"+items[action]:"想拿"+items[action]+"，手里已有"+items[hand];
+  if (action === 4) return "等待";
+  if (hand<0) return action===2?"想吃，手里是空的":"想放下，手里是空的";
+  return (action === 2?"吞下":"放下")+items[hand];
+}
+function showStep(step) {
+  slider.value = step;
+  $("stepNumber").textContent = "第 "+step+" 步";
+  $("scene").textContent = scenes[step] || (step<=120?"这一步消耗半点体力。":"这一步消耗 1 点体力。");
+  $("back").disabled = step===1;
+  $("next").disabled = step===512;
+  for (const button of $("jumps").children) button.setAttribute("aria-pressed",+button.value===step);
+  $("actions").innerHTML = example.records.map((r,i) => `
+    <div class="${i?"other":"b"}">
+      <span class="row">${items[i]}有营养<b>${r.energy[step-1]} → ${r.energy[step]}</b></span>
+      <small>${describe(r,step-1)}${r.gain[step-1]?" · 补回 10 点":""}</small>
+    </div>`).join("");
+  const base = Math.floor((step-1)/32)*32;
+  const width = energy.clientWidth, bottom = energy.clientHeight-27;
+  const x = t => 34+(width-48)*(t-base)/32;
+  const y = v => bottom-(bottom-14)*(v-40)/80;
+  let svg = "";
+  for (const v of [40,60,80,100,120]) {
+    svg += `<path d="M34 ${y(v)} H${width-14}" stroke="#d2d5ca"/>
+      <text x="27" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  }
+  for (let t=base; t<=base+32; t+=width<480?8:4) {
+    svg += `<text x="${x(t)}" y="${bottom+20}" text-anchor="middle">${t}</text>`;
+  }
+  svg += `<path d="M${x(step)} 14 V${bottom}" stroke="#839088" stroke-dasharray="3 4"/>`;
+  for (const [i,r] of example.records.entries()) {
+    const points = r.energy.slice(base,base+33).map((v,j) => x(base+j)+","+y(v)).join(" ");
+    const color = i?"var(--copper)":"var(--teal)";
+    svg += `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.5"
+      stroke-linejoin="round" stroke-dasharray="${i?"6 4":"none"}"/>
+      <circle cx="${x(step)}" cy="${y(r.energy[step])}" r="${i?3.5:5.5}" fill="${color}" stroke="var(--paper)"/>`;
+  }
+  energy.innerHTML = svg;
+}
+slider.oninput = () => showStep(+slider.value);
+$("back").onclick = () => showStep(+slider.value-1);
+$("next").onclick = () => showStep(+slider.value+1);
+for (const button of $("jumps").children) button.onclick = () => showStep(+button.value);
+energy.onpointerdown = e => {
+  energy.setPointerCapture(e.pointerId);
+  const base = Math.floor((+slider.value-1)/32)*32;
+  const {left,width} = energy.getBoundingClientRect();
+  function seek(event) {
+    const offset = Math.round((event.clientX-left-34)*32/(width-48));
+    showStep(Math.max(1,base+Math.min(32,Math.max(0,offset))));
+  }
+  seek(e);
+  energy.onpointermove = event => { if (energy.hasPointerCapture(event.pointerId)) seek(event); };
+};
+$("paired").innerHTML = `<b>再给她同一种果子，她还会吃吗？</b> 我们一共试了 ${count(example.pairs)} 对。第一口消化后，假设两边一样饿，手里都拿着刚才吃过的那种果子。第一口补过体力的那边，再次吞下的平均概率是 <b>${(100*example.nourished).toFixed(1)}%</b>，另一边是 <b>${(100*example.inert).toFixed(1)}%</b>。`;
+showStep(10);
+new ResizeObserver(() => showStep(+slider.value)).observe(energy);
+</script>
+</body>
+</html>

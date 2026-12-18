@@ -1,0 +1,15 @@
+{
+  "id": "eden-001p-v1",
+  "lineage": ["001-I child", "001-J home 0-12h", "001-K1 12-24h", "001-O balanced 30 days"],
+  "seed":12301,
+  "island":609,
+  "arm":"stable",
+  "arms":["stable","replay","change"],
+  "condition":"bothPause-b0500",
+  "base":"steady",
+  "body":{"burn_per_10min":0.5,"sleep_decay_hours":3.5,"wake_time_hours":16,"max_energy":96,"pressure_start":0.23,"sleep_phase_lag_hours":2},
+  "options":{"seconds":600,"walk_to_food_steps":8,"play_steps":1,"interruption_cost_if_carrying":0.1,"habit_rate":0.012,"habit_logit_weight":4.15},
+  "food":{"supply_minutes":240,"max_per_color":3,"digestion_minutes":20,"energy":[28,4],"swap_days":[10,20],"tree_move_days":[8,22]},
+  "inference":{"nutrition":"diet.npz","future":"half-future.npz","hidden":32,"policy_hidden":[64,64,64]},
+  "files":{"initial":"results/start-{arm}-609.npz","after_month":"results/end-bothPause-b0500-{arm}-12301.npz"}
+}

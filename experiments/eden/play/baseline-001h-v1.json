@@ -1,0 +1,23 @@
+{
+  "id": "eden-001h-v1",
+  "parent": "../causality/baseline-001g-v1.json",
+  "origin": "end-192-mark",
+  "cohorts": {
+    "first": [12301, 12302, 12303, 12304, 12305, 12306, 12307, 12308],
+    "new": [12901, 12902, 12903, 12904, 12905, 12906, 12907, 12908]
+  },
+  "n": {"first":2776,"new":2838,"all":5614},
+  "sources": [{"arm":1,"kind":0},{"arm":0,"kind":1}],
+  "candidate": "numbered",
+  "load": "playroom.restore(seed,source=0,mode='numbered')",
+  "checkpoint": "results/memory-{source}-numbered-{seed}.npz",
+  "other_checkpoints": ["shared","gain"],
+  "clock": {"decision_seconds":5,"before":720,"after":360,"extended_after":720,"window":120},
+  "bench": {"types":["same","balanced","random","rest"],"cue_count":16,"flipped":8,"matched_replacements":8,"energy_delta":0},
+  "policy": {"forecast_fast":0.55,"forecast_slow":0.14,"forecast_network_weight":0.1,"stat_update":0.125,
+             "choice_scale":5,"temperature":0.48,"activity_floor":0.05,"toy_lapse":0.06,"value_lr":0.12},
+  "rng": {"prefix":510,"source_channels":{"layout":1,"mapping":2,"cue":3,"response":4,"choice":5,"button":6,"flip":7},
+          "extra_sources":[20,21,22,23,24,32,33,34,35,41]},
+  "replay":{"seed":12301,"index":170,"source":0,"entered_at":2696,"ended_at":6296},
+  "later_comparison":{"none":[0,0],"error10":[0,10],"gain10":[10,0],"gain40":[40,0]}
+}
