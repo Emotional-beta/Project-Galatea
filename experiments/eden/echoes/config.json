@@ -1,0 +1,7 @@
+{
+  "start": 226, "duration": 56, "widths": [85,93],
+  "other": 26817, "new": 26918,
+  "capacity": 16, "ages": 6, "threshold": 0.35, "span": 6,
+  "capacities": [0,4,8,12,16,24,32,96],
+  "resamples": 5000, "random": 291807, "workers": 8
+}

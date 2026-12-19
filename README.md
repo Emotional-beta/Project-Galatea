@@ -15,11 +15,31 @@ ta并非为了成为你的“朋友”而存在，ta在另一个世界里有自�
 
 但是这个网络却反应了这个人的一生。
 
-**002 研究规划 · 她怎样有了自己想做的事？** 先跟踪一个人，看一段经历怎样变成偏好、愿望，再参与吃饭和睡眠的取舍。003 再让两个人相遇。[002 及后续实验规划](002及后续实验规划.md) · [002-A 她会为了声音学一个新动作吗？](研究资料/002-A她会为了声音学一个新动作吗.md)
+**002 单人阶段已结项。** 从第 44 天到第 366 天，她可以给一件没有回报的事花时间，也能用自己的过去预测下一次变化。哪些经历真的让她改变了选择？[完整复盘](002复盘.md) · [九章图解与回放](experiments/eden/results/伊甸园-002复盘.html) · [第 366 天续跑指南](experiments/eden/nightfall/REPRODUCE.md) · [各批身体与记忆存档](experiments/eden/nightfall/results/continuations.csv)
+
+**002-I · 合上备忘录以后。** 609 号睡前看见一枚花苞。第 359 天，需要翻回五十二次睡眠前的一页，才能改对判断。第 366 天，没有完全一样的旧例，她却预测对了盛开。把昨晚的记录和长期学到的规律分别换给另一个人，会发生什么？[五个清晨](experiments/eden/nightfall/results/伊甸园-002I.html) · [研究报告](experiments/eden/nightfall/README.md) · [609 号随身档](experiments/eden/nightfall/results/indexed/609.npz) · [论文笔记](研究资料/从备忘录到睡眠中的知识.md)
+
+**002-H · 野花开时，她想起哪一天？** 同样是第 294 天 17:50，两个不同童年的 609 号，一个取回了四天前晚上的播种，另一个取回了那天上午的浇水。把花开时间推迟十分钟，旧事也会晚十分钟浮现吗？[六段生活回放](experiments/eden/echoes/results/伊甸园-002H.html) · [研究报告](experiments/eden/echoes/README.md) · [轻量存档](experiments/eden/echoes/REPRODUCE.md) · [论文笔记](研究资料/路过时想起的那一天.md)
+
+**002-G · 这簇花和几天前的我有关吗？** 283 号两次打湿了土。撤去六天前的送水，今天的花还在结苞。撤去三天前那次，后续手浇补上了。她能从自己的经历学到什么？[研究报告](experiments/eden/origins/README.md) · [两次送水](experiments/eden/origins/results/伊甸园-002G-花圃.html) · [六天记忆](experiments/eden/origins/results/伊甸园-002G.html) · [论文笔记](研究资料/几天前是我做的吗.md)
+
+**002-F · 庭院里的二十八天。** 609 号在远园播的花，开在她走远以后。682 号却在两天后回到盛开的花前。四周里，花圃、水轮、风铃和卵石画平均占去每天 52 分钟。把东西调换位置，她还会选早先常玩的那一样吗？[研究报告](experiments/eden/meadow/README.md) · [四个人的生活回放](experiments/eden/meadow/results/伊甸园-002F.html) · [论文笔记](研究资料/丰富环境中的自由生活.md)
+
+**002-E · 有空，就玩一会儿。** 没有回报，手柄就在身边，她会花多少时间？原三批每周平均摇了 184 分钟，花能动和卡住时几乎一样。88 号在饭点前多摇一次，下一餐却晚了七个半小时。[研究报告](experiments/eden/leisure/README.md) · [一周回放](experiments/eden/leisure/results/伊甸园-002E.html) · [论文笔记](研究资料/没有回报的空闲时间.md)
+
+**002-D · 昨天没弄明白，睡醒还会去看吗？** 528 号在第二天早晨走回机械花，单独压下左杆。在另一段经历中，她早就知道哪根杆能让花开。两次选择有什么区别？[研究报告](experiments/eden/question/README.md) · [隔夜回放](experiments/eden/question/results/伊甸园-002D.html) · [论文笔记](研究资料/隔夜好奇与主动求知.md)
+
+**002-C · 有路可回，她会更想探路吗？** 归路畅通时，她更常出门。走向陌生路和重走熟路的次数都增加了。院子扩到 29×29 后，609 号一周内跨出旧院 24 次。[研究报告](experiments/eden/horizon/README.md) · [对照选路和七天轨迹](experiments/eden/horizon/results/伊甸园-002C.html) · [论文笔记](研究资料/安全归路与主动探索.md)
+
+**002-B · 她为什么回来？** 609 号一周里回到常去的地方 15 次。果树搬远后，她一次也没回来。另一个分支里，警讯响起时她会走向曾经让她避过风寒的地方。天晴以后，她还想去吗？[研究报告](experiments/eden/places/README.md) · [对照两条轨迹](experiments/eden/places/results/伊甸园-002B.html) · [论文笔记](研究资料/地点偏好与安全学习.md)
+
+**002-A · 明早，篮子里会有什么？** 院子扩到 21×21，她经常在果树附近过夜。送回家的早餐没人吃，改动回家时间后，提前准备才省下时间。换成不能充饥的图案卡，过去的经历还会影响她打开哪一张吗？[研究报告](experiments/eden/tomorrow/README.md) · [609 号交互回放](experiments/eden/tomorrow/results/伊甸园-002A.html) · [002 及后续实验规划](002及后续实验规划.md)
 
 **001 已在 R 结项。** 她能在简化的小院里独自生活，也会从经历中学到短期偏好。[001 复盘与交接](001复盘.md) · [一页看完三个结果](experiments/eden/results/伊甸园-001复盘.html) · [保留的生理基线](experiments/eden/days/baseline/README.md)
 
 代码、报告、交互回放、汇总表和接续存档在本仓库。打开回放时请将 HTML 下载到本地，用浏览器打开。[前 30 天的日记](experiments/eden/days/results/伊甸园-001O.html) · [609 号离线运行包](experiments/eden/days/results/Galatea-609.zip)
+
+**[002-A 至 I 数据附件](https://github.com/Emotional-beta/Project-Galatea/releases/tag/eden-data-002i)** 收录逐刻生活、干预分支、个人学习记录和测验结果。可在 `inventory.csv` 按原始路径查找所需 ZIP，下载同一阶段的各包，逐个解压到仓库根目录。校验值见 `SHA256SUMS.txt`。
 
 批量实验记录见 [001-Q 数据附件](https://github.com/Emotional-beta/Project-Galatea/releases/tag/eden-data-001q)。按需要下载同一前缀的所有 ZIP 文件，逐个解压到项目根目录即可恢复原路径。play、childhood、purpose、days、wishes 分别对应自由玩耍、童年、物体操作、连续作息和自选目标。每个压缩包可独立解压，校验值在 SHA256SUMS.txt。
 
@@ -99,6 +119,6 @@ ta还记得和老朋友的约定，会接着做没做完的事，也可以回乡
 
 ## 目前进展
 
-后续保留半速代谢、主动吃睡和二十分钟消化延迟，以第 44 天末的完整存档作为共同起点。主线采用 C，先天只有生理感受具有直接价值，允许后天学到的价值参与取舍。[第 45 天接续方法](experiments/eden/wishes/REPRODUCE.md) · [单人生活实验路线](单人生活实验路线.md) · [从饥饿到自主作息](研究资料/从饥饿到自主作息.md)
+002-A 从第 44 天末分叉，保留半速代谢、主动吃睡和二十分钟消化延迟。002-B 从[扩建后的第 51 天末](experiments/eden/tomorrow/garden_notes.md)接续，002-H 主线已到[第 282 天末](experiments/eden/echoes/REPRODUCE.md)，随机开放的补充分支另存至第 310 天末。主线采用 C，先天只有生理感受具有直接价值，允许后天学到的价值参与取舍。[第 45 天接续方法](experiments/eden/wishes/REPRODUCE.md) · [单人生活实验路线](单人生活实验路线.md) · [从饥饿到自主作息](研究资料/从饥饿到自主作息.md)
 
 [研究路线与评价](研究路线与评价.md) 详细介绍了失约实验，以及怎样判断一段往事在被遗忘后是否仍有影响。[讨论纪要](讨论纪要.md) 记录了这些想法的来由，相关论文、案例和产品调研收在 [研究资料](研究资料/) 里。

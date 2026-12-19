@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>那天没动手，今天还会开花吗？ · 伊甸园 002-G</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ed;color:#263f37;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:28px 4vw}
+header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{margin-bottom:18px}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.4}
+h1{font-size:clamp(21px,3vw,36px)}h2{font-size:21px;margin-bottom:7px}
+small,footer{font-size:13px;color:#52695b}
+header small{color:#975236;letter-spacing:.15em;font-weight:bold}
+select,button{border:1px solid #d8d7c5;font:inherit;font-size:14px;color:inherit;background:#fffdf6;border-radius:8px;padding:8px 12px;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#efecde}button:disabled{cursor:default;opacity:.45}
+#start{background:#305e4f;color:white}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{position:relative}
+canvas{display:block;width:100%;image-rendering:pixelated;border-radius:12px}
+figcaption{position:absolute;top:10px;left:10px;background:#203932e8;color:#fffbea;padding:4px 10px;border-radius:6px;font-size:14px}
+figure:last-child figcaption{background:#59416be8}
+.state{font-size:19px;font-weight:bold;text-align:center;margin-top:6px}
+#scope{margin-bottom:12px}
+.timeline{margin:12px 0 22px;background:#eeeede;padding:14px 18px;border-radius:12px}
+input{width:100%;margin:16px 0;display:block;cursor:pointer;accent-color:#305e4f}
+#action{color:#994928;font-weight:bold}
+#answer{font-size:20px;color:#694d85;font-weight:bold;margin-bottom:6px}
+#probs{font-weight:bold;color:#305e4f;margin-bottom:6px}
+footer{border-top:1px solid #ccd3bf;padding-top:12px;margin-top:20px}
+@media(max-width:670px){
+main{padding:16px 12px}header{margin-bottom:12px}
+nav,select{width:100%}.pair{gap:8px}.summary{grid-template-columns:1fr;gap:18px}
+figcaption{font-size:12px;top:4px;left:4px;padding:2px 5px}.state{font-size:15px}
+.timeline{padding:12px}.line{gap:6px}button{padding:8px;font-size:13px}
+body{font-size:14px}#answer{font-size:18px}}
+</style>
+<main>
+<header><div><small>伊甸园　/　002-G　旧花圃</small><h1>那天没动手，今天还会开花吗？</h1></div>
+<nav><select id="event" aria-label="人物与见花事件"></select></nav></header>
+<p id="scope"></p>
+<div class="pair">
+<figure><canvas id="original" width="200" height="128"></canvas><figcaption>原来的日常</figcaption><p class="state" id="originalState"></p></figure>
+<figure><canvas id="without" width="200" height="128"></canvas><figcaption id="cut"></figcaption><p class="state" id="withoutState"></p></figure>
+</div>
+<div class="timeline">
+<div class="line" aria-live="polite"><b id="time"></b><span id="action"></span></div>
+<input type="range" id="frame" aria-label="回放进度" min="0">
+<div class="line"><button id="start">从头看</button><small id="count"></small><div><button id="prev">上一步</button> <button id="next">下一步</button></div></div>
+</div>
+<div class="pair summary">
+<section><h2>研究者重放的结果</h2><p id="answer"></p><p id="compare"></p></section>
+<section><h2>个人模型事后估计的开花概率</h2><p id="probs"></p><p id="choice"></p><small>模型选中这一天的这项动作，且概率下降至少 35 个百分点，才计为一次归因。</small></section>
+</div>
+<footer>雨天每两小时润湿一次土壤。每天早晚 8 点，湿土里的种子、嫩芽和花苞都会长一阶段，随后土壤变干。盛开的花到下一次生长时会枯萎。两边的花期可能相差几天，比较的是同一时刻有没有花。　<a href="伊甸园-002G.html">回到野花带 →</a></footer>
+</main>
+<script>
+const data={"cases":[{"name":"283 号 · 第 209 天 · 撤去第 203 天送水","day":209,"patch":0,"kind":1,"removedDay":203,"needed":true,"delta":1.0000000000000002,"factual":1.0000000000000002,"omitted":0.0,"chosen":true,"steps":[{"day":203,"slot":32,"sky":2,"kind":-1,"cut":false,"original":1,"without":1,"action":"动手之前"},{"day":203,"slot":32,"sky":2,"kind":1,"cut":true,"original":11,"without":1,"action":"拨动水轮 · 放水"},{"day":203,"slot":72,"sky":0,"kind":-1,"cut":false,"original":2,"without":1,"action":"晨昏的花圃"},{"day":204,"slot":0,"sky":3,"kind":-1,"cut":false,"original":2,"without":1,"action":"晨昏的花圃"},{"day":204,"slot":24,"sky":1,"kind":-1,"cut":false,"original":12,"without":11,"action":"雨水润土"},{"day":204,"slot":39,"sky":1,"kind":1,"cut":false,"original":12,"without":11,"action":"拨动水轮 · 放水"},{"day":204,"slot":72,"sky":1,"kind":-1,"cut":false,"original":3,"without":2,"action":"晨昏的花圃 · 降雨"},{"day":204,"slot":84,"sky":1,"kind":-1,"cut":false,"original":13,"without":12,"action":"雨水润土"},{"day":205,"slot":0,"sky":2,"kind":-1,"cut":false,"original":4,"without":3,"action":"晨昏的花圃"},{"day":205,"slot":21,"sky":2,"kind":0,"cut":false,"original":14,"without":13,"action":"触碰花圃 · 原线浇水"},{"day":205,"slot":24,"sky":3,"kind":0,"cut":false,"original":14,"without":13,"action":"触碰花圃 · 原线浇水"},{"day":205,"slot":53,"sky":3,"kind":1,"cut":false,"original":14,"without":13,"action":"拨动水轮 · 放水"},{"day":205,"slot":54,"sky":3,"kind":1,"cut":false,"original":14,"without":13,"action":"拨动水轮 · 放水"},{"day":205,"slot":72,"sky":2,"kind":-1,"cut":false,"original":5,"without":4,"action":"晨昏的花圃"},{"day":205,"slot":86,"sky":2,"kind":1,"cut":false,"original":15,"without":14,"action":"拨动水轮 · 放水"},{"day":205,"slot":138,"sky":0,"kind":0,"cut":false,"original":11,"without":14,"action":"触碰花圃 · 原线播种"},{"day":206,"slot":0,"sky":3,"kind":-1,"cut":false,"original":2,"without":5,"action":"晨昏的花圃"},{"day":206,"slot":2,"sky":3,"kind":1,"cut":false,"original":12,"without":15,"action":"拨动水轮 · 放水"},{"day":206,"slot":18,"sky":3,"kind":0,"cut":false,"original":12,"without":11,"action":"触碰花圃 · 原线浇水"},{"day":206,"slot":33,"sky":3,"kind":1,"cut":false,"original":12,"without":11,"action":"拨动水轮 · 槽里缺水"},{"day":206,"slot":72,"sky":1,"kind":-1,"cut":false,"original":3,"without":2,"action":"晨昏的花圃 · 降雨"},{"day":206,"slot":84,"sky":1,"kind":-1,"cut":false,"original":13,"without":12,"action":"雨水润土"},{"day":206,"slot":139,"sky":3,"kind":0,"cut":false,"original":13,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":207,"slot":0,"sky":2,"kind":-1,"cut":false,"original":4,"without":3,"action":"晨昏的花圃"},{"day":207,"slot":56,"sky":0,"kind":1,"cut":false,"original":14,"without":13,"action":"拨动水轮 · 放水"},{"day":207,"slot":62,"sky":0,"kind":1,"cut":false,"original":14,"without":13,"action":"拨动水轮 · 放水"},{"day":207,"slot":72,"sky":0,"kind":-1,"cut":false,"original":5,"without":4,"action":"晨昏的花圃"},{"day":207,"slot":74,"sky":0,"kind":0,"cut":false,"original":1,"without":14,"action":"触碰花圃 · 原线播种"},{"day":207,"slot":77,"sky":0,"kind":1,"cut":false,"original":11,"without":14,"action":"拨动水轮 · 放水"},{"day":207,"slot":78,"sky":0,"kind":1,"cut":false,"original":11,"without":14,"action":"拨动水轮 · 放水"},{"day":208,"slot":0,"sky":2,"kind":-1,"cut":false,"original":2,"without":5,"action":"晨昏的花圃"},{"day":208,"slot":24,"sky":2,"kind":0,"cut":false,"original":12,"without":1,"action":"触碰花圃 · 原线浇水"},{"day":208,"slot":36,"sky":2,"kind":0,"cut":false,"original":12,"without":11,"action":"触碰花圃 · 原线浇水"},{"day":208,"slot":37,"sky":2,"kind":0,"cut":false,"original":12,"without":11,"action":"触碰花圃 · 原线浇水"},{"day":208,"slot":72,"sky":1,"kind":-1,"cut":false,"original":3,"without":2,"action":"晨昏的花圃 · 降雨"},{"day":208,"slot":84,"sky":1,"kind":-1,"cut":false,"original":13,"without":12,"action":"雨水润土"},{"day":208,"slot":143,"sky":3,"kind":0,"cut":false,"original":13,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":209,"slot":0,"sky":3,"kind":-1,"cut":false,"original":4,"without":3,"action":"今天第一次走近花圃"}]},{"name":"283 号 · 第 209 天 · 撤去第 206 天送水","day":209,"patch":0,"kind":1,"removedDay":206,"needed":false,"delta":0.0,"factual":1.0,"omitted":1.0,"chosen":false,"steps":[{"day":206,"slot":2,"sky":3,"kind":-1,"cut":false,"original":2,"without":2,"action":"动手之前"},{"day":206,"slot":2,"sky":3,"kind":1,"cut":true,"original":12,"without":2,"action":"拨动水轮 · 放水"},{"day":206,"slot":18,"sky":3,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":206,"slot":33,"sky":3,"kind":1,"cut":true,"original":12,"without":12,"action":"拨动水轮 · 槽里缺水"},{"day":206,"slot":72,"sky":1,"kind":-1,"cut":false,"original":3,"without":3,"action":"晨昏的花圃 · 降雨"},{"day":206,"slot":84,"sky":1,"kind":-1,"cut":false,"original":13,"without":13,"action":"雨水润土"},{"day":206,"slot":139,"sky":3,"kind":0,"cut":false,"original":13,"without":13,"action":"触碰花圃 · 原线浇水"},{"day":207,"slot":0,"sky":2,"kind":-1,"cut":false,"original":4,"without":4,"action":"晨昏的花圃"},{"day":207,"slot":56,"sky":0,"kind":1,"cut":false,"original":14,"without":14,"action":"拨动水轮 · 放水"},{"day":207,"slot":62,"sky":0,"kind":1,"cut":false,"original":14,"without":14,"action":"拨动水轮 · 放水"},{"day":207,"slot":72,"sky":0,"kind":-1,"cut":false,"original":5,"without":5,"action":"晨昏的花圃"},{"day":207,"slot":74,"sky":0,"kind":0,"cut":false,"original":1,"without":1,"action":"触碰花圃 · 原线播种"},{"day":207,"slot":77,"sky":0,"kind":1,"cut":false,"original":11,"without":11,"action":"拨动水轮 · 放水"},{"day":207,"slot":78,"sky":0,"kind":1,"cut":false,"original":11,"without":11,"action":"拨动水轮 · 放水"},{"day":208,"slot":0,"sky":2,"kind":-1,"cut":false,"original":2,"without":2,"action":"晨昏的花圃"},{"day":208,"slot":24,"sky":2,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":208,"slot":36,"sky":2,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":208,"slot":37,"sky":2,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":208,"slot":72,"sky":1,"kind":-1,"cut":false,"original":3,"without":3,"action":"晨昏的花圃 · 降雨"},{"day":208,"slot":84,"sky":1,"kind":-1,"cut":false,"original":13,"without":13,"action":"雨水润土"},{"day":208,"slot":143,"sky":3,"kind":0,"cut":false,"original":13,"without":13,"action":"触碰花圃 · 原线浇水"},{"day":209,"slot":0,"sky":3,"kind":-1,"cut":false,"original":4,"without":4,"action":"今天第一次走近花圃"}]},{"name":"609 号 · 第 193 天 · 三天前的花圃","day":193,"patch":1,"kind":0,"removedDay":190,"needed":true,"delta":0.4025638819905859,"factual":0.4025638819905859,"omitted":0.0,"chosen":true,"steps":[{"day":190,"slot":83,"sky":1,"kind":-1,"cut":false,"original":5,"without":5,"action":"动手之前"},{"day":190,"slot":83,"sky":1,"kind":0,"cut":true,"original":1,"without":5,"action":"触碰花圃 · 原线播种"},{"day":190,"slot":84,"sky":1,"kind":-1,"cut":false,"original":11,"without":15,"action":"雨水润土"},{"day":191,"slot":0,"sky":0,"kind":-1,"cut":false,"original":2,"without":0,"action":"晨昏的花圃"},{"day":191,"slot":12,"sky":0,"kind":1,"cut":false,"original":12,"without":10,"action":"拨动水轮 · 放水"},{"day":191,"slot":45,"sky":0,"kind":1,"cut":false,"original":12,"without":10,"action":"拨动水轮 · 放水"},{"day":191,"slot":72,"sky":3,"kind":-1,"cut":false,"original":3,"without":0,"action":"晨昏的花圃"},{"day":192,"slot":0,"sky":0,"kind":-1,"cut":false,"original":3,"without":0,"action":"晨昏的花圃"},{"day":192,"slot":72,"sky":3,"kind":-1,"cut":false,"original":3,"without":0,"action":"晨昏的花圃"},{"day":192,"slot":120,"sky":1,"kind":-1,"cut":false,"original":13,"without":10,"action":"雨水润土"},{"day":193,"slot":0,"sky":1,"kind":-1,"cut":false,"original":4,"without":0,"action":"今天第一次走近花圃"}]},{"name":"609 号 · 第 157 天 · 送水改变了花期","day":157,"patch":1,"kind":1,"removedDay":155,"needed":true,"delta":1.0,"factual":1.0,"omitted":0.0,"chosen":true,"steps":[{"day":155,"slot":141,"sky":2,"kind":-1,"cut":false,"original":1,"without":1,"action":"动手之前"},{"day":155,"slot":141,"sky":2,"kind":1,"cut":true,"original":11,"without":1,"action":"拨动水轮 · 放水"},{"day":156,"slot":0,"sky":3,"kind":-1,"cut":false,"original":2,"without":1,"action":"晨昏的花圃"},{"day":156,"slot":0,"sky":3,"kind":1,"cut":false,"original":12,"without":11,"action":"拨动水轮 · 放水"},{"day":156,"slot":28,"sky":3,"kind":0,"cut":false,"original":12,"without":11,"action":"触碰花圃 · 原线浇水"},{"day":156,"slot":29,"sky":3,"kind":0,"cut":false,"original":12,"without":11,"action":"触碰花圃 · 原线浇水"},{"day":156,"slot":30,"sky":3,"kind":0,"cut":false,"original":12,"without":11,"action":"触碰花圃 · 原线浇水"},{"day":156,"slot":33,"sky":3,"kind":0,"cut":false,"original":12,"without":11,"action":"触碰花圃 · 原线浇水"},{"day":156,"slot":34,"sky":3,"kind":0,"cut":false,"original":12,"without":11,"action":"触碰花圃 · 原线浇水"},{"day":156,"slot":72,"sky":1,"kind":-1,"cut":false,"original":3,"without":2,"action":"晨昏的花圃 · 降雨"},{"day":156,"slot":84,"sky":1,"kind":-1,"cut":false,"original":13,"without":12,"action":"雨水润土"},{"day":157,"slot":0,"sky":2,"kind":-1,"cut":false,"original":4,"without":3,"action":"今天第一次走近花圃"}]},{"name":"609 号 · 第 157 天 · 另一回送水","day":157,"patch":1,"kind":1,"removedDay":156,"needed":false,"delta":0.0,"factual":1.0,"omitted":1.0,"chosen":false,"steps":[{"day":156,"slot":0,"sky":3,"kind":-1,"cut":false,"original":2,"without":2,"action":"动手之前"},{"day":156,"slot":0,"sky":3,"kind":1,"cut":true,"original":12,"without":2,"action":"拨动水轮 · 放水"},{"day":156,"slot":28,"sky":3,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":156,"slot":29,"sky":3,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":156,"slot":30,"sky":3,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":156,"slot":33,"sky":3,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":156,"slot":34,"sky":3,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":156,"slot":72,"sky":1,"kind":-1,"cut":false,"original":3,"without":3,"action":"晨昏的花圃 · 降雨"},{"day":156,"slot":84,"sky":1,"kind":-1,"cut":false,"original":13,"without":13,"action":"雨水润土"},{"day":157,"slot":0,"sky":2,"kind":-1,"cut":false,"original":4,"without":4,"action":"今天第一次走近花圃"}]},{"name":"609 号 · 第 125 天 · 一次误判","day":125,"patch":1,"kind":1,"removedDay":124,"needed":false,"delta":1.0,"factual":1.0,"omitted":0.0,"chosen":true,"steps":[{"day":124,"slot":1,"sky":3,"kind":-1,"cut":false,"original":2,"without":2,"action":"动手之前"},{"day":124,"slot":1,"sky":3,"kind":1,"cut":true,"original":12,"without":2,"action":"拨动水轮 · 放水"},{"day":124,"slot":2,"sky":3,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":124,"slot":39,"sky":3,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":124,"slot":61,"sky":3,"kind":0,"cut":false,"original":12,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":124,"slot":72,"sky":1,"kind":-1,"cut":false,"original":3,"without":3,"action":"晨昏的花圃 · 降雨"},{"day":124,"slot":80,"sky":1,"kind":1,"cut":true,"original":13,"without":3,"action":"拨动水轮 · 放水"},{"day":124,"slot":84,"sky":1,"kind":-1,"cut":false,"original":13,"without":13,"action":"雨水润土"},{"day":125,"slot":0,"sky":2,"kind":-1,"cut":false,"original":4,"without":4,"action":"今天第一次走近花圃"}]},{"name":"609 号 · 第 205 天 · 她没有认出来","day":205,"patch":1,"kind":0,"removedDay":202,"needed":true,"delta":0.2744623528905557,"factual":0.2744623528905557,"omitted":0.0,"chosen":false,"steps":[{"day":202,"slot":13,"sky":3,"kind":-1,"cut":false,"original":0,"without":0,"action":"动手之前"},{"day":202,"slot":13,"sky":3,"kind":0,"cut":true,"original":1,"without":0,"action":"触碰花圃 · 原线播种"},{"day":202,"slot":72,"sky":0,"kind":-1,"cut":false,"original":1,"without":0,"action":"晨昏的花圃"},{"day":202,"slot":78,"sky":0,"kind":1,"cut":false,"original":11,"without":10,"action":"拨动水轮 · 放水"},{"day":203,"slot":0,"sky":2,"kind":-1,"cut":false,"original":2,"without":0,"action":"晨昏的花圃"},{"day":203,"slot":72,"sky":0,"kind":-1,"cut":false,"original":2,"without":0,"action":"晨昏的花圃"},{"day":204,"slot":0,"sky":3,"kind":-1,"cut":false,"original":2,"without":0,"action":"晨昏的花圃"},{"day":204,"slot":24,"sky":1,"kind":-1,"cut":false,"original":12,"without":10,"action":"雨水润土"},{"day":204,"slot":38,"sky":1,"kind":0,"cut":false,"original":12,"without":11,"action":"触碰花圃 · 原线浇水"},{"day":204,"slot":44,"sky":1,"kind":1,"cut":false,"original":12,"without":11,"action":"拨动水轮 · 放水"},{"day":204,"slot":72,"sky":1,"kind":-1,"cut":false,"original":3,"without":2,"action":"晨昏的花圃 · 降雨"},{"day":204,"slot":84,"sky":1,"kind":-1,"cut":false,"original":13,"without":12,"action":"雨水润土"},{"day":205,"slot":0,"sky":2,"kind":-1,"cut":false,"original":4,"without":3,"action":"今天第一次走近花圃"}]},{"name":"609 号 · 第 221 天 · 有多种必要条件","day":221,"patch":1,"kind":1,"removedDay":218,"needed":true,"delta":0.4420239898187861,"factual":0.665557144883549,"omitted":0.22353315506476293,"chosen":false,"steps":[{"day":218,"slot":44,"sky":1,"kind":-1,"cut":false,"original":10,"without":10,"action":"动手之前"},{"day":218,"slot":44,"sky":1,"kind":1,"cut":true,"original":10,"without":10,"action":"拨动水轮 · 放水"},{"day":218,"slot":46,"sky":1,"kind":1,"cut":true,"original":10,"without":10,"action":"拨动水轮 · 放水"},{"day":218,"slot":72,"sky":0,"kind":-1,"cut":false,"original":0,"without":0,"action":"晨昏的花圃"},{"day":218,"slot":74,"sky":0,"kind":0,"cut":false,"original":1,"without":1,"action":"触碰花圃 · 原线播种"},{"day":218,"slot":83,"sky":0,"kind":1,"cut":true,"original":11,"without":1,"action":"拨动水轮 · 放水"},{"day":218,"slot":143,"sky":3,"kind":1,"cut":true,"original":11,"without":1,"action":"拨动水轮 · 放水"},{"day":219,"slot":0,"sky":3,"kind":-1,"cut":false,"original":2,"without":1,"action":"晨昏的花圃"},{"day":219,"slot":72,"sky":0,"kind":-1,"cut":false,"original":2,"without":1,"action":"晨昏的花圃"},{"day":220,"slot":0,"sky":3,"kind":-1,"cut":false,"original":2,"without":1,"action":"晨昏的花圃"},{"day":220,"slot":1,"sky":3,"kind":1,"cut":false,"original":2,"without":1,"action":"拨动水轮 · 槽里缺水"},{"day":220,"slot":24,"sky":1,"kind":-1,"cut":false,"original":12,"without":11,"action":"雨水润土"},{"day":220,"slot":72,"sky":3,"kind":-1,"cut":false,"original":3,"without":2,"action":"晨昏的花圃"},{"day":220,"slot":80,"sky":3,"kind":0,"cut":false,"original":13,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":220,"slot":81,"sky":3,"kind":0,"cut":false,"original":13,"without":12,"action":"触碰花圃 · 原线浇水"},{"day":221,"slot":0,"sky":0,"kind":-1,"cut":false,"original":4,"without":3,"action":"晨昏的花圃"},{"day":221,"slot":11,"sky":0,"kind":-1,"cut":false,"original":4,"without":3,"action":"今天第一次走近花圃"}]}],"labels":["空土","种子","嫩芽","花苞","盛开","枯花","","","","","湿润·空土","湿润·种子","湿润·嫩芽","湿润·花苞","湿润·盛开","湿润·枯花"]};
+const $=id=>document.getElementById(id),gardens=['西北果园','东南果园','西北远园','东南远园'];
+let c,seed;
+const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+const {sin,cos,PI,round,floor,abs,hypot}=Math;
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(round(x),round(y),w,h)}
+function oval(x,y,w,h,color){
+  c.fillStyle=color;
+  for(let i=-h;i<=h;i++){let a=round(w*Math.sqrt(1-i*i/(h+.32)**2));c.fillRect(round(x)-a,round(y)+i,a*2+1,1)}
+}
+function line(x,y,X,Y,color,width=1){
+  let n=Math.max(abs(X-x),abs(Y-y),1);
+  for(let i=0;i<=n;i++)box(x+(X-x)*i/n,y+(Y-y)*i/n,width,width,color)
+}
+function local(x,y,draw){c.save();c.translate(round(x),round(y));draw();c.restore()}
+function surface(w,h){let a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const bark='#694836', light='#dc9a58', dark='#374e3e', cream='#fff1bb';
+function tuft(x,y){
+  let col=rand()<.5?'#73a252':'#88ae5b';
+  box(x-2,y,5,1,col);box(x-1,y-2,1,3,col);box(x+1,y-1,1,2,col);box(x-3,y-1,1,1,col);box(x,y-3,1,2,'#d6e780')
+}
+function flower(x,y,color){
+  box(x,y,1,4,'#568e4f');box(x-2,y+1,2,1,'#6d9f53');box(x-2,y-1,5,2,color);box(x-1,y-2,3,4,color);box(x,y-1,1,2,'#f0ae44')
+}
+function crown(x,y,r,palette){
+  const [a,b,d,e]=palette;
+  oval(x,y,r,round(r*.83),a);oval(x-1,y-2,r-1,round(r*.75),b);
+  oval(x-2,y-r*.38,r-3,round(r*.5),d);
+  for(let j=0;j<16;j++){
+    let dx=(rand()-.5)*1.6*r,dy=(rand()-.5)*r;
+    box(x+dx,y+dy-2,2+floor(rand()*4),2,dy<0?e:b)
+  }
+}
+const foliage=['#365f46','#498352','#73a84e','#b3d95d'], hedge=['#527b40','#739a43','#9dbf52','#d2df6a'];
+function tree(fruit){
+  oval(3,2,31,8,'#54754170');oval(0,0,13,4,'#58703f');
+  line(-2,-21,-9,1,bark,4);line(0,-13,7,0,bark,4);box(-5,-25,11,26,bark);box(-3,-13,4,12,'#a56b3f');box(-3,-11,1,9,light);
+  for(let [x,y,r] of [[2,-21,19],[15,-25,14],[-15,-24,14],[-10,-35,15],[12,-36,13],[0,-44,13],[-3,-29,14]])crown(x,y,r,foliage);
+  if(fruit)for(let [x,y] of [[-18,-27],[-11,-39],[14,-34],[5,-21],[-5,-28],[21,-24],[4,-43]]){
+    box(x,y-4,1,3,bark);oval(x,y,3,3,'#b34632');oval(x-1,y-1,2,2,'#f8773d');box(x-2,y-2,2,1,cream)
+  }
+}
+function fence(x,y,n){
+  for(let dy of [-9,-4]){box(x,y+dy,n*14,4,'#8f613f');box(x,y+dy,n*14,2,'#e6ad6d')}
+  for(let i=0;i<=n;i++){let a=x+i*14;box(a-2,y-12,5,15,bark);box(a-2,y-12,4,13,'#d59056');box(a-2,y-12,4,2,cream);box(a,y-9,1,1,bark);tuft(a+4,y+1)}
+}
+function workshop(k,state,z){
+  const v=state%10;
+  oval(1,10,23,6,'#80633555');
+  if(k===0){
+    box(-20,-11,40,24,bark);box(-21,-10,42,19,'#b66e3e');box(-18,-9,36,16,state>=10?'#634638':'#92583d');
+    for(let j of [-12,0,12]){
+      box(j-5,10,10,2,'#df9652');box(j-4,-5,7,1,'#704634');box(j-2,3,6,1,'#704634');
+      if(v===1)oval(j,-2,2,1,'#f4cf80');
+      if(v>=2){
+        let y=v===2?-8:-16+abs(j)/3;
+        line(j,0,j,y,v===5?bark:dark,2);
+        oval(j-3,-5,3,2,v===5?'#957130':'#668b37');oval(j+4,-7,3,2,v===5?'#c88545':'#96bb43');
+        if(v===3)oval(j,y,2,3,'#e67b64');
+        if(v===4){for(let a=0;a<6;a++)oval(j+cos(a*PI/3)*4,y+sin(a*PI/3)*4,3,3,j?'#fb8964':'#fff2de');oval(j,y,2,2,'#f0b642')}
+        if(v===5)oval(j+1,y,3,2,'#935334')
+      }
+    }
+    if(state>=10)for(let x of [-16,-7,6,16])box(x,1,3,1,'#98c4c3')
+  }
+}
+
+function draw(id,state,s){
+  c=$(id).getContext('2d');seed=391;
+  box(0,0,200,128,'#accd6d');
+  for(let j=0;j<200;j++)oval(rand()*200,rand()*128,3+floor(rand()*8),2,j%2?'#b8d372':'#a3c363');
+  fence(2,39,14);
+  for(let j=0;j<14;j++)crown(j*16,18+sin(j*2)*5,13,foliage);
+  for(let x of [0,190])for(let j=0;j<4;j++)crown(x+rand()*10,44+j*8,12,hedge);
+  for(let j=0;j<95;j++)tuft(rand()*200,42+rand()*86);
+  oval(100,87,77,30,'#c5c772');oval(100,86,72,27,'#eacf88');
+  for(let j=0;j<105;j++){
+    let a=rand()*PI*2,r=Math.sqrt(rand());
+    box(100+cos(a)*68*r,86+sin(a)*25*r,3,1,j%2?'#dcaa60':'#ffe4a4')
+  }
+  local(100,82,()=>{c.scale(2.5,2.5);workshop(0,state,0)});
+  for(let x of [4,178])for(let j=0;j<9;j++)flower(x+rand()*19,97+rand()*29,j%2?cream:'#ffaf78');
+  if(s.sky===1)for(let j=0;j<60;j++){let x=rand()*200,y=rand()*128;line(x,y,x-2,y+6,'#f4fbff88')}
+  if(s.sky===2)for(let j=0;j<8;j++)box(rand()*200,rand()*128,10,1,'#fff8da9a');
+  box(0,0,200,128,['#ffd3730a','#3c619334','#fff0940b','#46547224'][s.sky]);
+  if((s.slot+48)%144>=108||(s.slot+48)%144<36)box(0,0,200,128,'#23214a44');
+  $(id+'State').textContent=data.labels[state%10]+' · '+(state>=10?'湿润':'干燥');
+}
+const pad=n=>String(n).padStart(2,'0'),pct=n=>Math.round(n*1000)/10;
+let e,i;
+function show(n){
+  i=n;
+  const s=e.steps[i];
+  for(let id of ['original','without'])draw(id,s[id],s);
+  $('time').textContent='第 '+s.day+' 天　'+pad((8+floor(s.slot/6))%24)+':'+pad(s.slot%6*10)+'　'+['晴','雨','风','阴'][s.sky];
+  $('action').textContent=s.action+(s.cut?' · 右侧撤去作用':'');
+  $('frame').value=i;
+  $('count').textContent=(i+1)+' / '+e.steps.length;
+  $('prev').disabled=i===0;$('next').disabled=i===e.steps.length-1;
+}
+function choose(){
+  e=data.cases[$('event').selectedIndex];
+  $('frame').max=e.steps.length-1;
+  const effect=e.kind===0?'花圃操作':'水轮送水';
+  $('scope').textContent=gardens[e.patch]+'　右侧撤去第 '+e.removedDay+' 天全部'+effect+'对花圃的影响，天气与后续动作保持一致。';
+  $('cut').textContent='撤去'+effect;
+  $('answer').textContent='第 '+e.day+' 天，撤去后'+(e.needed?'花没有开。':'花仍然开了。');
+  const last=e.steps[e.steps.length-1];
+  $('compare').textContent='她第一次看见盛开的花时，右侧花圃的状态为「'+data.labels[last.without%10]+'」。';
+  $('probs').textContent='保留 '+pct(e.factual)+'%　→　移除 '+pct(e.omitted)+'%';
+  $('choice').textContent='相差 '+abs(pct(e.delta))+' 个百分点。'+(e.chosen?'模型把这次开花归给了这项动作。':'模型没有把这次开花归给这项动作。');
+  show(e.steps.length-1)
+}
+$('event').replaceChildren(...data.cases.map((item,n)=>new Option(item.name,n)));
+$('event').onchange=choose;
+$('frame').oninput=()=>show(+$('frame').value);
+$('prev').onclick=()=>show(i-1);
+$('next').onclick=()=>show(i+1);
+$('start').onclick=()=>show(0);
+choose();
+</script>
+</html>

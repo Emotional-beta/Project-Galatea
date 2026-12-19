@@ -1,0 +1,7 @@
+{
+ "old":[12908,15311,12307], "previous":[26219,26227,26303], "fresh":26404, "example":12301,
+ "arms":["stable","replay","change"], "width":37, "rng":27004,
+ "window":36, "minimum_distance":3, "memory_rate":0.06, "price":0.003,
+ "temperature":0.012, "bonus":0.036, "prior":8, "horizon":4,
+ "bootstrap":5000, "threshold":0.05
+}

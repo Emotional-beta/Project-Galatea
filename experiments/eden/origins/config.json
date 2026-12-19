@@ -1,0 +1,7 @@
+{
+  "day_zero":114, "days":112, "segment":28, "widths":[69,77], "radius":3,
+  "main":[12908,15311,12307], "replication":[26219,26227,26303,26404,26505,26606],
+  "new":26707, "example":12301, "arms":["stable","replay","change"],
+  "seed":27707, "delays":[3,4], "flurry":0.30,
+  "history":6, "threshold":0.35,"resamples":5000
+}

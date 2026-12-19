@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>002-C · 有路可回，她会更想探路吗？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf7ed;color:#223e34;font:16px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:32px 32px 64px}
+h1,h2,p{margin:0}h1,h2,#clock{font-family:"Songti SC",SimSun,serif}
+h1{font-size:clamp(24px,4vw,42px)}h2{font-size:26px}
+.kicker,#action{font-size:14px;font-weight:bold;color:#985337}.kicker{letter-spacing:.12em}
+p,.legend,small{color:#58685d;font-size:14px}
+section{border-top:1px solid #cfcfbb;margin-top:24px;padding-top:24px}
+.row,.legend,.transport,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.tabs{gap:3px;border-radius:11px;background:#ebe9da;padding:4px}
+button,select{cursor:pointer;border:0;border-radius:8px;color:inherit;background:transparent;padding:9px 12px;font:inherit;font-size:14px;line-height:1.45}
+select{background:#ebe9da;max-width:100%}
+button:hover{background:#dedfcc}
+button[aria-pressed=true],#play{background:#255645;color:#fff}
+#description{margin:10px 0 16px}
+#metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 44px}
+h3{font-size:16px;margin:0 0 3px}
+.bar{display:grid;grid-template-columns:auto 1fr 66px;align-items:center;gap:10px;font-size:14px}
+.track{background:#eae6d8;border-radius:3px;overflow:hidden}
+.track i{display:block;height:10px;background:#28624e}
+.bar:last-child i{background:#b15a36}
+.bar b{text-align:right}
+.layout{display:grid;grid-template-columns:1.18fr 1fr;gap:clamp(24px,4vw,52px);align-items:center;margin-top:16px}
+svg{display:block;width:100%;border-radius:12px;background:#e6e3d5}
+.legend{justify-content:center;gap:8px 16px;margin-top:10px;font-size:13px}
+.key:before{display:inline-block;content:"";width:10px;height:10px;margin-right:6px;background:var(--c);border-radius:50%}
+.old:before{background:transparent;border:2px dashed #9c663b;border-radius:3px;vertical-align:-2px}
+.path:before{height:3px;width:16px;vertical-align:3px;border-radius:2px}
+#branch{margin:12px 0 20px}.layout .tabs button{flex:1;padding-inline:3px}
+#clock{font-size:25px;font-weight:bold}
+.stats{display:flex;justify-content:space-between;border-block:1px solid #dedccc;padding:12px 0;margin:10px 0 16px}
+.stats b{display:block;font-size:21px}
+.transport{gap:5px;flex-wrap:nowrap}.transport button{padding-inline:9px}
+input{min-width:0;flex:1;accent-color:#255645;cursor:pointer}
+#days{display:grid;grid-template-columns:repeat(7,1fr);margin:8px 0 16px}
+#days button{padding:7px 0;font-size:13px}
+#cases{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+#cases h3{font-size:14px}#cases svg{background:#eeecdb}
+@media(max-width:760px){
+#cases{grid-template-columns:repeat(2,1fr)}
+main{padding:18px 16px 40px}.layout,#metrics{grid-template-columns:1fr;gap:16px}
+section{margin-top:18px;padding-top:18px}
+#condition{width:100%}#condition button{flex:auto;padding-inline:6px}
+#clock{font-size:22px}.legend{gap:6px 12px}.stats b{font-size:18px}
+}
+</style>
+<main>
+<header>
+<div class="kicker">伊甸园　/　002-C　·　群体对照</div>
+<h1>有路可回，她会更想探路吗？</h1>
+<p>她可以留在内院散步，也可以沿两条各长 4 格的路外出。一条她已经走过，另一条还很陌生。</p>
+<p>归路畅通时，她能回到一块挡风的空地。看见封路时，她只能回到同样远的露天地。两次选择共用同一个人的经历和抽签。</p>
+</header>
+<section aria-label="群体对照">
+<div class="row">
+<div class="row"><select id="group" aria-label="选择批次"></select><small id="size"></small></div>
+<div id="condition" class="tabs" role="group" aria-label="经历条件"></div>
+</div>
+<p id="description"></p>
+<div id="metrics"></div>
+</section>
+<section>
+<div class="kicker">个人对照　/　12908 批　·　稳定童年</div>
+<h2>同样出了门，一个探新路，一个走熟路</h2>
+<p>两个个案都在看见封路时留在内院。拖动时间，看归路畅通时她们怎样走。为方便比较，图中把岔口朝外的方向统一到右方和下方。</p>
+<div id="cases"></div>
+<div class="transport"><small>出发</small><input type="range" min="0" max="12" value="4" id="trip" aria-label="自选行程步数"><output id="elapsed"></output></div>
+<div class="legend"><span class="key" style="--c:#b94e2a">当前位置</span><span class="key path" style="--c:#255645">走过的路</span><span class="key" style="--c:#bb8136">陌生终点</span><span class="key" style="--c:#8c9077">熟悉终点</span><span>△ 挡风处　× 封路</span></div>
+</section>
+<section>
+<div class="kicker">自然生活　/　609 号　·　第 66–72 天</div>
+<h2>院墙外移，她走进新地了吗？</h2>
+<p>这段生活与上面的归路实验各自独立。从第 65 天末同一状态出发，扩院时四面各多出 4 格，两棵果树都留在原地。</p>
+<div class="layout">
+<div>
+<svg id="yard" viewBox="0 0 464 464" role="img" aria-label="609 号的活动轨迹与果树位置">
+<defs>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#95a77b" stroke-opacity=".42"/></pattern>
+<g id="tree">
+<ellipse cy="5" rx="14" ry="7" fill="#738858" opacity=".28"/>
+<path d="M-3 7L-2 -4H2L3 7Z" fill="#815c38"/>
+<circle cy="-8" r="12" fill="#366548"/><circle cx="-6" cy="-8" r="8" fill="#558154"/><circle cx="5" cy="-10" r="8" fill="#679358"/>
+<g fill="currentColor" stroke="#fff3b8" stroke-width=".8"><circle cx="-8" cy="-7" r="3"/><circle cx="1" cy="-14" r="3"/><circle cx="7" cy="-5" r="3"/></g>
+</g>
+</defs>
+<g id="outer"><rect width="464" height="464" fill="#d4dfb9"/><rect width="464" height="464" fill="url(#grid)"/></g>
+<rect x="64" y="64" width="336" height="336" fill="#f0f0d9"/>
+<rect x="64" y="64" width="336" height="336" fill="url(#grid)" stroke="#9c663b" stroke-dasharray="6 4" stroke-width="2"/>
+<polyline id="trail" fill="none" stroke="#28624e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".78"/>
+<use id="gold" href="#tree" color="#ffbd39"/><use id="green" href="#tree" color="#c0e668"/>
+<g id="person"><circle r="7" fill="#b94e2a" stroke="#fffdf3" stroke-width="2"/><circle cy="-2" r="2" fill="#ffefcc"/><path d="M-4 4Q0-3 4 4" fill="#ffefcc"/></g>
+</svg>
+<div class="legend"><span class="key" style="--c:#b94e2a">609 号</span><span class="key path" style="--c:#28624e">累计轨迹</span><span class="key old">原院界</span><span id="land" class="key" style="--c:#c1d39a">新地</span></div>
+</div>
+<div>
+<div id="child" class="tabs" role="group" aria-label="童年"><button value="stable">稳定可控</button><button value="replay">跟随配餐</button><button value="change">反复改变</button></div>
+<div id="branch" class="tabs" role="group" aria-label="院子大小"><button value="wide">扩院 · 29 × 29</button><button value="keep">不扩 · 21 × 21</button></div>
+<div class="row"><span id="clock"></span><span id="action"></span></div>
+<div class="stats"><div><small>体力</small><b id="energy"></b></div><div><small>当前位置</small><b id="coords"></b></div><div><small>到过的新地</small><b id="cells"></b></div></div>
+<div class="transport"><button id="play">播放</button><button id="prev" aria-label="前十分钟">−10′</button><input type="range" min="0" value="0" id="time" aria-label="观察时刻"><button id="next" aria-label="后十分钟">+10′</button></div>
+<div id="days" role="group" aria-label="选择天数"></div>
+<p>每天从早上 8 点开始。轨迹连接每 10 分钟记录的位置，同一格新地只计一次。切换童年或院子大小，可以对照同一时刻的去向。</p>
+</div>
+</div>
+</section>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+function pressed(id,value){
+  for(const b of el(id).children)b.setAttribute('aria-pressed',b.value===String(value));
+}
+function buttons(id,labels){
+  el(id).replaceChildren(...labels.map((label,i)=>{
+    const b=document.createElement('button');
+    b.value=i;b.textContent=label;return b;
+  }));
+}
+data.groups.forEach((g,i)=>el('group').add(new Option(g.name,i)));
+function compare(index){
+  const group=data.groups[el('group').value],c=group.conditions[index];
+  pressed('condition',index);
+  el('description').textContent=c.description;
+  el('metrics').innerHTML=['外出率','选择陌生路率','选择熟路率','抵达陌生终点率'].map((label,i)=>{
+    const bar=(name,p)=>'<div class="bar"><span>'+name+'</span><div class="track"><i style="width:'+100*p+'%"></i></div><b>'+(100*p).toFixed(2)+'%</b></div>';
+    return '<article><h3>'+label+'</h3>'+bar('归路畅通',c.open[i])+bar('看见封路',c.closed[i])+'</article>';
+  }).join('');
+}
+function chooseGroup(){
+  const g=data.groups[el('group').value];
+  const previous=el('condition').querySelector('[aria-pressed=true]')?.textContent;
+  el('size').textContent=g.n+' 人';
+  buttons('condition',g.conditions.map(c=>c.name));
+  compare(Math.max(0,g.conditions.findIndex(c=>c.name===previous)));
+}
+el('group').onchange=chooseGroup;
+el('condition').onclick=e=>{if(e.target.matches('button'))compare(+e.target.value)};
+chooseGroup();
+
+function trips(){
+  const n=+el('trip').value;
+  el('elapsed').textContent=n*10+' / 120 分钟';
+  el('cases').innerHTML=data.examples.flatMap(e=>e.paths.map((path,blocked)=>{
+    const point=pair=>pair.map(x=>100+(Math.abs(x)-9)*20);
+    const [x,y]=point(path[n]),[u,v]=point(e.site);
+    const dots=[0,1].map(j=>'<circle cx="'+(j?100:180)+'" cy="'+(j?180:100)+'" r="6" fill="'+(j===e.side?'#8c9077':'#bb8136')+'"/>').join('');
+    const line=path.slice(0,n+1).map(point).join(' ');
+    const mark=blocked?'M-6 -6L6 6M6 -6L-6 6':'M-8 6L0 -8L8 6Z';
+    return '<div><h3>'+e.who+' 号 · '+(blocked?'封路':'畅通')+'</h3><svg viewBox="0 0 200 200"><path stroke="#d0cbb3" stroke-width="9" d="M20 100H180M100 20V180M100 60H60V100" fill="none"/>'+dots+
+      '<polyline fill="none" stroke="#255645" stroke-linejoin="round" stroke-width="4" points="'+line+'"/><path transform="translate('+u+' '+v+')" d="'+mark+'" stroke="#734d2c" stroke-width="2.5" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="#b94e2a" stroke="#fff" stroke-width="2"/></svg></div>';
+  })).join('');
+}
+el('trip').oninput=trips;
+trips();
+
+const actions=['走路','走路','走路','走路',...Array(6).fill('摆弄物件'),'停留','吃金果','吃青果','睡觉','找金果','找青果','死亡'];
+const time=el('time'),px=n=>232+n*16;
+let child='stable',branch='wide',timer,record,points,counts;
+function place(id,[x,y]){el(id).setAttribute('transform','translate('+px(x)+' '+px(y)+')')}
+function pause(){
+  clearInterval(timer);timer=null;el('play').textContent='播放';
+}
+function frame(i){
+  time.value=i;
+  i=+time.value;
+  const [x,y,act,energy]=record.steps[i],day=Math.floor(i/144),minutes=(480+i*10)%1440;
+  const pad=n=>String(n).padStart(2,'0');
+  el('clock').textContent='第 '+(66+day)+' 天　'+pad(Math.floor(minutes/60))+':'+pad(minutes%60);
+  time.setAttribute('aria-valuetext',el('clock').textContent);
+  el('action').textContent=actions[act];
+  el('energy').textContent=energy.toFixed(1);
+  el('coords').textContent='('+x+', '+y+')';
+  el('cells').textContent=counts[i]+' 格';
+  place('person',[x,y]);
+  el('trail').setAttribute('points',points.slice(0,i+2).join(' '));
+  pressed('days',day);
+  if(i===+time.max)pause();
+}
+function loadLife(){
+  pause();
+  record=data.life[child][branch];
+  time.max=record.steps.length-1;
+  pressed('child',child);pressed('branch',branch);
+  el('outer').style.display=branch==='wide'?'':'none';
+  el('land').hidden=branch==='keep';
+  place('gold',record.trees[0]);place('green',record.trees[1]);
+  const seen=new Set();
+  counts=record.steps.map(([x,y])=>{
+    if(Math.max(Math.abs(x),Math.abs(y))>10)seen.add(x+','+y);
+    return seen.size;
+  });
+  points=[record.start,...record.steps].map(([x,y])=>px(x)+','+px(y));
+  frame(+time.value);
+}
+buttons('days',Array.from({length:7},(_,i)=>(66+i)+' 天'));
+el('child').onclick=e=>{if(e.target.matches('button')){child=e.target.value;loadLife()}};
+el('branch').onclick=e=>{if(e.target.matches('button')){branch=e.target.value;loadLife()}};
+function seek(i){pause();frame(i)}
+el('days').onclick=e=>{if(e.target.matches('button'))seek(144*e.target.value)};
+time.oninput=()=>seek(+time.value);
+el('prev').onclick=()=>seek(+time.value-1);
+el('next').onclick=()=>seek(+time.value+1);
+el('play').onclick=()=>{
+  if(timer)return pause();
+  if(+time.value===+time.max)frame(0);
+  el('play').textContent='暂停';
+  timer=setInterval(()=>frame(+time.value+1),90);
+};
+loadLife();
+</script>
+</html>

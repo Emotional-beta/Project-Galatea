@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>002-B · 她为什么回来？｜609 号</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf7ed;color:#223e34;font:16px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:32px 32px 64px}
+header,.row,.legend,.transport{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+h1,h2,p{margin:0}h1,h2,#clock{font-family:"Songti SC",SimSun,serif}
+h1{font-size:clamp(32px,4vw,44px)}h2{font-size:26px}
+.kicker{font-size:13px;letter-spacing:.14em;font-weight:bold;color:#985337}
+p,.legend,small{color:#58685d;font-size:14px}
+section{border-top:1px solid #cfcfbb;margin-top:24px;padding-top:24px}
+.tabs{display:flex;gap:3px;border-radius:11px;background:#ebe9da;padding:4px}
+button{cursor:pointer;border:0;border-radius:8px;color:inherit;background:transparent;padding:9px 12px;font:inherit;font-size:14px;line-height:1.45}
+button:hover{background:#dedfcc}
+button[aria-pressed=true],#play{background:#255645;color:#fff}
+.layout{display:grid;grid-template-columns:1.38fr 1fr;gap:clamp(24px,4vw,52px);align-items:center}
+svg{display:block;width:100%;font-family:inherit}
+#yard{border-radius:18px;background:#d7dec0}
+.legend{justify-content:center;gap:8px 18px;margin-top:10px;font-size:13px}
+.key:before{display:inline-block;content:"";width:10px;height:10px;margin-right:6px;background:var(--c);border-radius:50%}
+.old:before{background:transparent;border:2px dashed #ae522f;border-radius:3px;vertical-align:-2px}
+.path:before{height:3px;width:16px;vertical-align:3px;border-radius:2px}
+#branch{margin:15px 0}#branch button{flex:1}
+#clock{font-size:25px;font-weight:bold}#action{font-weight:bold;color:#a05230}
+.stats{display:flex;gap:22px;border-block:1px solid #dedccc;padding:12px 0;margin:10px 0 16px}
+.stats b{display:block;font-size:21px}
+.transport{gap:6px}#play{min-width:65px}input{width:0;flex:1;accent-color:#255645;cursor:pointer}
+#days{display:grid;grid-template-columns:repeat(7,1fr);margin:8px 0 16px}
+#days button{padding:7px 0;font-size:13px}
+#results{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px}
+h3{font-size:18px;margin:0 0 3px}
+.group{margin-top:15px;font-size:14px}
+.bar{display:grid;grid-template-columns:46px 1fr 58px;align-items:center;gap:7px;margin-top:4px;font-size:13px}
+.track{background:#eae6d8;border-radius:3px;overflow:hidden}
+.track i{display:block;height:10px;background:var(--c)}
+.bar span:last-child{text-align:right}
+#learning{grid-template-columns:1fr 1.5fr}
+#learning .legend{justify-content:flex-start}
+@media(min-width:761px){#results article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}}
+@media(max-width:760px){
+main{padding:18px 16px 40px}.layout,#results,#learning{grid-template-columns:1fr;gap:18px}
+header .tabs{width:100%}header button{flex:1;padding-inline:3px}
+section{margin-top:18px;padding-top:18px}
+#branch{margin:8px 0}#results article+article{border-top:1px dashed #cfcfbb;padding-top:16px}
+#clock{font-size:22px}.legend{gap:6px 12px}.stats{justify-content:space-between}
+}
+</style>
+<main>
+<header>
+<div><div class="kicker">伊甸园　/　002-B　·　609 号</div><h1>她为什么回来？</h1></div>
+<div class="tabs" id="child" role="group" aria-label="童年"><button value="stable">稳定可控</button><button value="replay">跟随配餐</button><button value="change">反复改变</button></div>
+</header>
+<section class="layout">
+<div>
+<svg id="yard" viewBox="0 0 460 460" role="img" aria-label="609 号在二十一格见方院落中的位置与轨迹">
+<defs>
+<pattern id="grass" width="20" height="20" patternUnits="userSpaceOnUse">
+<rect width="20" height="20" fill="#edf0d9" stroke="#d4ddbf" stroke-width=".8"/>
+</pattern>
+<g id="tree">
+<ellipse cy="6" rx="17" ry="11" fill="#738858" opacity=".28"/>
+<path d="M-3 9L-2 -3H2L3 9Z" fill="#815c38"/>
+<path d="M-11 2C-22 0-19-14-12-15C-13-23 1-26 6-20C16-23 21-11 16-6C22 2 10 8 4 4Q-4 9-11 2" fill="#366548"/>
+<circle cx="-7" cy="-10" r="10" fill="#558154"/><circle cx="6" cy="-11" r="9" fill="#679358"/>
+<g fill="currentColor" stroke="#fff3b8" stroke-width=".8"><circle cx="-10" cy="-9" r="3.2"/><circle cx="2" cy="-15" r="3.2"/><circle cx="8" cy="-4" r="3.2"/></g>
+</g>
+</defs>
+<rect x="14" y="14" width="432" height="432" rx="9" fill="#faf5de" stroke="#b7bc94" stroke-width="2"/>
+<rect x="20" y="20" width="420" height="420" fill="url(#grass)"/>
+<g id="sprigs"></g>
+<rect x="180" y="260" width="100" height="20" rx="9" fill="#86b9b4" stroke="#659c97"/>
+<path d="M189 269q5 3 10 0t10 0m16 5q5 3 10 0t10 0m9-7q5 3 10 0" fill="none" stroke="#d3ece1" stroke-width="2"/>
+<path d="M223 228v10h14v-10" fill="#f9dfaf" stroke="#986e46"/><path d="M220 229l10-9 10 9z" fill="#b5744b"/><path d="M228 238v-6h4v6" fill="#815c38"/>
+<use id="gold" href="#tree" color="#ffbd39"/><use id="green" href="#tree" color="#c0e668"/>
+<polyline id="trail" fill="none" stroke="#356c60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+<rect id="spot" x="-11" y="-11" width="22" height="22" rx="4" stroke="#a14425" stroke-width="2.6" stroke-dasharray="5 2" fill="#e7a16a" fill-opacity=".2"/>
+<g id="person"><circle r="8" fill="#b94e2a" stroke="#fffdf3" stroke-width="2.5"/><circle cy="-2" r="2.5" fill="#ffefcc"/><path d="M-4 4Q0-3 4 4" fill="#ffefcc"/></g>
+</svg>
+<div class="legend"><span class="key" style="--c:#b94e2a">609 号</span><span class="key old">旧地</span><span class="key path" style="--c:#356c60">近 6 小时</span><span>中央小屋是家</span></div>
+</div>
+<div>
+<div class="kicker">自然生活　/　第 59–65 天</div>
+<h2>树搬走后，她还来吗？</h2>
+<div class="tabs" id="branch" role="group" aria-label="果树位置"><button value="keep">果树留在原地</button><button value="shift">果树搬走</button></div>
+<div class="row"><span id="clock"></span><span id="action"></span></div>
+<div class="stats"><div><small>距旧地</small><b id="distance"></b></div><div><small>体力</small><b id="energy"></b></div><div><small>旧地坐标</small><b id="coords"></b></div></div>
+<div class="transport"><button id="play">播放</button><button id="prev" aria-label="前十分钟">−10′</button><input type="range" min="0" max="1007" value="0" id="time" aria-label="观察时刻"><button id="next" aria-label="后十分钟">+10′</button></div>
+<div id="days" role="group" aria-label="选择天数"></div>
+<p id="visits" style="color:#914425;font-weight:600"></p>
+<p>旧地是她在第 52–58 天自由活动时最常待的一格。两条路线从第 58 天末的同一状态出发。切换果树位置，可以对照同一时刻的去向。</p>
+</div>
+</section>
+<section>
+<div class="kicker">日常偶遇　/　原三批</div>
+<h2>没有人带路，她能学会吗？</h2>
+<p>在自己的活动中，她有时会碰上警讯响起却没受寒的经历。七天后换一种警讯，比较同一人在保留或暂时关闭地点记忆时，六小时内到达该地的比例。每条路径对调两处经历各测一次。</p>
+<div id="field" class="row" style="margin-top:18px"></div>
+<p>按遇到的次数分组。不同组走过的路线也不同，组间差异还受它们原本去哪儿的影响。</p>
+</section>
+<section>
+<div class="kicker">受控学习　/　群体比较</div>
+<h2>遇到警讯和平静时，她们去哪儿？</h2>
+<p>另从第 51 天末开始，安排六轮走访。两块空地到果树等远。安全地曾出现警讯 A，却没有受寒。对照地一直晴朗。下图汇总三种童年。</p>
+<div id="results"></div>
+<p>只有额外允许安全信号直接吸引她，晴天才出现明显偏向。两地可以都到过，比例各自计算。</p>
+</section>
+<section class="layout" id="learning">
+<div><div class="kicker">受控学习　/　609 号 · <span id="childName"></span></div>
+<h2>她预计会损失多少体力？</h2>
+<p>警讯 B 只在两地以外出现过，伴随 2 点体力损失。每轮结束后，用同一个 B 分别询问她对两地的预测。第 0 轮为学习前。</p>
+<div class="legend"><span class="key" style="--c:#28624e">安全地</span><span class="key" style="--c:#b15a36">对照地</span></div></div>
+<svg id="risk" viewBox="0 0 440 215" role="img"></svg>
+</section>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+el('field').innerHTML=data.field.map(([n,a,b],i)=>'<article><small>'+['一次都没遇到','只遇到一次','至少遇到两次'][i]+' · '+n+' 次测量</small><h3 style="margin:5px 0;color:#28624e">保留 '+(100*a/n).toFixed(1)+'%</h3><span>关闭 '+(100*b/n).toFixed(1)+'%</span></article>').join('');
+const actions=['走路','走路','走路','走路','摆弄物件','摆弄物件','摆弄物件','摆弄物件','摆弄物件','摆弄物件','停留','吃金果','吃青果','睡觉','找金果','找青果','死亡'];
+const colors=['#28624e','#b15a36'], names=['安全地','对照地'];
+let child='stable',branch='keep',timer;
+const px=n=>230+n*20;
+function place(id,x,y){el(id).setAttribute('transform','translate('+px(x)+' '+px(y)+')')}
+el('sprigs').innerHTML=Array.from({length:43},(_,i)=>'<path transform="translate('+(26+i*113%407)+' '+(27+i*57%405)+')" d="M-2 -2L0 1L2 -3" fill="none" stroke="#b8c996" stroke-width="1.4"/>').join('');
+function pressed(id,value){
+  for(const b of el(id).children)b.setAttribute('aria-pressed',b.value===String(value));
+}
+function frame(){
+  const i=+el('time').value,record=data[child],rows=record[branch];
+  const [x,y,a,b,c,d,act,energy]=rows[i], [u,v]=record.spot;
+  place('person',x,y);place('spot',u,v);place('gold',a,b);place('green',c,d);
+  el('trail').setAttribute('points',rows.slice(Math.max(0,i-36),i+1).map(([x,y])=>px(x)+','+px(y)).join(' '));
+  const day=59+Math.floor(i/144),minutes=(490+i*10)%1440,pad=n=>String(n).padStart(2,'0');
+  el('clock').textContent='第 '+day+' 天　'+pad(Math.floor(minutes/60))+':'+pad(minutes%60);
+  el('time').setAttribute('aria-valuetext',el('clock').textContent);
+  el('action').textContent=actions[act];
+  el('distance').textContent=(Math.abs(x-u)+Math.abs(y-v))+' 格';
+  el('energy').textContent=energy.toFixed(1);
+  el('coords').textContent='('+u+', '+v+')';
+  el('visits').textContent='这七天，她离开至少三格后回到旧地 '+record.returns[branch]+' 次。';
+  pressed('days',day);
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='播放'}
+function seek(i){stop();el('time').value=i;frame()}
+el('play').onclick=()=>{
+  if(timer)return stop();
+  if(+el('time').value===1007)seek(0);
+  el('play').textContent='暂停';
+  timer=setInterval(()=>{el('time').stepUp();frame();if(+el('time').value===1007)stop()},100);
+};
+el('time').oninput=()=>seek(el('time').value);
+el('prev').onclick=()=>seek(+el('time').value-1);
+el('next').onclick=()=>seek(+el('time').value+1);
+for(let day=59;day<=65;day++){
+  const b=document.createElement('button');b.value=day;b.textContent=day+' 天';
+  b.onclick=()=>seek((day-59)*144);el('days').append(b);
+}
+for(const b of el('branch').children)b.onclick=()=>{stop();branch=b.value;pressed('branch',branch);frame()};
+for(const b of el('child').children)b.onclick=()=>{
+  stop();child=b.value;pressed('child',child);el('childName').textContent=b.textContent;frame();plot();
+};
+const tests=[['alarm','出现警讯 B','6 小时内到过该地'],['calm','天气平静','3 天内离开至少 3 格后返回'],['signed','平静时，安全记忆也有吸引力','允许负损失增加吸引力，同样看 3 天回访']];
+el('results').innerHTML=tests.map(([key,title,desc])=>'<article><h3>'+title+'</h3><p>'+desc+'</p>'+data.groups.map(g=>
+  '<div class="group"><b>'+g.title+'</b>'+g[key].map((v,i)=>'<div class="bar"><span>'+names[i]+'</span><div class="track"><i style="--c:'+colors[i]+';width:'+v*100+'%"></i></div><span>'+(v*100).toFixed(1)+'%</span></div>').join('')+'</div>').join('')+'</article>').join('');
+function plot(){
+  const values=data[child].risk,X=i=>34+56*i,Y=v=>175-v*75;
+  let svg='<g fill="#52665c" font-size="13" text-anchor="middle">';
+  for(let v=0;v<=2;v+=.5)svg+='<path d="M34 '+Y(v)+'h336" stroke="#d9daca"/><text x="14" y="'+(Y(v)+5)+'">'+v+'</text>';
+  values.forEach((_,i)=>svg+='<text x="'+X(i)+'" y="198">'+i+' 轮</text>');
+  svg+='</g>';
+  colors.forEach((color,j)=>{
+    const points=values.map((pair,i)=>X(i)+','+Y(pair[j]));
+    svg+='<g fill="'+color+'"><polyline points="'+points.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.6"/>';
+    values.forEach((pair,i)=>svg+='<circle cx="'+X(i)+'" cy="'+Y(pair[j])+'" r="4" stroke="#fbf7ed"><title>第 '+i+' 轮 · '+names[j]+' '+pair[j].toFixed(2)+'</title></circle>');
+    const end=values[6][j],close=Math.abs(values[6][0]-values[6][1])<.24;
+    svg+='<text x="385" y="'+(Y(end)+4+(close?(j?-9:9):0))+'" font-size="14">'+end.toFixed(2)+'</text></g>';
+  });
+  el('risk').innerHTML=svg;
+  el('risk').setAttribute('aria-label',names.map((name,j)=>name+'各轮预计损失 '+values.map(pair=>pair[j].toFixed(2)).join('、')).join('。'));
+}
+pressed('branch',branch);el('child').firstElementChild.click();
+</script>
+</html>

@@ -1,0 +1,10 @@
+﻿seed,arm,id,day255_matched_trace_steps,grove_mute_start_day,grove_mute_matched_trace_steps,grove_mute_matched_note_steps,action_diffs,max_energy_error,reload_day,reload_slot,flash_remaining,matched_state_trace_steps
+12301,stable,609,144,227,288,288,0,0.0,283,72,0,144
+12301,replay,609,144,227,288,288,0,0.0,283,72,0,144
+12301,change,609,144,227,288,288,0,0.0,283,72,0,144
+26505,replay,66,144,227,288,288,0,0.0,283,72,0,144
+12908,replay,283,144,227,288,288,0,0.0,283,72,0,144
+26918,stable,0,144,227,288,288,0,0.0,283,72,0,144
+12908,stable,205,144,227,288,288,0,0.0,283,72,0,144
+12908,stable,771,144,227,288,288,0,0.0,283,72,0,144
+12908,stable,290,144,227,288,288,0,0.0,283,1,5,144

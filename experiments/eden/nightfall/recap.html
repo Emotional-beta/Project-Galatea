@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伊甸园 · 002 复盘</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#243f34;--soft:#576956;--rule:#babca5;--red:#9b412a;--paper:#f8f4e7;--serif:Georgia,"Songti SC",SimSun,serif}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at top left,#fffcf3,transparent 70%),var(--paper);font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1180px,92%);margin:24px auto 42px}
+header,.line,footer,.links,figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:3px double var(--ink);padding-bottom:10px}
+h1,h2,h3,figure,p{margin:0}
+h1,h2,h3,.mark,.question,.day{font-family:var(--serif)}
+h1{font-size:clamp(23px,2.25vw,34px);line-height:1.35;letter-spacing:.035em}
+.mark{background:var(--red);color:var(--paper);font-size:16px;line-height:1.2;letter-spacing:.1em;padding:5px 7px;text-align:center}
+a,button{color:inherit;text-underline-offset:4px;cursor:pointer;font:inherit}
+button{background:none;padding:5px 0;border:0}
+a:hover,button:enabled:hover{color:var(--red)}
+button:disabled{opacity:.32;cursor:default}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+header a,.links,footer,figcaption,#note,#lead{font-size:14px;color:var(--soft)}
+#lead{margin:12px 0}
+nav{display:grid;grid-template-columns:repeat(9,1fr);border-block:1px solid var(--rule);margin-bottom:24px}
+nav a{padding:7px 0;text-align:center;position:relative;text-decoration:none}
+nav a+a:before{position:absolute;content:"";left:0;top:18%;height:64%;width:1px;background:var(--rule)}
+nav b{display:block;font:600 20px/1.2 Georgia}
+nav small{font-size:12px;display:block}
+nav [aria-current]{background:var(--ink);color:#fffbea}
+.spread{display:grid;grid-template-columns:1.06fr 1fr;gap:4.5%}
+figure svg{display:block;width:100%;border-radius:44% 44% 0 0 / 11% 11% 0 0}
+figcaption{border-block:1px solid var(--rule);padding:8px 0;margin-top:8px;font-variant-numeric:tabular-nums}
+.day{font-size:18px;font-weight:bold;color:var(--red)}
+h2{font-size:clamp(26px,2.6vw,39px);line-height:1.28;letter-spacing:.02em}
+#letter{font:italic 23px Georgia;color:var(--red);white-space:nowrap}
+.question{color:var(--red);font-size:20px;line-height:1.55;font-weight:bold;margin:10px 0}
+#story{font-size:15px}
+section{margin:16px 0;padding:13px 0;border-block:1px solid var(--rule)}
+h3{font-size:18px}
+#unit{font-size:13px;white-space:nowrap;color:var(--soft)}
+#bars{display:grid;grid-template-columns:fit-content(38%) minmax(40px,1fr) auto;gap:7px 12px;align-items:center;font-size:14px;line-height:1.5;margin:14px 0}
+#bars strong{text-align:right;font-variant-numeric:tabular-nums}
+.track{position:relative;height:11px;background:#e4e4d3}
+.track::after{position:absolute;content:"";left:var(--origin);top:-5px;height:21px;border-left:1px solid #696c58}
+#bars.signed{margin-top:26px}
+.signed .track:first-of-type::before{content:"0";position:absolute;left:var(--origin);bottom:100%;transform:translate(-50%,-3px);font:12px Georgia;color:var(--soft)}
+.track i{position:absolute;height:100%;background:#43745e}
+.track i.negative{background:#b45b3c}
+#note{font-size:13px;line-height:1.65}
+#finding{border-left:3px solid var(--red);padding-left:14px;font-weight:550}
+.links{justify-content:start;gap:24px;margin-top:12px}
+.links a:first-child{color:var(--red)}
+footer{border-top:3px double var(--ink);padding-top:9px;margin-top:20px}
+footer button{font-size:16px;color:var(--ink)}
+#finish{font-family:var(--serif);font-weight:bold;font-size:19px;margin-top:18px}
+@media(max-width:850px){
+main{max-width:620px;margin-top:15px}
+.spread{display:flex;flex-direction:column;gap:16px}
+figure svg{max-height:330px}
+nav{margin-bottom:14px}
+header a{white-space:nowrap}
+}
+@media(max-width:540px){
+header .line{gap:8px}
+h1{font-size:20px}
+h1 span{display:block;font-size:15px}
+h1 i{display:none}
+header a,figcaption{font-size:12px}
+nav small,footer span{display:none}
+nav a{padding:10px 0}
+nav b{font-size:18px}
+#lead{font-size:13px}
+#bars{gap:9px 7px;font-size:13px}
+#letter{font-size:17px}
+.question{font-size:18px}
+.day{font-size:16px}
+figure svg{max-height:245px}
+}
+@media(prefers-reduced-motion:no-preference){
+.spread.reveal article{animation:rise .28s ease-out}
+@keyframes rise{from{opacity:.4;transform:translateY(5px)}}
+}
+</style>
+<main>
+<header><div class="line"><div class="mark">伊甸<br>园记</div><h1>002 复盘 <i>·</i> <span>从第 44 天到第 366 天</span></h1></div><a href="../../../002复盘.md">阅读全文 ↗</a></header>
+<p id="lead"></p>
+<nav aria-label="选择实验章节"></nav>
+<div class="spread">
+<figure>
+<svg viewBox="0 0 600 438" role="img" aria-label="随章节展开的庭院插画">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop id="zenith" stop-color="#a9cfc2"/><stop offset="1" id="haze" stop-color="#ffedbd"/></linearGradient>
+ <linearGradient id="grass" x2=".35" y2="1"><stop stop-color="#d6d78b"/><stop offset="1" stop-color="#83996a"/></linearGradient>
+ <pattern id="paper" width="135" height="135" patternUnits="userSpaceOnUse"><rect width="135" height="135" filter="url(#rough)" opacity=".2"/></pattern>
+ <filter id="rough"><feTurbulence baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/></filter>
+ <g id="tree">
+  <ellipse cy="3" rx="50" ry="11" fill="#36563f" opacity=".34"/>
+  <path fill="#674935" d="M-14 6Q-3 0-8-49L-35-82-7-64-2-110 5-58 35-82 6-43Q3-1 15 4L1 1Z"/>
+  <path fill="#325945" d="M-35-55Q-85-57-64-98Q-78-126-42-132Q-28-167 3-153Q39-168 49-127Q83-114 66-86Q70-56 34-64Q18-38-4-57Q-15-45-35-55"/>
+  <path fill="#5a804b" d="M-60-85Q-78-110-44-127Q-40-154-6-149Q25-157 45-132Q68-111 42-102Q36-77 1-93Q-19-70-32-84Z"/>
+  <path d="M-54-109Q-47-136-22-132Q-7-159 16-133Q-7-130-8-113Q-35-126-54-109" fill="#92a854"/>
+  <g id="leaves"/>
+  <g fill="#da6336" stroke="#ffb25e" stroke-width="1.6"><circle cx="-37" cy="-101" r="7"/><circle cx="16" cy="-119" r="6"/><circle cx="41" cy="-81" r="7"/><circle cy="-73" r="6"/><circle cx="-50" cy="-75" r="5"/></g>
+ </g>
+ <g id="bloom"><path d="M0 0q-6-15 0-22M0-5l9-9M-2-8l-8-6" stroke="#355b39" stroke-width="2.5" fill="none"/><path fill="currentColor" d="M0-21c-12 3-10-10-4-7 2-11 10-6 8 0 10-3 9 10 0 7 0 7-7 6-4 0"/><circle cy="-24" r="2.5" fill="#ffc362"/></g>
+ <g id="cloud"><path d="M0 0Q2-13 28-11Q42-42 76-21Q99-24 110-7L150 0Z" fill="#fff7d9"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H600V234H0Z"/>
+<circle cx="408" cy="76" r="35" fill="#fff0b0"/>
+<g id="night"><circle cx="420" cy="66" r="31" fill="#435b68"/><path stroke="#fff3ca" stroke-width="2" d="M192 52h10m-5-5v10M343 102h10m-5-5v10M511 49h8m-4-4v8M269 75h8m-4-4v8"/></g>
+<g opacity=".74"><use href="#cloud" x="65" y="77"/><use href="#cloud" transform="translate(446 116) scale(.83)"/></g>
+<g id="weather" opacity=".63"><use href="#cloud" transform="translate(218 94) scale(.83)"/><path d="M227 102l-6 12m23-6-6 12m26-18-6 12m26-8-6 12m25-16-6 12" stroke="#427b84" stroke-width="3"/></g>
+<path fill="#91ae86" d="M0 152Q76 93 142 141Q230 177 325 126Q413 83 513 155L600 99V236H0"/>
+<path fill="#607f65" d="M0 135Q77 119 148 168Q212 136 317 177Q418 137 472 157Q538 120 600 149V224H0"/>
+<path fill="url(#grass)" d="M0 201Q103 174 248 193T600 179V438H0Z"/>
+<g id="fence" stroke-linecap="round"><path d="M0 197L600 181M0 211L600 195" stroke="#73553a" stroke-width="6"/></g>
+<g id="trail"><path d="M328 197Q225 262 403 303T381 449H238Q494 374 348 332T311 197Z" fill="#ebce91"/><path d="M359 326l11 3m56 25 15 7m-65 38 19 1m-97-152 6 6" stroke="#b69864" stroke-width="3" stroke-linecap="round"/></g>
+<g id="straw"/>
+<path fill="#719d91" stroke="#dccb91" stroke-width="6" d="M-15 345Q82 316 135 348T206 381Q246 414 136 421T-15 416Z"/>
+<path stroke="#c4dbb1" stroke-width="3" stroke-linecap="round" d="M12 369h59m12 12h31m4 16h67m-140 6h29"/>
+<use href="#tree" transform="translate(567 224) scale(.83)"/>
+<use href="#tree" transform="translate(60 227) scale(.85)"/>
+<use href="#tree" transform="translate(151 270) scale(1.12)"/>
+<g id="lever" transform="translate(443 250)">
+ <ellipse cy="5" rx="45" ry="10" fill="#46654d" opacity=".4"/>
+ <path d="M-30 4v-31h60V4Z" fill="#805536"/><path d="M-30-27l9-9h60l-9 9M30-27l9-9v29l-9 11" fill="#c48d4e"/>
+ <path d="M-12-30l-10-29m31 29 11-22" stroke="#394d42" stroke-width="6"/><circle cx="-22" cy="-59" r="8" fill="#bd462a"/><circle cx="20" cy="-52" r="8" fill="#e6b74e"/>
+ <path d="M-17-15h33" stroke="#eac581" stroke-width="4"/>
+</g>
+<g id="pinwheel" transform="translate(494 312)">
+ <path d="M0 0v-74" stroke="#6a5337" stroke-width="4"/>
+ <path transform="translate(0 -74)" fill="#fff6cc" d="M0 0l-24-17 22-11Zm0 0 24 17-22 11Z"/><path transform="translate(0 -74)" fill="#c95332" d="M0 0l17-24 11 22Zm0 0-17 24-11-22Z"/><circle cy="-74" r="4" fill="#edbd5c"/>
+</g>
+<g transform="translate(256 300)">
+ <ellipse cy="2" rx="32" ry="7" fill="#506a45" opacity=".44"/>
+ <path d="M-8-36V-3h-6m22-34V-3h5" stroke="#483b2f" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <path d="M-12-63Q-21-100 4-96Q22-96 19-65L4-58Z" fill="#393b31"/>
+ <circle cx="6" cy="-77" r="13" fill="#ffc58c"/><path d="M-14-75q3-29 29-14L2-79-2-64Z" fill="#393b31"/><circle cx="13" cy="-78" r="1.6" fill="#262d28"/>
+ <path fill="#b34528" d="M-13-65Q1-72 11-64L22-23Q-1-13-26-24Z"/>
+ <path d="M6-58l8 17 13-5" fill="none" stroke="#eb9059" stroke-width="8" stroke-linecap="round"/>
+ <path d="M-23-90Q-4-100 27-88L24-84H-24Z" fill="#ecb95e"/><path d="M-13-90Q-7-116 11-101L17-88Z" fill="#ffd480"/>
+</g>
+<g id="flowers"/>
+<g id="echo" fill="none" stroke="#fff9c7" stroke-width="2" stroke-dasharray="4 5"><ellipse cx="521" cy="344" rx="56" ry="21"/><ellipse cx="521" cy="344" rx="68" ry="28" opacity=".56"/></g>
+<g id="shade"><path fill="#173958" opacity=".32" d="M0 135Q77 119 148 168Q212 136 317 177Q418 137 472 157Q538 120 600 149V438H0Z"/></g>
+<g id="book" transform="translate(226 345) rotate(-6)">
+ <path fill="#754831" d="M-53-21H53V31H-53Z"/><path fill="#fff4ce" d="M-48-24Q-20-28 0-17Q23-27 48-24V22Q18 20 0 27Q-19 18-48 22Z"/>
+ <path d="M0-17V27M-39-10l29 3m-29 6 29 3m-29 6 25 3M10-8l26-4M10 1l30-4M10 10l15-2" stroke="#927a51" stroke-width="2" fill="none"/>
+</g>
+<rect width="600" height="438" fill="url(#paper)" pointer-events="none"/>
+</svg>
+<figcaption><span class="day" id="day"></span><span id="yard"></span><span>庭院插画</span></figcaption>
+</figure>
+<article aria-live="polite">
+<div class="line"><h2 id="title"></h2><span id="letter"></span></div>
+<p class="question" id="question"></p>
+<p id="story"></p>
+<section aria-labelledby="chart">
+<div class="line"><h3 id="chart"></h3><span id="unit"></span></div>
+<div id="bars"></div>
+<p id="note"></p>
+</section>
+<p id="finding"></p>
+<div class="links"><a id="play">打开实验回放 ↗</a><a id="href">读本节实验记录 ↗</a></div>
+</article>
+</div>
+<p id="finish" hidden></p>
+<footer><button id="prev">← 上一节</button><span>用 ← → 键切换章节</span><button id="next">下一节 →</button></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $ = id => document.getElementById(id);
+const {chapters,lead,finish} = JSON.parse($('data').textContent);
+$('lead').textContent=lead;
+$('finish').textContent=finish;
+const nav=document.querySelector('nav');
+for(const c of chapters){
+  const a=document.createElement('a');
+  a.href='#'+c.letter;
+  a.title=c.title;
+  a.setAttribute('aria-label',c.letter+' '+c.title+'，第 '+c.day+' 天');
+  a.append(document.createElement('b'),document.createElement('small'));
+  a.firstChild.textContent=c.letter;
+  a.lastChild.textContent='第 '+c.day+' 天';
+  nav.append(a);
+}
+// Fixed texture and plant shapes keep the drawing stable when turning pages.
+let seed=44;
+function rand(n){seed=seed*16807%2147483647;return Math.floor(seed/2147483647*n)}
+function scatter(id,count,draw){
+  $(id).insertAdjacentHTML('beforeend',Array.from({length:count},(_,i)=>draw(i)).join(''));
+}
+scatter('leaves',74,()=>{
+  const x=rand(106)-53, y=rand(62)-133;
+  return '<path d="M'+x+' '+y+'q6-7 11-4-4 6-11 4" fill="'+(rand(2)?'#c2c969':'#183e37')+'" opacity=".54"/>';
+});
+scatter('fence',18,i=>'<path d="M'+(i*35)+' '+(185-i)+'v38" stroke="#92764d" stroke-width="8"/>');
+scatter('straw',128,()=>{
+  const x=rand(600),y=211+rand(223);
+  if(x>246 && x<465)return '';
+  return '<path d="M'+x+' '+y+'l-3-5m3 5 4-7" stroke="'+(rand(2)?'#fff1a9':'#567c48')+'" opacity=".7" stroke-width="2"/>';
+});
+scatter('flowers',43,i=>'<use href="#bloom" transform="translate('+((i<20?444:502)+rand(86))+' '+(i<20?413+rand(27):306+rand(53))+') scale('+(6+rand(9))/10+')" color="'+['#b74332','#fff1c9','#f8925c'][i%3]+'"/>');
+const layers={weather:1,trail:2,lever:3,pinwheel:4,flowers:5,echo:7,book:8,night:8,shade:8};
+function drawGarden(index){
+  for(const [name,start] of Object.entries(layers)){
+    $(name).style.display=index>=start?'':'none';
+  }
+  Array.from($('flowers').children).forEach((flower,i)=>{
+    flower.style.display=i<20 || index>=6?'':'none';
+  });
+  $('zenith').setAttribute('stop-color',index===8?'#435b68':index===7?'#d99b71':'#a9cfc2');
+  $('haze').setAttribute('stop-color',index===8?'#9a9488':'#ffedbd');
+}
+function drawBars(c){
+  const values=c.bars.map(b=>b.value);
+  const low=Math.min(0,...values), high=Math.max(c.unit==='%'?100:0,...values);
+  const scale=v=>100*v/(high-low||1)+'%';
+  const bars=$('bars');
+  bars.replaceChildren();
+  bars.classList.toggle('signed',low<0);
+  bars.style.setProperty('--origin',scale(-low));
+  for(const b of c.bars){
+    const label=document.createElement('span'),track=document.createElement('div');
+    const fill=document.createElement('i'),value=document.createElement('strong');
+    label.textContent=b.label;
+    value.textContent=b.display;
+    track.className='track';
+    track.setAttribute('aria-hidden','true');
+    fill.style.left=scale(Math.min(0,b.value)-low);
+    fill.style.width=scale(Math.abs(b.value));
+    fill.classList.toggle('negative',b.value<0);
+    track.append(fill);
+    bars.append(label,track,value);
+  }
+}
+let current;
+function render(){
+  current=Math.max(0,chapters.findIndex(c=>'#'+c.letter===location.hash.toUpperCase()));
+  const c=chapters[current];
+  for(const key of ['title','question','story','chart','note','finding','unit']){
+    $(key).textContent=c[key];
+  }
+  $('day').textContent='第 '+c.day+' 天';
+  $('yard').textContent='庭院 '+c.width+' × '+c.width;
+  $('letter').textContent='002–'+c.letter;
+  for(const key of ['href','play'])$(key).href=c[key];
+  $('finish').hidden=current!==chapters.length-1;
+  $('prev').disabled=current===0;
+  $('next').disabled=current===chapters.length-1;
+  Array.from(nav.children).forEach((a,i)=>{
+    if(i===current)a.setAttribute('aria-current','step');
+    else a.removeAttribute('aria-current');
+  });
+  drawBars(c);
+  drawGarden(current);
+  const spread=document.querySelector('.spread');
+  spread.classList.remove('reveal');
+  void spread.offsetWidth;
+  spread.classList.add('reveal');
+}
+function turn(delta){
+  const target=chapters[current+delta];
+  if(target)location.hash=target.letter;
+}
+$('next').onclick=()=>turn(1);
+$('prev').onclick=()=>turn(-1);
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    turn(e.key==='ArrowLeft'?-1:1);
+  }
+});
+window.addEventListener('hashchange',()=>{
+  render();
+  if(nav.getBoundingClientRect().top<0)nav.scrollIntoView();
+});
+render();
+</script>
+</html>

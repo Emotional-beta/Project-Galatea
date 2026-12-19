@@ -1,0 +1,4 @@
+﻿id,seed,arm,site,home_before,delivered,preferred,home_time,home_encounter,home_open,home_food,home_sleep,home_alive,tree_time,tree_encounter,tree_open,tree_food,tree_sleep,tree_alive,opposite_time,opposite_encounter,opposite_open,opposite_food,opposite_sleep,opposite_alive,body_time,body_encounter,body_open,body_food,body_sleep,body_alive,diff_open,diff_food,diff_sleep
+609,12301,stable,360,271,1,1,-1,0,0,50,510,1,78,1,1,50,510,1,78,1,0,50,510,1,78,1,0,50,510,1,1,0,0
+609,12301,replay,360,288,1,1,-1,0,0,50,510,1,78,1,1,50,510,1,78,1,0,50,510,1,78,1,0,50,510,1,1,0,0
+609,12301,change,360,288,1,1,-1,0,0,50,460,1,73,1,1,50,460,1,73,1,0,50,460,1,73,1,0,50,460,1,1,0,0

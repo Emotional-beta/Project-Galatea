@@ -1,0 +1,5 @@
+{
+ "old":[12908,15311,12307],"retests":[26219,26227,26303,26404],"new":26505,"example":12301,
+ "arms":["stable","replay","change"],"rng":27005,"days":7,"width":45,
+ "share":0.3333333333333333,"small_share":0.2,"steps":3,"reps":5000,"threshold":0.05
+}

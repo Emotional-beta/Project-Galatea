@@ -1,0 +1,11 @@
+﻿seed,arm,id,model,file,bytes,pages,matched,sleeps,next_day_matched
+12301,stable,609,fade,fade-366-stable-12301-609.npz,7761,604,211,28,6
+12301,stable,609,cap,cap-366-stable-12301-609.npz,4734,96,211,28,6
+12301,replay,609,fade,fade-366-replay-12301-609.npz,7931,638,212,28,7
+12301,replay,609,cap,cap-366-replay-12301-609.npz,4756,96,212,28,7
+12301,change,609,fade,fade-366-change-12301-609.npz,7851,623,204,28,8
+12301,change,609,cap,cap-366-change-12301-609.npz,4745,96,204,28,8
+12908,stable,470,fade,fade-366-stable-12908-470.npz,7650,585,249,28,7
+12908,stable,470,cap,cap-366-stable-12908-470.npz,4683,96,249,28,7
+27019,stable,0,fade,fade-366-stable-27019-0.npz,7978,650,197,28,8
+27019,stable,0,cap,cap-366-stable-27019-0.npz,4732,96,197,28,8

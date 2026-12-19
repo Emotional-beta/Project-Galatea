@@ -1,0 +1,6 @@
+{
+  "old":[12908,15311,12307], "retests":[26219,26227], "fresh":26303, "example":12301,
+  "arms":["stable","replay","change"], "width":29, "window":72,
+  "temperature":0.18, "wind_probability":0.25, "loss":2.0, "new_bonus":0.18,
+  "outcome_steps":4, "prior_count":8, "seed":27003, "resamples":5000, "threshold":0.05
+}

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>002-I · 合上备忘录以后</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4ea;color:#213e39;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;--muted:#586f68;--line:#cdd4c7;--ink:#214e46}
+main{max-width:1190px;margin:auto;padding:32px 38px 60px}
+header,nav,footer,.controls,.stamp,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,strong{font-family:Georgia,"Songti SC",SimSun,serif;line-height:1.38}
+h1{font-size:clamp(25px,3vw,36px);letter-spacing:.04em}
+h2{font-size:clamp(22px,2.1vw,28px);margin:8px 0 14px;text-wrap:balance}
+h3{font-size:21px}
+small,time,.label{font-size:14px;color:var(--muted)}
+.label{letter-spacing:.09em}
+header .label{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+button,select,summary{font:inherit;color:inherit;cursor:pointer}
+select,button{border:1px solid #adbdb1;background:transparent;border-radius:8px;min-height:42px;padding:6px 13px}
+select{width:360px;max-width:100%;text-overflow:ellipsis;background:#fffdf5}
+.controls button{font:24px/1 Georgia;width:42px}
+button:hover,summary:hover{background:#e4e9db}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b87629;outline-offset:2px}
+nav{margin:24px 0 20px;gap:0;border-block:1px solid var(--line)}
+nav button{flex:1;border:0;border-radius:0;position:relative;padding:13px 0;color:var(--muted)}
+nav i{font:italic 16px Georgia;margin-right:9px}
+nav [aria-current]{color:var(--ink);font-weight:bold;background:#e8ebdf;box-shadow:inset 0 -3px var(--ink)}
+article{display:grid;grid-template-columns:1.58fr 1fr;gap:clamp(20px,3vw,42px)}
+figure,aside{min-width:0}
+#art{overflow:hidden;border-radius:18px 18px 0 0;background:#233757}
+#art svg{display:block;width:100%;animation:appear .6s ease-out}
+figcaption{background:#183739;color:#fff8dd;border-radius:0 0 18px 18px;padding:14px 20px}
+figcaption small{color:#cadbd1}
+figcaption b{font-weight:500;font-size:18px}
+figcaption .stamp+.stamp{margin-top:8px;border-top:1px solid #ffffff30;padding-top:8px}
+aside{display:flex;flex-direction:column;padding:7px 0 2px}
+#copy{flex:1}
+#copy p{line-height:1.9;margin-bottom:16px}
+#copy .note{font-size:14px;line-height:1.7;color:var(--muted);margin:10px 0}
+#copy b{color:#805229}
+blockquote{margin:24px 0 0;padding:12px 16px;border-left:3px solid #bba36c;background:#eeeadd;font-size:15px}
+blockquote small{display:block;margin-bottom:4px}
+#next{background:var(--ink);color:white;border:0;padding:12px 22px;margin-top:15px;display:flex;justify-content:space-between;align-items:center}
+#next:hover{background:#30675b}
+#next:after{content:"⟶";font:22px Georgia}
+details{border-block:1px solid var(--line);margin-top:24px}
+summary{padding:15px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-size:20px}
+details[open] summary:after{content:"－"}
+summary small{margin-right:auto}
+.entry{display:grid;grid-template-columns:155px 1fr auto;gap:14px;border-top:1px solid #dedfd3;padding:12px 0;align-items:baseline}
+.entry b{font-size:14px;color:#92592a}
+#models button{display:flex;justify-content:space-between;gap:4px;width:100%;font-size:15px;align-items:center;min-height:38px;border-radius:5px;border-color:transparent;border-bottom-color:var(--line);padding:5px 9px}
+#models [aria-pressed=true]{background:#dfe8da;border-color:#7f9b86}
+#models span:last-child{font-weight:600}
+footer{align-items:start;margin-top:28px;gap:20px}
+footer div{flex:1}
+footer div+div{border-left:1px solid var(--line);padding-left:24px}
+footer strong{font-size:29px;display:block;margin:4px 0}
+section h3{margin-top:32px}
+@keyframes appear{from{opacity:.65}to{opacity:1}}
+@keyframes sparkle{to{opacity:.18}}
+@keyframes drop{to{transform:translate(-5px,22px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:930px){
+main{padding:24px}article{grid-template-columns:1.2fr 1fr}.controls{gap:5px}select{width:235px}
+figcaption{padding:12px 14px}figcaption b{font-size:16px}
+}
+@media(max-width:760px){
+main{max-width:600px;padding:20px 16px 36px}
+blockquote{display:none}
+header,article,footer{display:block}.controls{margin-top:14px;gap:8px}select{flex:1;min-width:0}
+nav{margin:16px 0 14px}nav button{padding:10px 0;font-size:15px}nav i{font-size:13px;margin-right:4px}
+aside{padding-top:16px}h2{margin:4px 0 10px}#next{margin-top:5px}
+.entry{grid-template-columns:1fr auto;gap:2px}.entry span{grid-area:2/1/3/3}
+footer{margin-top:12px}footer div+div{border:0;padding:12px 0 0}footer strong{display:inline;margin-left:12px;font-size:24px}footer small{display:block}
+summary small{font-size:12px}summary{gap:5px}summary h3{font-size:18px}
+}
+@media(max-width:390px){nav i{display:none}figcaption .stamp{gap:3px}figcaption small{font-size:12px}}
+</style>
+<main>
+<header>
+<div><div class="label"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21Q1 19 2 6Q11 7 12 16Q13 7 22 6Q23 19 12 21" fill="#598473"/><circle cx="12" cy="5" r="3" fill="#bc813a"/></svg>EDEN　/　002-I</div><h1 id="title"></h1></div>
+<div class="controls"><button id="prev" aria-label="上一个故事">‹</button><select id="cases" aria-label="选择故事"></select><button id="forward" aria-label="下一个故事">›</button></div>
+</header>
+<nav aria-label="一夜的经过"><button><i>01</i>睡前</button><button><i>02</i>夜间</button><button><i>03</i>预测</button><button><i>04</i>实况</button></nav>
+<article>
+<figure><div id="art"></div><figcaption id="caption" aria-live="polite"></figcaption></figure>
+<aside><div id="copy"></div><button id="next"></button></aside>
+</article>
+<details id="book"><summary><h3>随身备忘录</h3><small id="count"></small></summary>
+<div class="stamp"><span>按记录时间倒序</span><label id="limit"><input type="checkbox" id="repeats">只看这一晚重温的页</label></div>
+<div id="notes" style="max-height:60vh;overflow:auto;overscroll-behavior:contain"></div></details>
+<section><h3 id="total"></h3><footer id="metrics"></footer></section>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('data').textContent);
+const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const list=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const state=n=>['空土','种子','嫩芽','花苞','盛开','枯花'][n%6]+' · '+(n>=6?'湿土':'干土');
+const models=[
+ ['net','合上备忘录','给出睡前花况和眼下是否下雨，网络独立预测。每过七次睡眠，旧页的抽样权重减半。'],
+ ['open','翻近期记录','找最近一次相同花况和事件。超过十四次睡眠或没有旧例，就采用网络预测。'],
+ ['lookup','只查旧例','找最近一次相同花况和事件，无论相隔多久。没找到就猜花况没变。'],
+ ['plain','不回放','网络跳过夜间回放。'],
+ ['uniform','均匀回放','夜里等概率抽取经历来回放。']
+];
+let c,index,phase,model;
+function plant(stage){
+ const leaf=(x,y,s,angle)=>`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${s} ${Math.abs(s)})"><path fill="url(#leaf)" d="M0 0Q4-64 99-61Q84 10 0 0"/><path d="M0 0Q40-36 85-53M39-30L47-49M53-38L76-36" fill="none" stroke="#d8e99e" stroke-width="2" opacity=".6"/></g>`;
+ if(stage===0)return '';
+ if(stage===1)return '<g transform="translate(350 368) rotate(-25)"><path fill="#d49a58" stroke="#704325" stroke-width="3" d="M-16 1Q-14-15 19-8Q8 18-10 12Q-18 10-16 1"/><path fill="none" stroke="#ffe0a6" stroke-width="3" d="M-10 4Q-5-3 11-6"/></g>';
+ const wilt=stage===5;
+ const stem=stage===2?'M350 370Q340 340 350 316':wilt?'M350 370C330 306 403 162 447 242':'M350 370C323 297 367 260 350 202';
+ return `<path d="${stem}" stroke="#2c5e4b" stroke-width="12" fill="none"/><path d="${stem}" stroke="#b1c46a" stroke-width="5" fill="none"/>
+ ${leaf(346,344,-.68,6)}${leaf(345,323,.78,8)}
+ ${stage===2?'':leaf(347,290,-1,3)+leaf(355,262,.75,-12)}
+ ${stage===3?'<path fill="#f9a18a" d="M350 221Q291 185 350 136Q404 199 350 221"/><path fill="#ffd7a9" d="M350 221Q326 173 368 151Q389 199 350 221"/><path fill="#6b9d59" d="M350 226Q326 215 315 188L349 208L384 184Q376 214 350 226"/>':''}
+ ${stage===4?`<g transform="translate(350 191)">${list(12,i=>`<path transform="rotate(${i*30})" fill="url(#petal)" stroke="#ffc798" d="M0-8C-43-42-18-85 0-73C20-83 38-39 0-8"/>`)}<circle r="27" fill="#e99339"/><circle r="21" fill="#ffcd5f"/>${list(12,i=>`<circle r="2" fill="#b76635" transform="rotate(${i*30}) translate(0 ${i%2?16:10})"/>`)}</g>`:''}
+ ${wilt?`<g transform="translate(447 242)">${list(6,i=>`<path transform="rotate(${i*17-50})" fill="${i%2?'#d98461':'#eaaa74'}" d="M0 0Q-28 35 3 52Q18 27 0 0"/>`)}<path fill="#97953e" d="M-23 18L0-8L25 12L5 10L-3 22L-9 10Z"/></g>`:''}`;
+}
+function garden(n){
+ const day=phase>=2,sleep=phase===1,rain=day&&/雨/.test(c.sky),cloud=day&&/阴|云|雾|雨/.test(c.sky);
+ const tone=(a,b,d)=>day?a:sleep?d:b;
+ let seed=912;
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ const sky=day?(cloud?['#719398','#d9e3ce','#faf0ce']:['#70bccc','#cce8d8','#ffdfa0']):sleep?['#111939','#233762','#547e91']:['#19264c','#53608f','#eca68e'];
+ const gradient=(id,colors)=>`<linearGradient id="${id}" x2="0" y2="1">${colors.map((color,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${color}"/>`).join('')}</linearGradient>`;
+ const grass=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${list(9,i=>`<path fill="${[tone('#408765','#275458','#224650'),tone('#719c54','#43716a','#2e5960'),tone('#a7bb62','#728b68','#537875')][i%3]}" transform="rotate(${i*19-76})" d="M0 0Q-18-44 4-${45+rand()*48}Q14-28 0 0"/>`)}</g>`;
+ const moon=day?'<circle cx="546" cy="103" r="42" fill="#fff6c5"/>':'<path fill="#fff5c9" d="M554 53A47 47 0 1 0 587 124A48 48 0 0 1 554 53"/>';
+ return `<svg role="img" aria-label="${esc(c.site)}，${phase===0?'睡前':sleep?'夜间回放的睡前画面':phase===2?'预测':'实况'}，${state(n)}" viewBox="0 0 700 480" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ ${gradient('sky',sky)}${gradient('leaf',['#bed771','#50965d','#286555'])}${gradient('petal',['#fff6cc','#ffd192','#e96e64'])}
+ ${gradient('wood',day?['#c98955','#985c41']:['#965a49','#5e4140'])}
+ <radialGradient id="light"><stop stop-color="#fff6be" stop-opacity=".52"/><stop offset="1" stop-color="#fff7ca" stop-opacity="0"/></radialGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <rect width="700" height="480" fill="url(#sky)"/>
+ ${day?'':list(71,i=>`<g transform="translate(${rand()*700} ${rand()*188})" fill="#fff9d6" opacity="${.48+rand()*.52}">${i%7?`<circle r="${rand()*1.3+.4}"/>`:`<path style="animation:sparkle ${2+rand()*3}s ease-in-out infinite alternate" d="M0-7L1-1L6 0L1 1L0 7L-1 1L-6 0L-1-1Z"/>`}</g>`)}
+ <circle cx="546" cy="103" r="130" fill="url(#light)"/>${cloud?'':moon}
+ ${day?list(5,i=>`<path transform="translate(${i*170-140} ${50+rand()*102}) scale(${cloud?1.4:.81})" d="M0 0Q16-26 53-22C77-78 159-63 166-25Q205-27 219 0Z" fill="#fffbea" opacity="${cloud?.52:.65}"/>`):''}
+ ${day&&/风/.test(c.sky)?'<path d="M50 80Q141 102 190 77T237 51Q224 39 215 58M130 105Q191 110 253 79M428 140Q515 169 629 129" fill="none" stroke="#fffbe4" opacity=".8" stroke-width="3" stroke-linecap="round"/>':''}
+ <path d="M0 148Q103 99 218 188T453 186Q651 112 700 169V480H0Z" fill="${tone('#81ac9a','#52628a','#344b70')}"/>
+ <path d="M0 199Q83 140 280 232T700 148V480H0Z" fill="${tone('#589284','#354f69','#233e56')}"/>
+ <path d="M0 205Q200 207 331 265Q540 166 700 224V480H0Z" fill="${tone('#40795c','#244653','#183443')}"/>
+ <g fill="${tone('#286152','#173a45','#102939')}">${list(18,i=>`<path transform="translate(${i<9?i*26:700-(i-9)*26} 285) scale(${(1.4-(i%9)/9)*(.7+rand()*.7)})" d="M0-145L-22-91L-11-94L-34-47L-19-52L-42-7H-5V18H5V-7H42L19-52L34-47L11-94L22-91Z"/>`)}</g>
+ <path d="M0 281Q333 243 700 284V480H0Z" fill="${tone('#7f9f56','#2a5650','#1b4044')}"/>
+ <g fill="${tone('#d7ab71','#895f55','#624a4a')}"><path d="M0 249H700V262H0ZM0 287H700V300H0Z"/>${list(11,i=>`<path transform="translate(${i*68+10} 229)" d="M0 88V0L10-9L20 0V88Z"/>`)}</g>
+ ${list(14,i=>grass(i*55,334,.42+rand()*.6))}
+ <ellipse cx="350" cy="437" rx="307" ry="33" fill="#122e32" opacity=".41"/>
+ <path fill="url(#wood)" d="M84 395L150 303H550L616 395V444H84Z"/>
+ <path fill="${tone('#ecc488','#cc906e','#a47969')}" d="M84 395L150 303H550L616 395Z"/>
+ <path fill="${n>=6?tone('#553931','#423039','#322738'):tone('#ae744a','#89574a','#744f46')}" d="M111 383L159 314H541L589 383Z"/>
+ ${list(120,i=>`<ellipse cx="${164+rand()*368}" cy="${318+rand()*61}" rx="${1+rand()*6}" ry="${1+rand()*2}" fill="${n>=6&&i%4===0?'#a0d9d4':i%3?'#281f2c':'#efbf83'}" opacity="${n>=6&&i%4===0?.7:.29}"/>`)}
+ <path d="M85 419H615M125 395V444M575 395V444" stroke="#573337" opacity=".55" stroke-width="2"/>
+ ${list(4,i=>`<circle cx="${i%2?597:103}" cy="${i<2?407:432}" r="4" fill="#50393a"/>`)}
+ <ellipse cx="350" cy="368" rx="51" ry="9" fill="#251a26" opacity=".33"/>
+ ${plant(n%6)}
+ ${day?'':'<rect width="700" height="480" fill="#142456" opacity=".17"/>'}
+ ${grass(11,435,1.55)}${grass(690,418,1.6)}${list(10,i=>grass(i<5?i*49:700-(i-5)*49,513,.65+rand()*.77))}
+ ${day?'':list(15,i=>`<g transform="translate(${rand()*700} ${200+rand()*230})" style="animation:sparkle ${1+rand()*4}s ease-in-out infinite alternate"><circle r="15" fill="url(#light)"/><circle r="2.1" fill="#fff3a0"/></g>`)}
+ ${rain?`<g stroke="#e2f5fc" opacity=".55" stroke-width="2" style="animation:drop .42s linear infinite">${list(125,i=>`<path d="M${rand()*710} ${rand()*525-40}l-5 22"/>`)}</g>`:''}
+ <rect width="700" height="480" filter="url(#grain)" opacity=".085" style="mix-blend-mode:soft-light" pointer-events="none"/>
+ </svg>`;
+}
+function stamp(label,value){
+ return `<div class="stamp"><small>${label}</small><b>${value}</b></div>`;
+}
+function draw(){
+ const [key,name,info]=models[model];
+ const value=phase<2?c.old:phase===2?c[key]:c.actual;
+ $('art').innerHTML=garden(value);
+ const label=phase===0?'睡前所见':phase===1?'睡前最后所见':phase===2?name+' · 预测':'清晨实况';
+ $('caption').innerHTML=stamp(label,state(value))+(phase===3?stamp(name+' · 预测',state(c[key])):'');
+ if(phase>=2){
+  $('how').textContent=info;
+  [...$('models').children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===model)));
+ }
+}
+const steps=[...document.querySelectorAll('nav button')];
+function show(p){
+ phase=p;
+ steps.forEach((b,i)=>i===p?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ const when=p===1?c.asleep:p===0?c.anchor:c.time;
+ let html=`<div class="label">${esc(c.site)}　·　${esc(when)}${p>=2?'　·　'+esc(c.sky):''}</div>`;
+ const excerpt=c.notes.findLast(note=>p===0||note.repeat);
+ if(p===0){
+  html+=`<h2>${esc(c.title)}</h2><p>${esc(c.story)}</p><p class="note">${esc(c.name)}　/　${esc(c.history)}</p>`;
+ }else if(p===1){
+  html+=`<h2>入睡时，旧页又翻开了</h2>
+  <p>${esc(c.name)} 入睡时，网络回放了 <b>${c.study} 次</b>经历，其中 <b>${c.older} 次</b>来自更早的睡眠周期。同一页可以反复抽到。</p>
+  <p>越早写下的经历，越少被抽到。每回放一页，就用它练习一次，调整网络参数。</p>
+  <p class="note">网络共有 ${c.weights} 个参数。明早，它会根据睡前所见和当时是否下雨，预测${esc(c.site)}的花况。</p>`;
+ }else{
+  html+=p===2?'<h2>清晨，花圃会是什么样？</h2>':`<h2>再看${esc(c.site)}的花圃</h2><p>${esc(c.detail)}</p>`;
+  html+=`<div id="models" role="group" aria-label="选择预测方法">${models.map(([key,name])=>`<button><span>${name}</span><span>${state(c[key])}</span></button>`).join('')}</div><p id="how" class="note"></p>`;
+  if(c.match)html+=`<p class="note">${esc(c.match)}</p>`;
+ }
+ if(p<2&&excerpt)html+=`<blockquote><small>${p?'回放过的一页':'备忘录摘录'}　·　${esc(excerpt.when)}</small>${esc(excerpt.what)}</blockquote>`;
+ $('copy').innerHTML=html;
+ if(p>=2)[...$('models').children].forEach((b,i)=>b.onclick=()=>{model=i;draw()});
+ $('next').textContent=['合上备忘录，入睡','看看清晨的预测','查看花圃实况',index===data.cases.length-1?'回到第一个故事':'读下一个故事'][p];
+ $('count').textContent=`共 ${c.pages} 页`;
+ $('limit').hidden=!p;
+ fillNotes();
+ draw();
+}
+function fillNotes(){
+ const notes=c.notes.filter(n=>phase===0||!$('repeats').checked||n.repeat).reverse();
+ $('notes').innerHTML=notes.map(n=>`<div class="entry"><time>${esc(n.when)}</time><span>${esc(n.what)}</span>${phase&&n.repeat?'<b>重温 '+n.repeat+' 次</b>':''}</div>`).join('');
+ $('notes').scrollTop=0;
+}
+$('repeats').onchange=fillNotes;
+function choose(i){
+ index=i;c=data.cases[i];model=0;
+ $('cases').selectedIndex=i;
+ $('book').open=false;
+ $('repeats').checked=false;
+ show(0);
+}
+function jump(i){
+ const j=(i+data.cases.length)%data.cases.length;
+ location.hash=String(j+1);
+ choose(j);
+}
+function load(){
+ const n=Number(location.hash.slice(1));
+ const next=Number.isInteger(n)&&n>0&&n<=data.cases.length?n-1:0;
+ if(next!==index)choose(next);
+}
+function follow(){
+ if(matchMedia('(max-width:760px)').matches&&steps[0].getBoundingClientRect().top<0)
+  document.querySelector('nav').scrollIntoView({block:'start'});
+}
+$('title').textContent=data.title;
+$('total').textContent=data.scope+'（609 号另列）';
+$('metrics').innerHTML=data.metrics.map(m=>`<div>${esc(m.label)}<strong>${esc(m.value)}</strong><small>${esc(m.note)}</small></div>`).join('');
+data.cases.forEach((item,i)=>$('cases').add(new Option(`${i+1}　${item.name} · ${item.title}`)));
+$('cases').onchange=()=>jump($('cases').selectedIndex);
+$('prev').onclick=()=>jump(index-1);
+$('forward').onclick=()=>jump(index+1);
+steps.forEach((b,i)=>b.onclick=()=>show(i));
+$('next').onclick=()=>{if(phase<3)show(phase+1);else jump(index+1);follow()};
+window.addEventListener('hashchange',load);
+load();
+</script>
+</html>

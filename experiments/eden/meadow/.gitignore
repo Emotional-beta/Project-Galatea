@@ -1,0 +1,4 @@
+# Batch data ships in the 002 release. Keep continuation checkpoints here.
+/results/**/*.npz
+!/results/birth/end86-*.npz
+!/results/life/end114-*.npz

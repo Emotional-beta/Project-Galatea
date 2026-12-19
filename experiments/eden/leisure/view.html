@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>002-E · 有空，就玩一会儿</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf7ed;color:#223e34;font:16px/1.7 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:30px 32px 64px}
+h1,h2,p{margin:0}h1,h2,#clock{font-family:"Songti SC",SimSun,serif}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.35;margin:6px 0 14px}h2{font-size:24px}
+p,.legend,small{color:#58685d;font-size:14px}
+section{border-top:1px solid #cfcfbb;margin-top:22px;padding-top:20px}
+.kicker,#action{color:#985337;font-weight:bold}.kicker{font-size:14px;letter-spacing:.12em}
+.row,.tabs,.legend,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.row{justify-content:space-between}
+button,select{background:#ebe9da;color:inherit;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-size:14px;line-height:1.5;cursor:pointer;max-width:100%}
+button:hover{background:#dedfcc}button[aria-pressed=true],#play{color:white;background:#255645}
+button:disabled{opacity:.5;cursor:default}
+.tabs{margin:12px 0 18px;gap:4px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+figure{margin:0;background:#f1eedf;padding:12px 14px 16px;border-radius:12px;text-align:center}
+figure svg{width:100%;display:block}
+figcaption{font-size:14px;color:#58685d}#labels{display:flex}#labels div{width:50%;font-size:14px}#labels strong{display:block}
+#clock{font-size:22px;font-weight:bold}#action{font-size:17px}
+input{accent-color:#255645;width:100%;margin:14px 0;cursor:pointer}
+.controls button{flex:auto}.controls{margin-bottom:16px}
+#week button,.axis{display:grid;grid-template-columns:5em 1fr;align-items:center;width:100%;background:transparent;padding:3px 0;color:inherit;font-size:13px;text-align:left}
+#week button:hover,#week button[aria-pressed=true]{color:#985337;font-weight:bold}
+#week svg{width:100%;height:18px;display:block;border-radius:3px}
+.axis div{display:flex;justify-content:space-between;color:#58685d;font-size:11px}
+.legend{font-size:12px;margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+#note{margin-top:14px}
+#stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+article{padding:12px 0;border-top:1px solid #d8d6c4}
+article h3{font-size:15px;margin:0 0 10px}
+article div{position:relative;display:flex;justify-content:space-between;gap:5px;font-size:13px;padding:7px 0}
+article i{position:absolute;height:3px;bottom:0;background:#54826b}
+article:last-child i{background:#b86743}
+article:last-child div:before{content:"";position:absolute;bottom:-2px;left:50%;height:7px;width:1px;background:#958f79}
+@media(max-width:900px){#stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){main{padding:20px 16px 44px}.layout{grid-template-columns:1fr;gap:12px}.tabs button{flex:auto;padding:8px}figure{padding:10px 6px}#stats{grid-template-columns:repeat(2,1fr)}#clock{font-size:19px}.controls button{padding:9px 6px}.legend{gap:6px}#action{font-size:15px}}
+@media(max-width:420px){#stats{grid-template-columns:1fr}#labels div{font-size:13px}}
+</style>
+<main>
+<header><div class="kicker">伊甸园　/　002-E</div>
+<h1>有空，就玩一会儿</h1>
+<p>每次有机会，她可以花十分钟摇一次手柄。第三次才看得出花开不开。中途可以放下，去吃饭、睡觉，回来接着摇。</p>
+<p>时间照常走。实验没有给时间定价，解开疑问也不加分。两棵树旁的花台各自保存进度。</p>
+</header>
+<section>
+<div class="row"><h2>她的一周</h2><select id="person" aria-label="选择人物"></select></div>
+<div id="variants" class="tabs"></div>
+<p id="caseNote"></p><button id="choice">跳到吃饭前一刻</button>
+<div class="layout">
+<figure><figcaption id="station"></figcaption>
+<svg viewBox="0 0 440 235" role="img" aria-label="两朵手摇机械花，底座各有三个进度格">
+<defs>
+<g id="petal"><path d="M0 1C-15 -15 -21 -40 -6 -45Q0 -49 6 -45C21 -40 15 -15 0 1Z"/><path d="M0 -10V-34" stroke="#bc754c" fill="none" stroke-width="1"/></g>
+<g id="bolt" fill="#f6e2af"><circle r="4"/><path d="M-2 2L2 -2"/></g>
+<g id="leaf" fill="#93ad83"><path d="M0 0Q-32 3 -42 -27Q-9 -28 0 0Z"/><path d="M0 0L-31 -20" fill="none"/></g>
+</defs>
+<g id="flowers" stroke="#355648" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></g>
+</svg>
+<div id="labels"></div>
+</figure>
+<div>
+<div class="row"><span id="clock"></span><span id="action"></span></div>
+<input type="range" id="time" min="0" value="0" aria-label="每十分钟查看一次">
+<div class="controls"><button id="prev">上一次摇柄</button><button id="play">播放</button><button id="next">下一次摇柄</button></div>
+<div class="axis"><span></span><div><span>08:00</span><span>14:00</span><span>20:00</span><span>02:00</span><span>08:00</span></div></div>
+<div id="week"></div><div class="legend" id="legend"></div>
+</div>
+</div>
+<p id="note"></p>
+<p id="explain"></p>
+</section>
+<section>
+<div class="row"><h2>一周里，时间分给了谁？</h2><small id="sample"></small></div>
+<div class="tabs" id="groups"></div>
+<div id="stats"></div>
+<p>人均时间包括一次也没摇的路径。连续摇指连续两刻摇同一朵，回来续摇指离开花台后回来接着摇。完成指摇满三次，花可以开，也可以保持闭合。</p>
+<p>先完成之差取第一次操作的那对花，用先完成未解花的比例减去先完成已解花的比例，单位为百分点。中线为零。</p>
+<p>等机会组在原本会迈步时，给两朵花合计三分之一的机会。旧网络只用过去的动作经验分配左右。注意组额外增加未解花的抽取机会。续摇组额外增加没摇完的花的机会。宽限组允许在吃睡前多摇一次。</p>
+<h2 style="margin-top:22px">只留一个普通手柄</h2>
+<p id="native"></p>
+</section>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const colors=['#bd5835','#35765c','#e8b967','#7c8ba5','#c2af8b','#d5dccb','#a498b1','#86b8bc'];
+const names=['摇左花','摇右花','吃饭','睡觉','停下','走动','觅食','玩物件'];
+const kind=([a,,s,h])=>s>=0?h:a<=3?5:a<10?7:a===10?4:a<=12?2:a===13?3:6;
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+$('legend').innerHTML=repeat(names.length,i=>`<span><i style="background:${colors[i]}"></i>${names[i]}</span>`);
+function tabs(id,items,active,choose){
+  $(id).replaceChildren(...items.map((item,i)=>{
+    const b=document.createElement('button');
+    b.textContent=item.name;
+    b.setAttribute('aria-pressed',i===active);
+    b.onclick=()=>choose(i);
+    return b;
+  }));
+}
+function flower(i,{stage,opened},active){
+  const bloom=opened===1;
+  const angle=(i?1:-1)*(55+stage*120);
+  return `<g transform="translate(${i?330:110} 0)">
+    <ellipse cx="0" cy="217" rx="93" ry="8" stroke="none" fill="#ddd9c3"/>
+    <path d="M-4 157V60H4V157" fill="#c7ae77"/>
+    <use href="#leaf" x="-4" y="135"/><use href="#leaf" transform="translate(4 116) scale(-.82 .82)"/>
+    <path d="M-11 150V139H11V150M-8 99H8V105H-8Z" fill="#ebcb88"/>
+    <g transform="translate(0 59)" fill="${i?'#f2c977':'#ec9f74'}">
+    ${bloom?repeat(8,j=>`<use href="#petal" transform="rotate(${45*j})"/>`)+
+    '<circle r="14" fill="#f6db8b"/><circle r="8" fill="#c9854c"/><use href="#bolt"/>':
+    '<path d="M0 25Q-33 10 -18 -20Q-6 -14 0 -4Q6 -14 18 -20Q33 10 0 25Z"/><path d="M0 22Q-26 -6 0 -33Q26 -6 0 22Z"/><path d="M0 28Q-25 17 -27 -4Q-8 0 0 15Q8 0 27 -4Q25 17 0 28Z" fill="#88a57b"/><use href="#bolt" y="22"/>'}
+    </g>
+    <path fill="#ebd7ad" d="M-74 157L-60 143H60L74 157V211Q74 216 69 216H-69Q-74 216 -74 211Z"/>
+    <path fill="#d5b98b" d="M-74 157H74V166H-74Z"/>
+    <path d="M-52 151H52" stroke="#a58d65"/>
+    <use href="#bolt" x="-65" y="175"/><use href="#bolt" x="65" y="175"/>
+    <g transform="scale(${i?-1:1} 1)">
+    <circle cx="-37" cy="190" r="20" fill="#b49b6d"/>
+    <circle cx="-37" cy="190" r="15" fill="#eed5a0"/>
+    <g transform="translate(-37 190) rotate(${i?-angle:angle})">
+    <rect x="-4" y="-32" width="8" height="37" rx="4" fill="#7c9181"/>
+    <circle cy="-32" r="9" fill="${active?'#c35632':'#a46a4a'}"/><path d="M-4 -35L-2 -37" stroke="#f6dda8"/>
+    <use href="#bolt"/></g>
+    ${repeat(3,j=>`<rect x="${-6+21*j}" y="180" width="15" height="21" rx="4" fill="${j<stage?(i?colors[1]:colors[0]):'#faf2d8'}"/>`)}
+    </g></g>`;
+}
+let steps,idx,timer,events,single;
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function jump(i){stop();show(i)}
+function show(i){
+  idx=i;$('time').value=i;
+  const t=48+i+1, pad=x=>String(x).padStart(2,'0');
+  $('clock').textContent=`第 ${80+Math.floor(t/144)} 天　${pad(Math.floor(t/6)%24)}:${pad(t%6*10)}`;
+  const [, ,station,hand,stage]=steps[i];
+  $('action').textContent=(single&&station>=0?'摇柄':names[kind(steps[i])])+(station>=0?' · 第 '+stage+' 次':'');
+  const tables=[0,1].map(()=>[{stage:0,opened:-1,known:false},{stage:0,opened:-1,known:true}]);
+  let last=0,count=0;
+  for(const k of events){
+    if(k>i)break;
+    const [,,s,h,n,known,opened]=steps[k];
+    last=s;count++;
+    tables[s][0].known=!!known;
+    tables[s][h].stage=n;
+    tables[s][h].opened=opened;
+  }
+  $('station').textContent='第'+(last?'二':'一')+'棵树旁 · '+(station>=0?'正在摇柄':count?'上次操作的花台':'还没摇过');
+  $('flowers').innerHTML=tables[last].map((f,j)=>flower(j,f,hand===j)).join('');
+  $('labels').innerHTML=tables[last].map((f,j)=>`<div><strong>${j?'右':'左'}花 · ${f.known?'已解':'未解'}</strong>${f.stage} / 3 次${f.opened<0?'':f.opened?' · 开了':' · 没开'}</div>`).join('');
+  if(single){
+    const f=tables[last][0];
+    $('flowers').innerHTML='<g transform="translate(110 0)">'+flower(0,f,hand===0)+'</g>';
+    $('labels').textContent=f.stage+' / 3 次'+(f.opened<0?'':f.opened?' · 花开了':' · 花没动');
+    $('labels').style.justifyContent='center';
+  }
+  $('note').textContent=`截至这一刻，她共摇了 ${count} 次，用了 ${count*10} 分钟。点时间带查看当时的活动，每行从早上八点开始。`;
+  $('prev').disabled=!events.some(k=>k<i);$('next').disabled=!events.some(k=>k>i);
+  [...$('week').children].forEach((b,d)=>{
+    const current=d===Math.floor(i/144);
+    b.setAttribute('aria-pressed',current);
+    b.querySelector('path').setAttribute('d',current?`M${i%144+.5} 0v18`:'');
+  });
+}
+function load(v,first=false){
+  stop();
+  const variants=data.cases[$('person').selectedIndex].variants;
+  const actor=data.cases[$('person').selectedIndex];
+  $('caseNote').textContent=actor.note;
+  $('choice').onclick=()=>jump(actor.at-1);
+  tabs('variants',variants,v,load);
+  steps=variants[v].steps;
+  single=variants[v].single;
+  $('choice').hidden=single;
+  $('caseNote').textContent=single?'这一周共摇了 '+steps.filter(s=>s[2]>=0).length+' 次。两组使用同一个动作网络，只有花能不能动不同。':actor.note;
+  $('explain').textContent=single?'每张台只留一个手柄。活动时，她能照旧向四周走动，或伸手摇柄。没有规定多少次行动要分给手柄。':'左花起初只见过两根杆一起动，摇满三次才知道单杆的效果。右花已经看过单杆的效果。知道结果后，两朵花都还能继续玩。';
+  $('legend').innerHTML=repeat(names.length, k=>single&&k===1?'':'<span><i style="background:'+colors[k]+'"></i>'+(single&&k===0?'摇柄':names[k])+'</span>');
+  events=steps.flatMap((step,i)=>step[2]>=0?[i]:[]);
+  $('time').max=steps.length-1;
+  $('week').innerHTML=repeat(7,d=>`<button><span>第 ${80+d} 天</span><svg viewBox="0 0 144 18" preserveAspectRatio="none" shape-rendering="crispEdges">${repeat(144,j=>`<rect x="${j}" width="1" height="18" fill="${colors[kind(steps[d*144+j])]}"/>`)}<path stroke="#192f28" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></button>`);
+  [...$('week').children].forEach((b,d)=>b.onclick=e=>{
+    const r=b.querySelector('svg').getBoundingClientRect();
+    jump(144*d+Math.max(0,Math.min(143,Math.floor(144*(e.clientX-r.left)/r.width))));
+  });
+  show(first?(events[0]??0):idx);
+}
+$('time').oninput=e=>jump(+e.target.value);
+$('prev').onclick=()=>jump(events.findLast(k=>k<idx));
+$('next').onclick=()=>jump(events.find(k=>k>idx));
+$('play').onclick=()=>{
+  if(timer)return stop();
+  if(idx===steps.length-1)show(0);
+  $('play').textContent='暂停';
+  timer=setInterval(()=>{show(idx+1);if(idx===steps.length-1)stop()},180);
+};
+data.cases.forEach(c=>$('person').add(new Option(c.name)));
+$('person').onchange=()=>load(0,true);
+function group(g){
+  tabs('groups',data.groups,g,group);
+  const {n,rows}=data.groups[g];
+  $('native').textContent=data.groups[g].native;
+  $('sample').textContent=n.toLocaleString('zh-CN')+' 条路径';
+  const metrics={minutes:'人均摇柄（分钟）',finished:'至少完成一朵',consecutive:'至少连续摇两次',resume:'回来续摇',delta:'先完成之差（百分点）'};
+  $('stats').innerHTML=Object.entries(metrics).map(([key,label])=>{
+    const delta=key==='delta',minutes=key==='minutes';
+    const scale=Math.max(...rows.map(r=>Math.abs(r[key])),.0001);
+    return `<article><h3>${label}</h3>${rows.map(r=>{
+      const x=r[key],w=delta?50*Math.abs(x)/scale:minutes?100*x/scale:100*x;
+      const value=minutes?x.toFixed(1):(delta&&x>0?'+':'')+(100*x).toFixed(delta?2:1)+(delta?'':'%');
+      return `<div><span>${r.name}</span><b>${value}</b><i style="left:${delta?(x<0?50-w:50):0}%;width:${w}%"></i></div>`;
+    }).join('')}</article>`;
+  }).join('');
+}
+load(0,true);group(0);
+</script>
+</html>

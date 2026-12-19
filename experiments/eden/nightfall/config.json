@@ -1,0 +1,9 @@
+{
+  "from":282, "days":84, "widths":[101,109,117], "period":28,
+  "new":27019, "seed":3027019, "exclude_example":12301,
+  "width":12, "sd":0.25, "rate":0.075, "replays":16,
+  "half_life":7, "threshold":0.25, "keep":96, "shrink":0.99,
+  "models":["online","today","uniform","fade","shrink","cap","lag"],
+  "resamples":5000, "workers":6, "reversal_nights":4,
+  "reversal_per_night":8
+}

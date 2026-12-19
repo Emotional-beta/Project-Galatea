@@ -1,0 +1,10 @@
+{
+  "discovery": [12908, 15311, 12307],
+  "replication": 26219, "example": 12301,
+  "arms": ["stable","replay","change"],
+  "rng": 167002, "bootstrap": 5000, "threshold": 0.10,
+  "temperature": 0.12, "one_slot_cost": 0.24,
+  "card_alpha": 0.2, "slow_decay": 0.98,
+  "passive_exposures": 4, "max_pairs": 12,
+  "probes": {"home": 12, "evening_slots": 36, "delivery_slot": 72, "stop_slot": 108}
+}

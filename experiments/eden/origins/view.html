@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这簇花和几天前的我有关吗？ · 伊甸园 002-G</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#263f37;background:#faf7ed;font:15px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1280px;margin:auto;padding:30px 4vw}
+header,nav,.row,.tabs,.detail{display:flex;align-items:center;gap:10px}
+header,.row,.detail{justify-content:space-between}
+header{margin-bottom:22px;flex-wrap:wrap}
+small,footer,.detail{color:#576e62;font-size:13px}
+header small{letter-spacing:.14em;color:#975236;font-weight:700}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.4}
+h1{font-size:clamp(22px,2.8vw,36px)}
+h2{font-size:21px;margin-bottom:8px}
+select,button{font:inherit;font-size:14px;color:inherit;cursor:pointer;padding:9px 12px;border-radius:8px;border:1px solid #d7d6c4;background:#fffdf6;min-width:0}
+select:hover,button:hover{background:#eeecdf}
+#event{max-width:29vw}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(312px,32%);gap:clamp(22px,3vw,42px)}
+.tabs{background:#eae9da;border-radius:10px;padding:4px;gap:4px;margin-bottom:10px}
+button{flex:1;background:transparent;border:0;font-weight:bold}
+button[aria-pressed=true]{color:white;background:#305e4f}
+figure{position:relative}
+canvas{display:block;width:100%;image-rendering:pixelated;border-radius:12px}
+#place{position:absolute;top:12px;left:12px;background:#1d392ef0;color:#fffae9;padding:5px 10px;font-size:13px;border-radius:6px}
+#caption{font-weight:bold;font-size:17px;margin:10px 0 3px}
+.detail{flex-wrap:wrap;gap:4px 12px}
+aside{display:grid;align-content:start;gap:20px}
+section+section,footer{padding-top:16px;border-top:1px solid #cfd3c0}
+.row{margin-top:10px}
+.row b{font-size:19px}
+.track{height:8px;background:#e5e5d8;border-radius:8px;overflow:hidden;margin:3px 0 10px}
+.track div{height:100%;background:#56806b;border-radius:8px}
+#omitBar{background:#9885b3}
+#verdict{color:#684c85;font-weight:bold;font-size:17px;margin-top:8px}
+#trend{display:flex;gap:8px;margin:12px 0 6px;text-align:center}
+#trend div{flex:1;background:#efeddf;border-radius:6px;padding:6px 0}
+#trend b{display:block;font-size:17px}
+#trend small{font-size:12px}
+footer{margin-top:20px}
+#history{display:grid;grid-template-columns:auto repeat(6,1fr);gap:3px;text-align:center;font-size:13px;margin-top:8px}
+#history span,#history b{padding:1px 0;background:#eeeddf;border-radius:4px}
+#history b{background:#dce9d7;font-weight:600}
+#history .lead{background:transparent;text-align:left;padding-right:7px}
+#history .marked{background:#305e4f;color:white}
+#history .pale{color:#a5a38e}
+#history .tag{background:#e0d6ee;color:#573f76}
+#readout{margin-top:9px;font-size:14px;color:#305e4f}
+@media(max-width:800px){
+main{padding:16px 12px;max-width:640px}
+.grid{grid-template-columns:1fr;gap:18px}
+header{margin-bottom:12px}nav{width:100%}#event{flex:1;max-width:none}
+select,button{font-size:13px;padding:9px 6px}
+#place{top:6px;left:6px;font-size:11px;padding:3px 6px}
+#caption{font-size:15px}aside{border-top:1px solid #cfd3c0;padding-top:14px}
+}
+</style>
+<main>
+<header><div><small>伊甸园　/　002-G</small><h1>这簇花和几天前的我有关吗？</h1></div>
+<nav><select id="person" aria-label="人物"></select><select id="event" aria-label="开花事件"></select></nav></header>
+<div class="grid">
+<div>
+<div class="tabs"><button id="then"></button><button id="now"></button></div>
+<figure><canvas width="480" height="320" id="scene" aria-label="庭院与前排围栏边的野花带"></canvas><span id="place"></span></figure>
+<p id="caption" aria-live="polite"></p><div class="detail" id="detail"></div>
+<div id="history"></div>
+<small>同园过去六天的操作次数。深绿色是对开花预测影响最大的记忆，紫色是见过飞絮的日子。问号表示没看见这座园。</small>
+</div>
+<aside>
+<section><h2>看见野花带之前</h2>
+<p id="memory"></p>
+<div class="row">她预测开花的概率<b id="forecast"></b></div>
+<div class="track"><div id="forecastBar"></div></div>
+<div class="row">抽走这段记忆后<b id="omit"></b></div>
+<div class="track"><div id="omitBar"></div></div>
+<small id="seen"></small>
+<p id="readout"></p>
+</section>
+<section><h2>研究者重演了那一天</h2><p id="cause"></p><p id="verdict"></p></section>
+<section><h2>她猜得越来越准吗？</h2><p>每四周的开花预测正确率</p><div id="trend"></div><small>每天每园只计第一次看见，开花和没开花都算。</small></section>
+</aside>
+</div>
+<footer>每个人的院子里有一种操作能把花种抖落在围栏边。白色飞絮也能送来种子。第三或第四个早晨，紫色野花开放一天。每个实验日从早上八点开始。　<a href="伊甸园-002G-花圃.html">再看看旧花圃里的浇水和下雨 →</a></footer>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), names=['花圃','水轮','风铃','卵石画'];
+const gardens=['西北果园','东南果园','西北远园','东南远园'];
+const ctx=$('scene').getContext('2d'), {centers,offsets}=data;
+let c=ctx,seed=10;
+const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+const {sin,cos,PI,round,floor,abs,hypot}=Math;
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(round(x),round(y),w,h)}
+function oval(x,y,w,h,color){
+  c.fillStyle=color;
+  for(let i=-h;i<=h;i++){let a=round(w*Math.sqrt(1-i*i/(h+.32)**2));c.fillRect(round(x)-a,round(y)+i,a*2+1,1)}
+}
+function line(x,y,X,Y,color,width=1){
+  let n=Math.max(abs(X-x),abs(Y-y),1);
+  for(let i=0;i<=n;i++)box(x+(X-x)*i/n,y+(Y-y)*i/n,width,width,color)
+}
+function local(x,y,draw){c.save();c.translate(round(x),round(y));draw();c.restore()}
+function surface(w,h){let a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const bark='#694836', light='#dc9a58', dark='#374e3e', cream='#fff1bb';
+function tuft(x,y){
+  let col=rand()<.5?'#73a252':'#88ae5b';
+  box(x-2,y,5,1,col);box(x-1,y-2,1,3,col);box(x+1,y-1,1,2,col);box(x-3,y-1,1,1,col);box(x,y-3,1,2,'#d6e780')
+}
+function flower(x,y,color){
+  box(x,y,1,4,'#568e4f');box(x-2,y+1,2,1,'#6d9f53');box(x-2,y-1,5,2,color);box(x-1,y-2,3,4,color);box(x,y-1,1,2,'#f0ae44')
+}
+function crown(x,y,r,palette){
+  const [a,b,d,e]=palette;
+  oval(x,y,r,round(r*.83),a);oval(x-1,y-2,r-1,round(r*.75),b);
+  oval(x-2,y-r*.38,r-3,round(r*.5),d);
+  for(let j=0;j<16;j++){
+    let dx=(rand()-.5)*1.6*r,dy=(rand()-.5)*r;
+    box(x+dx,y+dy-2,2+floor(rand()*4),2,dy<0?e:b)
+  }
+}
+const foliage=['#365f46','#498352','#73a84e','#b3d95d'], hedge=['#527b40','#739a43','#9dbf52','#d2df6a'];
+function tree(fruit){
+  oval(3,2,31,8,'#54754170');oval(0,0,13,4,'#58703f');
+  line(-2,-21,-9,1,bark,4);line(0,-13,7,0,bark,4);box(-5,-25,11,26,bark);box(-3,-13,4,12,'#a56b3f');box(-3,-11,1,9,light);
+  for(let [x,y,r] of [[2,-21,19],[15,-25,14],[-15,-24,14],[-10,-35,15],[12,-36,13],[0,-44,13],[-3,-29,14]])crown(x,y,r,foliage);
+  if(fruit)for(let [x,y] of [[-18,-27],[-11,-39],[14,-34],[5,-21],[-5,-28],[21,-24],[4,-43]]){
+    box(x,y-4,1,3,bark);oval(x,y,3,3,'#b34632');oval(x-1,y-1,2,2,'#f8773d');box(x-2,y-2,2,1,cream)
+  }
+}
+function fence(x,y,n){
+  for(let dy of [-9,-4]){box(x,y+dy,n*14,4,'#8f613f');box(x,y+dy,n*14,2,'#e6ad6d')}
+  for(let i=0;i<=n;i++){let a=x+i*14;box(a-2,y-12,5,15,bark);box(a-2,y-12,4,13,'#d59056');box(a-2,y-12,4,2,cream);box(a,y-9,1,1,bark);tuft(a+4,y+1)}
+}
+const unit=56, tiles=new Map(), size=448;
+function terrain(tx,ty){
+  let key=tx+','+ty;
+  if(tiles.has(key))return tiles.get(key);
+  const a=surface(size,size);c=a.getContext('2d');seed=123456+tx*48391+ty*8831;
+  box(0,0,size,size,'#adcc6b');
+  for(let i=0;i<510;i++)oval(rand()*size,rand()*size,4+floor(rand()*27),2+floor(rand()*8),['#a4c665','#b6d371','#a7c966','#bad577'][i%4]);
+  for(let i=0;i<1750;i++){
+    let x=rand()*size,y=rand()*size;
+    if(i%5===0)tuft(x,y);else box(x,y,2+floor(rand()*4),1+floor(rand()*2),i%2?'#cdda7c':'#94b858')
+  }
+  for(let i=0;i<46;i++){let x=rand()*size,y=rand()*size;for(let j=0;j<3;j++)flower(x+rand()*14,y+rand()*10,['#fffaca','#fbe36d','#ffbc8d'][i%3])}
+  c.translate(-tx*size,-ty*size);
+  for(let x=tx*size-80;x<(tx+1)*size+80;x+=4){
+    let y=x+14*sin(x/69)+8*sin(x/37);
+    if(y<ty*size-80||y>(ty+1)*size+80)continue;
+    oval(x,y,23,20,'#d5c37c');oval(x,y,20,17,'#efd08a')
+  }
+  for(let i=0;i<330;i++){let x=tx*size+rand()*size,y=x+14*sin(x/69)+8*sin(x/37)+(rand()-.5)*57;box(x,y,2+floor(rand()*4),2,i%2?'#d7ad6a':'#f9dfa0')}
+  centers.forEach(([x,y],p)=>local(x*unit,y*unit,()=>{
+    seed=420+p;
+    oval(0,0,108,93,'#c1ca70');oval(0,0,99,86,'#d7c677');oval(0,0,95,83,'#eacc86');
+    for(let j=0;j<420;j++){
+      let f=rand()*PI*2,r=Math.sqrt(rand());
+      box(cos(f)*94*r,sin(f)*82*r,2+floor(rand()*4),1+floor(rand()*2),j%2?'#deb474':'#f6dc97')
+    }
+    for(let j=0;j<90;j++){let f=rand()*PI*2;tuft(cos(f)*109,sin(f)*96)}
+    for(let s of [-1,1]){
+      for(let j=0;j<8;j++)crown(s*(103+j*8),s*(-49+j*10),10+floor(rand()*6),hedge);
+      fence(s<0?-46:-68,s*103,8);
+      for(let j=0;j<16;j++)flower((rand()-.5)*100,s*112+rand()*8,j%2?'#fff0cb':'#fa956e');
+      local(168*s,-85*s,()=>tree(false));local(201*s,-55*s,()=>tree(false))
+    }
+    if(p<2)tree(true)
+  }));
+  for(let i=0;i<10;i++){
+    let x=tx*size+36+rand()*(size-72),y=ty*size+62+rand()*(size-76);
+    if(abs(x-y)>95&&centers.every(([u,v])=>hypot(u*unit-x,v*unit-y)>205))local(x,y,()=>tree(false))
+  }
+  c=ctx;if(tiles.size>20)tiles.delete(tiles.keys().next().value);tiles.set(key,a);return a
+}
+function workshop(k,state,z){
+  const v=state%10;
+  oval(1,10,23,6,'#80633555');
+  if(k===0){
+    box(-20,-11,40,24,bark);box(-21,-10,42,19,'#b66e3e');box(-18,-9,36,16,state>=10?'#634638':'#92583d');
+    for(let j of [-12,0,12]){
+      box(j-5,10,10,2,'#df9652');box(j-4,-5,7,1,'#704634');box(j-2,3,6,1,'#704634');
+      if(v===1)oval(j,-2,2,1,'#f4cf80');
+      if(v>=2){
+        let y=v===2?-8:-16+abs(j)/3;
+        line(j,0,j,y,v===5?bark:dark,2);
+        oval(j-3,-5,3,2,v===5?'#957130':'#668b37');oval(j+4,-7,3,2,v===5?'#c88545':'#96bb43');
+        if(v===3)oval(j,y,2,3,'#e67b64');
+        if(v===4){for(let a=0;a<6;a++)oval(j+cos(a*PI/3)*4,y+sin(a*PI/3)*4,3,3,j?'#fb8964':'#fff2de');oval(j,y,2,2,'#f0b642')}
+        if(v===5)oval(j+1,y,3,2,'#935334')
+      }
+    }
+    if(state>=10)for(let x of [-16,-7,6,16])box(x,1,3,1,'#98c4c3')
+  }
+  if(k===1){
+    oval(0,3,24,12,'#917657');oval(0,2,23,10,'#b1b09a');oval(0,2,20,8,'#637d78');
+    if(v){oval(0,3,16+v,3+v,'#53b5bd');for(let i=0;i<v;i++)box(-17+i*9,7,5,1,cream)}
+    box(-15,-20,4,25,bark);box(11,-20,4,25,bark);
+    oval(0,-8,15,15,'#593f32');oval(0,-8,13,13,light);oval(0,-8,11,11,'#604839');oval(0,-8,10,10,'#708a7b');
+    for(let i=0;i<8;i++){
+      let a=i*PI/4+(state>=10?z*2:0),x=cos(a)*14,y=sin(a)*14-8;
+      line(-1,-9,x-1,y-1,bark,3);line(0,-9,x,y-1,light);box(x-2,y-2,5,4,'#a06438');box(x-2,y-2,5,1,cream)
+    }
+    oval(0,-8,4,4,bark);oval(0,-8,2,2,'#ffd37c');
+    if(state>=10)for(let i=0;i<5;i++)box(13+sin(i+z*4)*6,6-abs(sin(z*3+i))*6,2,2,'#fff')
+  }
+  if(k===2){
+    for(let x of [-16,16]){box(x-2,-26,5,36,bark);box(x-1,-25,2,34,light);box(x-4,8,9,4,'#837467')}
+    box(-22,-28,45,5,bark);box(-22,-28,45,2,'#e6a55f');box(-18,-31,37,3,'#495c52');box(-12,-33,25,2,'#657968');
+    let dx=v?sin(z*5)*4:0;
+    line(0,-23,dx,-14,bark);oval(dx,-13,7,7,dark);oval(dx,-13,6,6,'#59a8a2');oval(dx-2,-15,2,2,'#d6f8df');
+    box(dx-7,-10,15,2,'#fad76c');line(dx,-9,dx*2,4,bark);box(dx*2-2,-3,5,12,'#c9493a');box(dx*2-1,-3,2,9,'#ffab77');
+    if(v){c.fillStyle='#345c57';c.font='bold 12px sans-serif';c.fillText(v>=4?'♫':'♪',21,-14+sin(z*5)*2)}
+  }
+  if(k===3){
+    oval(0,1,21,15,'#88654a');oval(0,-1,21,14,'#ba915c');oval(0,-1,19,13,'#fff0be');
+    for(let j=0;j<state-8*floor((state-1)/8)&&state;j++){
+      let a=(j-3.5)/3.5,r=j*1.6+2,f=j*PI/4;
+      let [x,y]=[[a*14,11*a*a-7],[a*15,sin(a*PI)*6],[cos(f)*12,sin(f)*9],[cos(f)*r,sin(f)*r*.8]][floor((state-1)/8)];
+      oval(x,y,3,2,'#575443');oval(x,y-1,3,2,['#659497','#bf7148','#988899'][j%3]);box(x-1,y-2,2,1,cream)
+    }
+  }
+}
+const doll=[
+'      kkkkkk     ',
+'    kkhhhhbhkk   ',
+'   khhbbhbbbhhk  ',
+'  khbbbbbbbbbhhk ',
+'  khhhbhbbhhhrhk ',
+' khhkhhhhhhkkrrrk',
+' khkspphhspppkhk ',
+' khkpmpppppmpkhk ',
+' khkpmpppppmpkhk ',
+'  kksrrppprrskk  ',
+'   kkksspsskkk   ',
+'    kwwoowwk     ',
+'   kwwdooodwk    ',
+'   kwddooodwk    ',
+'   kpdoooodpk    ',
+'    kdoooodk     ',
+'   kdoooooddk    ',
+'   kwwwwwwwwk    ',
+'    kkkkkkkk     '];
+const colors={k:'#392e31',b:'#995234',h:'#603a31',s:'#eda46f',p:'#ffdeaa',m:'#292a2d',r:'#ef7357',w:'#fff4d1',d:'#a23b2c',o:'#e86536'};
+function girl(z,moving,kind,act,dir){
+  oval(0,1,15,4,'#49342161');c.save();
+  let bob=moving?abs(sin(z*12))*3:sin(z*3)*.6;
+  if(act===8){c.translate(-14,2);c.rotate(PI/2);c.scale(.83,.83)}
+  c.scale(dir*1.55,1.55);c.translate(-8,-22-round(bob/1.5));
+  for(let i of [5,10]){let dy=moving?round(sin(z*12)*(i===5?1:-1)):0;box(i,18,3,4+dy,colors.k);box(i,19,2,1,cream);box(i,21+dy,4,2,colors.k)}
+  doll.forEach((row,y)=>[...row].forEach((a,x)=>{if(colors[a])box(x,y,1,1,a==='m'&&(act===8&&y===7||z%4<.1&&y===7)?colors.p:colors[a])}));
+  if(kind>=0||act===7||act===5){
+    let x=act===7?11:15,y=act===7?10:12+round(sin(z*6)*2);
+    line(12,13,x,y,colors.k,3);line(12,13,x,y,cream,2);box(x,y,3,3,colors.p);
+    if(act===7){oval(x,y,2,2,'#cf4930');box(x,y-3,2,1,dark)}
+  }
+  c.restore();
+  if(act===8){c.font='bold 11px monospace';c.fillStyle=dark;c.fillText('z Z',-21,-13+sin(z*2)*2)}
+}
+function atmosphere(z,s){
+  let sky=s.sky,h=(8+s.slot/6)%24;
+  const night=Math.min(1,Math.max(0,(abs(h-12)-5.6)/2.4));
+  box(0,0,480,320,['#fff3aa0a','#344f8050','#effbca0a','#57648335'][sky]);
+  if(night>0){
+    box(0,0,480,320,'rgba(235,111,38,'+(.24*sin(PI*night))+')');
+    box(0,0,480,320,'rgba(19,30,79,'+(.35*night)+')')
+  }
+  seed=2753;
+  if(sky===1)for(let j=0;j<180;j++){
+    let a=(rand()*500-z*35%500+500)%500-10,b=(rand()*350+z*160)%350-15;
+    line(a,b,a-2,b+9,'#eefaff68')
+  }
+  if(sky===2)for(let j=0;j<24;j++){
+    let a=(rand()*510+z*55)%510-20,b=rand()*320+sin(z*3+j)*6;
+    line(a,b,a+5,b+2,'#eced9c',2);box(a-13,b,9,1,'#fff9ce90')
+  }
+  if(night>.6&&sky!==1)for(let j=0;j<24;j++){
+    let x=rand()*480+sin(z+j)*7,y=rand()*320+cos(z+j*7)*7;
+    if(sin(z*2+j)>0){oval(x,y,3,3,'#faff7c30');box(x,y,1,1,'#fff497')}
+  }
+}
+function meadow(open){
+  seed=902;
+  oval(-10,123,89,17,'#85ae53');
+  for(let i=0;i<112;i++)tuft(rand()*170-95,114+rand()*20);
+  for(let j=0;j<3;j++)for(let i=0;i<17;i++){
+    let x=-94+i*10+rand()*7,y=119+j*8+rand()*4,h=8+rand()*9;
+    line(x,y,x-2,y-h,'#447445',2);
+    oval(x+3,y-4,4,2,'#659847');oval(x-4,y-6,3,2,'#57894a');
+    if(!open)continue;
+    local(x-2,y-h,()=>{
+      oval(0,1,5,4,'#725698');
+      let col=['#d9c0fa','#bb95e8','#f3defe'][floor(rand()*3)];
+      for(let a=0;a<5;a++)oval(3*cos(a*1.257),3*sin(a*1.257),2,2,col);
+      box(-2,-4,2,2,'#fff7ff');oval(0,0,1,1,'#ffcb55')
+    })
+  }
+}
+function picture(e,s){
+  const [u,v]=centers[e.patch],ox=240-u*unit,oy=156-v*unit;
+  c.save();c.translate(ox,oy);
+  for(let i=floor(-ox/size);i<=floor((480-ox)/size);i++)
+    for(let j=floor(-oy/size);j<=floor((320-oy)/size);j++)ctx.drawImage(terrain(i,j),i*size,j*size);
+  c.translate(u*unit,v*unit);
+  let x=(s.x-u)*unit,y=(s.y-v)*unit,dir=1;
+  e.layout.forEach((k,i)=>{
+    let [a,b]=offsets[i].map(n=>n*unit);
+    local(a,b,()=>{
+      if(k===s.kind){
+        c.strokeStyle='#fff8a6';c.lineWidth=3;c.beginPath();c.ellipse(0,0,29,22,0,0,2*PI);c.stroke();
+        dir=a<x?-1:1;
+        if(x===a&&y===b){x-=30;y+=16}
+        else{x+=(a-x)*.25;y+=(b-y)*.25}
+      }
+      workshop(k,s.states[k],1)
+    })
+  });
+  meadow(s.bloom);
+  local(x,y,()=>girl(1,false,s.kind,0,dir));
+  c.restore();
+  atmosphere(1,s);
+  if(s.gust)for(let [a,b] of [[62,100],[86,127],[115,90],[150,72],[338,52],[377,122],[419,97],[453,162],[368,210],[100,231],[391,259]]){
+    local(a,b,()=>{
+      line(0,0,-5,8,cream);box(-6,7,3,4,bark);
+      for(let dx=-6;dx<=6;dx+=3){
+        line(0,0,dx,-5+abs(dx)/2,'#fff');oval(dx,-5+abs(dx)/2,1,1,'white')
+      }
+    })
+  }
+}
+const percent=p=>Math.round(p*1000)/10+'%',pad=n=>String(n).padStart(2,'0');
+function render(when){
+  const person=data.cases[$('person').selectedIndex],e=person.events[$('event').selectedIndex],s=e[when];
+  for(let key of ['then','now']){
+    $(key).textContent=(key==='then'?e.now.day-e.then.day+' 天前':'今天')+' · 第 '+e[key].day+' 天';
+    $(key).setAttribute('aria-pressed',key===when)
+  }
+  picture(e,s);
+  $('place').textContent=gardens[e.patch]+'　'+pad((8+floor(s.slot/6))%24)+':'+pad(s.slot%6*10)+'　'+['晴','雨','风','阴'][s.sky];
+  $('caption').textContent=(when==='now'?'她今天第一次走近围栏':s.kind<0?'她在这里看见了飞絮':'她正要摆弄'+names[s.kind])+'，野花'+(s.bloom?'开了。':'没开。')+(s.gust?' 当天有白色飞絮。':' 当天没有飞絮。');
+  $('detail').replaceChildren(...names.map((name,k)=>{
+    let span=document.createElement('span');
+    span.textContent=name+' · '+data.labels[k][s.states[k]];
+    return span
+  }));
+  $('memory').textContent=e.memoryDay<0?'抽掉任何一项动作记忆，开花预测都几乎不降。':'对这次预测影响最大的是第 '+e.memoryDay+' 天的'+names[e.memoryKind]+'操作。';
+  $('readout').textContent='预测下降 '+(100*e.drop).toFixed(1)+' 个百分点。'+(e.drop>=.35?'达到 35 点的判据，模型判断这次开花依赖她当时的动作。':'低于 35 点的判据，模型没有认定这次开花依赖她的动作。');
+  $('history').replaceChildren();
+  for(let k=-1;k<5;k++){
+    const head=document.createElement('b');head.className='lead';
+    head.textContent=k<0?'日期':k===4?'飞絮':names[k];$('history').append(head);
+    for(let i=5;i>=0;i--){
+      const day=e.now.day-i-1,n=e.history[i][k],cell=document.createElement(k<0?'b':'span');
+      cell.textContent=k<0?day:k===4?['无','有','?'][n]:n||'·';
+      cell.className=k<0?'':k===4&&n===1?'tag':e.memoryDay===day&&e.memoryKind===k?'marked':!n?'pale':'';
+      $('history').append(cell)
+    }
+  }
+  $('omit').parentElement.firstChild.nodeValue=e.memoryDay<0?'没有可抽走的记忆':'抽走这段记忆后';
+  for(let id of ['forecast','omit']){
+    $(id).textContent=percent(e[id]);$(id+'Bar').style.width=e[id]*100+'%'
+  }
+  $('seen').textContent='此前已在各园观察过 '+e.seen+' 次。';
+  $('cause').textContent='第 '+e.then.day+' 天，她'+(e.acted?'摆弄了':'没有摆弄')+'能送出种子的'+names[e.actualKind]+(e.acted?'（'+e.counts[e.actualKind]+' 次）':'')+'。当天'+(e.then.gust?'有':'没有')+'飞絮。';
+  $('verdict').textContent='保持飞絮条件不变，去掉她的送种作用，今天'+(e.without?'依然会开花。':'就不会开花。');
+  $('trend').replaceChildren(...person.trend.map((p,i)=>{
+    let block=document.createElement('div'),label=document.createElement('small'),value=document.createElement('b');
+    label.textContent=(i*4+1)+'–'+(i*4+4)+' 周';value.textContent=p==null?'—':percent(p);
+    block.append(label,value);return block
+  }))
+}
+function choose(){
+  $('event').replaceChildren(...data.cases[$('person').selectedIndex].events.map((e,i)=>new Option(e.label,i)));
+  render('now')
+}
+$('person').replaceChildren(...data.cases.map((p,i)=>new Option(p.name,i)));
+$('person').onchange=choose;
+$('event').onchange=$('now').onclick=()=>render('now');
+$('then').onclick=()=>render('then');
+choose();
+</script>
+</html>

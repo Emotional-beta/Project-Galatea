@@ -1,0 +1,10 @@
+!view.html
+!results/伊甸园-002I.html
+!recap.html
+# Batch data ships in the 002 release. Keep continuation checkpoints here.
+/results/**/*.npz
+!/results/birth/end282-*.npz
+!/results/body/end366-*.npz
+!/results/minds/end366-*.npz
+!/results/daily/*.npz
+!/results/indexed/609.npz

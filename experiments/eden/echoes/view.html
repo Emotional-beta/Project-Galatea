@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>002-H · 路过时，哪一天浮现了？</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f5eb;color:#25483d;margin:0;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1056px;margin:auto;padding:38px 28px}
+header,nav,.row{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,"Songti SC",SimSun,serif;line-height:1.4}
+h1{font-size:clamp(22px,3vw,34px)}
+h2{font-size:23px;margin:5px 0 10px}
+small,time,dt{color:#586f63;font-size:14px}
+select,button{background:#fffef6;border:1px solid #bccab9;border-radius:7px;color:inherit;font:inherit;padding:8px 12px;cursor:pointer}
+select{max-width:100%;width:340px}
+article{display:grid;grid-template-columns:1.38fr 1fr;gap:30px}
+figure,aside{min-width:0;margin:0}
+nav{gap:6px;margin-bottom:10px}
+button{flex:1;padding:7px 0}
+button[aria-pressed=true]{background:#285847;color:white;border-color:#285847}
+button:disabled{opacity:.44;cursor:default}
+canvas{width:100%;display:block;image-rendering:pixelated;border-radius:10px}
+figcaption{margin:10px 0}
+#action{display:block;color:#944823;font-size:18px}
+dl{background:#fffdf5;border:1px solid #d9ddcc;border-radius:10px;padding:4px 16px}
+dl div{padding:10px 0}
+dl div+div,.row{border-top:1px solid #dde1d2}
+dd{margin:0;font-weight:600}
+.violet{color:#714e88}
+section{border-top:1px solid #bdcbb8;margin-top:19px;padding-top:14px}
+.row{padding:11px 9px;flex-wrap:wrap;gap:4px 14px}
+time{font-variant-numeric:tabular-nums;min-width:117px}
+.row span{flex:1;min-width:120px}
+.selected{background:#ece6f1;box-shadow:inset 3px 0 #856699}
+.row b{font-size:14px}
+.row{width:100%;border:0;border-top:1px solid #dde1d2;background:transparent;text-align:left;border-radius:0}
+.row:hover,.row[aria-pressed=true]{background:#e6eeda}
+section .sub{display:block;margin:0 0 11px}
+.strip{display:flex;align-items:center;gap:13px;margin:12px 0 4px}
+.strip button{flex:none;font-size:14px;padding:5px 12px}
+.strip input{min-width:48px;flex:1;accent-color:#285847;cursor:pointer}
+#when{font-variant-numeric:tabular-nums}
+#touch{font-size:14px;color:#5a5068}
+#where{display:block;text-wrap:balance}
+nav button{font-size:15px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #9e7624;outline-offset:3px}
+@media(min-width:900px){figure{position:sticky;top:12px;align-self:start}}
+@media(max-width:760px){
+main{padding:18px 14px}article{display:block}select{width:100%}header{margin-bottom:14px}
+aside{margin-top:20px}body{font-size:15px}.row span{order:4;flex-basis:100%}h2{font-size:21px}
+}
+</style>
+<main>
+<header><div><small>伊甸园　/　002-H</small><h1>路过时，哪一天浮现了？</h1></div>
+<select id="event" aria-label="切换案例"></select></header>
+<article>
+<figure>
+<nav aria-label="查看时刻"><button id="now">现在</button><button id="past">浮现的那天</button><button id="target">核对旧事</button></nav>
+<canvas width="480" height="320" id="scene" aria-label="园中场景"></canvas>
+<div class="strip"><button id="back">前十分钟</button><input id="time" type="range" aria-label="查看相遇前后" min="-1" max="5" step="1" value="0"><button id="forward">后十分钟</button></div>
+<figcaption aria-live="polite"><small id="when"></small><strong id="action"></strong><div id="touch"></div></figcaption>
+</figure>
+<aside>
+<small id="where"></small>
+<h2 id="title"></h2><p id="story"></p>
+<dl>
+<div><dt>当时浮现的经历</dt><dd class="violet" id="hit"></dd></div>
+<div><dt id="maskLabel">遮住野花后</dt><dd id="masked"></dd></div>
+<div><dt id="checkLabel">核对当日首次操作</dt><dd id="answer"></dd></div>
+</dl>
+<small>接下来</small><p id="next"></p>
+</aside>
+</article>
+<section><h2>还留在记忆里的同园经历</h2><small class="sub">点一段记录，回到那十分钟。每园每天每种操作留第一次，四座园共用 16 个位置。</small><div id="memories"></div></section>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const ctx=$('scene').getContext('2d'),centers=[[0,0]],offsets=[[-1,-1],[1,-1],[1,1],[-1,1]];
+let fruit,eventData;
+let c=ctx,seed=10;
+const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+const {sin,cos,PI,round,floor,abs,hypot}=Math;
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(round(x),round(y),w,h)}
+function oval(x,y,w,h,color){
+  c.fillStyle=color;
+  for(let i=-h;i<=h;i++){let a=round(w*Math.sqrt(1-i*i/(h+.32)**2));c.fillRect(round(x)-a,round(y)+i,a*2+1,1)}
+}
+function line(x,y,X,Y,color,width=1){
+  let n=Math.max(abs(X-x),abs(Y-y),1);
+  for(let i=0;i<=n;i++)box(x+(X-x)*i/n,y+(Y-y)*i/n,width,width,color)
+}
+function local(x,y,draw){c.save();c.translate(round(x),round(y));draw();c.restore()}
+function surface(w,h){let a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const bark='#694836', light='#dc9a58', dark='#374e3e', cream='#fff1bb';
+function tuft(x,y){
+  let col=rand()<.5?'#73a252':'#88ae5b';
+  box(x-2,y,5,1,col);box(x-1,y-2,1,3,col);box(x+1,y-1,1,2,col);box(x-3,y-1,1,1,col);box(x,y-3,1,2,'#d6e780')
+}
+function flower(x,y,color){
+  box(x,y,1,4,'#568e4f');box(x-2,y+1,2,1,'#6d9f53');box(x-2,y-1,5,2,color);box(x-1,y-2,3,4,color);box(x,y-1,1,2,'#f0ae44')
+}
+function crown(x,y,r,palette){
+  const [a,b,d,e]=palette;
+  oval(x,y,r,round(r*.83),a);oval(x-1,y-2,r-1,round(r*.75),b);
+  oval(x-2,y-r*.38,r-3,round(r*.5),d);
+  for(let j=0;j<16;j++){
+    let dx=(rand()-.5)*1.6*r,dy=(rand()-.5)*r;
+    box(x+dx,y+dy-2,2+floor(rand()*4),2,dy<0?e:b)
+  }
+}
+const foliage=['#365f46','#498352','#73a84e','#b3d95d'], hedge=['#527b40','#739a43','#9dbf52','#d2df6a'];
+function tree(fruit){
+  oval(3,2,31,8,'#54754170');oval(0,0,13,4,'#58703f');
+  line(-2,-21,-9,1,bark,4);line(0,-13,7,0,bark,4);box(-5,-25,11,26,bark);box(-3,-13,4,12,'#a56b3f');box(-3,-11,1,9,light);
+  for(let [x,y,r] of [[2,-21,19],[15,-25,14],[-15,-24,14],[-10,-35,15],[12,-36,13],[0,-44,13],[-3,-29,14]])crown(x,y,r,foliage);
+  if(fruit)for(let [x,y] of [[-18,-27],[-11,-39],[14,-34],[5,-21],[-5,-28],[21,-24],[4,-43]]){
+    box(x,y-4,1,3,bark);oval(x,y,3,3,'#b34632');oval(x-1,y-1,2,2,'#f8773d');box(x-2,y-2,2,1,cream)
+  }
+}
+function fence(x,y,n){
+  for(let dy of [-9,-4]){box(x,y+dy,n*14,4,'#8f613f');box(x,y+dy,n*14,2,'#e6ad6d')}
+  for(let i=0;i<=n;i++){let a=x+i*14;box(a-2,y-12,5,15,bark);box(a-2,y-12,4,13,'#d59056');box(a-2,y-12,4,2,cream);box(a,y-9,1,1,bark);tuft(a+4,y+1)}
+}
+const unit=56, tiles=new Map(), size=448;
+function terrain(tx,ty){
+  let key=tx+','+ty;
+  if(tiles.has(key))return tiles.get(key);
+  const a=surface(size,size);c=a.getContext('2d');seed=123456+tx*48391+ty*8831;
+  box(0,0,size,size,'#adcc6b');
+  for(let i=0;i<510;i++)oval(rand()*size,rand()*size,4+floor(rand()*27),2+floor(rand()*8),['#a4c665','#b6d371','#a7c966','#bad577'][i%4]);
+  for(let i=0;i<1750;i++){
+    let x=rand()*size,y=rand()*size;
+    if(i%5===0)tuft(x,y);else box(x,y,2+floor(rand()*4),1+floor(rand()*2),i%2?'#cdda7c':'#94b858')
+  }
+  for(let i=0;i<46;i++){let x=rand()*size,y=rand()*size;for(let j=0;j<3;j++)flower(x+rand()*14,y+rand()*10,['#fffaca','#fbe36d','#ffbc8d'][i%3])}
+  c.translate(-tx*size,-ty*size);
+  for(let x=tx*size-80;x<(tx+1)*size+80;x+=4){
+    let y=x+14*sin(x/69)+8*sin(x/37);
+    if(y<ty*size-80||y>(ty+1)*size+80)continue;
+    oval(x,y,23,20,'#d5c37c');oval(x,y,20,17,'#efd08a')
+  }
+  for(let i=0;i<330;i++){let x=tx*size+rand()*size,y=x+14*sin(x/69)+8*sin(x/37)+(rand()-.5)*57;box(x,y,2+floor(rand()*4),2,i%2?'#d7ad6a':'#f9dfa0')}
+  centers.forEach(([x,y],p)=>local(x*unit,y*unit,()=>{
+    seed=420+p;
+    oval(0,0,108,93,'#c1ca70');oval(0,0,99,86,'#d7c677');oval(0,0,95,83,'#eacc86');
+    for(let j=0;j<420;j++){
+      let f=rand()*PI*2,r=Math.sqrt(rand());
+      box(cos(f)*94*r,sin(f)*82*r,2+floor(rand()*4),1+floor(rand()*2),j%2?'#deb474':'#f6dc97')
+    }
+    for(let j=0;j<90;j++){let f=rand()*PI*2;tuft(cos(f)*109,sin(f)*96)}
+    for(let s of [-1,1]){
+      for(let j=0;j<8;j++)crown(s*(103+j*8),s*(-49+j*10),10+floor(rand()*6),hedge);
+      fence(s<0?-46:-68,s*103,8);
+      for(let j=0;j<16;j++)flower((rand()-.5)*100,s*112+rand()*8,j%2?'#fff0cb':'#fa956e');
+      local(168*s,-85*s,()=>tree(false));local(201*s,-55*s,()=>tree(false))
+    }
+    if(fruit)tree(true)
+  }));
+  for(let i=0;i<10;i++){
+    let x=tx*size+36+rand()*(size-72),y=ty*size+62+rand()*(size-76);
+    if(abs(x-y)>95&&centers.every(([u,v])=>hypot(u*unit-x,v*unit-y)>205))local(x,y,()=>tree(false))
+  }
+  c=ctx;if(tiles.size>20)tiles.delete(tiles.keys().next().value);tiles.set(key,a);return a
+}
+function workshop(k,state,z){
+  const v=state%10;
+  oval(1,10,23,6,'#80633555');
+  if(k===0){
+    box(-20,-11,40,24,bark);box(-21,-10,42,19,'#b66e3e');box(-18,-9,36,16,state>=10?'#634638':'#92583d');
+    for(let j of [-12,0,12]){
+      box(j-5,10,10,2,'#df9652');box(j-4,-5,7,1,'#704634');box(j-2,3,6,1,'#704634');
+      if(v===1)oval(j,-2,2,1,'#f4cf80');
+      if(v>=2){
+        let y=v===2?-8:-16+abs(j)/3;
+        line(j,0,j,y,v===5?bark:dark,2);
+        oval(j-3,-5,3,2,v===5?'#957130':'#668b37');oval(j+4,-7,3,2,v===5?'#c88545':'#96bb43');
+        if(v===3)oval(j,y,2,3,'#e67b64');
+        if(v===4){for(let a=0;a<6;a++)oval(j+cos(a*PI/3)*4,y+sin(a*PI/3)*4,3,3,j?'#fb8964':'#fff2de');oval(j,y,2,2,'#f0b642')}
+        if(v===5)oval(j+1,y,3,2,'#935334')
+      }
+    }
+    if(state>=10)for(let x of [-16,-7,6,16])box(x,1,3,1,'#98c4c3')
+  }
+  if(k===1){
+    oval(0,3,24,12,'#917657');oval(0,2,23,10,'#b1b09a');oval(0,2,20,8,'#637d78');
+    if(v){oval(0,3,16+v,3+v,'#53b5bd');for(let i=0;i<v;i++)box(-17+i*9,7,5,1,cream)}
+    box(-15,-20,4,25,bark);box(11,-20,4,25,bark);
+    oval(0,-8,15,15,'#593f32');oval(0,-8,13,13,light);oval(0,-8,11,11,'#604839');oval(0,-8,10,10,'#708a7b');
+    for(let i=0;i<8;i++){
+      let a=i*PI/4+(state>=10?z*2:0),x=cos(a)*14,y=sin(a)*14-8;
+      line(-1,-9,x-1,y-1,bark,3);line(0,-9,x,y-1,light);box(x-2,y-2,5,4,'#a06438');box(x-2,y-2,5,1,cream)
+    }
+    oval(0,-8,4,4,bark);oval(0,-8,2,2,'#ffd37c');
+    if(state>=10)for(let i=0;i<5;i++)box(13+sin(i+z*4)*6,6-abs(sin(z*3+i))*6,2,2,'#fff')
+  }
+  if(k===2){
+    for(let x of [-16,16]){box(x-2,-26,5,36,bark);box(x-1,-25,2,34,light);box(x-4,8,9,4,'#837467')}
+    box(-22,-28,45,5,bark);box(-22,-28,45,2,'#e6a55f');box(-18,-31,37,3,'#495c52');box(-12,-33,25,2,'#657968');
+    let dx=v?sin(z*5)*4:0;
+    line(0,-23,dx,-14,bark);oval(dx,-13,7,7,dark);oval(dx,-13,6,6,'#59a8a2');oval(dx-2,-15,2,2,'#d6f8df');
+    box(dx-7,-10,15,2,'#fad76c');line(dx,-9,dx*2,4,bark);box(dx*2-2,-3,5,12,'#c9493a');box(dx*2-1,-3,2,9,'#ffab77');
+    if(v){c.fillStyle='#345c57';c.font='bold 12px sans-serif';c.fillText(v>=4?'♫':'♪',21,-14+sin(z*5)*2)}
+  }
+  if(k===3){
+    oval(0,1,21,15,'#88654a');oval(0,-1,21,14,'#ba915c');oval(0,-1,19,13,'#fff0be');
+    for(let j=0;j<state-8*floor((state-1)/8)&&state;j++){
+      let a=(j-3.5)/3.5,r=j*1.6+2,f=j*PI/4;
+      let [x,y]=[[a*14,11*a*a-7],[a*15,sin(a*PI)*6],[cos(f)*12,sin(f)*9],[cos(f)*r,sin(f)*r*.8]][floor((state-1)/8)];
+      oval(x,y,3,2,'#575443');oval(x,y-1,3,2,['#659497','#bf7148','#988899'][j%3]);box(x-1,y-2,2,1,cream)
+    }
+  }
+}
+const doll=[
+'      kkkkkk     ',
+'    kkhhhhbhkk   ',
+'   khhbbhbbbhhk  ',
+'  khbbbbbbbbbhhk ',
+'  khhhbhbbhhhrhk ',
+' khhkhhhhhhkkrrrk',
+' khkspphhspppkhk ',
+' khkpmpppppmpkhk ',
+' khkpmpppppmpkhk ',
+'  kksrrppprrskk  ',
+'   kkksspsskkk   ',
+'    kwwoowwk     ',
+'   kwwdooodwk    ',
+'   kwddooodwk    ',
+'   kpdoooodpk    ',
+'    kdoooodk     ',
+'   kdoooooddk    ',
+'   kwwwwwwwwk    ',
+'    kkkkkkkk     '];
+const colors={k:'#392e31',b:'#995234',h:'#603a31',s:'#eda46f',p:'#ffdeaa',m:'#292a2d',r:'#ef7357',w:'#fff4d1',d:'#a23b2c',o:'#e86536'};
+function girl(z,moving,kind,act,dir){
+  oval(0,1,15,4,'#49342161');c.save();
+  let bob=moving?abs(sin(z*12))*3:sin(z*3)*.6;
+  if(act===8){c.translate(-14,2);c.rotate(PI/2);c.scale(.83,.83)}
+  c.scale(dir*1.55,1.55);c.translate(-8,-22-round(bob/1.5));
+  for(let i of [5,10]){let dy=moving?round(sin(z*12)*(i===5?1:-1)):0;box(i,18,3,4+dy,colors.k);box(i,19,2,1,cream);box(i,21+dy,4,2,colors.k)}
+  doll.forEach((row,y)=>[...row].forEach((a,x)=>{if(colors[a])box(x,y,1,1,a==='m'&&(act===8&&y===7||z%4<.1&&y===7)?colors.p:colors[a])}));
+  if(kind>=0||act===7||act===5){
+    let x=act===7?11:15,y=act===7?10:12+round(sin(z*6)*2);
+    line(12,13,x,y,colors.k,3);line(12,13,x,y,cream,2);box(x,y,3,3,colors.p);
+    if(act===7){oval(x,y,2,2,'#cf4930');box(x,y-3,2,1,dark)}
+  }
+  c.restore();
+  if(act===8){c.font='bold 11px monospace';c.fillStyle=dark;c.fillText('z Z',-21,-13+sin(z*2)*2)}
+}
+function atmosphere(z,s){
+  let sky=s.sky.includes('雨')?1:s.sky.includes('风')?2:s.sky.includes('晴')?0:3,h=Number(s.time.slice(0,2));
+  const night=Math.min(1,Math.max(0,(abs(h-12)-5.6)/2.4));
+  box(0,0,480,320,['#fff3aa0a','#344f8050','#effbca0a','#57648335'][sky]);
+  if(night>0){
+    box(0,0,480,320,'rgba(235,111,38,'+(.24*sin(PI*night))+')');
+    box(0,0,480,320,'rgba(19,30,79,'+(.35*night)+')')
+  }
+  seed=2753;
+  if(sky===1)for(let j=0;j<180;j++){
+    let a=(rand()*500-z*35%500+500)%500-10,b=(rand()*350+z*160)%350-15;
+    line(a,b,a-2,b+9,'#eefaff68')
+  }
+  if(sky===2)for(let j=0;j<24;j++){
+    let a=(rand()*510+z*55)%510-20,b=rand()*320+sin(z*3+j)*6;
+    line(a,b,a+5,b+2,'#eced9c',2);box(a-13,b,9,1,'#fff9ce90')
+  }
+  if(night>.6&&sky!==1)for(let j=0;j<24;j++){
+    let x=rand()*480+sin(z+j)*7,y=rand()*320+cos(z+j*7)*7;
+    if(sin(z*2+j)>0){oval(x,y,3,3,'#faff7c30');box(x,y,1,1,'#fff497')}
+  }
+}
+function meadow(open){
+  seed=902;
+  oval(-10,123,89,17,'#85ae53');
+  for(let i=0;i<112;i++)tuft(rand()*170-95,114+rand()*20);
+  for(let j=0;j<3;j++)for(let i=0;i<17;i++){
+    let x=-94+i*10+rand()*7,y=119+j*8+rand()*4,h=8+rand()*9;
+    line(x,y,x-2,y-h,'#447445',2);
+    oval(x+3,y-4,4,2,'#659847');oval(x-4,y-6,3,2,'#57894a');
+    if(!open)continue;
+    local(x-2,y-h,()=>{
+      oval(0,1,5,4,'#725698');
+      let col=['#d9c0fa','#bb95e8','#f3defe'][floor(rand()*3)];
+      for(let a=0;a<5;a++)oval(3*cos(a*1.257),3*sin(a*1.257),2,2,col);
+      box(-2,-4,2,2,'#fff7ff');oval(0,0,1,1,'#ffcb55')
+    })
+  }
+}
+function picture(e,s){
+  let x=s.x*unit,y=s.y*unit,dir=x>0?-1:1;
+  const scale=Math.min(1,218/abs(x),y<0?116/abs(y):154/y);
+  c.save();c.translate(240,156);c.scale(scale,scale);c.imageSmoothingEnabled=false;
+  for(let i=floor(-240/scale/size);i<=floor(240/scale/size);i++)
+    for(let j=floor(-156/scale/size);j<=floor(164/scale/size);j++)ctx.drawImage(terrain(i,j),i*size,j*size);
+  e.layout.forEach((k,i)=>{
+    let [a,b]=offsets[i].map(n=>n*unit);
+    local(a,b,()=>{
+      if(x===a&&y===b){
+        c.strokeStyle='#fff8a6';c.lineWidth=3;c.beginPath();c.ellipse(0,0,29,22,0,0,2*PI);c.stroke();
+        dir=1;x-=30;y+=16;
+      }
+      workshop(k,s.state[k],1)
+    })
+  });
+  meadow(s.wild);
+  local(x,y,()=>girl(1,false,-1,0,dir));
+  c.restore();
+  atmosphere(1,s);
+  if(s.gust)for(let [a,b] of [[62,100],[86,127],[115,90],[150,72],[338,52],[377,122],[419,97],[453,162],[368,210],[100,231],[391,259]]){
+    local(a,b,()=>{
+      line(0,0,-5,8,cream);box(-6,7,3,4,bark);
+      for(let dx=-6;dx<=6;dx+=3){
+        line(0,0,dx,-5+abs(dx)/2,'#fff');oval(dx,-5+abs(dx)/2,1,1,'white')
+      }
+    })
+  }
+}
+const modes=['now','past','target'];
+const stamp=s=>'第 '+s.day+' 天　'+s.time;
+function show(mode,frame=null){
+  const s=frame||eventData[mode];
+  modes.forEach(key=>$(key).setAttribute('aria-pressed',key===mode));
+  const viewing=mode==='now'||mode==='timeline';
+  if(mode==='now')$('time').value=0;
+  $('time').disabled=!viewing;
+  $('back').disabled=!viewing||$('time').valueAsNumber===-1;
+  $('forward').disabled=!viewing||$('time').valueAsNumber===5;
+  for(const [i,row] of Array.from($('memories').children).entries())row.setAttribute('aria-pressed',stamp(s)===stamp(eventData.memories[i]));
+  $('when').textContent=[stamp(s),s.sky,s.wild?'野花盛开':'野花未开',s.gust?'有飞絮':''].filter(Boolean).join(' · ');
+  $('action').textContent=s.action;
+  $('touch').textContent=s.touch?'当时最近四次反馈　'+s.touch.map(x=>['没变','未知','有变化'][x+1]).join(' → '):'';
+  picture(eventData,s);
+}
+function advance(offset){
+  const n=Math.max(-1,Math.min(5,$('time').valueAsNumber+offset));
+  $('time').value=n;
+  show(n===0?'now':'timeline',eventData.frames[n+1]);
+}
+$('time').oninput=()=>advance(0);
+$('back').onclick=()=>advance(-1);
+$('forward').onclick=()=>advance(1);
+function choose(){
+  eventData=data[$('event').selectedIndex];
+  const e=eventData;
+  fruit=e.site.includes('果园');
+  tiles.clear();
+  $('where').textContent=e.person+'　/　'+e.site+' · '+(e.edge?'随机花时':'主线');
+  for(const key of ['title','story','hit','masked','next'])$(key).textContent=e[key];
+  $('maskLabel').textContent=e.edge?'若这朵花推迟十分钟开放':e.kind==='bed'?'补查 · 记下是否改变生长阶段':'遮住野花后';
+  $('checkLabel').textContent=e.kind==='bed'?'核对 · 两天的操作都影响今天':e.kind==='wind'?'核对 · 飞絮也能送种':'核对 · 送种那天的首次同类操作';
+  $('answer').textContent=e.kind==='bed'?'第 232 天播种，第 233 天浇水':e.target?stamp(e.target)+'　'+e.target.action:'撤掉本人送种，野花仍然开';
+  const current=e.memories.find(m=>m.selected);
+  const different=e.memories.find(m=>m.op===current?.op&&!m.selected&&e.past&&m.day>e.past.day);
+  const old=e.kind==='wind'?e.memories.find(m=>m.day===234&&m.frame.gust):null;
+  e.compare=different?.frame||old?.frame||e.target;
+  $('target').textContent=different?'更近的一次':old?'飞絮那天':'核对旧事';
+  $('target').disabled=!e.compare;
+  $('past').disabled=!e.past;
+  $('now').textContent=e.edge?'花开时刻':'初见时刻';
+  $('memories').replaceChildren();
+  for(const m of e.memories){
+    const row=document.createElement('button');
+    row.onclick=()=>{show('memory',m.frame);$('now').scrollIntoView({block:'start'});};
+    row.className=m.selected?'row selected':'row';
+    function add(tag,text,cls=''){
+      const item=document.createElement(tag);
+      item.textContent=text;
+      item.className=cls;
+      row.append(item);
+    }
+    add('time',stamp(m));
+    add('span',[m.name,m.feel].filter(v=>v!=null&&v!=='').join(' · '));
+    if(m.selected)add('b','浮现','violet');
+    if(m.target)add('b','实验核对');
+    $('memories').append(row);
+  }
+  if(!e.memories.length)$('memories').textContent='近期没有同园经历';
+  show('now');
+}
+data.forEach(e=>$('event').add(new Option(e.label)));
+$('event').onchange=()=>{history.replaceState(null,'','#'+($('event').selectedIndex+1));choose()};
+function loadCase(){
+  const page=Number(location.hash.slice(1));
+  if(Number.isInteger(page)&&page>=1&&page<=data.length)$('event').selectedIndex=page-1;
+  choose();
+}
+window.addEventListener('hashchange',loadCase);
+modes.forEach(key=>$(key).onclick=()=>show(key,key==='target'?eventData.compare:null));
+if(data.length)loadCase();
+</script>
+</html>

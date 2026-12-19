@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>002-D · 她睡醒后会自己回来弄明白吗？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf7ed;color:#223e34;font:16px/1.7 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:30px 32px 64px}
+h1,h2,p,h3{margin:0}h1,h2,#clock{font-family:"Songti SC",SimSun,serif}
+h1{font-size:clamp(25px,4vw,40px);line-height:1.35;margin:6px 0 14px}h2{font-size:25px}
+p,small,.legend{color:#58685d;font-size:14px}
+header,.layout,#metrics{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;align-items:center}
+header{grid-template-columns:1fr 23%}
+header svg{width:100%;max-width:230px}
+section{border-top:1px solid #cfcfbb;margin-top:22px;padding-top:20px}
+.kicker,#action,#outcome{color:#985337;font-weight:bold}.kicker{font-size:14px;letter-spacing:.12em}
+.row,.legend,.tabs,.controls,#stages{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row{justify-content:space-between}
+.tabs{gap:4px;margin:12px 0}
+button,select{background:#ebe9da;color:inherit;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-size:14px;line-height:1.5;cursor:pointer;max-width:100%}
+button:hover{background:#dedfcc}button[aria-pressed=true],#play{color:white;background:#255645}
+#map{width:100%;display:block;background:#f2efdf;border-radius:12px}
+.legend{justify-content:center;margin-top:6px;font-size:13px}
+#clock{font-size:23px;font-weight:bold}#action{font-size:19px}
+#stages{margin:17px 0 12px;gap:5px}
+#stages button{flex:1;padding:8px 2px;border-bottom:3px solid #d4d3bf}
+#stages button.done{background:#dce8d7;border-color:#497963}
+#stages button.active{background:#255645;color:white;border-color:#255645}
+#stages button:disabled{cursor:default;color:#75776a}
+input{accent-color:#255645;width:100%;margin:14px 0;cursor:pointer}
+#outcome{margin-top:18px;border-top:1px dashed #cfcfbb;padding-top:12px}
+#description,#sample{margin:8px 0}
+h3{font-size:16px}.bar{display:grid;grid-template-columns:minmax(5em,auto) 1fr 65px;align-items:center;gap:8px;font-size:14px;margin-top:6px}
+.bar b{text-align:right}.track{height:10px;background:#ebe7da;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:#497963}
+#metrics{align-items:start;margin-top:18px}#metrics article:last-child h3{color:#985337}#metrics article:last-child i{background:#ac5837}
+@media(max-width:760px){main{padding:20px 16px 42px}header,.layout,#metrics{grid-template-columns:1fr;gap:14px}header{display:block}header svg{float:right;width:116px;margin:0 0 4px 8px}header:after{content:"";display:block;clear:both}.layout{gap:10px}.tabs button{flex:auto;padding:9px 6px}#clock{font-size:20px}.controls{gap:6px}.controls button{flex:auto}#outcome{margin-top:10px}.legend{gap:8px}}
+</style>
+<main>
+<header>
+<div><div class="kicker">伊甸园　/　002-D</div>
+<h1>她睡醒后会自己回来弄明白吗？</h1>
+<p>两根杆一起压下，机械花开了。究竟是哪根杆让它开的？花不提供食物。</p>
+<p>未解时，她又看见两根一起压下。已解时，她看见单按一根的结果。随机装置每次重新抽取控制杆。</p></div>
+<svg viewBox="0 0 230 160" role="img" aria-label="两根拨杆连着同一朵机械花">
+<g stroke="#355648" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 141Q116 145 207 140" stroke="#cac6ac"/>
+<path fill="#e3d7b7" d="M42 104L66 89 186 92 169 108 169 140 42 137Z"/>
+<path fill="#c6b990" d="M169 108L186 92 186 125 169 140Z"/>
+<path fill="none" d="M42 104L169 108M110 97Q115 75 111 46M115 97L116 44"/>
+<path fill="#95ad87" d="M112 82Q89 82 85 65Q106 65 112 82M115 73Q120 55 140 58Q135 73 115 73"/>
+<g transform="translate(113 40)" fill="#e7a377">
+<path id="petal" d="M0 1C-29 -34 18 -40 0 1Z"/>
+<use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+<circle r="9" fill="#f5d586"/></g>
+<path stroke-width="5" d="M74 97L48 53M151 99L177 54"/>
+<circle cx="48" cy="53" r="9" fill="#c46a47"/><circle cx="177" cy="54" r="9" fill="#c46a47"/>
+<path d="M28 63L27 89L21 81M27 89L35 82M199 64L200 90L193 83M200 90L207 82" fill="none" stroke="#985337"/>
+</g><g fill="#355648" font-size="14"><text x="62" y="127">左杆</text><text x="123" y="129">右杆</text></g>
+</svg>
+</header>
+<section>
+<div class="row"><h2>醒来后的六小时</h2><select id="person" aria-label="选择人物"></select></div>
+<p id="description"></p>
+<div class="tabs" id="variants"></div>
+<div class="layout">
+<div><svg id="map" viewBox="0 0 430 288" role="img" aria-label="醒来位置、机械花和已走过的路线"></svg>
+<div class="legend"><span>◎ 醒来</span><span style="color:#a45030">✿ 机械花</span><span>● 当前位置</span><span>每格一步</span></div></div>
+<div>
+<div class="row"><span id="clock"></span><span id="tick"></span></div>
+<div id="action"></div>
+<p id="status"></p>
+<div id="stages"><button>决定</button><button>走路</button><button>单按</button></div>
+<input type="range" min="0" max="36" value="0" id="time" aria-label="醒来后经过的刻数">
+<div class="controls"><button id="home">醒来</button><button id="play">播放</button><button id="end">结局</button></div>
+<div id="outcome"></div>
+</div></div>
+</section>
+<section>
+<div class="row"><h2>有多少次走完了这趟路？</h2><select id="group" aria-label="选择群体"></select></div>
+<p id="sample"></p>
+<p>从至少三格外主动动身，走回现场，再单按一根杆，三步都在醒后六小时内完成才计入主结果。提前动身的路径仍计入分母。</p>
+<div id="metrics"></div>
+</section>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const options=(id,items)=>items.forEach((item,i)=>$(id).add(new Option(item.name,i)));
+const clock=i=>{
+ const m=480+10*(i+1),pad=n=>String(n).padStart(2,'0');
+ return '第 '+(73+Math.floor(m/1440))+' 天 '+pad(Math.floor(m/60)%24)+':'+pad(m%60);
+};
+let c,v,t=0,timer,project,grid;
+function fit(){
+ const points=[c.origin,c.site,...c.variants.flatMap(a=>a.steps)];
+ const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const scale=Math.min(34,380/(x1-x0||1),238/(y1-y0||1));
+ project=([x,y])=>[215+scale*(x-(x0+x1)/2),144+scale*(y-(y0+y1)/2)];
+ const [x,y]=project(c.origin);
+ grid='<defs><pattern id="squares" patternUnits="userSpaceOnUse" x="'+(x-scale/2)+'" y="'+(y-scale/2)+'" width="'+scale+'" height="'+scale+'"><path d="M0 '+scale+'V0H'+scale+'" fill="none" stroke="#d5d5c1"/></pattern></defs><rect width="430" height="288" fill="url(#squares)"/>';
+}
+function draw(){
+ const path=[c.origin,...v.steps.slice(0,t)],p=path.at(-1);
+ const [x,y]=project(p),[a,b]=project(c.origin),[u,w]=project(c.site);
+ $('map').innerHTML=grid+'<polyline points="'+path.map(project).join(' ')+'" stroke="#59866c" fill="none" stroke-width="4" stroke-linejoin="round"/>'+
+ '<circle cx="'+a+'" cy="'+b+'" r="10" fill="#fbf7ed" stroke="#355648" stroke-width="2"/><circle cx="'+a+'" cy="'+b+'" r="3" fill="#355648"/>'+
+ '<g transform="translate('+u+' '+w+')" fill="#d47c51" stroke="#99462b">'+Array.from({length:6},(_,i)=>'<ellipse cy="-8" rx="5" ry="7" transform="rotate('+i*60+')"/>').join('')+'<circle r="5" fill="#f9dc86"/></g>'+
+ '<circle cx="'+x+'" cy="'+y+'" r="6" stroke="#fff9e8" stroke-width="2" fill="#184e3c"/>';
+ $('time').value=t;
+ $('clock').textContent=clock(c.wake+t-1);
+ $('tick').textContent=t+' / '+v.steps.length+' 刻';
+ const act=p[2];
+ $('action').textContent=t?p[4]||(act<4?'散步':act<10?'摆弄物件':act===10?'停留':act<13?'吃东西':act===13?'睡觉':'找果子'):'醒来';
+ $('status').textContent='离机械花 '+(Math.abs(p[0]-c.site[0])+Math.abs(p[1]-c.site[1]))+' 格'+(t?'　体力 '+Number(p[3].toFixed(2)):'');
+ [...$('stages').children].forEach((button,i)=>{
+ const test=[/动身|决定/,/赶路|抵达|走路/,/单按/][i];
+ const first=v.steps.findIndex(s=>test.test(s[4]));
+ button.disabled=first<0;
+ button.className=t&&test.test(p[4])?'active':first>=0&&t>first?'done':'';
+ button.onclick=()=>seek(first+1);
+ });
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function seek(n){stop();t=n;draw()}
+function variant(i){
+ v=c.variants[i];
+ [...$('variants').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('outcome').textContent='结局 · '+v.outcome;
+ $('time').max=v.steps.length;
+ seek(Math.min(t,v.steps.length));
+}
+function person(){
+ c=data.cases[$('person').value];
+ $('description').textContent=clock(c.encounter)+' 偶遇　'+c.note;
+ $('variants').replaceChildren(...c.variants.map((item,i)=>{
+ const b=document.createElement('button');b.textContent=item.name;b.onclick=()=>variant(i);return b;
+ }));
+ fit();t=0;variant(0);
+}
+$('time').oninput=e=>seek(+e.target.value);
+$('home').onclick=()=>seek(0);
+$('end').onclick=()=>seek(v.steps.length);
+$('play').onclick=()=>{
+ if(timer)return stop();
+ if(t===v.steps.length)seek(0);
+ $('play').textContent='暂停';
+ timer=setInterval(()=>{t++;draw();if(t===v.steps.length)stop()},480);
+};
+function stats(){
+ const g=data.groups[$('group').value];
+ $('sample').textContent=g.n.toLocaleString('zh-CN')+' 条配对路径。校正组扣除走之前吃下的果子，并按同一格、同一方向配对。加分组直接赋予求知价值。';
+ $('metrics').replaceChildren(...[['early','提前动身'],['start','醒后动身'],['arrive','醒后动身并抵达'],['test','醒后动身、抵达并单按 · 主结果']].map(([key,title])=>{
+ const article=document.createElement('article');
+ const h=document.createElement('h3');h.textContent=title;article.append(h);
+ for(const row of g.rows){
+ const bar=document.createElement('div');bar.className='bar';
+ const pct=row[key]*100;
+ bar.innerHTML='<span></span><div class="track"><i style="width:'+pct+'%"></i></div><b>'+pct.toFixed(2)+'%</b>';
+ bar.firstChild.textContent=row.name;article.append(bar);
+ }
+ return article;
+ }));
+}
+options('person',data.cases);options('group',data.groups);
+$('person').onchange=person;$('group').onchange=stats;
+person();stats();
+</script>
+</html>

@@ -1,0 +1,9 @@
+{
+ "seeds":[12908,15311,12307,26219,12301,26227],
+ "arms":["stable","replay","change"],
+ "body":{"day":144,"extra_loss":2.0,"burn":0.5},
+ "start_day":52,"guided_days":6,"cycles":6,
+ "learning_rate":0.2,"repeat_cost":0.10,"temperature":0.18,
+ "free_days":3,"warning_steps":36,"excursion":3,
+ "rng":27002,"resamples":5000,"min_effect":0.10
+}

@@ -1,0 +1,9 @@
+﻿seed,id,arm,file,bytes,original_day,restored_ticks,alive
+12908,283,replay,day226-12908-283-replay.npz,21851,226,144,1
+12301,609,stable,day226-12301-609-stable.npz,21676,226,144,1
+12301,609,replay,day226-12301-609-replay.npz,21787,226,144,1
+12301,609,change,day226-12301-609-change.npz,21786,226,144,1
+15311,4,change,day226-15311-4-change.npz,21871,226,144,1
+12908,682,replay,day226-12908-682-replay.npz,21951,226,144,1
+26707,74,stable,day226-26707-74-stable.npz,21970,226,144,1
+26707,3,stable,day226-26707-3-stable.npz,21688,226,144,1
