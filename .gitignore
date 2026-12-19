@@ -18,6 +18,7 @@ experiments/eden/results/replica/
 !experiments/eden/purpose/results/伊甸园-001J.html
 !experiments/eden/days/results/伊甸园-001O.html
 !experiments/eden/wishes/results/伊甸园-001Q.html
+!experiments/eden/results/伊甸园-001复盘.html
 experiments/eden/days/results/*teacher.npy
 # Full trial traces are distributed with the corresponding GitHub data release.
 experiments/eden/days/results/log-*.npz

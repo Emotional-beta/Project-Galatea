@@ -15,7 +15,7 @@ ta并非为了成为你的“朋友”而存在，ta在另一个世界里有自�
 
 但是这个网络却反应了这个人的一生。
 
-**当前进度**　[她独自生活到第 44 天](experiments/eden/wishes/README.md)。给她回想经历和规划路线的能力后，她能自己挑选物件和落点，吃睡过后接着做。她为什么愿意出发，又为什么做完就把木块推走？[001-Q 回放](experiments/eden/wishes/results/伊甸园-001Q.html) · [第 45 天接续方法](experiments/eden/wishes/REPRODUCE.md) · [从生理舒适到个人偏好](研究资料/从生理舒适到个人偏好.md)
+**001 已在 R 结项。** 她能在简化的小院里独自生活，也会从经历中学到短期偏好。她能否在不再期待食物时，仍然为喜欢的声音学习一种新动作？[001 复盘与交接](001复盘.md) · [一页看完三个结果](experiments/eden/results/伊甸园-001复盘.html) · [保留的生理基线](experiments/eden/days/baseline/README.md)
 
 代码、报告、交互回放、汇总表和接续存档在本仓库。打开回放时请将 HTML 下载到本地，用浏览器打开。[前 30 天的日记](experiments/eden/days/results/伊甸园-001O.html) · [609 号离线运行包](experiments/eden/days/results/Galatea-609.zip)
 
@@ -48,6 +48,8 @@ ta并非为了成为你的“朋友”而存在，ta在另一个世界里有自�
 [001-O 至 P · 一个人过一个月](experiments/eden/days/README.md) 三种童年从出生开始，经过果园和小院，接入日常生活。[成长路径](experiments/eden/origin/README.md) · [从第 31 天继续](experiments/eden/days/START.md)
 
 [001-Q · 有了空闲，她会想做成什么？](experiments/eden/wishes/README.md) 从第 31 天走到第 44 天。比较原来的玩法、从记忆里挑一个结果、让童年学到的偏好决定是否出发。[看她送木块](experiments/eden/wishes/results/伊甸园-001Q.html)
+
+[001-R · 她会喜欢上一个声音吗？](experiments/eden/affect/README.md) 改变两段学习经历的顺序，比较首次选择和一周后的变化。[掌控和回放的对照](experiments/eden/affect/control/README.md) · [从条件偏好到独立情感价值](研究资料/从条件偏好到独立情感价值.md)
 
 ## 神经网路的验证将会从最简单的开始
 
@@ -95,6 +97,6 @@ ta还记得和老朋友的约定，会接着做没做完的事，也可以回乡
 
 ## 目前进展
 
-在[三十天的院子](experiments/eden/days/results/伊甸园-001O.html)里，果子按时补给，是否去吃由她决定。给她一个计划，她已经能绕路和恢复行动。她怎样自己选定目标仍是开放的问题。[单人生活实验路线](单人生活实验路线.md) · [连续生活与目标检验](研究资料/连续生活与目标检验.md) · [从饥饿到自主作息](研究资料/从饥饿到自主作息.md)
+后续保留半速代谢、主动吃睡和二十分钟消化延迟，以第 44 天末的完整存档作为共同起点。主线采用 C，先天只有生理感受具有直接价值，允许后天学到的价值参与取舍。[第 45 天接续方法](experiments/eden/wishes/REPRODUCE.md) · [单人生活实验路线](单人生活实验路线.md) · [从饥饿到自主作息](研究资料/从饥饿到自主作息.md)
 
 [研究路线与评价](研究路线与评价.md) 详细介绍了失约实验，以及怎样判断一段往事在被遗忘后是否仍有影响。[讨论纪要](讨论纪要.md) 记录了这些想法的来由，相关论文、案例和产品调研收在 [研究资料](研究资料/) 里。
