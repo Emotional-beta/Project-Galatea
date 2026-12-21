@@ -1,0 +1,26 @@
+first: learners=52, pieces=208
+hit: groups Counter({'[0,3]': 35, '[0,1,2,3]': 14, '[0]': 3})
+leading button operation, output field Counter({(1, 2): 52})
+selective posterior > 0.5 in 40, leading signal > 0.5 in 37
+broken: groups Counter({'[0,1,2,3]': 49, '[0,3]': 1, '[0,1]': 1, '[0,2]': 1})
+leading button operation, output field Counter({(1, 2): 40, (1, 3): 11, (2, 0): 1})
+selective posterior > 0.5 in 3, leading signal > 0.5 in 3
+hit: 74 successes, once 28, twice 22
+broken: 78 successes, once 27, twice 23
+pooled: 75 successes, once 26, twice 22
+69 successes used no fallback
+all: learners=96, pieces=384
+hit: groups Counter({'[0,3]': 61, '[0,1,2,3]': 28, '[0]': 7})
+leading button operation, output field Counter({(1, 2): 96})
+selective posterior > 0.5 in 74, leading signal > 0.5 in 69
+broken: groups Counter({'[0,1,2,3]': 92, '[0,2]': 2, '[0,3]': 1, '[0,1]': 1})
+leading button operation, output field Counter({(1, 2): 69, (1, 3): 25, (3, 0): 1, (2, 0): 1})
+selective posterior > 0.5 in 4, leading signal > 0.5 in 4
+hit: 131 successes, once 48, twice 39
+broken: 137 successes, once 48, twice 41
+pooled: 132 successes, once 47, twice 39
+126 successes used no fallback
+{'subset': 'first', 'versus': 'broken', 'difference': -0.019230769230769232, 'lo': -0.10576923076923077, 'hi': 0.0625, 'better': 7, 'worse': 6, 'n': 52}
+{'subset': 'first', 'versus': 'pooled', 'difference': -0.004807692307692308, 'lo': -0.09615384615384616, 'hi': 0.08173076923076923, 'better': 8, 'worse': 6, 'n': 52}
+{'subset': 'all', 'versus': 'broken', 'difference': -0.015625, 'lo': -0.0703125, 'hi': 0.033854166666666664, 'better': 13, 'worse': 10, 'n': 96}
+{'subset': 'all', 'versus': 'pooled', 'difference': -0.0026041666666666665, 'lo': -0.057291666666666664, 'hi': 0.046875, 'better': 14, 'worse': 10, 'n': 96}

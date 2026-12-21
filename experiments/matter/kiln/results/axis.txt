@@ -1,0 +1,7 @@
+full K=0.35148515321551554 G=1.0666666666666642
+normal hot N=96 top_bottom=96 left_right=96 stiff=1 passes_without_shear=95 rel_k=0.000374 rel_g=0.213719
+normal fast N=96 top_bottom=96 left_right=96 stiff=1 passes_without_shear=95 rel_k=0.000374 rel_g=0.213719
+normal slow N=96 top_bottom=96 left_right=96 stiff=95 passes_without_shear=1 rel_k=0.239802 rel_g=0.599950
+fixed hot N=96 top_bottom=95 left_right=95 stiff=4 passes_without_shear=91 rel_k=0.001111 rel_g=0.233724
+fixed fast N=96 top_bottom=95 left_right=95 stiff=4 passes_without_shear=91 rel_k=0.001111 rel_g=0.233724
+fixed slow N=96 top_bottom=96 left_right=96 stiff=96 passes_without_shear=0 rel_k=0.282544 rel_g=0.650386

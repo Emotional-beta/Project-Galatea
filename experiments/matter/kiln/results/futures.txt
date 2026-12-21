@@ -1,0 +1,3 @@
+n=256 kept=0.225642 frozen=0.232256 kept higher=123 frozen higher=133 ties=0
+kept-frozen -0.006614 [-0.020744,0.007751]
+absolute 0.092753 [0.084093,0.101526]

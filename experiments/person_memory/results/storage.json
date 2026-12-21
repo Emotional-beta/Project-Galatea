@@ -1,0 +1,154 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.4",
+  "stable": {
+    "12301": {
+      "n": 1,
+      "file": 10061,
+      "metadata": 149,
+      "per_row": 1722,
+      "groups": {
+        "world": 80,
+        "body": 34,
+        "learned": 1144,
+        "pending": 56,
+        "id": 8,
+        "scratch": 296,
+        "accounting": 104
+      }
+    },
+    "12908": {
+      "n": 256,
+      "file": 173804,
+      "metadata": 149,
+      "per_row": 1722,
+      "groups": {
+        "world": 80,
+        "body": 34,
+        "learned": 1144,
+        "pending": 56,
+        "id": 8,
+        "scratch": 296,
+        "accounting": 104
+      }
+    },
+    "15311": {
+      "n": 256,
+      "file": 173539,
+      "metadata": 149,
+      "per_row": 1722,
+      "groups": {
+        "world": 80,
+        "body": 34,
+        "learned": 1144,
+        "pending": 56,
+        "id": 8,
+        "scratch": 296,
+        "accounting": 104
+      }
+    },
+    "12307": {
+      "n": 256,
+      "file": 173683,
+      "metadata": 149,
+      "per_row": 1722,
+      "groups": {
+        "world": 80,
+        "body": 34,
+        "learned": 1144,
+        "pending": 56,
+        "id": 8,
+        "scratch": 296,
+        "accounting": 104
+      }
+    }
+  },
+  "fields": {
+    "ids": 8,
+    "spent": 8,
+    "alive": 1,
+    "death": 8,
+    "s": 8,
+    "asleep": 1,
+    "stock": 16,
+    "tree": 16,
+    "first": 8,
+    "brain": 128,
+    "belief": 16,
+    "count": 16,
+    "local": 16,
+    "seen": 32,
+    "lastbite": 8,
+    "pending": 16,
+    "calories": 16,
+    "expected": 16,
+    "interval": 16,
+    "spill": 8,
+    "totalgain": 8,
+    "startE": 8,
+    "startAt": 8,
+    "sleep_onset": 8,
+    "routine": 24,
+    "yard_at": 8,
+    "yard_memory": 480,
+    "yard_bin": 16,
+    "yard_pos": 8,
+    "yard_r": 8,
+    "yard_hist": 288,
+    "yard_v": 72,
+    "yard_diet": 8,
+    "yard_obj": 16,
+    "yard_m": 320,
+    "yard_u": 72,
+    "yard_energy": 8
+  },
+  "metadata": {
+    "version": 8,
+    "seed": 8,
+    "arm": 24,
+    "mode": 24,
+    "shift": 8,
+    "tick": 8,
+    "burn": 8,
+    "retuned": 1,
+    "stride": 8,
+    "sleep_tau": 8,
+    "stop_cost": 8,
+    "schedule": 36
+  },
+  "packed": {
+    "yard_m": 320,
+    "yard_u": 72,
+    "yard_v": 72,
+    "yard_memory": 15,
+    "routine": 24,
+    "seen": 1,
+    "brain": 128,
+    "lastbite": 8,
+    "pending": 16,
+    "expected": 16,
+    "interval": 16
+  },
+  "record": 688,
+  "shared": {
+    "diet": 14856,
+    "future": 36636
+  },
+  "codebooks": {
+    "one": 256,
+    "two": 512
+  },
+  "training_counts": {
+    "one": [
+      768,
+      768
+    ],
+    "two": [
+      0,
+      0,
+      768,
+      768
+    ]
+  },
+  "max_quadrature_error": 0.0078125
+}

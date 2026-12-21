@@ -1,0 +1,19 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.4",
+  "arms": [
+    "stable",
+    "replay",
+    "change"
+  ],
+  "holdout": [
+    15311,
+    12307
+  ],
+  "hashes": {
+    "days/daylife.py": "45ae0f201d144b2e45969470fabf65a1bb8a514715f4301f73d9c32cb46d2eed",
+    "purpose/yard.py": "8b80ef2d661a0f4f48a7b13165c546aa576a8d15ae62ab2da701e640d1ca5372",
+    "purpose/touch.py": "ca12a490dbf1c3c1e2e5aed8c730b2e29b11f7dbdcc346ac948a9ffb80368a2f"
+  },
+  "check": 104
+}

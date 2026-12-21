@@ -1,0 +1,24 @@
+earlier no precedent 24: hit=13, shuffled=0, literal=1, chance=1
+firm seen=0 37 books /444: hit=125, shuffled=15, literal=24, chance=24
+hits with no fallback 114, books with at least one hit 33
+shuffled: +0.2477 [+0.1734, +0.3311]
+literal: +0.2275 [+0.1531, +0.3086]
+chance: +0.2275 [+0.1531, +0.3086]
+firm seen=1 27 books /324: hit=139, shuffled=12, literal=98, chance=16
+hits with no fallback 139, books with at least one hit 27
+shuffled: +0.3920 [+0.2994, +0.4815]
+literal: +0.1265 [+0.0556, +0.2037]
+chance: +0.3796 [+0.2963, +0.4599]
+own choices 192/192 proposals, 768 trials: hit=247, shuffled=21, literal=37, chance=37
+010: 46 choices | hit=79, shuffled=6, literal=6, chance=6
+011: 7 choices | hit=20, shuffled=7, literal=3, chance=3
+012: 20 choices | hit=67, shuffled=2, literal=15, chance=15
+013: 48 choices | hit=81, shuffled=6, literal=13, chance=13
+101: 45 choices | hit=0, shuffled=0, literal=0, chance=0
+102: 21 choices | hit=0, shuffled=0, literal=0, chance=0
+103: 5 choices | hit=0, shuffled=0, literal=0, chance=0
+hit once 91/192 twice 70/192; books 41 and 37
+shuffled once 12/192 twice 4/192; books 11 and 4
+literal once 31/192 twice 6/192; books 22 and 6
+chance once 31/192 twice 6/192; books 22 and 6
+no fallback among own wins 247

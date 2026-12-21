@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一次做成 · Galatea</title>
+<style>
+*{box-sizing:border-box}
+:root{--g:#106e60;--r:#ab421b;--line:#c9cdc3;--ink:#202c29}
+body{margin:0;background:#f8f7ef;color:var(--ink);font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,94%);margin:auto;padding:20px 0 48px}
+header,nav,.spread,.keys{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{padding-bottom:12px;border-bottom:2px solid;letter-spacing:.1em}
+header b:before{content:"";display:inline-block;width:12px;height:12px;background:var(--r);transform:rotate(45deg);box-shadow:5px -5px var(--g);margin-right:16px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Songti SC",SimSun,serif}
+h1{font-size:clamp(34px,4vw,52px);letter-spacing:.06em}
+h2{font-size:24px}
+h3{font-size:17px}
+.intro{padding:20px 0}
+small,.muted{font-size:13px;color:#525f59}
+button,select{font:inherit;color:inherit;border:1px solid #97a59b;background:#fffef7;cursor:pointer;border-radius:4px;padding:7px 11px;max-width:100%}
+button:hover,select:hover{border-color:var(--g);background:#e6eee5}
+button[aria-pressed=true]{color:white;background:var(--g);border-color:var(--g)}
+button:disabled{opacity:.38;cursor:default}
+#method{padding:11px 0;border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:2fr 3fr;gap:32px;margin-top:22px}
+section{min-width:0}
+table{border-collapse:collapse;width:100%;margin:12px 0;text-align:center}
+th,td{padding:9px 3px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+#heat td{font:bold 20px Georgia,serif;width:17%;border:3px solid #f8f7ef;height:52px}
+#heat .target{outline:2px solid var(--r);outline-offset:-3px;color:var(--r);background:#fff1dc}
+#heat .target span{font:12px system-ui;display:block}
+#plans{display:grid;gap:6px;margin-top:10px}
+#plans button{text-align:left;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.dot{display:inline-block;width:20px;text-align:center;line-height:20px;background:var(--g);color:white;border-radius:50%;box-shadow:0 0 0 1px #faf7ef;margin-right:3px;font-size:12px}
+#plans button[aria-pressed=true]{background:#deede5;color:var(--ink);box-shadow:inset 4px 0 var(--g)}
+#plans button span:last-child{font-size:13px}
+#focus{border-top:3px solid var(--g);background:#edf1e7;padding:16px;margin:13px 0}
+#focus h2{margin:5px 0}
+.good{color:var(--g)}
+.bad{color:var(--r)}
+.keys{margin:16px 0 5px}
+.keys span{white-space:nowrap}
+kbd{display:inline-block;font:bold 17px Georgia;border:1px solid #899e90;border-bottom:3px solid #899e90;background:#fffef8;padding:6px 9px;border-radius:5px;margin-right:5px}
+#trace td:last-child{font-size:18px;font-weight:bold}
+#trace tr:last-child td{background:#e6ece2}
+#trace td:first-child{padding-left:5px}
+#trace td{font-size:14px}
+#trace td small{display:block}
+#list{flex:1;min-width:0}
+#visits{margin-top:9px}
+aside{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+#exchange,#practice{margin:26px 0 10px;border-top:2px solid var(--ink);padding-top:20px}
+#races{display:grid;gap:10px}
+.bar{display:grid;align-items:center;grid-template-columns:104px 1fr 62px;gap:8px;font-size:14px}
+.bar span:last-child{text-align:right}
+.bar div{background:#e5e6dc;border-radius:3px}
+.bar i{display:block;height:13px;background:#74827a;border-radius:3px}
+.bar.retained i{background:var(--g)}
+#tried{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:10px 0}
+#tried span{height:17px;background:#daddd1;border-radius:2px}
+#tried span.good{background:var(--g)}
+#tried span:nth-child(16),#tried span:nth-child(24){border-right:3px solid #f8f7ef}
+#variant{margin-top:10px;line-height:1.9}
+#exchange p{margin:6px 0}
+#orders{display:flex;gap:5px;flex-wrap:wrap;padding:8px 0}
+#orders button{font:600 15px Georgia,serif;letter-spacing:.1em}
+#samples{width:min(310px,100%);accent-color:var(--g)}
+#draw{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin:10px 0}
+#draw button{padding:0;border:1px solid #cccfc5;border-radius:2px;height:17px;background:#e5e6dc}
+#draw .hit{background:var(--g);border-color:var(--g)}
+#draw button[aria-pressed=true]{outline:2px solid var(--r);outline-offset:0}
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:30px;font-size:14px}
+a{color:var(--g)}
+details{margin-top:12px;color:#525f59;font-size:14px}summary{cursor:pointer;color:#106e60}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:24px}#heat td{height:43px}.intro{gap:12px}#plans button{font-size:14px;padding:8px}nav{gap:6px}#trace td,#trace th{font-size:13px}#focus{padding:12px}#visits button{padding:7px}header{font-size:13px}}
+</style>
+<main>
+<header><b>GALATEA</b><span>工坊手记　/　四键台</span></header>
+<div class="spread intro">
+<div><h1>第一次做成</h1><p>把熟悉的读数组成一个没见过的结果，能亲手做出来吗？</p></div>
+<nav><select id="person" aria-label="生活分支"></select><button id="solo">逐项推想</button><button id="bond">关联推想</button></nav>
+</div>
+<p id="method"></p>
+<div class="grid">
+<section>
+<div class="spread"><h2>第 394 天 · 练习簿</h2><small id="count"></small></div>
+<table id="heat" aria-label="按键后的组合出现次数"></table>
+<p id="caption" class="muted"></p>
+<aside>
+<div class="spread"><h3>自己提出的目标</h3><small>上片、下片色点 · 成功 / 尝试</small></div>
+<div id="plans"></div>
+</aside>
+</section>
+<section>
+<div class="spread"><h2>此后 56 天 · 到访记录</h2><button id="all">全部按时间看</button></div>
+<p id="stats" class="muted"></p>
+<nav id="visits"><button id="prev" aria-label="上一次">←</button><select id="list" aria-label="有目标的到访"></select><button id="next" aria-label="下一次">→</button></nav>
+<div id="record" aria-live="polite"></div>
+</section>
+</div>
+<details><summary>为什么灯灭时，手感只能是 0 档？</summary>这里的灯检查片材上下有没有连起来。灯灭时，没有一块相连的材料能同时碰到顶边和底边。轻推顶边，与它相连的部分可以跟着平移，不必拉长任何一根杆。反过来，即使能亮灯，片材仍可能很容易推歪。居民看到的是按键后的读数，关联推想根据练习中共同出现的频率选择一起考虑的两项。</details>
+<section id="exchange">
+<div class="spread"><h2>把等待这一步拿掉呢？</h2><small>609 号 · 反复改变　/　第 398 天 10:00</small></div>
+<div class="grid">
+<div>
+<p>这一次，609 号先在第 7 行加热，等了 16 轮，再降温。调换顺序，或拿掉一步，看看她想要的手感还在不在。</p>
+<div id="orders" aria-label="调换或删减动作"></div>
+<p><b id="choice"></b></p>
+<p class="muted">C 加热 · B 等待 · D 冷却。每个键的行号和档位跟着它移动。这里在交件时检查无余热、灯亮、手感 3 档。</p>
+</div>
+<div>
+<div class="spread"><b id="batch"></b><small>绿色表示达标，选一格查看</small></div>
+<div id="draw"></div>
+<div class="spread"><button id="source">回到原片</button><input id="samples" type="range" min="0" max="96" value="0" aria-label="原片或复测编号"><b id="result"></b></div>
+<p id="progress" aria-live="polite"></p><p class="muted">每次都从冷料开始。不同做法共用同一批抽签，每格对应一张复测片，原片另列。</p>
+</div>
+</div>
+</section>
+<section id="practice">
+<div class="spread"><h2>再练 32 次，会更稳吗？</h2>
+<select id="case" aria-label="选择练习过的工序"></select></div>
+<p class="muted">第 451 至 618 天 · 关联推想分支里曾经做成的 10 组工序。每次遇到相同色点，居民才有机会试原做法和七个变体，每轮留下表现靠前的一半。</p>
+<div class="grid">
+<div><h3 id="craft"></h3><div id="tried"></div><p id="track" class="muted"></p><p id="variant"></p></div>
+<div><h3>同一批 64 张新片，分别做成几张</h3><div id="races"></div><p class="muted">初次与练后都固定步骤。“逐步选键”沿用第 394 天的策略，每按一下都能看反馈。“借用另一张”取同样色点和接缝、抽签不同的另一张片上选出的动作。</p></div>
+</div>
+</section>
+<footer><span>材料 03　·　居民的个人经验</span><span><a href="第四种搭配.html">猜第四种搭配</a>　<a href="四个无说明的按钮.html">去四键台亲自试</a>　<a href="学徒手记.html">查看更早的练习</a></span></footer>
+</main>
+<script>const BOOK=__DATA__;</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let [who,mode]=BOOK.example,filter='',index=0;
+const person=()=>BOOK.people[who],book=()=>person().modes[mode];
+const rows=()=>book().runs.filter(r=>!filter||r.pair===filter);
+const heat=x=>+x?'有热':'无热',light=x=>+x?'灯亮':'灯灭';
+const goal=t=>t?heat(t[0])+' · '+light(t[1])+' · 手感 '+t[2]:'继续自由尝试';
+const dots=pair=>'<span>'+Array.from(pair,n=>'<b class="dot" style="background:var(--'+(+n?'r':'g')+')">'+n+'</b>').join('')+'</span>';
+const result=r=>r.hit?(r.novel?'第一次出现':'成功'):'未做成';
+const successes=rs=>rs.filter(r=>r.hit).length;
+const date=r=>'第 '+r.day+' 天 '+r.time;
+const pressed=(id,value)=>$(id).setAttribute('aria-pressed',value);
+function select(pair=''){
+ filter=pair;
+ const rs=rows();
+ index=Math.max(0,rs.findIndex(r=>r.hit));
+ render();
+}
+function render(){
+ const p=person(),b=book(),rs=rows(),r=rs[index];
+ const t=r?.target||b.plans.find(a=>a.pair===filter)?.target||'';
+ pressed('solo',mode===0);pressed('bond',mode===1);pressed('all',!filter);
+ const links=['余热和灯','余热和手感','灯和手感'],max=Math.max(...p.weights);
+ $('method').textContent='居民从自己的练习簿里挑出没见过、又最有把握做出的组合。'+(mode&&max?
+ '推想按键后果时，把关联最强的'+links[p.weights.indexOf(max)]+'一起考虑。':
+ '推想按键后果时，分别判断余热、灯和手感会不会改变。');
+ $('count').textContent=p.count+' 次练习';
+ const top=Math.max(1,...p.hist.flat());
+ $('heat').innerHTML='<thead><tr><th>余热 / 灯</th>'+[0,1,2,3].map(j=>'<th>手感 '+j+'</th>').join('')+'</tr></thead><tbody>'+
+ p.hist.map((row,i)=>'<tr><th>'+heat(i>>1)+' '+light(i%2)+'</th>'+row.map((n,j)=>String(i>>1)+(i%2)+j===t?
+ '<td class="target">'+n+'<span>目标</span></td>':'<td style="background:rgba(16,110,96,'+(n ? .08+.42*Math.sqrt(n/top) : 0)+')">'+n+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ $('caption').textContent='每格记按键后出现的次数。'+(t?'框中组合在练习时出现过 '+p.hist[2*t[0]+Number(t[1])][t[2]]+' 次。':'颜色越深，出现越多。');
+ $('plans').innerHTML=b.plans.map(a=>{
+ const tries=b.runs.filter(x=>x.pair===a.pair);
+ return '<button data-pair="'+a.pair+'" aria-pressed="'+(a.pair===(filter||r?.pair))+'">'+dots(a.pair)+'<span>'+goal(a.target)+'</span><span>'+(a.target?successes(tries)+' / '+tries.length:'—')+'</span></button>';
+ }).join('');
+ $('stats').textContent='共到访 '+b.visits+' 次，其中 '+b.runs.length+' 次有目标，成功 '+successes(b.runs)+' 次，未做成 '+(b.runs.length-successes(b.runs))+' 次。';
+ $('visits').style.display=r?'flex':'none';
+ $('list').innerHTML=rs.map((x,i)=>'<option value="'+i+'">'+(i+1)+' / '+rs.length+'　'+date(x)+' · '+result(x)+'</option>').join('');
+ $('list').selectedIndex=index;
+ $('prev').disabled=!index;$('next').disabled=index>=rs.length-1;
+ if(!r){
+ $('record').innerHTML='<div id="focus"><h2>'+(t?goal(t):'继续自由尝试')+'</h2><p>'+(t?'这段时间没有为这个目标动手。':(filter?'这对色点':'这些色点')+'下，居民没有找到自己认为能做到的新组合。')+'</p></div>';
+ return;
+ }
+ const same=b.runs.filter(x=>x.pair===r.pair),before=same.slice(0,same.indexOf(r));
+ const action=k=>'ABCD'[k]+' '+['翻下片','加热','冷却','等待'][p.wiring[k]];
+ $('record').innerHTML=`
+ <div id="focus">
+ <div class="spread"><b>${dots(r.pair)} 自定目标</b><strong class="${r.hit?'good':'bad'}">${result(r)}</strong></div>
+ <h2>${goal(t)}</h2>
+ <p>这对色点第 ${before.length+1} 次尝试 · 目标在第 394 天选定${r.fallback?' · 有 '+r.fallback+' 步靠随机试探':''}</p>
+ <div class="keys">${r.steps.map(([k])=>'<span><kbd>'+'ABCD'[k]+'</kbd>'+action(k).slice(2)+'</span>').join(' → ')}</div>
+ <b>手感 ${r.views[0][3]} → ${r.views.at(-1)[3]} 档</b>　共 ${r.steps.length} 步
+ ${who===BOOK.example[0]&&mode===0&&+r.day===398&&r.time==='10:00'&&r.hit&&r.novel&&r.steps.map(([k])=>'ABCD'[k]).join('')==='CBD'?'<p class="muted">只看 C B D 三键，她以前按过。连同相对接缝的行号与档位一起看，三步是第一次连用。</p>':''}
+ </div>
+ <div class="spread"><h3>${date(r)}</h3><small>${r.site} · 第 ${r.cut} 行后接缝</small></div>
+ <table id="trace"><thead><tr><th>动作</th><th>行 / 档位</th><th>下片</th><th>余热</th><th>灯</th><th>手感</th></tr></thead><tbody>
+ ${r.views.map(([d,h,l,s],i)=>{
+ const step=r.steps[i-1];
+ return '<tr><td>'+(i?i+'. '+action(step[0]):'起点')+'</td><td>'+(i?step[1]+' / '+step[2]:'—')+'</td><td>'+(d?'已翻':'原向')+'</td><td>'+heat(h)+'</td><td>'+light(l)+'</td><td>'+s+'</td></tr>';
+ }).join('')}</tbody></table>
+ <p class="muted">同一张料追求相同目标，打乱动作与后果后${r.shuffled?'成功':'未做成'}，随机按键${r.chance?'成功':'未做成'}。</p>`;
+}
+$('person').innerHTML=BOOK.people.map((p,i)=>'<option value="'+i+'">'+p.name+'</option>').join('');
+$('person').selectedIndex=who;
+$('person').onchange=e=>{who=+e.target.value;select()};
+$('solo').onclick=()=>{mode=0;select()};
+$('bond').onclick=()=>{mode=1;select()};
+$('plans').onclick=e=>{const a=e.target.closest('button');if(a)select(a.dataset.pair)};
+$('all').onclick=()=>select();
+$('list').onchange=e=>{index=+e.target.value;render()};
+$('prev').onclick=()=>{index--;render()};
+$('next').onclick=()=>{index++;render()};
+let order='CBD',sample=0;
+const labels={C:'加热',B:'等待',D:'冷却'};
+function compare(){
+ const arr=BOOK.comparisons[order],v=arr[sample];
+ $('samples').value=sample;
+ $('choice').textContent=Array.from(order,k=>labels[k]).join(' → ');
+ $('batch').textContent='换一批抽签，96 张做成 '+arr.slice(1).filter(r=>r.hit).length+' 张';
+ $('result').textContent=(sample?'第 '+sample+' 张':'原片')+(v.hit?' · 做成':' · 未做成');
+ $('result').className=v.hit?'good':'bad';
+ $('progress').textContent='手感 0 → '+v.views.map(x=>x[3]).join(' → ')+' 档，最后'+heat(v.views.at(-1)[1])+'、'+light(v.views.at(-1)[2])+'。';
+ for(const b of $('orders').children)b.setAttribute('aria-pressed',b.textContent===order);
+ for(const [j,b] of Array.from($('draw').children).entries()){
+  b.classList.toggle('hit',!!arr[j+1].hit);
+  b.setAttribute('aria-label','复测第 '+(j+1)+' 张'+(arr[j+1].hit?'做成':'未做成'));
+  b.setAttribute('aria-pressed',sample===j+1);
+ }
+}
+for(const seq of Object.keys(BOOK.comparisons)){
+ const b=document.createElement('button');b.textContent=seq;
+ b.onclick=()=>{order=seq;compare()};$('orders').append(b);
+}
+for(let i=1;i<=96;i++){
+ const b=document.createElement('button');b.onclick=()=>{sample=i;compare()};$('draw').append(b);
+}
+$('samples').oninput=e=>{sample=+e.target.value;compare()};
+$('source').onclick=()=>{sample=0;compare()};
+function practice(){
+ const t=BOOK.practice[+$('case').value],p=BOOK.people[t.person];
+ const names=['翻片','加热','降温','等待'];
+ const describe=seq=>seq.map(([k,row,v])=>names[+p.wiring[k]]+(p.wiring[k]==='1'?' '+v+' 档':'')).join(' → ');
+ $('craft').textContent=goal(t.target);
+ $('tried').innerHTML=t.marks.map((x,i)=>'<span class="'+(x?'good':'')+'" title="第 '+t.days[i]+' 天 · '+(x?'做成':'未做成')+'"></span>').join('');
+ $('track').textContent='绿色为练习中做成的 '+t.marks.filter(Boolean).length+' 张。第 '+t.days[0]+' 天开始，第 '+t.days[31]+' 天结束。';
+ const change=t.winner===4?'，行号整体上移一行':t.winner===5?'，行号整体下移一行':'';
+ $('variant').innerHTML='<b>初次</b>　'+describe(t.start)+'<br><b>练后</b>　'+(t.winner?describe(t.finish)+change:'保留原做法');
+ $('races').innerHTML=[['original','初次做法'],['retained','练后做法'],['feedback','逐步选键'],['borrowed','借用另一张'],['random','盲抽一种']].map(([k,name])=>'<div class="bar '+k+'"><span>'+name+'</span><div><i style="width:'+(t[k]*100/64)+'%"></i></div><span>'+t[k]+' / 64</span></div>').join('');
+}
+BOOK.practice.forEach((r,i)=>$('case').add(new Option(BOOK.people[r.person].name+' · 色点 '+r.pair,i)));
+$('case').onchange=practice;
+practice();
+compare();
+select();
+})();
+</script>
+</html>

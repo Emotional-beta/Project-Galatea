@@ -1,0 +1,5 @@
+!*.template.html
+!*.partial.html
+!results/*.html
+results/work/
+__pycache__/

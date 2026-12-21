@@ -1,0 +1,13 @@
+Old visits 55, before this visit 58, full procedure seen 0, buttons alone seen 1
+step 1: 1 previous uses of this exact mapped gesture
+step 2: 1 previous uses of this exact mapped gesture
+step 3: 1 previous uses of this exact mapped gesture
+CBD original 1, new 24/96, ever 24/96
+CDB original 0, new 7/96, ever 7/96
+BCD original 1, new 5/96, ever 5/96
+BDC original 0, new 0/96, ever 0/96
+DCB original 0, new 0/96, ever 0/96
+DBC original 0, new 0/96, ever 0/96
+BD original 0, new 0/96, ever 0/96
+CD original 0, new 7/96, ever 7/96
+CB original 0, new 0/96, ever 0/96

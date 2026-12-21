@@ -1,0 +1,10 @@
+active | expected bits 0.4059 | mirror heat cool wait [0, 128, 0, 0]
+random_probe | expected bits 0.0602 | mirror heat cool wait [29, 27, 32, 40]
+firm /256 active=89, random_probe=72, pooled=69, copy=59, chance=11
+random_probe +0.0664 [+0.0234, +0.1094] better/worse 14/4
+pooled +0.0781 [+0.0352, +0.1211] better/worse 16/4
+copy +0.1172 [+0.0469, +0.1914] better/worse 16/5
+chance +0.3047 [+0.2383, +0.3672] better/worse 27/0
+no goal experience anywhere in other contexts 3/34
+previous prior_matching=0 /142 old=7, active=30, random_probe=20, pooled=20, copy=22, chance=2
+previous prior_any=0 /24 old=0, active=0, random_probe=0, pooled=0, copy=0, chance=0

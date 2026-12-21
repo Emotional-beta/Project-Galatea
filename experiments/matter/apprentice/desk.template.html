@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学徒手记 · Galatea</title>
+<style>
+*{box-sizing:border-box}
+:root{--g:#106e60;--r:#ab421b;--line:#c9cdc3;--ink:#202c29}
+body{margin:0;background:#f8f7ef;color:var(--ink);font:15px/1.65 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,93%);margin:auto;padding:22px 0 56px}
+header,.flex,nav,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{padding-bottom:12px;border-bottom:2px solid}
+header b{letter-spacing:.12em}
+header b:before{content:"";display:inline-block;width:12px;height:12px;background:var(--r);transform:rotate(45deg);box-shadow:5px -5px var(--g);margin-right:16px}
+button,select{max-width:100%;font:inherit;color:inherit;background:#fffef9;border:1px solid #b7beb5;padding:6px 11px;border-radius:5px;cursor:pointer}
+button:hover,select:hover{border-color:var(--g)}
+button[aria-pressed=true]{background:var(--g);color:white;border-color:var(--g)}
+button:disabled{opacity:.45;cursor:default}
+h1,h2,h3,p{margin:0}
+h1,h2{font:700 clamp(28px,4vw,44px)/1.3 SimSun,serif}
+h2{font-size:29px} h3{font-size:17px;margin-bottom:7px}
+p,small,summary{color:#52615d}small,summary{font-size:13px}
+summary{cursor:pointer}strong,.yes{color:var(--g)}em,.no{font-style:normal;color:var(--r)}
+.lead{margin:23px 0 15px}
+.bar{padding:12px 0;border-block:1px solid var(--line);margin:15px 0}
+.columns{display:grid;grid-template-columns:1.65fr 1fr;gap:28px;margin:18px 0}
+.columns>*{min-width:0}
+.columns>aside{border-left:1px solid var(--line);padding-left:24px}
+input{accent-color:var(--g);min-width:0;margin:0;cursor:pointer}
+#plot{width:100%;height:112px;display:block;touch-action:pan-y;cursor:crosshair}
+#progress{width:100%;display:block;margin:3px 0 12px}
+.sample{display:flex;align-items:center;gap:16px;margin-top:12px}
+.sample svg{width:min(34%,134px);flex:none}
+.sample p{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;margin:8px 0}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line)}
+tr.active{background:#e3ede5}td span{display:inline-block;min-width:21px}
+td i{font-style:normal;font-size:12px}
+#problems{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:9px}
+#problems button{padding:5px 0;font-size:13px}
+#problems b{display:block;line-height:1.3}
+#problems [aria-pressed=true] span{color:white}
+section{border-top:2px solid;margin-top:25px;padding-top:20px}
+#bench{grid-template-columns:1fr 1fr}
+#controls label{margin:10px 0}
+#controls input{flex:1;width:80px}
+output{width:24px;font-weight:700}
+#make{background:var(--r);color:white;border:none;padding:9px 22px;font-weight:bold}
+#mine{margin:12px 0}
+.answer{border-top:1px solid var(--line);padding:12px 8px}
+.answer.active{background:#efeee2}
+.answer .sample svg{width:90px}
+@media(max-width:800px){.columns,#bench{grid-template-columns:1fr;gap:20px}.columns>aside{border-left:0;border-top:1px solid var(--line);padding:15px 0 0}nav{gap:4px}nav button{font-size:13px;padding:7px}.sample{gap:10px}header{font-size:13px}}
+@media(max-width:390px){body{font-size:14px}nav button{padding:6px 4px}.sample p{font-size:13px}}
+</style>
+<main>
+<header><b>GALATEA · 材料 03</b><span>002-G　/　工坊观察</span></header>
+<div class="flex spread lead"><h1>学徒手记</h1><label>居民<select id="person"></select></label></div>
+<p>第 227 天，手记从空白开始。居民自己决定何时来工坊、怎样动手。每次只看到灯亮不亮，摸到成品有多硬。</p>
+<div class="flex spread bar"><nav id="days"></nav><b id="count"></b></div>
+<div class="columns">
+<article>
+<div class="flex spread"><h3>自主试验</h3><small>按动手顺序排列　<strong>● 灯亮</strong>　○ 灯灭　<em>◆ 手感 0–3 档</em></small></div>
+<canvas id="plot" aria-label="逐次试验的灯与手感"></canvas>
+<input type="range" id="progress" min="0" aria-label="选择试验记录">
+<div class="flex spread"><b id="position"></b><div class="flex"><button id="prev">上一条</button><button id="next">下一条</button></div></div>
+<div id="entry"></div>
+</article>
+<aside>
+<h3>同一组新料，分别做两种物件</h3>
+<p>每种用途各试 16 张。箭头显示比上次多做成或少做成几张。</p>
+<table><thead><tr><th>天数</th><th>试验</th><th>甲 · 支片</th><th>乙 · 软接片</th></tr></thead><tbody id="scores"></tbody></table>
+<small>每题左边是甲，右边是乙。<strong>✓ 做成</strong>　<em>× 未成</em>　点题号换料。</small>
+<div id="problems"></div>
+</aside>
+</div>
+<section>
+<h2>拿同一张料试试</h2>
+<p>两种物件都要亮灯。支片要硬到 3 档，软接片只要 0 或 1 档。居民用当天已有的经验作答，试做结果留在这里。</p>
+<div class="flex spread bar"><label>新料<select id="card"></select></label><nav id="uses"><button data-use="firm">甲 · 支片</button><button data-use="soft">乙 · 软接片</button></nav></div>
+<div class="columns" id="bench">
+<article>
+<h3>你的手法</h3>
+<div id="preview"></div>
+<small>黄线是接缝，色点标在翻面前的左端。两条横带表示供热，火力为 0 时停用。</small>
+<div id="controls">
+<label>下片<select id="turn"><option value="0">保持原样</option><option value="1">左右翻转</option></select></label>
+<label>第 0 轮<select id="row" aria-label="第一次加热行"></select>火力<input id="power" type="range" min="0" max="24" value="0" aria-label="第一次火力"><output id="v1"></output></label>
+<label>第 24 轮<select id="row2" aria-label="第二次加热行"></select>火力<input id="power2" type="range" min="0" max="24" value="0" aria-label="第二次火力"><output id="v2"></output></label>
+</div>
+<div class="flex"><button id="make">试做一次</button><small>第 96 轮移热，第 128 轮试用。</small></div>
+<div id="mine" aria-live="polite"></div>
+</article>
+<aside>
+<div class="flex spread"><h3 id="whose"></h3><button id="reveal">揭开手法</button></div>
+<div id="answers"></div>
+<details><summary>怎样读灯和手感</summary><p>灯亮说明上下两片之间有主杆相通。固定底边、轻推顶边，越难推动，手感档位越高。每位居民看到的色点和纹理代号各自固定。</p></details>
+</aside>
+</div>
+</section>
+<nav style="margin-top:24px;border-top:1px solid #c9cdc3;padding-top:12px;font-size:14px"><a style="color:#106e60" href="四个无说明的按钮.html">去四键台亲自试</a>　<a style="color:#106e60" href="第一次做成.html">看居民第一次做成</a></nav>
+</main>
+<script>
+/*__ENGINE__*/
+/*__MEASURE__*/
+/*__BENCH__*/
+const DATA=/*__DATA__*/;
+;(()=>{
+const $=id=>document.getElementById(id), keys=['firm','soft'], names=['甲 · 支片','乙 · 软接片']
+let person,stage,phase=3,index=0,q=0,use='firm',revealed=false,result=null
+const card=()=>stage.cards[q]
+const success=(o,k)=>!!o.lamp && (k==='firm'?o.touch===3:o.touch<=1)
+const mark=(o,k)=>success(o,k)?'<span class="yes">✓</span>':'<span class="no">×</span>'
+const feedback=o=>(o.lamp?'<strong>● 灯亮</strong>':'○ 灯灭')+'　手感 '+o.touch+' 档'
+const verdict=(o,k)=>feedback(o)+'　'+mark(o,k)+(success(o,k)?' 做成':' 未成')
+const option=(t,i)=>'<option value="'+i+'">'+t+'</option>'
+function diagram(c,m){
+ const n=c.n,s=144/n,y=c.cut*s
+ let svg='<svg viewBox="-2 -2 148 148" role="img" aria-label="接缝与供热行"><rect width="144" height="144" fill="#e5e7dc"/>'
+ for(let j=0;j<=n;j++)svg+='<path d="M0 '+j*s+'h144 M'+j*s+' 0v144" stroke="#bdc6bc" stroke-width=".7"/>'
+ for(const a of ['', '2']){
+  const p=m['power'+a]
+  if(p)svg+='<rect y="'+m['row'+a]*s+'" width="144" height="'+s+'" fill="'+(a?'#7265a6':'#bb542c')+'" opacity="'+(.3+.55*p/24)+'"/>'
+ }
+ svg+='<path d="M0 '+y+'h144" stroke="#e9b41c" stroke-width="4"/>'
+ ;[c.first,c.second].forEach((v,j)=>svg+='<circle cx="'+(j&&m.turn?144-s/2:s/2)+'" cy="'+(y+(j-.5)*s)+'" r="'+s*.43+'" fill="'+(v?'#814873':'#23638b')+'" stroke="#fff"/>')
+ return svg+'</svg>'
+}
+function sample(c,m,extra=''){
+ return '<div class="sample">'+diagram(c,m)+'<div>'+extra+'<p>下片'+(m.turn?'左右翻转':'保持原样')+'</p><p>第 0 轮　 第 '+(m.row+1)+' 行 · 火力 '+m.power+'</p><p>第 24 轮　第 '+(m.row2+1)+' 行 · 火力 '+m.power2+'</p></div></div>'
+}
+const material=c=>c.n+' × '+c.n+'　缝在第 '+c.cut+' 行下 · 纹理 '+c.texture
+function draw(){
+ const el=$('plot'),w=el.clientWidth,d=window.devicePixelRatio||1,n=stage.count
+ el.width=w*d;el.height=112*d
+ const ctx=el.getContext('2d');ctx.scale(d,d)
+ const x=i=>26+i*(w-36)/Math.max(1,n-1)
+ ctx.font='12px system-ui';ctx.fillStyle='#52615d'
+ for(let j=0;j<5;j++){
+  const y=j?34+j*16:17
+  ctx.fillText(j?4-j:'灯',3,y+4);ctx.fillStyle='#d9dcd4';ctx.fillRect(21,y,w-21,1);ctx.fillStyle='#52615d'
+ }
+ if(!n)return
+ ctx.fillStyle='#182d29';ctx.fillRect(x(index)-.75,3,1.5,107)
+ person.entries.slice(0,n).forEach((e,i)=>{
+  const r=Math.min(4,Math.max(1.3,(w-36)/n*.39))
+  ctx.beginPath();ctx.arc(x(i),17,r,0,2*Math.PI);ctx.fillStyle=e.lamp?'#106e60':'#f8f7ef';ctx.strokeStyle=e.lamp?'#106e60':'#78847e';ctx.fill();ctx.stroke()
+  ctx.save();ctx.translate(x(i),98-16*e.touch);ctx.rotate(Math.PI/4);ctx.fillStyle='#ab421b';ctx.fillRect(-r,-r,2*r,2*r);ctx.restore()
+ })
+}
+function visit(i){
+ index=Math.max(0,Math.min(stage.count-1,i))
+ $('progress').max=Math.max(0,stage.count-1);$('progress').value=index;$('progress').disabled=stage.count<2
+ $('prev').disabled=!index;$('next').disabled=index>=stage.count-1
+ const e=stage.count&&person.entries[index]
+ $('position').textContent=e?'第 '+(index+1)+' 条　·　第 '+e.day+' 天 '+e.time:'尚未动手'
+ $('entry').innerHTML=e?sample(e,e,'<b>'+e.site+'</b>　'+feedback(e)+'<p>'+material(e)+'</p>'):''
+ draw()
+}
+function chooseDay(i){
+ phase=i;stage=person.stages[i]
+ $('days').innerHTML=person.stages.map((s,j)=>'<button data-day="'+j+'" aria-pressed="'+(j===i)+'">第 '+s.day+' 天</button>').join('')
+ $('count').textContent='从第 227 天起，自己试了 '+stage.count+' 次'
+ let previous=[]
+ $('scores').innerHTML=person.stages.map((s,j)=>'<tr class="'+(j===i?'active':'')+'"><td>'+s.day+'</td><td>'+s.count+' 次</td>'+keys.map((k,b)=>{
+  const total=s.cards.filter(c=>success(c[k],k)).length,diff=total-previous[b];previous[b]=total
+  return '<td><span>'+total+'</span> '+(!j?'':diff?'<i class="'+(diff>0?'yes':'no')+'">'+(diff>0?'↑':'↓')+Math.abs(diff)+'</i>':'持平')+'</td>'
+ }).join('')+'</tr>').join('')
+ $('card').innerHTML=stage.cards.map((c,j)=>option('第 '+(j+1)+' 张 · '+c.stock,j)).join('')
+ visit(stage.count-1);chooseCard(q)
+}
+function chooseCard(i){
+ q=i;$('card').value=i;revealed=false
+ $('problems').innerHTML=stage.cards.map((c,j)=>'<button aria-pressed="'+(j===i)+'" data-q="'+j+'">'+(j+1)+'<b>'+keys.map(k=>mark(c[k],k)).join(' ')+'</b></button>').join('')
+ for(const id of ['row','row2']){
+  const old=+$(id).value
+  $(id).innerHTML=Array.from({length:card().n},(_,j)=>option('第 '+(j+1)+' 行',j)).join('')
+  $(id).value=Math.min(old,card().n-1)
+ }
+ preview();compare()
+}
+function move(){return Object.fromEntries(['turn','row','row2','power','power2'].map(id=>[id,+$(id).value]))}
+function preview(){
+ result=null;$('mine').textContent=''
+ $('v1').value=$('power').value;$('v2').value=$('power2').value
+ $('preview').innerHTML=sample(card(),move(),'<b>'+material(card())+'</b>')
+}
+function compare(){
+ for(const b of $('uses').children)b.setAttribute('aria-pressed',b.dataset.use===use)
+ $('whose').textContent=person.name.split(' · ')[0]+' · 第 '+stage.day+' 天'
+ $('reveal').textContent=revealed?'收起手法':'揭开手法'
+ $('answers').innerHTML=keys.map((k,i)=>'<div class="answer '+(k===use?'active':'')+'"><b>'+names[i]+'</b>　'+verdict(card()[k],k)+(revealed?sample(card(),card()[k]):'')+'</div>').join('')
+ if(result)$('mine').innerHTML='<b>你的'+names[keys.indexOf(use)].slice(4)+'</b>　'+verdict(result,use)
+}
+function selectPerson(){person=DATA.people[+$('person').value];chooseDay(phase)}
+$('person').innerHTML=DATA.people.map((p,i)=>option(p.name,i)).join('')
+$('person').value=Math.min(1,DATA.people.length-1);$('person').onchange=selectPerson
+$('days').onclick=e=>{if(e.target.dataset.day!=null)chooseDay(+e.target.dataset.day)}
+$('progress').oninput=e=>visit(+e.target.value)
+$('prev').onclick=()=>visit(index-1);$('next').onclick=()=>visit(index+1)
+$('plot').onclick=e=>visit(Math.round((e.offsetX-26)*(stage.count-1)/($('plot').clientWidth-36)))
+$('card').onchange=e=>chooseCard(+e.target.value)
+$('problems').onclick=e=>{const b=e.target.closest('button');if(b){chooseCard(+b.dataset.q);$('bench').closest('section').scrollIntoView()}}
+$('uses').onclick=e=>{if(e.target.dataset.use){use=e.target.dataset.use;compare()}}
+$('controls').oninput=preview
+$('make').onclick=()=>{result=tryPiece(card(),move());compare()}
+$('reveal').onclick=()=>{revealed=!revealed;compare()}
+selectPerson();window.addEventListener('resize',draw)
+})()
+</script>
+</html>

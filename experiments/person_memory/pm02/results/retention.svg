@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" xmlns="http://www.w3.org/2000/svg" width="1020" height="480" viewBox="0 0 1020 480">
+  <title>重复 MRRM 后，两段经历留下多大差异？</title>
+  <rect width="1020" height="480" fill="#fafbf9" />
+  <text font-size="25" text-anchor="start" font-weight="700" x="35" y="43" fill="#142f41">重复 MRRM 后，两段经历留下多大差异？</text>
+  <text font-size="15" text-anchor="start" font-weight="400" x="35" y="74" fill="#485f72">木块实验　每批 256 人，每人三条分支等权平均。两批分别绘制，部分点重合。</text>
+  <polyline stroke-width="2.5" stroke-dasharray="none" points="684.00,38.00 723.00,38.00" stroke="#142f41" fill="none" />
+  <circle stroke-width="2" cx="684" cy="38" r="5.5" fill="white" stroke="#142f41" />
+  <circle stroke-width="2" cx="723" cy="38" r="5.5" fill="white" stroke="#142f41" />
+  <text font-size="15" text-anchor="start" font-weight="400" x="736" y="43" fill="#142f41">批次 15311</text>
+  <polyline stroke-width="2.5" stroke-dasharray="7 5" points="843.00,38.00 882.00,38.00" stroke="#142f41" fill="none" />
+  <rect x="840" y="35" width="6" height="6" fill="#142f41" stroke="white" />
+  <rect x="879" y="35" width="6" height="6" fill="#142f41" stroke="white" />
+  <text font-size="15" text-anchor="start" font-weight="400" x="895" y="43" fill="#142f41">批次 12307</text>
+  <text font-size="18" text-anchor="start" font-weight="700" x="77" y="122" fill="#142f41">物件变化预测的绝对差（百分点）</text>
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="388.0" fill="#485f72">0</text>
+  <line x1="77" x2="477" y1="383.0" y2="383.0" stroke="#889da4" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="353.6666666666667" fill="#485f72">1</text>
+  <line x1="77" x2="477" y1="348.6666666666667" y2="348.6666666666667" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="319.3333333333333" fill="#485f72">2</text>
+  <line x1="77" x2="477" y1="314.3333333333333" y2="314.3333333333333" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="285.0" fill="#485f72">3</text>
+  <line x1="77" x2="477" y1="280.0" y2="280.0" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="250.66666666666666" fill="#485f72">4</text>
+  <line x1="77" x2="477" y1="245.66666666666666" y2="245.66666666666666" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="216.33333333333334" fill="#485f72">5</text>
+  <line x1="77" x2="477" y1="211.33333333333334" y2="211.33333333333334" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="182.0" fill="#485f72">6</text>
+  <line x1="77" x2="477" y1="177.0" y2="177.0" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="middle" font-weight="400" x="77.0" y="409" fill="#485f72">4</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="143.66666666666669" y="409" fill="#485f72">8</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="210.33333333333334" y="409" fill="#485f72">16</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="277.0" y="409" fill="#485f72">32</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="343.6666666666667" y="409" fill="#485f72">64</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="410.3333333333333" y="409" fill="#485f72">128</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="477.0" y="409" fill="#485f72">256</text>
+  <text font-size="16" text-anchor="middle" font-weight="400" x="277" y="449" fill="#485f72">共同持物写入次数（对数刻度）</text>
+  <text font-size="15" text-anchor="start" font-weight="600" x="77" y="151" fill="#007770">━  当前窗口</text>
+  <polyline stroke-width="2.5" stroke-dasharray="none" points="77.00,185.66 143.67,238.21 210.33,271.20 277.00,336.52 343.67,371.53 410.33,378.96 477.00,381.30" stroke="#007770" fill="none" />
+  <circle stroke-width="2" cx="77.0" cy="185.66315157725424" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="143.66666666666669" cy="238.20693165751484" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="210.33333333333334" cy="271.20262488049684" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="277.0" cy="336.52044218343116" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="343.6666666666667" cy="371.52578194968294" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="410.3333333333333" cy="378.9552063212954" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="477.0" cy="381.30499794562684" r="5.5" fill="white" stroke="#007770" />
+  <polyline stroke-width="2.5" stroke-dasharray="7 5" points="77.00,191.29 143.67,243.26 210.33,274.96 277.00,337.01 343.67,371.69 410.33,379.00 477.00,381.35" stroke="#007770" fill="none" />
+  <rect x="74.0" y="188.29159375048437" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="140.66666666666669" y="240.2564002984801" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="207.33333333333334" y="271.9566195798329" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="274.0" y="334.0092156721007" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="340.6666666666667" y="368.693765558353" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="407.3333333333333" y="376.0026397747776" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="474.0" y="378.3519953776177" width="6" height="6" fill="#007770" stroke="white" />
+  <text font-size="15" text-anchor="start" font-weight="600" x="229" y="151" fill="#bb4c20">━  16 种旧窗等权平均</text>
+  <polyline stroke-width="2.5" stroke-dasharray="none" points="77.00,209.61 143.67,229.02 210.33,243.64 277.00,269.13 343.67,283.48 410.33,292.12 477.00,299.06" stroke="#bb4c20" fill="none" />
+  <circle stroke-width="2" cx="77.0" cy="209.60596757197376" r="5.5" fill="white" stroke="#bb4c20" />
+  <circle stroke-width="2" cx="143.66666666666669" cy="229.01797260598013" r="5.5" fill="white" stroke="#bb4c20" />
+  <circle stroke-width="2" cx="210.33333333333334" cy="243.6363853024284" r="5.5" fill="white" stroke="#bb4c20" />
+  <circle stroke-width="2" cx="277.0" cy="269.1315930228353" r="5.5" fill="white" stroke="#bb4c20" />
+  <circle stroke-width="2" cx="343.6666666666667" cy="283.4776568352163" r="5.5" fill="white" stroke="#bb4c20" />
+  <circle stroke-width="2" cx="410.3333333333333" cy="292.1206837410306" r="5.5" fill="white" stroke="#bb4c20" />
+  <circle stroke-width="2" cx="477.0" cy="299.0626762349993" r="5.5" fill="white" stroke="#bb4c20" />
+  <polyline stroke-width="2.5" stroke-dasharray="7 5" points="77.00,214.81 143.67,232.23 210.33,244.67 277.00,269.75 343.67,283.85 410.33,292.24 477.00,299.15" stroke="#bb4c20" fill="none" />
+  <rect x="74.0" y="211.8087460739308" width="6" height="6" fill="#bb4c20" stroke="white" />
+  <rect x="140.66666666666669" y="229.22699314297108" width="6" height="6" fill="#bb4c20" stroke="white" />
+  <rect x="207.33333333333334" y="241.67115699611244" width="6" height="6" fill="#bb4c20" stroke="white" />
+  <rect x="274.0" y="266.74882171708384" width="6" height="6" fill="#bb4c20" stroke="white" />
+  <rect x="340.6666666666667" y="280.8530769482918" width="6" height="6" fill="#bb4c20" stroke="white" />
+  <rect x="407.3333333333333" y="289.2391694048489" width="6" height="6" fill="#bb4c20" stroke="white" />
+  <rect x="474.0" y="296.14745077669244" width="6" height="6" fill="#bb4c20" stroke="white" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="572" y="122" fill="#142f41">动作分布的总变差距离 TV（%）</text>
+  <text font-size="15" text-anchor="end" font-weight="400" x="559" y="388.0" fill="#485f72">0</text>
+  <line x1="572" x2="972" y1="383.0" y2="383.0" stroke="#889da4" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="559" y="336.5" fill="#485f72">0.2</text>
+  <line x1="572" x2="972" y1="331.5" y2="331.5" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="559" y="285.0" fill="#485f72">0.4</text>
+  <line x1="572" x2="972" y1="280.0" y2="280.0" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="559" y="233.50000000000003" fill="#485f72">0.6</text>
+  <line x1="572" x2="972" y1="228.50000000000003" y2="228.50000000000003" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="559" y="182.0" fill="#485f72">0.8</text>
+  <line x1="572" x2="972" y1="177.0" y2="177.0" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="middle" font-weight="400" x="572.0" y="409" fill="#485f72">4</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="638.6666666666666" y="409" fill="#485f72">8</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="705.3333333333334" y="409" fill="#485f72">16</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="772.0" y="409" fill="#485f72">32</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="838.6666666666667" y="409" fill="#485f72">64</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="905.3333333333333" y="409" fill="#485f72">128</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="972.0" y="409" fill="#485f72">256</text>
+  <text font-size="16" text-anchor="middle" font-weight="400" x="772" y="449" fill="#485f72">共同持物写入次数（对数刻度）</text>
+  <text font-size="15" text-anchor="start" font-weight="600" x="572" y="151" fill="#007770">━  原手原区，当前窗口</text>
+  <polyline stroke-width="2.5" stroke-dasharray="none" points="572.00,248.55 638.67,273.02 705.33,262.42 772.00,222.29 838.67,238.84 905.33,248.51 972.00,252.50" stroke="#007770" fill="none" />
+  <circle stroke-width="2" cx="572.0" cy="248.55498100863787" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="638.6666666666666" cy="273.0203599501242" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="705.3333333333334" cy="262.4168388114688" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="772.0" cy="222.29387673223894" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="838.6666666666667" cy="238.8404342552105" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="905.3333333333333" cy="248.51385900539134" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="972.0" cy="252.50253908908087" r="5.5" fill="white" stroke="#007770" />
+  <polyline stroke-width="2.5" stroke-dasharray="7 5" points="572.00,246.98 638.67,276.17 705.33,264.02 772.00,216.49 838.67,239.89 905.33,252.62 972.00,256.08" stroke="#007770" fill="none" />
+  <rect x="569.0" y="243.97770959475122" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="635.6666666666666" y="273.16565953525543" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="702.3333333333334" y="261.02129195638037" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="769.0" y="213.48764092841563" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="835.6666666666667" y="236.8859395731986" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="902.3333333333333" y="249.62029996993036" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="969.0" y="253.08378711397825" width="6" height="6" fill="#007770" stroke="white" />
+</svg>

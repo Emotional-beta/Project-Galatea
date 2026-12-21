@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>辨认实验台 · 记忆窗口</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#faf9f4;color:#202f33;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;max-width:1110px;padding:24px 4% 50px}
+header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #243536;padding-bottom:14px;font:600 14px monospace;letter-spacing:.1em}
+h1{font:700 clamp(27px,4vw,42px)/1.3 Georgia,"Songti SC",SimSun,serif;margin:30px 0 8px}p{margin:6px 0 18px;color:#546467}button,select{font:inherit;color:inherit;background:transparent;border:1px solid #bdc6c3;border-radius:5px;padding:6px 13px;cursor:pointer}button:hover,select:hover{border-color:currentColor;background:#eef0ea}button[aria-pressed=true]{background:#203637;color:white}button:focus-visible,select:focus-visible{outline:3px solid #507bd4;outline-offset:2px}
+#plot{border-block:1px solid #bdc6c3;padding:20px 0;margin:22px 0}.short{color:#006d68}.long{color:#ab4523}.bar{display:grid;grid-template-columns:100px 1fr 106px;gap:12px;align-items:center}.bar strong{text-align:right;font:600 27px monospace}.track{background:#e9e9e1;height:15px;position:relative}.track:before{content:"";position:absolute;left:50%;top:-5px;height:25px;border-left:1px dashed #293c3a}.fill{background:currentColor;height:100%}.long .fill,.long i{background:repeating-linear-gradient(120deg,currentColor 0 4px,#f9c8ae 4px 6px)}#gap{margin-left:auto;font-weight:600}.bar{margin-top:13px}
+small,footer{color:#546467;font-size:14px}.sheet{margin:15px 0 24px}.row{display:grid;grid-template-columns:72px 1fr 86px;gap:8px;align-items:center;margin:7px 0;font-size:14px}.cells{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px}.cells button{min-width:0;padding:0;font:600 24px/40px monospace;background:#fffef9}.cells button:hover{background:#e1e9e5}.cells span{position:relative;text-align:center;font:14px/32px monospace;padding-bottom:7px}.cells i{position:absolute;bottom:1px;left:0;height:6px;background-color:currentColor}.row b{text-align:right;font-family:monospace;font-size:15px}.off{color:#737d7c}#note{font-size:15px}fieldset{border:0;border-block:1px solid #bdc6c3;padding:14px 0 20px;margin:0}legend{padding:0 10px 0 0;font-weight:bold}#settings{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}label{font-size:14px}select{width:100%;margin-top:5px;background:#fffef9;font-size:16px}footer{margin-top:22px}summary{cursor:pointer;margin-bottom:8px}
+@media(max-width:740px){#settings{grid-template-columns:repeat(3,1fr)}.bar{grid-template-columns:86px 1fr 80px;font-size:14px;gap:6px}.bar strong{font-size:21px}.row{grid-template-columns:54px 1fr 65px;gap:5px;font-size:12px}.row b{font-size:13px}.cells{gap:3px;grid-template-columns:repeat(var(--m),1fr)}.cells span{font-size:12px}.line{gap:4px}#gap{font-size:14px}nav button{padding:6px 8px;font-size:14px}nav{gap:5px}header{font-size:12px}.sheet{margin-bottom:18px}}
+</style>
+<header>GALATEA　/　辨认实验 03<button id="reset">重置</button></header>
+<main>
+<h1>多记几次，会改变下一次选择吗？</h1>
+<p>两位决策者经历相同，只有记忆窗口不同。切换题目，再试着翻转一次早期反馈。</p>
+<nav aria-label="选择接触序列"><button>各碰四次</button><button>单件八次反转</button><button>十二次考试</button><button>六次与两次</button></nav>
+<section id="plot" aria-live="polite"></section>
+<div class="line"><strong>接触记录</strong> <small>从早到晚　点按切换　＋ 有变化　− 无变化</small></div>
+<div id="sheets"></div>
+<p id="note"></p>
+<fieldset><legend>共同参数</legend><div id="settings"></div></fieldset>
+<footer>
+<details open><summary>计算方法与默认值</summary>
+每件物品分别计数。距该物最近一次 k 步的反馈权重为 λᵏ，窗口外为 0。表内显示归一化权重（%），倾向 Q 为反馈（±1）的加权平均，未碰过取 0。<br>
+P(A) = 0.03 + 0.94 × sigmoid[β(Q<sub>A</sub> − Q<sub>B</sub>) + κL + bS]。末次碰 A 时 L = +1，碰 B 时为 −1。A 在左时 S = +1，在右时为 −1。<br>
+默认 λ = 0.98，β = 1.6，κ = 0.35，b = 0.2，末次碰 A，A 在左。两件物品的接触可交错，末次对象决定最后一步。
+</details>
+<p>实验对照沿用庭院的四格记录与 6% 探索，另设二选一偏好。这里展示单题概率，原庭院居民的记忆机制仍待检验。</p>
+</footer></main>
+<script>
+const presets=[['++--','+-+-'],['++++----',''],['++++----+-+-',''],['++++--','+-']];
+function evidence(s,n,l){
+ const raw=Array.from(s,(_,i)=>s.length-i>n?0:l**(s.length-i-1));
+ const total=raw.reduce((x,y)=>x+y,0);
+ const weights=raw.map(x=>x/total);
+ return {weights,q:weights.reduce((x,w,i)=>x+w*(s[i]=='+'?1:-1),0)}
+}
+function model(a,b,n,l,beta,k,bias,last,side){
+ const A=evidence(a,n,l),B=evidence(b,n,l);
+ return {A,B,p:.03+.94/(1+Math.exp(-(beta*(A.q-B.q)+k*last+bias*side)))}
+}
+const el=id=>document.getElementById(id);
+const params=[['λ 折扣',[.98,.85,.65,.4]],['β 反应',[1.6,.6]],['κ 惯性',[.35,-.35]],['b 侧偏',[.2,-.2]],['末次接触',[1,-1],['A','B']],['A 的位置',[1,-1],['左','右']]];
+el('settings').innerHTML=params.map(([name,values,labels])=>'<label>'+name+'<select>'+values.map((v,i)=>'<option value="'+v+'">'+(labels?labels[i]:v)+'</option>').join('')+'</select></label>').join('');
+const inputs=[...document.querySelectorAll('select')],tabs=[...document.querySelectorAll('nav button')];
+let seq,scene;
+function load(i){
+ scene=i;seq=presets[i].slice();
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ inputs[4].disabled=!seq[1];if(!seq[1])inputs[4].value='1';
+ render()
+}
+function format(x,d=3){return (x>0?'+':'')+x.toFixed(d)}
+function render(){
+ const models=[4,1000].map(n=>model(...seq,n,...inputs.map(x=>Number(x.value))));
+ const diff=(models[1].p-models[0].p)*100;
+ const names=['最近四次','全部经历'],styles=['short','long'];
+ el('plot').innerHTML='<div class="line"><strong>下次选 A</strong><span id="gap">全部 − 四次　'+format(diff,2)+' 个百分点</span></div>'+models.map(({p},j)=>'<div class="bar '+styles[j]+'"><b>'+names[j]+'</b><div class="track"><div class="fill" style="width:'+p*100+'%"></div></div><strong>'+(p*100).toFixed(2)+'%</strong></div>').join('');
+ el('sheets').innerHTML=seq.map((s,r)=>{
+ const key='AB'[r];
+ if(!s)return '<small>B 未接触　两人的 Q 均为 0</small>';
+ const m=s.length===12?6:s.length===8 && window.innerWidth<485?4:s.length;
+ let html='';
+ for(let start=0;start<s.length;start+=m){
+ const buttons=Array.from(s.slice(start,start+m),(c,i)=>'<button id="edit'+r+'_'+(i+start)+'" aria-label="'+key+' 第 '+(i+start+1)+' 次，'+(c==='+'?'有变化':'无变化')+'，点按翻转">'+(c==='+'?'＋':'−')+'</button>').join('');
+ html+='<div class="row"><strong>'+key+' · '+(start+1)+'–'+(start+m)+'</strong><div class="cells">'+buttons+'</div><b>倾向 Q</b></div>';
+ models.forEach((data,j)=>{
+ const {weights,q}=data[key];
+ html+='<div class="row '+styles[j]+'"><span>'+names[j]+'</span><div class="cells">'+weights.slice(start,start+m).map((w,i)=>'<span class="'+(w?'':'off')+'" title="'+key+' 第 '+(start+i+1)+' 次权重 '+(100*w).toFixed(5)+'%">'+(w?(w*100<.1?'&lt;0.1':(100*w).toFixed(1)):'0')+'<i style="width:'+w/Math.max(...weights,...models.map(v=>Math.max(...v[key].weights)))*100+'%"></i></span>').join('')+'</div><b>'+(start+m===s.length?format(q):'')+'</b></div>'
+ })
+ }
+ return '<div class="sheet" style="--n:'+m+';--m:'+m+'">'+html+'</div>'
+ }).join('');
+ el('note').textContent='权重单位为 %。'+(scene===0?'每件都在四次以内，任意翻转反馈，两人的概率始终相同。':'试着翻转 A 的第一次反馈。只有保留全部经历的人会改变倾向。')
+}
+el('sheets').onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return;
+ const id=e.target.id,[r,i]=id.slice(4).split('_').map(Number),s=seq[r];
+ seq[r]=s.slice(0,i)+(s[i]==='+'?'-':'+')+s.slice(i+1);render();el(id).focus({preventScroll:true})
+};
+tabs.forEach((b,i)=>b.onclick=()=>load(i));
+inputs.forEach(x=>x.onchange=render);
+el('reset').onclick=()=>{inputs.forEach(x=>x.selectedIndex=0);load(1)};
+load(1)
+window.onresize=render;
+</script></html>
+

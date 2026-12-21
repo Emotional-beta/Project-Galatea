@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第四种搭配 · Galatea</title>
+<style>
+*{box-sizing:border-box}
+:root{--g:#106e60;--r:#ab421b;--line:#c9cdc3;--ink:#202c29}
+body{margin:0;background:#f8f7ef;color:var(--ink);font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1020px,92%);margin:auto;padding:20px 0 48px}
+header,nav,.row,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding-bottom:12px;border-bottom:2px solid}
+header b{letter-spacing:.1em}
+header b:before{content:"";display:inline-block;width:12px;height:12px;background:var(--r);transform:rotate(45deg);box-shadow:5px -5px var(--g);margin-right:16px}
+a,.good{color:var(--g);text-underline-offset:4px}
+h1,h2{font-family:Georgia,"Songti SC",SimSun,serif;margin:0}
+h1{font-size:clamp(34px,4vw,52px);letter-spacing:.06em;margin-top:12px}
+h2{font-size:23px}
+p{margin:6px 0}
+small,.note{font-size:13px;color:#525f59}
+button,select{font:inherit;color:inherit;border:1px solid #84938a;background:#fffef7;cursor:pointer;border-radius:4px;padding:7px 10px;max-width:100%}
+button:hover,select:hover{border-color:var(--g);background:#e6eee5}
+.actions button[aria-pressed=true]{color:white;background:var(--g);border-color:var(--g)}
+.controls{padding:12px 0;border-block:1px solid var(--line);margin:16px 0 22px}
+label{display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+section{min-width:0}
+table{border-collapse:collapse;width:100%;margin:10px 0;text-align:center}
+th,td{padding:8px 2px;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;font-weight:500}
+th:first-child{text-align:left}
+.dot{display:inline-block;width:1.55em;line-height:1.55;text-align:center;background:var(--g);color:white;border-radius:50%;font: bold 14px/1.55 system-ui}
+.one{background:var(--r)}
+.pair{display:inline-grid;gap:3px;vertical-align:middle}
+.test{background:#edf1e7;border-top:3px solid var(--g);padding:16px;align-self:start}
+.test .dot{font-size:21px}
+.sample,.actions{display:flex;align-items:center;gap:14px;margin:14px 0}
+.actions button{flex:1;font-weight:600;border-color:var(--g);color:var(--g)}
+.actions{margin-bottom:0}
+#another{margin-top:6px}
+details{border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--g)}
+details p{max-width:48em;margin-top:12px}
+@media(max-width:740px){
+ .grid{grid-template-columns:1fr;gap:16px}
+ .controls{margin:10px 0;gap:8px}
+ .test{padding:12px}
+ nav{font-size:13px}
+ th,td{padding:5px 2px}
+ .actions{gap:6px}
+}
+</style>
+<main>
+<header><b>GALATEA</b><nav><a href="第一次做成.html">第一次做成</a><a href="学徒手记.html">学徒手记</a></nav></header>
+<h1>第四种搭配</h1>
+<p>两枚色点有四种搭配。手记里少了眼前这一种。你会怎么放下片，才能点亮灯？</p>
+<div class="controls">
+<label>手记<select id="reader"></select></label>
+<label>过往记录<select id="history">
+<option value="balanced">按色点差异配平</option>
+<option value="full">全部记录</option>
+<option value="missing">去掉同色上片</option>
+</select></label>
+</div>
+<div class="grid">
+<section>
+<div class="row"><h2>过去怎么亮的</h2><small id="total"></small></div>
+<table aria-label="按上下色点和下片朝向统计点灯次数">
+<thead><tr><th scope="col">上片 / 下片</th><th scope="col">保持原向</th><th scope="col">翻下片</th></tr></thead>
+<tbody id="records"></tbody>
+</table>
+<p class="note" id="method"></p>
+</section>
+<section class="test">
+<div class="row"><h2>轮到你了</h2><label>试片<select id="piece"></select></label></div>
+<div class="sample"><span id="marks"></span><div id="settings"></div></div>
+<p>两次加热的位置和档位已经定好。你只选下片的朝向。</p>
+<div class="actions"><button id="keep">保持原向</button><button id="turn">翻下片</button></div>
+<div id="reveal" aria-live="polite"></div>
+<button id="another" hidden>再试一张</button>
+</section>
+</div>
+<details>
+<summary>翻看 64 本手记的结果</summary>
+<p>每本试 16 张，共 1,024 张。其中 25 张怎么放都点不亮。下表列出各方法点亮的张数。</p>
+<table>
+<thead><tr><th>过往记录</th><th>原模型</th><th>对称归纳</th><th>反选</th></tr></thead>
+<tbody>
+<tr><th>全部</th><td>500</td><td>999</td><td>999</td></tr>
+<tr><th>配平</th><td>—</td><td>999</td><td>493</td></tr>
+<tr><th>去掉同色上片</th><td>—</td><td>500</td><td>—</td></tr>
+</tbody></table>
+<p>反选是把所有搭配合起来看，选过去点灯率较低的朝向。配平后，这条捷径只点亮了 493 张。</p>
+<p>学徒用对称归纳来猜。上片色点、下片色点、纹理和朝向各有两种状态。学徒逐一比较 67 组变换，看哪些变换前后点灯率相近。</p>
+<p>完整记录里有 62 本最支持同一条规律。上片色点、下片色点和朝向，任选两项一起改，点灯率仍然相近。单换纹理也不大影响灯，却可能改变手感。</p>
+</details>
+</main>
+<script>const BOOK=__DATA__;</script>
+<script>
+const $=id=>document.getElementById(id);
+const reader=$('reader'),historySelect=$('history'),piece=$('piece');
+const actions=[$('keep'),$('turn')];
+const names=actions.map(button=>button.textContent);
+BOOK.forEach((book,i)=>reader.add(new Option(book.key+' 号',i)));
+BOOK[0].cards.forEach((card,i)=>piece.add(new Option((i+1)+' / '+BOOK[0].cards.length,i)));
+const dots=pair=>'<span class="pair" role="img" aria-label="上片 '+pair[0]+'，下片 '+pair[1]+'">'+
+ Array.from(pair,n=>'<span class="dot '+(+n?'one':'')+'">'+n+'</span>').join('')+'</span>';
+const notes={
+ balanced:'按纹理和朝向分组。每组里，和试片差一个色点、差两个色点的记录各取同样多，看看单靠过去的点灯率还能不能猜中。',
+ full:'保留手记里见过的三种搭配，按原有次数统计。',
+ missing:'删去上片色点与试片相同的记录。现在只剩两种搭配。'
+};
+function current(){
+ const book=BOOK[reader.value];
+ return {book,stats:book[historySelect.value],card:book.cards[piece.value]};
+}
+function render(){
+ const {book,stats,card}=current();
+ $('total').textContent=stats.n+' 次 · 点亮 / 总次数';
+ $('records').innerHTML=stats.rows.map(r=>'<tr><th scope="row">'+dots(r.pair)+'</th><td>'+r.a.join(' / ')+'</td><td>'+r.b.join(' / ')+'</td></tr>').join('');
+ $('method').textContent=notes[historySelect.value];
+ $('marks').innerHTML=dots(book.pair);
+ $('settings').innerHTML=card.n+' × '+card.n+' · 第 '+card.cut+' 行后接缝 · 纹理 '+card.texture+
+ '<br><small>第一次加热　第 '+card.row+' 行，'+card.q+' 档<br>第二次加热　第 '+card.row2+' 行，'+card.q2+' 档</small>';
+ actions.forEach(b=>b.setAttribute('aria-pressed','false'));
+ $('reveal').replaceChildren();
+ $('another').hidden=true;
+}
+function reveal(choice){
+ const {stats,card}=current();
+ actions.forEach((b,i)=>b.setAttribute('aria-pressed',i===choice));
+ const prediction=stats.chosen===-1?'学徒预测两边点灯率相同，沿用试片的默认选择「'+names[card.turn]+'」。':'学徒预测「'+names[stats.chosen]+'」更容易点亮。';
+ $('reveal').innerHTML='<table aria-label="两种朝向的结果"><tbody>'+names.map((name,i)=>
+ '<tr><th scope="row">'+name+(i===choice?'（你）':'')+'</th><td>'+(card.lit[i]?'<b class="good">灯亮</b>':'灯灭')+'</td><td>手感 '+card.hand[i]+'</td></tr>').join('')+'</tbody></table><p>'+prediction+'</p>';
+ $('another').hidden=false;
+ if(historySelect.value!=='missing'){
+   const shortcut=document.createElement('p');
+   shortcut.className='note';
+   shortcut.textContent=stats.shortcut===-1?'两向的历史点灯率相同，反选只能沿用抽签。':
+     '只挑过去点灯率较低的一面，会选「'+names[stats.shortcut]+'」。';
+   $('reveal').append(shortcut);
+ }
+}
+for(const control of [reader,historySelect,piece])control.onchange=render;
+actions.forEach((b,i)=>b.onclick=()=>reveal(i));
+$('another').onclick=()=>{
+ piece.selectedIndex=(piece.selectedIndex+1)%piece.length;
+ render();
+ actions[0].focus();
+};
+render();
+</script>
+</html>

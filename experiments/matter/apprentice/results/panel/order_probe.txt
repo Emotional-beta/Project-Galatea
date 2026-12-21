@@ -1,0 +1,13 @@
+Post-selected shift successes against failed last controls. Fixed paths, ever after any press.
+26 samples from 20 subjects. Original route and last traces verified.
+24 paired new seeds per sample. route 311/624, last 139/624.
+route only 215, last only 43.
+Samples with higher/equal/lower route hits [22, 2, 2]
+Length <=5, original seed, all distinct prefix orders including route. 13 samples, 90/157 orders hit.
+Mean within-sample fraction 0.538462. Only route hits in 1 samples.
+Life 1 day 450 card 10 firm. rep -1 is original. B waits. D cools.
+AAACD original 0, new 0/64, identical to route 0/64 traces, 192 turns. Original trace matches route 0, turns 3.
+AACAD original 0, new 28/64, identical to route 0/64 traces, 129 turns. Original trace matches route 0, turns 2.
+ACAAD original 0, new 4/64, identical to route 0/64 traces, 138 turns. Original trace matches route 0, turns 2.
+CAAAD original 1, new 35/64, identical to route 64/64 traces, 0 turns. Original trace matches route 1, turns 0.
+CBBBD original 1, new 35/64, identical to route 64/64 traces, 0 turns. Original trace matches route 1, turns 0.

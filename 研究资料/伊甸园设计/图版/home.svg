@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1330" height="1080" viewBox="0 0 1330 1080">
+<title>河湾里 · 单户平面</title>
+<defs>
+<pattern id="floor" width="120" height="30" patternUnits="userSpaceOnUse"><rect width="120" height="30" fill="#f2dfc2"/><path d="M0 0H120M0 15H120M32 0V15M91 15V30" fill="none" stroke="#ddc6a6"/></pattern>
+<pattern id="tile" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#e3e7dc"/><path d="M0 30V0H30" fill="none" stroke="#becdbf" stroke-width="2"/></pattern>
+<g id="chair" stroke="#75583e" stroke-width="2"><rect x="-21" y="-21" width="42" height="42" rx="9" fill="#c9915d"/><rect x="-17" y="-14" width="34" height="32" rx="7" fill="#f4d2a1"/><path d="M-22-16Q0-25 22-16" fill="none" stroke-width="5"/></g>
+<g id="pot" stroke="#516842" stroke-width="1.5"><circle r="17" fill="#af6945"/><path d="M0 0Q-28 3-21-14Q-6-16 0 0Q-9-23 6-24Q16-13 0 0Q14-16 24-7Q23 7 0 0Q23 4 12 21Q-2 19 0 0Q-5 23-18 14Q-19 4 0 0Z" fill="#91a76a"/></g>
+<g id="sink" stroke="#527067" stroke-width="1.8"><rect x="-21" y="-25" width="42" height="50" rx="6" fill="#fffcf0"/><circle r="3" fill="#a4c2b9"/><path d="M16 0H27" stroke-width="5"/></g>
+</defs>
+<rect width="1330" height="1080" fill="#faf6ea"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#254b42" font-weight="600">
+<text x="48" y="66" font-size="42" font-family="SimSun,serif">河湾里 · 单户平面</text>
+<text x="1228" y="60" font-size="22" text-anchor="end">住宅外轮廓 43.2 m²　｜　阳台另计</text>
+<path d="M48 90H1282" stroke="#afae92"/>
+<g transform="translate(360 185)" text-anchor="middle">
+<g stroke="#577064" stroke-width="1.5" fill="none">
+<path d="M0-7V-63M600-7V-63M0-51H245M355-51H600M-6-45 6-57M594-45 606-57M-8 0H-65M-8 720H-65M-50 0V304M-50 416V720M-56 6l12-12M-56 726l12-12"/>
+</g>
+<g font-size="25"><text x="300" y="-42">6.0 m</text><text transform="translate(-42 360) rotate(-90)">7.2 m</text></g>
+<text x="273" y="-9" font-size="20">入户 ↓</text>
+<rect x="20" y="20" width="560" height="680" fill="url(#floor)"/>
+<path fill="url(#tile)" d="M20 20H210V245H20ZM220 20H580V133H220ZM288 720H596V840H288Z"/>
+<g stroke="#4f6c60" stroke-width="2" fill="#d8e9e3">
+<path d="M55 4H153V16H55ZM50 704H232V716H50ZM305 704H420V716H305ZM583 315H597V570H583Z"/>
+<path d="M55 10H153M104 4V16M50 710H232M141 704V716M305 710H420M590 315V570M583 400H597M583 485H597"/>
+<path d="M435 702H505V709H435ZM500 711H575V718H500Z"/>
+</g>
+<path fill="#304c44" d="M0 0H55V20H20V700H50V720H0ZM153 0H225V20H220V125H210V20H153ZM320 0H600V315H580V20H320ZM580 570H600V720H575V700H580ZM232 700H305V720H232ZM420 700H435V720H420ZM20 245H210V205H220V271H20ZM20 271H285V338H275V281H20ZM275 428H285V700H275Z"/>
+<g stroke="#995431" stroke-width="3" fill="#f2bb85">
+<path d="M320 20V115H315V20ZM211 125V205H217V125ZM276 338V428H282V338Z"/>
+<path d="M225 20A95 95 0 0 0 320 115" fill="none" stroke-dasharray="5 4" stroke-width="1.6"/>
+<path d="M226 185V61m-6 8 6-8 6 8M291 368V496m-6-8 6 8 6-8M449 726H555m-8-6 8 6-8 6" fill="none" stroke-width="2"/>
+</g>
+<g stroke="#58716a" stroke-width="2" fill="#fffdf3">
+<rect x="21" y="21" width="89" height="92" fill="#cee1dc"/><path d="M21 21 110 113M110 21 21 113" stroke-width="1"/><circle cx="65" cy="67" r="5"/>
+<path d="M21 46H39" stroke-width="4"/><circle cx="40" cy="46" r="9"/>
+<rect x="142" y="22" width="44" height="16" rx="4"/><rect x="145" y="38" width="38" height="53" rx="18"/><ellipse cx="164" cy="64" rx="13" ry="18"/>
+<rect x="22" y="168" width="52" height="76" fill="#c9d7cd"/><use href="#sink" transform="translate(48 206) rotate(180)"/>
+</g>
+<g stroke="#805b3f" stroke-width="2" fill="#e7b480">
+<rect x="332" y="21" width="104" height="35"/><path d="M332 51H436M384 21V51"/>
+<g fill="#814f34"><circle cx="349" cy="30" r="4"/><circle cx="383" cy="30" r="4"/><circle cx="416" cy="30" r="4"/></g>
+<rect x="455" y="21" width="60" height="61" rx="4" fill="#fcf6e4"/><path d="M460 76H510"/>
+<rect x="519" y="21" width="60" height="269" fill="#f7ecd3"/><path d="M519 88H579M519 150H579M519 211H579M525 24V289"/>
+<use href="#sink" x="549" y="119"/>
+<rect x="530" y="220" width="44" height="62" rx="5" fill="#51615c"/><g stroke="#fff5dd" fill="none"><circle cx="552" cy="237" r="12"/><circle cx="552" cy="266" r="10"/></g>
+<rect x="21" y="282" width="180" height="60"/><path d="M21 336H201M81 282V336M141 282V336M21 282 81 336 141 282 201 336" opacity=".65"/>
+<rect x="21" y="409" width="48" height="48"/><circle cx="45" cy="433" r="14" fill="#ffebba"/>
+<rect x="21" y="470" width="200" height="150" rx="6" fill="#fff9e7"/>
+<rect x="31" y="478" width="37" height="62" rx="9" fill="#fdf2d8"/><rect x="31" y="550" width="37" height="62" rx="9" fill="#fdf2d8"/>
+<rect x="78" y="470" width="143" height="150" rx="5" fill="#e4b68b"/><path fill="#efcda4" d="M78 470H98V620H78Z"/><path fill="#a4af8b" d="M175 470H206V620H175Z"/>
+</g>
+<use href="#chair" x="472" y="340"/><use href="#chair" transform="translate(472 455) rotate(180)"/>
+<use href="#chair" x="352" y="624"/>
+<g stroke="#865f40" stroke-width="2" fill="#e6b37f">
+<rect x="412" y="360" width="120" height="75" rx="9"/><path d="M415 374H529M415 421H529" opacity=".5"/>
+<circle cx="430" cy="380" r="8" fill="#fdf7e7"/><circle cx="510" cy="413" r="8" fill="#fdf7e7"/>
+<rect x="290" y="645" width="120" height="54" rx="3"/><path fill="#fbf1d9" d="M301 658 329 652 335 680 307 686Z"/><path fill="#9baea4" d="M345 659H388V688H345Z"/><path d="M345 685H388"/>
+<rect x="540" y="591" width="39" height="102"/><path d="M540 642H579M545 591V693"/>
+</g>
+<use href="#pot" x="550" y="53"/><use href="#pot" x="550" y="535"/>
+<g stroke="#47625b" fill="none"><path d="M288 720V840H596V720" stroke-width="6"/><path d="M296 721V832H588V721" stroke-width="2"/><path d="M317 752H458M317 767H458M317 782H458M317 743V791M458 743V791" stroke-width="2"/>
+<path d="M330 748H359V786H330Z" fill="#eeac72"/><path d="M367 748H407V786H367Z" fill="#fffdf4"/><path d="M415 748H443V786H415Z" fill="#b1c9bc"/></g>
+<use href="#pot" x="555" y="799"/>
+<g font-size="21"><text x="126" y="155">独卫</text><text x="383" y="102">玄关</text><text x="485" y="58" font-size="18">冰箱</text><text x="466" y="203">厨房</text>
+<text x="111" y="318">衣柜</text><text x="143" y="399">卧室</text><text x="472" y="405">餐桌</text><text x="392" y="567">工作区</text><text x="389" y="817">晾晒阳台</text></g>
+<g stroke="#ac5c39" stroke-width="1.7" fill="none">
+<path d="M-90 120H-60M-40 120H-30L25 149H70M-90 426H-60M-40 426H-9L60 365H276M-90 550H-60M-40 550H21M-90 759H-20L80 713"/>
+<path d="M650 42H625V-16H443V42H439M650 230H580M650 397H532M650 639H579M650 757H592L525 713"/>
+</g>
+<g fill="#ac5c39"><circle cx="70" cy="149" r="4"/><circle cx="276" cy="365" r="4"/><circle cx="21" cy="550" r="4"/><circle cx="80" cy="713" r="4"/><circle cx="439" cy="42" r="4"/><circle cx="580" cy="230" r="4"/><circle cx="532" cy="397" r="4"/><circle cx="579" cy="639" r="4"/><circle cx="525" cy="713" r="4"/></g>
+<g font-size="25" text-anchor="end"><text x="-105" y="129">淋浴 · 洗手台</text><text x="-105" y="435">卧室滑门</text><text x="-105" y="559">双人床</text><text x="-105" y="768">卧室窗</text>
+<g font-size="20" font-weight="400"><text x="-105" y="468">净开口 0.9 m</text><text x="-105" y="592">2.0 × 1.5 m</text><text x="-105" y="801">宽 1.82 m</text></g></g>
+<g font-size="25" text-anchor="start"><text x="666" y="51">鞋柜 · 挂钩</text><text x="666" y="239">水槽 · 灶台</text><text x="666" y="406">双人餐桌</text><text x="666" y="648">储物柜</text><text x="666" y="766">阳台推拉门</text>
+<g font-size="20" font-weight="400"><text x="666" y="272">台面深 0.6 m</text><text x="666" y="439">1.2 × 0.75 m</text><text x="666" y="799">阳台进深 1.2 m</text></g></g>
+</g>
+<g transform="translate(60 1041)" font-size="20"><path d="M0 0H200V13H0Z" fill="none" stroke="#254b42" stroke-width="2"/><path d="M0 0H100V13H0Z"/><text x="-5" y="-10">0</text><text x="94" y="-10">1</text><text x="194" y="-10">2 m</text></g>
+<text x="1241" y="145" text-anchor="middle" font-size="22">北</text><path d="M1241 155 1224 201 1241 192 1258 201Z"/><path fill="#fff" d="M1243 168V190L1253 195Z"/>
+</g></svg>
+

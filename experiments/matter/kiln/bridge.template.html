@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同样能通，哪一片更容易推？ · 材料工坊</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7ef;color:#202c29;font:15px/1.55 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1020px,94%);margin:auto;padding:18px 0 36px}
+header,.row,figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:12px}
+strong{letter-spacing:.12em}
+strong:before{content:"";display:inline-block;width:13px;height:13px;background:#bc4617;transform:rotate(45deg);box-shadow:5px -5px #106e60;margin-right:16px}
+h1{font:700 clamp(25px,3.4vw,42px)/1.3 SimSun,serif;margin:18px 0 6px}
+p{margin:5px 0;color:#52615d}
+button{font:inherit;background:#fffef9;border:1px solid #b7beb5;color:inherit;padding:6px 12px;border-radius:5px;cursor:pointer}
+button:hover{border-color:#106e60}
+button[aria-pressed=true]{background:#106e60;color:white}
+input{accent-color:#106e60;vertical-align:middle;cursor:pointer}
+.facts{margin:14px 0 10px;border-top:1px solid #c9cdc3;padding-top:10px}
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{margin:0;background:#152522;color:#fffef9;border-radius:8px;padding:10px 14px}
+figcaption{color:#c3d1cb;font-size:14px}
+figcaption b{color:white;font-size:16px}
+output{font-weight:700;color:#106e60}
+figure output{font-size:23px;color:#ffbd86}
+svg{display:block;width:100%;max-height:42vh;margin:auto}
+#b rect{cursor:pointer}
+#b rect:hover{fill:#ffffff17}
+.legend{font-size:13px;margin:6px 0 10px}
+.legend b{color:#bc4617}
+.push{display:flex;align-items:center;gap:10px;padding:10px 0;border-block:1px solid #c9cdc3}
+#shift{flex:1;min-width:55px}
+#amount{min-width:5em;text-align:right}
+.controls{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
+#gaps{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;flex:1}
+#gaps button{padding:8px 0}
+#result{font-weight:700;color:#106e60}
+footer{border-top:1px solid #c9cdc3;margin-top:16px;padding-top:10px;font-size:14px}
+a{color:#106e60}
+@media(max-width:680px){
+body{font-size:14px}.sheets{gap:5px}figure{padding:8px 4px}figcaption{display:block;text-align:center;font-size:12px}figcaption b{display:block;font-size:14px}figure output{font-size:18px}
+#gaps{order:3;flex-basis:100%}.controls{gap:6px;justify-content:space-between}.controls>span{width:100%}.controls>button{flex:1}.push{gap:4px}
+}
+</style>
+<main>
+<header><strong>GALATEA　材料工坊</strong><span>片材试验</span></header>
+<h1>同样能通，哪一片更容易推？</h1>
+<p>固定底边，把顶边向右推相同距离。抗剪刚度越低，需要的力越小。试着只挪动一处缺口，让 B 片超过完整片的 55%。</p>
+<div class="row facts"><span>每片均有 78 根主杆、24 根斜撑　热量 0　上下传导量 <b>7/6</b></span><label><input id="potential" type="checkbox"> 显示等势颜色</label></div>
+<div class="sheets">
+<figure><figcaption><b>A　缺口齐排</b><span>完整片刚度的 <output id="ka"></output></span></figcaption><svg id="a" viewBox="0 0 340 310" aria-label="A 片变形图"></svg></figure>
+<figure><figcaption><b>B　可调缺口</b><span>完整片刚度的 <output id="kb"></output></span></figcaption><svg id="b" viewBox="0 0 340 310" aria-label="B 片变形图，点击上排或下排缺口区域可切换"></svg></figure>
+</div>
+<p class="legend"><b>橙色虚线为缺口</b>　粗线为主杆，细线为斜撑。<span id="key" hidden>同色节点等势，顶边为金色，底边为蓝紫色。</span></p>
+<label class="push">顶边右移 →<input id="shift" type="range" min="0" max="0.5" step="0.001" value="0.35"><output id="amount"></output></label>
+<p class="legend">位移按网格放大显示小变形方向，范围为 0 至 0.5 格。</p>
+<div class="controls"><span>从左到右切换 B 片缺口</span><div id="gaps"></div><button id="align">与 A 相同</button><button id="reset">复原 B</button></div>
+<p id="result" aria-live="polite"></p>
+<footer><b>为什么传导量相同？</b>
+<p>每根主杆导通值为 1，斜撑只承力。上下边分别保持等势时，每行节点电势相同，横杆没有电流。七列各有六根竖杆串联，合计传导量为 7/6。</p>
+<p>完整片有 36 根斜撑。每去掉一根内部横杆，上下两格各失去一根斜撑。缺口位置改变了横推时各杆分担的力。这里比较的是小变形下的抗剪刚度。</p>
+<a href="材料工坊.html">← 返回材料工坊</a></footer>
+</main>
+<script>
+const DATA=/*__WITNESS__*/;
+const el=id=>document.getElementById(id);
+let mask=DATA.preset;
+const colors=['#ffd166','#f6df90','#cce7b8','#85dfce','#58cded','#69aaff','#998aff'];
+function draw(id,m){
+  const {bars,braces,u,k}=DATA.cases[m];
+  const factor=Number(el('shift').value)/u[0][0];
+  const pts=u.map(([dx,dy],i)=>[33+42*(i%7+factor*dx),31+42*(Math.floor(i/7)+factor*dy)]);
+  const lines=(edges,color,width,dash='')=>'<path fill="none" stroke="'+color+'" stroke-width="'+width+'" '+dash+' d="'+edges.map(([i,j])=>'M'+pts[i]+'L'+pts[j]).join('')+'"/>';
+  let s='<path stroke="#8bd8c4" stroke-width="2" fill="none" d="M128 11H212l-7 -5m7 5l-7 5M24 292H294"/>';
+  s+=lines(braces,'#63857e',1.35)+lines(bars,'#c7ded5',2.7);
+  for(let x=0;x<6;x++){
+    const i=x+(m>>x&1?28:14);
+    s+=lines([[i,i+1]],'#ff9455',3.8,'stroke-dasharray="6 4"');
+  }
+  pts.forEach(([x,y],i)=>{
+    const color=el('potential').checked?colors[Math.floor(i/7)]:'#f8f7ef';
+    s+='<circle cx="'+x+'" cy="'+y+'" r="5" stroke="#152522" stroke-width="1.4" fill="'+color+'"/>';
+  });
+  if(id==='b')for(let x=0;x<6;x++)for(const r of [14,28]){
+    const [a,b]=pts[r+x], [c,d]=pts[r+x+1];
+    s+='<rect data-x="'+x+'" x="'+((a+c)/2-21)+'" y="'+((b+d)/2-25)+'" width="42" height="50" fill="transparent"/>';
+  }
+  el(id).innerHTML=s;
+  el('k'+id).textContent=(100*k/DATA.full).toFixed(2)+'%';
+}
+function render(){
+  draw('a',0);draw('b',mask);
+  el('amount').textContent=Number(el('shift').value).toFixed(3)+' 格';
+  el('key').hidden=!el('potential').checked;
+}
+function change(m){
+  mask=m;
+  [...el('gaps').children].forEach((btn,x)=>{
+    const down=!!(m>>x&1);
+    btn.textContent=(x+1)+(down?' 下':' 上');
+    btn.setAttribute('aria-pressed',down);
+  });
+  const k=DATA.cases[m].k;
+  const count=m.toString(2).split('1').length-1;
+  el('result').textContent=k===0?'缺口连成一排，两片的初始抗剪刚度都为零。':
+    'B 片上排缺 '+(6-count)+' 根，下排缺 '+count+' 根。轻推相同距离，B 片所需的力为完整片的 '+(100*k/DATA.full).toFixed(2)+'%。';
+  if(k===Math.max(...DATA.cases.map(c=>c.k)))el('result').textContent+=' 这是全部 64 种排法中的最高值。';
+  render();
+}
+for(let x=0;x<6;x++){
+  const btn=document.createElement('button');
+  btn.onclick=()=>change(mask^(1<<x));
+  el('gaps').append(btn);
+}
+el('b').onclick=e=>{if(e.target.hasAttribute('data-x'))change(mask^(1<<Number(e.target.dataset.x)))};
+el('align').onclick=()=>change(0);
+el('reset').onclick=()=>change(DATA.preset);
+el('shift').oninput=el('potential').onchange=render;
+change(mask);
+</script>
+</html>

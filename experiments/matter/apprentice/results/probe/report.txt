@@ -1,0 +1,17 @@
+active | expected bits 0.4344 | mirror heat cool wait [0, 64, 0, 0]
+random_probe | expected bits 0.0379 | mirror heat cool wait [20, 8, 16, 20]
+firm /512 active=152, random_probe=121, pooled=119, copy=126, chance=18
+random_probe +0.0605 [+0.0078, +0.1211] better/worse 14/6
+pooled +0.0645 [+0.0098, +0.1250] better/worse 15/6
+copy +0.0508 [-0.0371, +0.1406] better/worse 20/17
+chance +0.2617 [+0.1680, +0.3613] better/worse 30/7
+no goal experience anywhere in other contexts 0/32
+no fallback among wins 149/152
+soft /512 active=465, random_probe=443, pooled=439, copy=254, chance=88
+random_probe +0.0430 [+0.0020, +0.0957] better/worse 8/3
+pooled +0.0508 [+0.0000, +0.1133] better/worse 9/4
+copy +0.4121 [+0.3496, +0.4727] better/worse 58/3
+chance +0.7363 [+0.6797, +0.7871] better/worse 63/1
+no goal experience anywhere in other contexts 0/0
+no fallback among wins 455/465
+both on same stock 139

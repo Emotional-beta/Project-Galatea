@@ -1,0 +1,7 @@
+96 cases: three cold readings matched, snapshot and reheated state matched.
+can_skip>0 4
+moved>0 80
+changed_sites>0 74
+changed_edges>0 47
+k correct=0.225138 frozen=0.224328 frozen-correct=-0.000811 absolute=0.083429 [0.069023,0.099001] affected=80 over0.10=35 max=0.318451 seed=1090766909
+g correct=0.595031 frozen=0.596505 frozen-correct=0.001475 absolute=0.058837 [0.048552,0.069997] affected=80 over0.10=19 max=0.218325 seed=1993804145

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="646" viewBox="0 0 1360 646"><title>64 张模板的 14 项脸形参数差异</title><desc>直接平均趋向相同，双份分区保持了差异，每轮新换入四张后继续增大。</desc><rect width="1360" height="646" fill="#faf7ee"/><g fill="#243e37" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<text x="52" y="59" text-anchor="start" fill="#243e37" font-size="36" font-weight="650">两张脸反复混合，会越来越像吗？</text>
+<text x="1306" y="54" text-anchor="end" fill="#4d635b" font-size="20" font-weight="400">每轮 64 张模板　·　14 项脸形参数　·　8 组均值</text>
+<path d="M56 106L102 106" stroke="#b14b2b" stroke-width="5" stroke-dasharray="none"/>
+<text x="118" y="113" text-anchor="start" fill="#243e37" font-size="21" font-weight="400">直接平均</text>
+<path d="M302 106L348 106" stroke="#175953" stroke-width="5" stroke-dasharray="none"/>
+<text x="364" y="113" text-anchor="start" fill="#243e37" font-size="21" font-weight="400">双份分区</text>
+<path d="M552 106L598 106" stroke="#7b6519" stroke-width="5" stroke-dasharray="none"/>
+<text x="614" y="113" text-anchor="start" fill="#243e37" font-size="21" font-weight="400">双份分区，每轮换入 4 张</text>
+<path d="M1032 106L1078 106" stroke="#667b78" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="1094" y="113" text-anchor="start" fill="#243e37" font-size="21" font-weight="400">独立来源参考</text>
+<path d="M52 140L1308 140" stroke="#ccc8b8" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="52" y="191" text-anchor="start" fill="#243e37" font-size="23" font-weight="600">任意两张脸，平均差多少</text>
+<path d="M113 526L553 526" stroke="#d7d3c8" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="98" y="532" text-anchor="end" fill="#546963" font-size="18" font-weight="400">0</text>
+<path d="M113 456L553 456" stroke="#d7d3c8" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="98" y="462" text-anchor="end" fill="#546963" font-size="18" font-weight="400">0.05</text>
+<path d="M113 386L553 386" stroke="#d7d3c8" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="98" y="392" text-anchor="end" fill="#546963" font-size="18" font-weight="400">0.10</text>
+<path d="M113 316L553 316" stroke="#d7d3c8" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="98" y="322" text-anchor="end" fill="#546963" font-size="18" font-weight="400">0.15</text>
+<path d="M113 246L553 246" stroke="#d7d3c8" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="98" y="252" text-anchor="end" fill="#546963" font-size="18" font-weight="400">0.20</text>
+<text x="113" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">1</text>
+<text x="153" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">2</text>
+<text x="193" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">3</text>
+<text x="233" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">4</text>
+<text x="273" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">5</text>
+<text x="313" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">6</text>
+<text x="353" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">7</text>
+<text x="393" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">8</text>
+<text x="433" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">9</text>
+<text x="473" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">10</text>
+<text x="513" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">11</text>
+<text x="553" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">12</text>
+<path d="M113 242.24L553 242.24" stroke="#667b78" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="566" y="248.24" text-anchor="start" fill="#48605b" font-size="20" font-weight="600">0.203</text>
+<polyline points="113,408.41 153,443.15 193,468.18 233,485.44 273,497.46 313,505.84 353,511.92 393,516.03 433,519.12 473,521.07 513,522.45 553,523.53" stroke="#b14b2b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="113" cy="408.41" r="4.4" fill="#b14b2b"/>
+<circle cx="153" cy="443.15" r="4.4" fill="#b14b2b"/>
+<circle cx="193" cy="468.18" r="4.4" fill="#b14b2b"/>
+<circle cx="233" cy="485.44" r="4.4" fill="#b14b2b"/>
+<circle cx="273" cy="497.46" r="4.4" fill="#b14b2b"/>
+<circle cx="313" cy="505.84" r="4.4" fill="#b14b2b"/>
+<circle cx="353" cy="511.92" r="4.4" fill="#b14b2b"/>
+<circle cx="393" cy="516.03" r="4.4" fill="#b14b2b"/>
+<circle cx="433" cy="519.12" r="4.4" fill="#b14b2b"/>
+<circle cx="473" cy="521.07" r="4.4" fill="#b14b2b"/>
+<circle cx="513" cy="522.45" r="4.4" fill="#b14b2b"/>
+<circle cx="553" cy="523.53" r="4.4" fill="#b14b2b"/>
+<text x="566" y="530.53" text-anchor="start" fill="#b14b2b" font-size="20" font-weight="650">0.002</text>
+<polyline points="113,408.41 153,359.19 193,359.13 233,360.38 273,362.25 313,361.98 353,362.4 393,365 433,365.26 473,361.63 513,362.27 553,363.62" stroke="#175953" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="113" cy="408.41" r="4.4" fill="#175953"/>
+<circle cx="153" cy="359.19" r="4.4" fill="#175953"/>
+<circle cx="193" cy="359.13" r="4.4" fill="#175953"/>
+<circle cx="233" cy="360.38" r="4.4" fill="#175953"/>
+<circle cx="273" cy="362.25" r="4.4" fill="#175953"/>
+<circle cx="313" cy="361.98" r="4.4" fill="#175953"/>
+<circle cx="353" cy="362.4" r="4.4" fill="#175953"/>
+<circle cx="393" cy="365" r="4.4" fill="#175953"/>
+<circle cx="433" cy="365.26" r="4.4" fill="#175953"/>
+<circle cx="473" cy="361.63" r="4.4" fill="#175953"/>
+<circle cx="513" cy="362.27" r="4.4" fill="#175953"/>
+<circle cx="553" cy="363.62" r="4.4" fill="#175953"/>
+<text x="566" y="370.62" text-anchor="start" fill="#175953" font-size="20" font-weight="650">0.116</text>
+<polyline points="113,408.41 153,349.72 193,344.48 233,338.57 273,337.37 313,334.02 353,329.98 393,331.49 433,326.83 473,324.03 513,318.79 553,319.2" stroke="#7b6519" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="113" cy="408.41" r="4.4" fill="#7b6519"/>
+<circle cx="153" cy="349.72" r="4.4" fill="#7b6519"/>
+<circle cx="193" cy="344.48" r="4.4" fill="#7b6519"/>
+<circle cx="233" cy="338.57" r="4.4" fill="#7b6519"/>
+<circle cx="273" cy="337.37" r="4.4" fill="#7b6519"/>
+<circle cx="313" cy="334.02" r="4.4" fill="#7b6519"/>
+<circle cx="353" cy="329.98" r="4.4" fill="#7b6519"/>
+<circle cx="393" cy="331.49" r="4.4" fill="#7b6519"/>
+<circle cx="433" cy="326.83" r="4.4" fill="#7b6519"/>
+<circle cx="473" cy="324.03" r="4.4" fill="#7b6519"/>
+<circle cx="513" cy="318.79" r="4.4" fill="#7b6519"/>
+<circle cx="553" cy="319.2" r="4.4" fill="#7b6519"/>
+<text x="566" y="326.2" text-anchor="start" fill="#7b6519" font-size="20" font-weight="650">0.148</text>
+<text x="704" y="191" text-anchor="start" fill="#243e37" font-size="23" font-weight="600">各自找最像的一张，平均差多少</text>
+<path d="M765 526L1205 526" stroke="#d7d3c8" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="750" y="532" text-anchor="end" fill="#546963" font-size="18" font-weight="400">0</text>
+<path d="M765 456L1205 456" stroke="#d7d3c8" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="750" y="462" text-anchor="end" fill="#546963" font-size="18" font-weight="400">0.03</text>
+<path d="M765 386L1205 386" stroke="#d7d3c8" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="750" y="392" text-anchor="end" fill="#546963" font-size="18" font-weight="400">0.06</text>
+<path d="M765 316L1205 316" stroke="#d7d3c8" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="750" y="322" text-anchor="end" fill="#546963" font-size="18" font-weight="400">0.09</text>
+<path d="M765 246L1205 246" stroke="#d7d3c8" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="750" y="252" text-anchor="end" fill="#546963" font-size="18" font-weight="400">0.12</text>
+<text x="765" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">1</text>
+<text x="805" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">2</text>
+<text x="845" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">3</text>
+<text x="885" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">4</text>
+<text x="925" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">5</text>
+<text x="965" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">6</text>
+<text x="1005" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">7</text>
+<text x="1045" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">8</text>
+<text x="1085" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">9</text>
+<text x="1125" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">10</text>
+<text x="1165" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">11</text>
+<text x="1205" y="560" text-anchor="middle" fill="#546963" font-size="17" font-weight="400">12</text>
+<path d="M765 243.79L1205 243.79" stroke="#667b78" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1218" y="249.79" text-anchor="start" fill="#48605b" font-size="20" font-weight="600">0.121</text>
+<polyline points="765,474.76 805,526 845,526 885,526 925,526 965,526 1005,526 1045,526 1085,526 1125,526 1165,526 1205,526" stroke="#b14b2b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="765" cy="474.76" r="4.4" fill="#b14b2b"/>
+<circle cx="805" cy="526" r="4.4" fill="#b14b2b"/>
+<circle cx="845" cy="526" r="4.4" fill="#b14b2b"/>
+<circle cx="885" cy="526" r="4.4" fill="#b14b2b"/>
+<circle cx="925" cy="526" r="4.4" fill="#b14b2b"/>
+<circle cx="965" cy="526" r="4.4" fill="#b14b2b"/>
+<circle cx="1005" cy="526" r="4.4" fill="#b14b2b"/>
+<circle cx="1045" cy="526" r="4.4" fill="#b14b2b"/>
+<circle cx="1085" cy="526" r="4.4" fill="#b14b2b"/>
+<circle cx="1125" cy="526" r="4.4" fill="#b14b2b"/>
+<circle cx="1165" cy="526" r="4.4" fill="#b14b2b"/>
+<circle cx="1205" cy="526" r="4.4" fill="#b14b2b"/>
+<text x="1218" y="533" text-anchor="start" fill="#b14b2b" font-size="20" font-weight="650">0.000</text>
+<polyline points="765,474.76 805,412.41 845,416.45 885,412.7 925,413.52 965,410.58 1005,407.01 1045,405.68 1085,405.16 1125,403.92 1165,401.26 1205,401.47" stroke="#175953" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="765" cy="474.76" r="4.4" fill="#175953"/>
+<circle cx="805" cy="412.41" r="4.4" fill="#175953"/>
+<circle cx="845" cy="416.45" r="4.4" fill="#175953"/>
+<circle cx="885" cy="412.7" r="4.4" fill="#175953"/>
+<circle cx="925" cy="413.52" r="4.4" fill="#175953"/>
+<circle cx="965" cy="410.58" r="4.4" fill="#175953"/>
+<circle cx="1005" cy="407.01" r="4.4" fill="#175953"/>
+<circle cx="1045" cy="405.68" r="4.4" fill="#175953"/>
+<circle cx="1085" cy="405.16" r="4.4" fill="#175953"/>
+<circle cx="1125" cy="403.92" r="4.4" fill="#175953"/>
+<circle cx="1165" cy="401.26" r="4.4" fill="#175953"/>
+<circle cx="1205" cy="401.47" r="4.4" fill="#175953"/>
+<text x="1218" y="408.47" text-anchor="start" fill="#175953" font-size="20" font-weight="650">0.053</text>
+<polyline points="765,474.76 805,401.71 845,397.41 885,381.6 925,378.85 965,372.9 1005,366.37 1045,362.98 1085,353.62 1125,354.18 1165,346.08 1205,346.91" stroke="#7b6519" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="765" cy="474.76" r="4.4" fill="#7b6519"/>
+<circle cx="805" cy="401.71" r="4.4" fill="#7b6519"/>
+<circle cx="845" cy="397.41" r="4.4" fill="#7b6519"/>
+<circle cx="885" cy="381.6" r="4.4" fill="#7b6519"/>
+<circle cx="925" cy="378.85" r="4.4" fill="#7b6519"/>
+<circle cx="965" cy="372.9" r="4.4" fill="#7b6519"/>
+<circle cx="1005" cy="366.37" r="4.4" fill="#7b6519"/>
+<circle cx="1045" cy="362.98" r="4.4" fill="#7b6519"/>
+<circle cx="1085" cy="353.62" r="4.4" fill="#7b6519"/>
+<circle cx="1125" cy="354.18" r="4.4" fill="#7b6519"/>
+<circle cx="1165" cy="346.08" r="4.4" fill="#7b6519"/>
+<circle cx="1205" cy="346.91" r="4.4" fill="#7b6519"/>
+<text x="1218" y="353.91" text-anchor="start" fill="#7b6519" font-size="20" font-weight="650">0.077</text>
+<text x="52" y="614" text-anchor="start" fill="#4d635b" font-size="19" font-weight="400">横轴为混合轮次。每对输入输出两张，直接平均会生成两张相同的脸，因此第二轮起右图橙线为零。</text>
+</g></svg>

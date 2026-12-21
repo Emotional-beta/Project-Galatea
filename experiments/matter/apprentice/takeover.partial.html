@@ -1,0 +1,251 @@
+<section id="takeover">
+<style>
+#takeover{margin-top:26px;border-top:2px solid;padding-top:20px}
+#takeover .grid{grid-template-columns:minmax(0,4fr) minmax(0,5fr);margin-top:16px}
+#takeover .keys{margin:10px 0;gap:7px}
+#tk-meter{border-top:3px solid var(--g);background:#edf1e7;padding:12px;margin-bottom:12px}
+#tk-reading{font-size:17px;margin-top:4px}
+#tk-buttons{display:grid;grid-template-columns:repeat(4,1fr)}
+#tk-buttons button{padding:7px 0}
+#tk-finish{background:var(--g);border-color:var(--g);color:white}
+#tk-log{font-size:14px;margin-top:5px}
+#tk-log td{padding:6px 2px}
+#tk-log small{display:block}
+#tk-log tr:last-child td{background:#e6ece2;font-weight:bold}
+#tk-notes{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+#tk-notes .grid{margin-top:10px}
+#tk-notes .grid>div{min-width:0}
+#tk-rule{background:var(--g);border-color:var(--g);color:white}
+#tk-delays{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+#tk-delays button{flex:1;padding:5px;min-width:30px}
+#tk-time-bars{margin-block:8px;max-width:620px}
+#tk-time-bars>div{display:grid;grid-template-columns:6em minmax(0,1fr) 4em;gap:8px;align-items:center}
+#tk-time-bars i{height:10px;background:var(--g)}
+#tk-time-bars>div:first-child i{background:var(--r)}
+#tk-time-bars b{text-align:right}
+#tk-memory{margin-top:20px;border-top:2px solid var(--ink);padding-top:14px}
+#tk-memory table{line-height:1.5}
+#tk-memory td{padding:8px 2px}
+#tk-memory tr.actual{background:#e6ece2;font-weight:bold}
+#tk-memory th:first-child{width:7em}
+#tk-memory code{letter-spacing:1px;display:block;font-size:15px}
+#tk-memory p{margin-top:5px}
+#tk-memory select{min-width:13em}
+#tk-memory .where{margin-top:12px}
+#tk-examples,#tk-scores{margin:6px 0;font-size:14px}
+#tk-examples span{display:inline-block;margin-right:14px}
+#tk-lines{background:#edf1e7;padding:6px 12px}
+#tk-lines>div{padding:5px 0;gap:2px 10px}
+#tk-lines>div+div{border-top:1px solid var(--line)}
+@media(max-width:820px){
+ #takeover .grid{grid-template-columns:1fr;gap:14px}
+ #tk-log,#tk-log th,#tk-log small{font-size:12px}
+ #takeover button{padding-inline:7px}
+}
+</style>
+<div class="spread"><h2>你先试两步，再交给居民</h2>
+<select id="tk-card" aria-label="选择复测试片"></select></div>
+<p id="tk-info" class="muted"></p>
+<div class="grid">
+<div>
+<div id="tk-meter" aria-live="polite"><div class="spread"><b id="tk-result"></b><span id="tk-count"></span></div>
+<p id="tk-reading"></p><p id="tk-goal" class="muted"></p></div>
+<div class="spread"><div>
+<label>行 <select id="tk-row"></select></label>
+<label>档位 <select id="tk-level"></select></label></div>
+<button id="tk-reset">换回冷料</button></div>
+<div id="tk-buttons" class="keys"><button id="tk-a"></button><button id="tk-b"></button><button id="tk-c"></button><button id="tk-d"></button></div>
+<p id="tk-next"></p>
+<div class="keys"><button id="tk-step">按建议走一步</button><button id="tk-finish">交给居民做到最后</button></div>
+<p class="muted">每张料最多按 8 次。居民接手时看眼前的读数，用剩下的步数逐步选键。</p>
+<aside><h3>从冷料重放整串动作</h3>
+<div class="keys"><button id="tk-original">初次做法</button><button id="tk-retained">练后做法</button><button id="tk-borrowed">借用另一张的动作</button></div>
+<p class="muted">借用的是居民在另一张同规格料上逐步选出的动作。三种重放都按原顺序走完，最后验收。</p></aside>
+</div>
+<div><h3 id="tk-title"></h3>
+<table id="tk-log"><thead><tr><th>动作</th><th>行 / 档位</th><th>下片</th><th>余热</th><th>灯</th><th>手感</th><th>达标</th></tr></thead><tbody></tbody></table>
+</div></div>
+<aside id="tk-notes">
+<div class="spread"><h3>从成功记录里归纳短规则</h3>
+<button id="tk-rule">从冷料按短规则做这张</button></div>
+<div class="grid">
+<div><b id="tk-owner"></b><div id="tk-examples"></div>
+<p class="muted" id="tk-sample"></p><div class="keys" id="tk-scores"></div></div>
+<div><b id="tk-current"></b><div id="tk-lines"></div></div>
+</div>
+<details id="tk-timing">
+<summary>如果只记时间，等几步再降温最好？</summary>
+<p id="tk-population"></p>
+<div id="tk-delays" aria-label="固定等待步数"></div>
+<div id="tk-time-bars" aria-live="polite"></div>
+<p id="tk-explain" class="muted"></p>
+</details>
+</aside>
+<div id="tk-memory">
+<div class="spread"><h2>下次遇到这类料，还会用吗？</h2>
+<select id="tk-visit" aria-label="选择学会以后的到访"></select></div>
+<p id="tk-origin"></p>
+<p class="muted">从第 394 天另开一条生活分支。居民每次只选一种做法，按过去各自的成败调整下次选择。第 450 天保存个人记忆，重新载入后生活到第 506 天。</p>
+<div id="tk-place" class="where"></div>
+<table><thead><tr><th>做法</th><th>按键与每步手感</th><th>结果</th></tr></thead><tbody id="tk-later"></tbody></table>
+<p id="tk-used" class="muted"></p>
+</div>
+</section>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+ const el=id=>document.getElementById('tk-'+id);
+ const choice=document.getElementById('case'), card=el('card');
+ const keys=Array.from(el('buttons').children);
+ const controls=[...keys,el('row'),el('level'),el('step'),el('finish')];
+ for(const [id,n] of [['row',12],['level',24]]){
+   for(let i=1;i<=n;i++) el(id).add(new Option(i,i));
+ }
+ let t,index,state,steps,sources;
+ const action=k=>'ABCD'[k]+' '+['翻下片','加热','降温','等待'][t.wiring[k]];
+ const reading=([h,l,s])=>(+h?'有热':'无热')+' · '+(+l?'灯亮':'灯灭')+' · 手感 '+s+' 档';
+ function render(mode='逐步操作'){
+   const current=state.views.at(-1), next=state.suggest;
+   el('title').textContent=mode+' · 操作记录';
+   el('result').textContent=state.done?'已达标':'未达标';
+   el('result').className=state.done?'good':'bad';
+   el('count').textContent='已用 '+steps.length+' / 8 步';
+   el('reading').textContent=(current[0]?'下片已翻':'下片原向')+' · '+reading(current.slice(1));
+   el('goal').textContent='目标　'+reading(t.target);
+   controls.forEach(c=>c.disabled=!next);
+   el('next').textContent=next?(state.fallback?'没有可用记录，随机试一试 ':'居民建议按 ')+
+     action(next[0])+' · 第 '+next[1]+' 行 · '+next[2]+' 档':
+     state.done?'已做成，可以换回冷料再试。':'已用完 8 步。';
+   el('log').tBodies[0].innerHTML=state.views.map(([d,h,l,s],i)=>{
+     const step=steps[i-1],hit=[h,l,s].join('')===t.target;
+     return '<tr><td>'+(i?i+'. '+action(step[0])+'<small>'+sources[i-1]+'</small>':'起点')+
+       '</td><td>'+(i?step[1]+' / '+step[2]:'—')+'</td><td>'+(d?'已翻':'原向')+
+       '</td><td>'+(h?'有':'无')+'</td><td>'+(l?'亮':'灭')+'</td><td>'+s+
+       '</td><td class="'+(hit?'good':'')+'">'+(hit?'是':'否')+'</td></tr>';
+   }).join('');
+ }
+ function notes(){
+   const r=t.rule;
+   el('owner').textContent=BOOK.people[t.person].name+' 做成时的按键顺序';
+   el('examples').innerHTML=r.examples_moves.map(seq=>
+     '<span>'+seq.map(([k])=>action(k)[0]).join(' → ')+'</span>').join('');
+   el('sample').textContent='另抽 '+r.tests+' 张料比较做成的件数，和上方复测用的是两批料。';
+   el('scores').innerHTML=[['归纳规则',r.hit],['照做第一件',r.original],['原逐步策略',r.feedback]]
+     .map(([name,n])=>'<span>'+name+' <b>'+n+'/'+r.tests+'</b></span>').join('');
+   el('current').textContent='第 '+(index+1)+' 张 · 每步按当前读数选键';
+   const lines=el('lines');
+   lines.replaceChildren();
+   function visit(node,conditions){
+     if(node.move){
+       const [k,row,power]=displayed(t.cards[index],node.move);
+       const line=document.createElement('div');
+       line.className='spread';
+       line.innerHTML='<span>'+(conditions.join('、')||'每一步')+'</span><b>'+action(k)+' · 第 '+row+' 行 · '+power+' 档</b>';
+       lines.append(line);
+       return;
+     }
+     const n=node.threshold+1;
+     const [low,high]={turned:['下片原向','下片已翻'],warm:['冷料','还热'],light:['灯灭','灯亮'],
+       hand:['手感未到 '+n+' 档','手感到了 '+n+' 档'+(n<3?'或更高':'')]}[node.field];
+     visit(node.low,[...conditions,low]);
+     visit(node.high,[...conditions,high]);
+   }
+   visit(r.tree,[]);
+ }
+ function timing(){
+   const info=t.timing,box=el('timing');
+   box.hidden=!info;
+   if(!info) return;
+   el('population').textContent='另取 '+info.total.toLocaleString('zh-CN')+' 张新片。每张都在接缝下方第二行用 15 档加热一次。选一个等待步数，再看降温后有几张做成。';
+   const delays=el('delays');
+   function pick(i){
+     Array.from(delays.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+     el('time-bars').innerHTML=[['等 '+i+' 步',info.by_wait[i]],['看手感',info.short]]
+       .map(([label,n])=>'<div><span>'+label+'</span><i style="width:'+100*n/info.total+'%"></i><b>'+n+' 张</b></div>').join('');
+   }
+   delays.replaceChildren(...info.by_wait.map((_,i)=>{
+     const button=document.createElement('button');
+     button.textContent=i;
+     button.setAttribute('aria-label','固定等 '+i+' 步');
+     button.onclick=()=>pick(i);
+     return button;
+   }));
+   pick(1);
+   el('explain').textContent='即便看完每张片的全部结果再挑一个统一的时长，最多做成 '+info.fixed+' 张。另有 '+(info.total-info.any_time)+' 张，在允许的七个时刻里从来没有到过 3 档。';
+ }
+ function pastVisit(){
+   const event=t.later[+el('visit').value];
+   el('place').textContent=event.site+' · 第 '+event.cut+' 行后接缝 · '+(event.day>450?'读档后':'存档前');
+   el('later').innerHTML=[event.choice,event.choice==='rule'?'first':'rule'].map((name,i)=>
+     '<tr class="'+(i?'':'actual')+'"><td>'+(name==='rule'?'短规则':'照做第一件')+
+     '<br><small>'+(i?'事后对照':'当时选择')+'</small></td><td><code>'+event[name+'Code']+
+     '</code>'+event[name+'Hand'].join(' → ')+'</td><td class="'+(event[name]?'good':'bad')+'">'+
+     (event[name]?'达标':'未达标')+'</td></tr>').join('');
+ }
+ function memory(){
+   const rows=t.later;
+   el('visit').replaceChildren(...rows.map((r,i)=>new Option('第 '+r.day+' 天　'+r.time,i)));
+   el('visit').selectedIndex=rows.length-1;
+   const uses=rows.filter(r=>r.choice==='rule'),after=uses.filter(r=>r.day>450);
+   el('origin').textContent='第 '+t.learned+' 天，'+BOOK.people[t.person].name+' 从自己的 '+t.rule.examples+
+     ' 次成功中归纳出上面的规则。随后遇到这种料 '+rows.length+' 次，选了 '+uses.length+' 次短规则，做成 '+
+     uses.filter(r=>r.hit).length+' 张。读档后用了 '+after.length+' 次，做成 '+after.filter(r=>r.hit).length+' 张。';
+   el('used').textContent='另一种做法在生活结束后用相同的试片重做。按这 '+rows.length+' 次机会分别计算，每次照做第一件能做成 '+
+     rows.filter(r=>r.first).length+' 张，每次用短规则能做成 '+rows.filter(r=>r.rule).length+' 张。';
+   pastVisit();
+ }
+ el('visit').onchange=pastVisit;
+ function reset(){
+   index=+card.value;
+   const cut=t.cards[index].cut;
+   el('info').textContent=BOOK.people[t.person].name+' · 上片色点 '+t.pair[0]+'，下片色点 '+t.pair[1]+
+     ' · 第 1 至 '+cut+' 行是上片，第 '+(cut+1)+' 至 12 行是下片。';
+   el('row').value=cut;
+   el('level').value=1;
+   steps=[]; sources=[];
+   state=liveRead(t,index,steps);
+   notes();
+   render();
+ }
+ function load(){
+   t=BOOK.practice[+choice.value];
+   timing();
+   memory();
+   card.replaceChildren(...t.cards.map((_,i)=>new Option('第 '+(i+1)+' 张'+(i===t.example?' · 推荐复测':''),i)));
+   card.value=t.example;
+   keys.forEach((key,k)=>key.textContent=action(k));
+   reset();
+ }
+ function append(step,source){
+   steps.push(step);
+   sources.push(source);
+   state=liveRead(t,index,steps);
+ }
+ keys.forEach((key,k)=>key.onclick=()=>{
+   append([k,+el('row').value,+el('level').value],'你');
+   render();
+ });
+ const follow=()=>append(state.suggest,state.fallback?'随机尝试':'居民');
+ el('step').onclick=()=>{follow();render()};
+ el('finish').onclick=()=>{
+   while(state.suggest && steps.length<8) follow();
+   render();
+ };
+ for(const kind of ['original','retained','borrowed']){
+   el(kind).onclick=()=>{
+     steps=liveFixed(t,index,kind).slice();
+     sources=steps.map(()=>'重放');
+     state=liveRead(t,index,steps);
+     render(el(kind).textContent);
+   };
+ }
+ el('reset').onclick=reset;
+ el('rule').onclick=()=>{
+   reset();
+   while(!state.done && steps.length<8) append(shortMove(t,index,state.views.at(-1)),'短规则');
+   render('短规则');
+ };
+ card.onchange=reset;
+ choice.addEventListener('change',load);
+ load();
+});
+</script>

@@ -1,0 +1,41 @@
+move firm 256 memory=141, within=27, erase=16, absolute=129, uniform=132, copy=100, chance=17
+move soft 256 memory=240, within=108, erase=66, absolute=227, uniform=239, copy=180, chance=53
+both uses 131
+grow firm 256 memory=144, within=59, erase=25, absolute=111, uniform=147, copy=144, chance=24
+grow soft 256 memory=182, within=65, erase=39, absolute=172, uniform=186, copy=108, chance=37
+both uses 99
+shift firm 512 memory=285, within=104, erase=48, absolute=237, uniform=303, copy=279, chance=49
+within +0.3535 [+0.2832, +0.4219]
+erase +0.4629 [+0.3984, +0.5273]
+absolute +0.0938 [+0.0195, +0.1641]
+uniform -0.0352 [-0.1016, +0.0352]
+copy +0.0117 [-0.0664, +0.0879]
+chance +0.4609 [+0.4004, +0.5215]
+mean power 10.113, nearest 1.732, no exact cue success 40/88
+shift soft 512 memory=366, within=134, erase=71, absolute=368, uniform=364, copy=234, chance=89
+within +0.4531 [+0.3867, +0.5176]
+erase +0.5762 [+0.5234, +0.6270]
+absolute -0.0039 [-0.0566, +0.0547]
+uniform +0.0039 [-0.0527, +0.0586]
+copy +0.2578 [+0.2031, +0.3105]
+chance +0.5410 [+0.4844, +0.5957]
+mean power 37.770, nearest 2.059, no exact cue success 0/0
+both uses 192
+all firm 1024 memory=570, within=190, erase=89, absolute=477, uniform=582, copy=523, chance=90
+all soft 1024 memory=788, within=307, erase=176, absolute=767, uniform=789, copy=522, chance=179
+both uses 422
+age 0 Brier 0.87500 lamp 0.50879
+age 16 Brier 0.52509 lamp 0.85547
+age 48 Brier 0.41343 lamp 0.96875
+age 96 Brier 0.37859 lamp 0.98438
+age 160 Brier 0.35761 lamp 0.98535
+Brier before-after +0.5174 [+0.4894, +0.5451]
+different hand 940, right 940, picked rows 1024/1024
+day 254 firm /128 memory=61, within=27, erase=15, absolute=49, copy=41, chance=17
+day 254 soft /128 memory=92, within=41, erase=19, absolute=88, copy=58, chance=32
+day 282 firm /128 memory=68, within=40, erase=15, absolute=47, copy=55, chance=17
+day 282 soft /128 memory=101, within=43, erase=21, absolute=104, copy=70, chance=32
+day 310 firm /128 memory=76, within=30, erase=15, absolute=48, copy=56, chance=17
+day 310 soft /128 memory=96, within=39, erase=21, absolute=92, copy=63, chance=32
+day 338 firm /128 memory=67, within=20, erase=3, absolute=58, copy=60, chance=17
+day 338 soft /128 memory=103, within=55, erase=34, absolute=109, copy=73, chance=32

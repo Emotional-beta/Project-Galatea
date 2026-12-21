@@ -1,0 +1,6 @@
+firm same key with random settings 126/512
+active - same button +0.05078 [-0.00391, +0.11133]
+same button - random +0.00977 [-0.03516, +0.05664]
+soft same key with random settings 463/512
+active - same button +0.00391 [-0.03320, +0.03906]
+same button - random +0.03906 [-0.01758, +0.10156]

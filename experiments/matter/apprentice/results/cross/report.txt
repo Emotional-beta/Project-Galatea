@@ -1,0 +1,53 @@
+no first result: 52/96
+question operations: Counter({1: 51, 0: 1})
+never new | 52 people, 208 trials
+active 56 (planned 55), once 22, twice 15
+same_button 45 (planned 44), once 19, twice 12
+random_probe 51 (planned 50), once 19, twice 14
+pooled 50 (planned 49), once 18, twice 14
+shuffled 13 (planned 13), once 7, twice 3
+chance 7 (planned 0), once 6, twice 1
+same_button +0.0529 [+0.0000, +0.1202]
+random_probe +0.0240 [-0.0337, +0.0865]
+pooled +0.0288 [-0.0288, +0.0913]
+shuffled +0.2067 [+0.0962, +0.3221]
+chance +0.2356 [+0.1298, +0.3462]
+never known | 52 people, 208 trials
+active 71 (planned 70), once 27, twice 21
+shuffled 7 (planned 7), once 2, twice 2
+chance 7 (planned 0), once 7, twice 0
+shuffled +0.3077 [+0.1923, +0.4183]
+chance +0.3077 [+0.2019, +0.4183]
+no_hand3 new | 9 people, 36 trials
+active 1 (planned 0), once 1, twice 0
+same_button 1 (planned 0), once 1, twice 0
+random_probe 1 (planned 0), once 1, twice 0
+pooled 1 (planned 0), once 1, twice 0
+shuffled 0 (planned 0), once 0, twice 0
+chance 1 (planned 0), once 1, twice 0
+no_hand3 known | 9 people, 36 trials
+active 1 (planned 0), once 1, twice 0
+shuffled 0 (planned 0), once 0, twice 0
+chance 0 (planned 0), once 0, twice 0
+saw_hand3_only new | 43 people, 172 trials
+active 55 (planned 55), once 21, twice 15
+same_button 44 (planned 44), once 18, twice 12
+random_probe 50 (planned 50), once 18, twice 14
+pooled 49 (planned 49), once 17, twice 14
+shuffled 13 (planned 13), once 7, twice 3
+chance 6 (planned 0), once 5, twice 1
+saw_hand3_only known | 43 people, 172 trials
+active 70 (planned 70), once 26, twice 21
+shuffled 7 (planned 7), once 2, twice 2
+chance 7 (planned 0), once 7, twice 0
+prior new | 44 people, 176 trials
+active 70 (planned 70), once 27, twice 20
+same_button 63 (planned 63), once 22, twice 18
+random_probe 49 (planned 49), once 19, twice 13
+pooled 50 (planned 50), once 20, twice 13
+shuffled 2 (planned 2), once 2, twice 0
+chance 6 (planned 0), once 6, twice 0
+prior known | 44 people, 176 trials
+active 94 (planned 94), once 33, twice 27
+shuffled 7 (planned 7), once 5, twice 1
+chance 10 (planned 0), once 9, twice 1

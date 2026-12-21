@@ -1,0 +1,72 @@
+spark 0 normal arrivals 0 median - far=0.000000 links=0.000000 heat=0.000000 removed=0.000000
+spark 3 normal arrivals 0 median - far=0.000000 links=0.000000 heat=3.000000 removed=0.000000
+spark 4 normal arrivals 54 median 196.0 far=0.213770 links=138.328125 heat=557.312500 removed=0.000000
+spark 8 normal arrivals 102 median 192.0 far=0.391211 links=264.265625 heat=1065.062500 removed=0.000000
+spark 12 normal arrivals 125 median 192.0 far=0.490527 links=326.031250 heat=1316.125000 removed=0.000000
+  all bands reached in order 110 band medians incl -1 [ 40.  64.  88. 120. 144. 168. 192.]
+spark 12 collect arrivals 0 median - far=0.000000 links=3.906250 heat=10.125000 removed=17.500000
+spark 12 fixed arrivals 128 median 120.0 far=0.668457 links=424.914062 heat=1711.656250 removed=0.000000
+  all bands reached in order 127 band medians incl -1 [ 24.  40.  56.  72.  88. 104. 120.]
+spark 12 fixed_collect arrivals 0 median - far=0.000000 links=7.000000 heat=10.000000 removed=30.000000
+spark 12 isolated arrivals 0 median - far=0.000000 links=1.437500 heat=17.750000 removed=0.000000
+normal collect far 0.490527 [0.474023,0.505566] higher 126 lower 0
+normal collect reached 0.976562 [0.945312,1.000000] higher 125 lower 0
+fixed fixed_collect far 0.668457 [0.660352,0.676562] higher 128 lower 0
+fixed fixed_collect reached 1.000000 [1.000000,1.000000] higher 128 lower 0
+first {'seed': '32595120', 'arm': 'normal', 'dose': '12', 'far': '0.5375', 'reached': '1', 'arrival': '192', 'hit0': '64', 'hit1': '104', 'hit2': '112', 'hit3': '136', 'hit4': '144', 'hit5': '152', 'hit6': '192', 'links': '348', 'heat': '1404', 'binding': '1392', 'release': '25616', 'absorbed': '24224', 'removed': '0', 'external': '12', 'free': '20', 'pivots': '46', 'moves': '9384', 'residual': '0'}
+sheet normal 3 hot links=408.291667 k=0.119754 stiff=1.000000 span=1.000000 moved=0.000407 external=768.000000
+sheet normal 3 fast links=408.291667 k=0.119754 stiff=1.000000 span=1.000000 moved=0.000407 external=286.833333
+sheet normal 3 slow links=416.677083 k=0.143611 stiff=1.000000 span=1.000000 moved=0.000488 external=253.291667
+  slow-fast k 0.023856 [0.016515,0.030980] higher 72 lower 24
+sheet normal 6 hot links=341.927083 k=0.008809 stiff=0.562500 span=1.000000 moved=0.008301 external=1536.000000
+sheet normal 6 fast links=341.927083 k=0.008809 stiff=0.562500 span=1.000000 moved=0.009196 external=552.291667
+sheet normal 6 slow links=396.000000 k=0.092494 stiff=1.000000 span=1.000000 moved=0.009603 external=336.000000
+  slow-fast k 0.083684 [0.077361,0.090233] higher 96 lower 0
+sheet normal 10 hot links=294.802083 k=0.000131 stiff=0.010417 span=1.000000 moved=0.046102 external=2560.000000
+sheet normal 10 fast links=294.802083 k=0.000131 stiff=0.010417 span=1.000000 moved=0.051961 external=740.791667
+sheet normal 10 slow links=389.114583 k=0.084287 stiff=0.989583 span=1.000000 moved=0.055176 external=363.541667
+  slow-fast k 0.084155 [0.078387,0.090155] higher 95 lower 0
+sheet normal 20 hot links=244.572917 k=0.000000 stiff=0.000000 span=0.718750 moved=0.177938 external=5120.000000
+sheet normal 20 fast links=244.572917 k=0.000000 stiff=0.000000 span=0.718750 moved=0.198283 external=941.708333
+sheet normal 20 slow links=366.770833 k=0.045525 stiff=0.947917 span=1.000000 moved=0.284342 external=452.916667
+  slow-fast k 0.045525 [0.040095,0.050940] higher 91 lower 0
+sheet fixed 10 hot links=299.843750 k=0.000390 stiff=0.041667 span=0.989583 moved=0.000000 external=2560.000000
+sheet fixed 10 fast links=299.843750 k=0.000390 stiff=0.041667 span=0.989583 moved=0.000000 external=720.625000
+sheet fixed 10 slow links=399.260417 k=0.099310 stiff=1.000000 span=1.000000 moved=0.000000 external=322.958333
+  slow-fast k 0.098919 [0.092406,0.105349] higher 96 lower 0
+bath 128 2 inert escaped=0.002604 old=150.770833 internal=150.791667 foreign=0.000000 large=95.562500 free_core=0.395833 heat=587.166667
+bath 128 2 cap escaped=0.007053 old=141.416667 internal=141.416667 foreign=13.000000 large=94.614583 free_core=0.791667 heat=679.666667
+bath 128 2 weak escaped=0.002496 old=147.197917 internal=147.208333 foreign=10.635417 large=95.416667 free_core=0.364583 heat=615.375000
+bath 128 2 no_pivot escaped=0.004883 old=142.500000 internal=142.500000 foreign=12.468750 large=94.968750 free_core=0.697917 heat=678.687500
+  cap-inert escaped 0.004449 [0.002496,0.006402] higher 44 lower 14
+bath 128 6 inert escaped=0.063043 old=100.000000 internal=103.104167 foreign=0.000000 large=78.072917 free_core=10.187500 heat=1740.416667
+bath 128 6 cap escaped=0.047309 old=97.541667 internal=99.052083 foreign=19.958333 large=75.531250 free_core=7.520833 heat=1923.791667
+bath 128 6 weak escaped=0.050456 old=99.166667 internal=100.958333 foreign=16.895833 large=75.593750 free_core=6.552083 heat=1799.416667
+bath 128 6 no_pivot escaped=0.040690 old=101.250000 internal=102.093750 foreign=16.739583 large=78.145833 free_core=7.041667 heat=1903.770833
+  cap-inert escaped -0.015734 [-0.022135,-0.009766] higher 27 lower 54
+bath 128 10 inert escaped=0.113498 old=69.812500 internal=79.343750 foreign=0.000000 large=53.593750 free_core=19.770833 heat=2989.375000
+bath 128 10 cap escaped=0.081055 old=74.895833 internal=80.125000 foreign=25.281250 large=53.572917 free_core=12.645833 heat=3245.312500
+bath 128 10 weak escaped=0.087131 old=72.937500 internal=79.083333 foreign=22.156250 large=54.031250 free_core=12.864583 heat=3076.958333
+bath 128 10 no_pivot escaped=0.058702 old=81.885417 internal=85.197917 foreign=20.260417 large=62.822917 free_core=11.135417 heat=3215.395833
+  cap-inert escaped -0.032444 [-0.040690,-0.024194] higher 19 lower 74
+bath 512 2 inert escaped=0.013780 old=145.218750 internal=145.656250 foreign=0.000000 large=94.052083 free_core=1.645833 heat=566.625000
+bath 512 2 cap escaped=0.028754 old=134.427083 internal=134.593750 foreign=17.447917 large=91.375000 free_core=2.781250 heat=696.854167
+bath 512 2 weak escaped=0.016819 old=142.145833 internal=142.260417 foreign=12.875000 large=93.406250 free_core=1.489583 heat=604.541667
+bath 512 2 no_pivot escaped=0.019965 old=138.093750 internal=138.104167 foreign=13.958333 large=93.166667 free_core=2.239583 heat=676.000000
+  cap-inert escaped 0.014974 [0.011176,0.018880] higher 67 lower 16
+bath 512 6 inert escaped=0.250977 old=50.135417 internal=72.041667 foreign=0.000000 large=45.145833 free_core=24.937500 heat=1616.166667
+bath 512 6 cap escaped=0.174371 old=54.927083 internal=67.114583 foreign=45.552083 large=42.604167 free_core=16.843750 heat=2051.979167
+bath 512 6 weak escaped=0.195638 old=57.833333 internal=70.125000 foreign=40.625000 large=46.270833 free_core=16.614583 heat=1771.000000
+bath 512 6 no_pivot escaped=0.113607 old=76.145833 internal=82.562500 foreign=32.218750 large=59.625000 free_core=13.250000 heat=1980.437500
+  cap-inert escaped -0.076606 [-0.087457,-0.065104] higher 5 lower 90
+bath 512 10 inert escaped=0.380859 old=10.583333 internal=41.447917 foreign=0.000000 large=13.208333 free_core=40.750000 heat=2837.791667
+bath 512 10 cap escaped=0.264214 old=20.166667 internal=42.656250 foreign=55.979167 large=17.864583 free_core=24.645833 heat=3402.416667
+bath 512 10 weak escaped=0.295790 old=18.645833 internal=41.333333 foreign=50.708333 large=15.541667 free_core=25.541667 heat=3040.166667
+bath 512 10 no_pivot escaped=0.185113 old=37.718750 internal=55.666667 foreign=41.708333 large=29.312500 free_core=21.208333 heat=3311.750000
+  cap-inert escaped -0.116645 [-0.128581,-0.104926] higher 2 lower 94
+prior normal same x fraction=0.241230 y fraction=0.242020 dx=-0.000790
+prior normal opposite x fraction=0.241825 y fraction=0.235313 dx=0.006512
+  opposite-same dx 0.007301 [0.004497,0.010014] higher 157 lower 93
+prior flat same x fraction=0.075695 y fraction=0.075695 dx=0.000000
+prior flat opposite x fraction=0.075695 y fraction=0.075695 dx=0.000000
+  opposite-same dx 0.000000 [0.000000,0.000000] higher 0 lower 0

@@ -1,0 +1,39 @@
+n 8 N 128 means over all sheets
+mixed b=57.242188  g=0.069231  side=0.092651  k=0.000077  through=0.406250  stiff=0.007812  leak=0.129640 span/stiff 52 1
+fast b=81.687500  g=0.332012  side=0.337977  k=0.016542  through=0.820312  stiff=0.335938  leak=0.387876 span/stiff 105 43
+slow b=107.546875  g=1.048450  side=1.063929  k=0.190866  through=0.976562  stiff=0.953125  leak=1.051328 span/stiff 125 122
+shuffle b=56.781250  g=0.067344  side=0.087971  k=0.000000  through=0.437500  stiff=0.000000  leak=0.126276 span/stiff 56 0
+slow-fast g: 0.716438 [0.671035, 0.761315], higher 125, lower 2
+slow-fast through: 0.156250 [0.085938, 0.226562], higher 22, lower 2
+slow-fast k: 0.174324 [0.161764, 0.186590], higher 122, lower 2
+slow-fast leak: 0.663451 [0.622394, 0.703649], higher 125, lower 3
+strip braces=49.000000  horizontal=28.000000  vertical=28.000000  g=1.142857  k=0.000000
+rows braces=49.000000  horizontal=28.000000  vertical=28.000000  g=1.142857  k=0.370878
+random braces=48.281250  horizontal=27.906250  vertical=27.695312  g=1.142857  k=0.211942
+
+n 16 N 256 means over all sheets
+mixed b=240.734375  g=0.009554  side=0.012405  k=0.000000  through=0.144531  stiff=0.000000  leak=0.090909 span/stiff 37 0
+fast b=345.957031  g=0.161660  side=0.152087  k=0.002518  through=0.773438  stiff=0.167969  leak=0.277631 span/stiff 198 43
+slow b=452.054688  g=0.822883  side=0.804248  k=0.127475  through=0.914062  stiff=0.906250  leak=0.849171 span/stiff 234 232
+shuffle b=241.175781  g=0.012793  side=0.012005  k=0.000000  through=0.199219  stiff=0.000000  leak=0.092077 span/stiff 51 0
+slow-fast g: 0.661223 [0.621592, 0.697880], higher 234, lower 18
+slow-fast through: 0.140625 [0.078125, 0.203125], higher 54, lower 18
+slow-fast k: 0.124957 [0.117813, 0.131826], higher 232, lower 6
+slow-fast leak: 0.571539 [0.539554, 0.601736], higher 237, lower 19
+strip braces=225.000000  horizontal=120.000000  vertical=120.000000  g=1.066667  k=0.000000
+rows braces=225.000000  horizontal=120.000000  vertical=120.000000  g=1.066667  k=0.351485
+random braces=225.710938  horizontal=120.070312  vertical=120.304688  g=1.066667  k=0.202717
+
+n 32 N 128 means over all sheets
+mixed b=996.265625  g=0.000000  side=0.000782  k=0.000000  through=0.000000  stiff=0.000000  leak=0.082881 span/stiff 0 0
+fast b=1417.921875  g=0.073677  side=0.072188  k=0.000046  through=0.750000  stiff=0.015625  leak=0.234399 span/stiff 96 2
+slow b=1856.320312  g=0.518050  side=0.561729  k=0.075610  through=0.796875  stiff=0.789062  leak=0.639120 span/stiff 102 101
+shuffle b=994.437500  g=0.000484  side=0.000260  k=0.000000  through=0.015625  stiff=0.000000  leak=0.084525 span/stiff 2 0
+slow-fast g: 0.444372 [0.388344, 0.498398], higher 102, lower 18
+slow-fast through: 0.046875 [-0.054688, 0.148438], higher 24, lower 18
+slow-fast k: 0.075564 [0.066734, 0.084432], higher 101, lower 0
+slow-fast leak: 0.404721 [0.365336, 0.442613], higher 125, lower 3
+strip braces=961.000000  horizontal=496.000000  vertical=496.000000  g=1.032258  k=0.000000
+rows braces=961.000000  horizontal=496.000000  vertical=496.000000  g=1.032258  k=0.341578
+random braces=961.273438  horizontal=495.859375  vertical=496.250000  g=1.032258  k=0.194118
+

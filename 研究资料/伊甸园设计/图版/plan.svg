@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1070" viewBox="0 0 1500 1070">
+<title>河湾里 · 从家到河边</title>
+<defs>
+<pattern id="tile" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0H20V20" fill="none" stroke="#863d27" opacity=".3"/></pattern>
+<pattern id="grass" width="51" height="37" patternUnits="userSpaceOnUse"><path d="M6 9l-2-5m3 5 2-4m25 21 3-4" stroke="#819769" opacity=".55"/></pattern>
+<pattern id="water" width="157" height="38" patternUnits="userSpaceOnUse"><path d="M10 12q18 3 44 0m-25 5h11m46 11q24-3 55 0" fill="none" stroke="#478582" stroke-width="2" opacity=".55"/></pattern>
+<pattern id="glass" width="28" height="20" patternUnits="userSpaceOnUse"><path d="M2 0V20M6 0V20" stroke="#66877b" opacity=".45"/></pattern>
+<g id="tree" stroke="#50664a" stroke-width="1.7">
+<path fill="#344d3b" opacity=".14" d="M-33 10Q-36-25 4-30T47 7Q50 45 9 48T-33 10"/>
+<path fill="#a5b577" d="M-32-19Q-31-35-14-32Q0-46 15-33Q35-36 34-15Q47-3 36 12Q36 31 17 31Q4 46-11 34Q-32 36-32 17Q-47 3-32-19Z"/>
+<path fill="#c7cf93" stroke="none" d="M-29 9Q-39-8-22-16Q-22-30-8-26Q11-39 23-21L7-20Q-8-21-8-7Q-25-7-29 9"/>
+<path fill="none" d="M-26 18q16 0 27-16l-6-22m6 22 17-14m-17 14 8 24m-9-24-15-8m35 22 6-6m-52-21 5-6M13-22l6-2m-33 49 7-5"/>
+</g>
+<g id="house" stroke="#624c3c" stroke-width="2">
+<rect x="6" y="8" width="285" height="150" fill="#918574" stroke="none" opacity=".33"/>
+<path fill="#f8dfb3" d="M18-7h46V0H18ZM115-7h46V0h-46ZM218-7h46V0h-46ZM18 150h46v8H18ZM115 150h46v8h-46ZM218 150h46v8h-46Z"/>
+<path fill="#d88760" d="M0 0H285V150H0Z"/>
+<rect width="269" height="134" x="8" y="8" fill="url(#tile)"/>
+<path d="M11 12H274V139H11Z" fill="none" stroke="#fff2d3" stroke-width="4"/>
+<path d="M21 23H87V45H21ZM206 104H262V126H206Z" fill="#bbd393" stroke="#546847"/>
+<path d="M27 34H79M212 115H256" stroke="#668154" stroke-width="13" stroke-dasharray="9 5"/>
+<path d="M190 21H258V41H190Z" fill="#506b6a"/><path d="M195 31H252" stroke-width="15" stroke-dasharray="2 9" stroke="#adc4b7"/>
+<path d="M24 103h55v24H24z" fill="#ead4af"/><circle cx="94" cy="115" r="11" fill="#faf5eb"/>
+</g>
+<g id="bike" fill="none" stroke="#344f47" stroke-width="3"><circle r="13"/><circle cx="44" r="13"/><path d="M0 0 13-19 23 0H0M23 0 37-17H14M44 0 34-26H43M8-20H18"/></g>
+<g id="line" stroke="#665b44" stroke-width="2"><path d="M0-7V12M120-7V12M0 0Q60 9 120 0" fill="none"/><path d="M12 2l22 2-1 26-21-2Z" fill="#fffaf0"/><path d="M45 4H69V31H45Z" fill="#a0b9b6"/><path d="M78 4l29-2 2 22-29 2Z" fill="#ebac74"/></g>
+<g id="shop" stroke="#72503f" stroke-width="2"><rect width="188" height="67" fill="#f3dbb7"/><path d="M0 0H188V18H0Z" fill="#b85f40"/><path d="M5 9H185" stroke="#fff4d6" stroke-width="15" stroke-dasharray="10 12"/></g>
+<path id="bank" d="M0 928C290 861 480 957 750 915S1210 853 1500 904V1070H0Z"/>
+<path id="a" d="M600 404Q647 407 672 458T700 544V857Q700 885 751 881"/>
+<path id="b" d="M600 404V471Q600 493 620 509L636 524V755Q636 847 682 876Q693 884 751 881"/>
+<path id="outer" d="M600 404V471Q600 490 573 490H235Q210 490 210 518V843Q210 867 241 867C427 868 577 908 751 881"/>
+<path id="tri" d="M-13-12 14 0-13 12Z"/>
+</defs>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" fill="#254b42" font-size="26" font-weight="600">
+<rect width="1500" height="1070" fill="#faf6ea"/>
+<text x="42" y="71" font-size="43" text-anchor="start" font-family="SimSun,serif" font-weight="bold">河湾里 · 从家到河边</text>
+<path d="M505 55H582" stroke="#ba4021" stroke-width="8"/><use href="#tri" x="581" y="55" fill="#ba4021"/>
+<text x="608" y="64" text-anchor="start">西户 → 长桌旁 → 河岸</text>
+<path d="M900 55H980" stroke="#22559b" stroke-width="8" stroke-dasharray="15 8"/><use href="#tri" x="978" y="55" fill="#22559b"/>
+<text x="1004" y="64" text-anchor="start">西户 → 侧廊 → 河岸</text>
+<text x="1440" y="35" font-size="21">北</text><path d="M1440 42 1423 88 1440 79 1457 88Z"/><path fill="#fff" d="M1442 55V77L1452 82Z"/>
+<rect y="110" width="1500" height="960" fill="#f4eddb"/>
+<path fill="#d8d7ca" stroke="#8a9385" stroke-width="2" d="M-5 110H1510V187H-5Z"/>
+<path d="M0 147H240M500 147H670M835 147H1500" stroke="white" stroke-width="4" stroke-dasharray="30 24"/>
+<text x="365" y="158" letter-spacing="10">东西主街</text>
+<path d="M690 148H816" stroke="#fffcf1" stroke-width="61" stroke-dasharray="13 10"/>
+<rect x="615" y="196" width="114" height="16" fill="#46675f"/><text x="673" y="245">公交站</text>
+<use href="#shop" x="266" y="202"/><text x="360" y="256">早餐店</text>
+<use href="#shop" x="848" y="202"/><text x="942" y="256">菜店</text>
+<use href="#shop" x="1050" y="202"/><text x="1144" y="256">诊室</text>
+<path d="M0 191H159V837L0 866ZM1342 191H1500V839L1342 820ZM254 530H459V589H254ZM1047 530H1240V589H1047ZM269 799H628V836H269ZM858 799H1234V822H858Z" fill="#d5dfb8"/>
+<rect y="200" width="156" height="630" fill="url(#grass)"/><rect x="1345" y="200" width="155" height="613" fill="url(#grass)"/>
+<use href="#tree" transform="translate(65 246) scale(0.8)"/>
+<use href="#tree" transform="translate(1390 246) scale(0.8)"/>
+<use href="#tree" transform="translate(102 335) scale(1)"/>
+<use href="#tree" transform="translate(1427 335) scale(1)"/>
+<use href="#tree" transform="translate(65 424) scale(1)"/>
+<use href="#tree" transform="translate(1390 424) scale(1)"/>
+<use href="#tree" transform="translate(102 513) scale(0.8)"/>
+<use href="#tree" transform="translate(1427 513) scale(0.8)"/>
+<use href="#tree" transform="translate(65 602) scale(1)"/>
+<use href="#tree" transform="translate(1390 602) scale(1)"/>
+<use href="#tree" transform="translate(102 691) scale(1)"/>
+<use href="#tree" transform="translate(1427 691) scale(1)"/>
+<use href="#tree" transform="translate(65 780) scale(0.8)"/>
+<use href="#tree" transform="translate(1390 780) scale(0.8)"/><use href="#house" x="290" y="305"/><text x="432" y="389" fill="#fff9e7" stroke="#814932" stroke-width="8" paint-order="stroke">西北楼 · 三层</text>
+<use href="#house" x="290" y="630"/><text x="432" y="714" fill="#fff9e7" stroke="#814932" stroke-width="8" paint-order="stroke">西南楼 · 四层</text>
+<use href="#house" x="925" y="305"/><text x="1067" y="389" fill="#fff9e7" stroke="#814932" stroke-width="8" paint-order="stroke">东北楼 · 三层</text>
+<use href="#house" x="925" y="630"/><text x="1067" y="714" fill="#fff9e7" stroke="#814932" stroke-width="8" paint-order="stroke">东南楼 · 四层</text><text x="178" y="310">西<tspan x="178" dy="36">侧</tspan><tspan x="178" dy="36">后</tspan><tspan x="178" dy="36">巷</tspan></text><text x="1294" y="310">东<tspan x="1294" dy="36">侧</tspan><tspan x="1294" dy="36">后</tspan><tspan x="1294" dy="36">巷</tspan></text>
+<use href="#tree" x="526" y="239"/>
+<use href="#tree" transform="translate(736 373) scale(1.78)"/>
+<text x="736" y="385" stroke="#d6dfa9" stroke-width="7" paint-order="stroke">香樟</text>
+<use href="#line" x="299" y="542"/><use href="#line" x="1080" y="540"/>
+<use href="#bike" x="328" y="831"/><use href="#bike" x="408" y="831"/><use href="#bike" x="1111" y="510"/>
+<path d="M574 381h24v46h-24ZM925 381h-24v46h24Z" fill="#f6ca7d" stroke="#644627" stroke-width="3"/>
+<text x="630" y="365">西户</text><text x="870" y="365">东户</text>
+<rect x="455" y="515" width="590" height="91" fill="#def1ec" opacity=".78"/>
+<rect x="455" y="515" width="590" height="91" fill="url(#glass)" stroke="#516860" stroke-width="4"/>
+<path d="M460 519H609V602H460ZM891 519H1040V602H891Z" fill="#f7e2c6" stroke="#98583b" stroke-width="5"/>
+<g stroke="#485750" stroke-width="2" fill="#faf5eb"><rect x="471" y="540" width="39" height="45"/><circle cx="490" cy="566" r="13" fill="#a7c8c2"/><path d="M476 546H488"/></g>
+<path d="M662 505V617M857 505V617" stroke="#5c7164" stroke-width="8"/>
+<text x="558" y="571">洗衣房</text><text x="966" y="571">修理间</text>
+<text x="605" y="692" font-size="21">侧<tspan x="605" dy="27">廊</tspan></text>
+<path d="M741 539H836M741 586H836" stroke="#8b6241" stroke-dasharray="25 9" stroke-width="9"/>
+<rect x="738" y="545" width="101" height="35" fill="#efc28d" stroke="#825834" stroke-width="2"/><text font-size="23" x="788" y="571">长桌</text>
+<text x="807" y="500">砖厂旧棚</text>
+<use href="#tree" x="580" y="826"/>
+<use href="#tree" x="900" y="812"/>
+<use href="#bank" fill="#aad5ce" stroke="#52867c" stroke-width="4"/><use href="#bank" fill="url(#water)"/>
+<text x="1076" y="839" letter-spacing="7">滨河慢道</text>
+<path d="M1250 824V1070H1334V824" fill="#d5b28b" stroke="#594937" stroke-width="6"/>
+<path d="M1292 826V1070" stroke="#967352" stroke-width="76" stroke-dasharray="2 14"/>
+<text x="1292" y="910">步<tspan x="1292" dy="36">行</tspan><tspan x="1292" dy="36">桥</tspan></text>
+<use href="#outer" fill="none" stroke-width="4" stroke="#b7b3a5" stroke-dasharray="4 8"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fffcf1" stroke-width="15"><use href="#a"/><use href="#b"/></g>
+<use href="#a" stroke="#ba4021" stroke-width="8"/><use href="#b" stroke="#22559b" stroke-width="8" stroke-dasharray="16 15"/></g>
+<g fill="#22559b"><use href="#tri" transform="translate(600 461) rotate(90)"/><use href="#tri" transform="translate(636 650) rotate(90)"/><use href="#tri" transform="translate(640 804) rotate(78)"/></g>
+<g fill="#ba4021"><use href="#tri" transform="translate(672 458) rotate(60)"/><use href="#tri" transform="translate(700 659) rotate(90)"/><use href="#tri" transform="translate(700 818) rotate(90)"/></g>
+<g stroke="#24453a" stroke-width="5" fill="#fff"><circle cx="600" cy="404" r="13"/><circle cx="751" cy="881" r="14"/></g>
+<circle cx="751" cy="881" r="7"/><text x="815" y="879">河岸</text>
+<text x="750" y="1004" font-size="34" letter-spacing="16" stroke="#aad5ce" stroke-width="8" paint-order="stroke">河 湾</text>
+</g></svg>

@@ -1,0 +1,12 @@
+metric,comparison,difference,lo,hi,better,worse,n
+correct,raw_group-raw_shortcut,0.0,0.0,0.0,0,0,64
+success,raw_group-raw_shortcut,0.0,0.0,0.0,0,0,64
+correct,balanced_group-balanced_shortcut,0.5068359375,0.4189453125,0.5927734375,49,0,64
+success,balanced_group-balanced_shortcut,0.494140625,0.4072265625,0.578125,49,0,64
+correct,raw_group-balanced_group,0.0,0.0,0.0,0,0,64
+success,raw_group-balanced_group,0.0,0.0,0.0,0,0,64
+correct,raw_shortcut-balanced_shortcut,0.5068359375,0.4189453125,0.5927734375,49,0,64
+success,raw_shortcut-balanced_shortcut,0.494140625,0.4072265625,0.578125,49,0,64
+correct,raw_group-missing_group,0.4853515625,0.4541015625,0.5166259765624996,64,0,64
+success,raw_group-missing_group,0.4873046875,0.45703125,0.517578125,64,0,64
+success,missing_group-random,0.0,0.0,0.0,0,0,64

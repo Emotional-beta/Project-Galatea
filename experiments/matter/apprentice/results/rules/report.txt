@@ -1,0 +1,14 @@
+Per learner 64 new pieces. hit = decision tree. blind = omit hand for action selection.
+clock = step index. original = first routine. feedback = prior full policy.
+learners/pairs = 44, pieces = 2816
+successes {'hit': 1892, 'blind': 597, 'clock': 1387, 'original': 1241, 'feedback': 1978}
+number of demonstrations Counter({4: 19, 3: 10, 1: 8, 2: 7})
+leaves Counter({3: 22, 4: 11, 2: 5, 5: 4, 6: 2})
+learners/pairs = 10, pieces = 640
+successes {'hit': 250, 'blind': 85, 'clock': 139, 'original': 136, 'feedback': 251}
+number of demonstrations Counter({1: 5, 3: 4, 2: 1})
+leaves Counter({3: 4, 4: 4, 2: 1, 5: 1})
+{'versus': 'blind', 'difference': 0.4598721590909091, 'lo': 0.33629261363636365, 'hi': 0.5855823863636364, 'better': 30, 'worse': 1, 'n': 44}
+{'versus': 'clock', 'difference': 0.17933238636363635, 'lo': 0.11221590909090909, 'hi': 0.2492986505681817, 'better': 33, 'worse': 7, 'n': 44}
+{'versus': 'original', 'difference': 0.23117897727272727, 'lo': 0.16015625, 'hi': 0.3068181818181818, 'better': 35, 'worse': 4, 'n': 44}
+{'versus': 'feedback', 'difference': -0.030539772727272728, 'lo': -0.09410511363636363, 'hi': 0.028062855113636234, 'better': 10, 'worse': 20, 'n': 44}

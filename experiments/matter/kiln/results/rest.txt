@@ -1,0 +1,5 @@
+chosen n=128 sleep=128 changed_ids=0 changed_edges=0
+high n=128 sleep=126 changed_ids=0 changed_edges=0
+fast n=96 sleep=7 changed_ids=86 changed_edges=57
+slow n=96 sleep=68 changed_ids=19 changed_edges=7
+448 matched after 512 ticks and again after pulse + 32 ticks.

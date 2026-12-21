@@ -1,0 +1,4 @@
+dose 8, 32, paired difference 0.856736 0.490555 base 0.366181 [0.346166,0.386452] higher 126 lower 2
+dose 8, 32, paired difference 0.917585 0.510324 seam_full 0.407261 [0.391917,0.423631] higher 128 lower 0
+dose 8, 32, paired difference 0.94566 0.974276 rest_full -0.028617 [-0.040331,-0.017677] higher 43 lower 85
+dose 8, 32, paired difference 1.0 0.999711 both_full 0.000289 [0.000000,0.000868] higher 1 lower 0

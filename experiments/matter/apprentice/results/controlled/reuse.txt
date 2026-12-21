@@ -1,0 +1,27 @@
+Paired differences in hit rate, percentile 95% CI, 5000 whole-key bootstrap samples over 64 keys. Empty matched pools use copy. strict_old excludes any translated move needing clipping.
+move firm memory=141/256 (0.5508), copy=100/256 (0.3906), matched=111/256 (0.4336), all_old=136/256 (0.5312), strict_old=136/256 (0.5312), fallback=44
+move soft memory=240/256 (0.9375), copy=180/256 (0.7031), matched=225/256 (0.8789), all_old=241/256 (0.9414), strict_old=239/256 (0.9336), fallback=0
+grow firm memory=144/256 (0.5625), copy=144/256 (0.5625), matched=135/256 (0.5273), all_old=162/256 (0.6328), strict_old=163/256 (0.6367), fallback=44
+grow soft memory=182/256 (0.7109), copy=108/256 (0.4219), matched=185/256 (0.7227), all_old=187/256 (0.7305), strict_old=187/256 (0.7305), fallback=0
+shift firm memory=285/512 (0.5566), copy=279/512 (0.5449), matched=278/512 (0.5430), all_old=323/512 (0.6309), strict_old=319/512 (0.6230), fallback=88
+  memory-copy +0.0117 [-0.0664, +0.0879]
+  memory-matched +0.0137 [-0.0566, +0.0840]
+  memory-all_old -0.0742 [-0.1406, -0.0078]
+  matched-copy -0.0020 [-0.0352, +0.0332]
+  all_old-copy +0.0859 [+0.0312, +0.1406]
+  all_old-matched +0.0879 [+0.0391, +0.1367]
+  memory-strict_old -0.0664 [-0.1309, -0.0020]
+  strict_old-copy +0.0781 [+0.0234, +0.1348]
+  strict_old-all_old -0.0078 [-0.0254, +0.0078]
+shift soft memory=366/512 (0.7148), copy=234/512 (0.4570), matched=351/512 (0.6855), all_old=382/512 (0.7461), strict_old=372/512 (0.7266), fallback=0
+  memory-copy +0.2578 [+0.2031, +0.3105]
+  memory-matched +0.0293 [-0.0293, +0.0879]
+  memory-all_old -0.0312 [-0.0801, +0.0195]
+  matched-copy +0.2285 [+0.1758, +0.2793]
+  all_old-copy +0.2891 [+0.2363, +0.3418]
+  all_old-matched +0.0605 [+0.0117, +0.1133]
+  memory-strict_old -0.0117 [-0.0625, +0.0410]
+  strict_old-copy +0.2695 [+0.2207, +0.3164]
+  strict_old-all_old -0.0195 [-0.0391, +0.0000]
+all firm memory=570/1024 (0.5566), copy=523/1024 (0.5107), matched=524/1024 (0.5117), all_old=621/1024 (0.6064), strict_old=618/1024 (0.6035), fallback=176
+all soft memory=788/1024 (0.7695), copy=522/1024 (0.5098), matched=761/1024 (0.7432), all_old=810/1024 (0.7910), strict_old=798/1024 (0.7793), fallback=0

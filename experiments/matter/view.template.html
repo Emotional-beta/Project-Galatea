@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怎样让材料横向传递、纵向隔开？ · Galatea 材料实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#232722;--muted:#596259;--line:#cccfc5;--orange:#c95824;--blue:#30628b;--green:#126c60;--paper:#fbfaf5}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1100px,92%);margin:auto;padding:30px 0 70px}
+header,.row,.legend,.options,.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding-bottom:12px;border-bottom:2px solid;font-size:13px;letter-spacing:.12em}
+header b{letter-spacing:.17em}
+header b:before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;background:var(--orange);transform:rotate(45deg)}
+h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.35;letter-spacing:.015em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,46px);margin:32px 0 10px}
+h2{font-size:clamp(24px,3vw,34px);margin:0 0 10px}
+p{margin:0 0 22px;color:var(--muted)}
+select{font:inherit;color:var(--ink);padding:5px 12px;background:#fffefa;border:1px solid #a6aca3;border-radius:4px;cursor:pointer}
+label{cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+input{accent-color:var(--green);width:16px;height:16px;margin:0}
+.actions{justify-content:space-between;padding:14px 0;border-block:1px solid var(--line);font-size:15px}
+.legend{gap:10px 22px;font-size:14px;padding:16px 0}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+i{font:700 15px/18px Arial;text-align:center;width:18px;height:18px;color:white;border-radius:50%;background:var(--orange)}
+.neg{background:var(--blue)}.lock{background:var(--green);border-radius:3px}
+.rod,.brace{height:0;width:22px;border-top:3px solid #515750;background:none;border-radius:0}
+.brace{border-top:2px dashed var(--green);transform:rotate(-28deg)}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px)}
+article{border-top:2px solid}
+.row{padding:12px 0;gap:6px}
+.tag{font:700 14px/1.5 monospace;letter-spacing:.08em;color:var(--muted)}
+article select{font-weight:650}
+svg{display:block;width:100%;height:auto}
+figure{margin:0;background:#f4f3eb;border-block:1px solid var(--line);padding:10px 3%}
+.small svg{max-width:278px;margin:auto}
+dl{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-bottom:1px solid var(--line);padding:14px 0;gap:8px}
+dt{font-size:13px;color:var(--muted)}
+dd{margin:0;font:600 clamp(17px,2vw,22px)/1.6 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.yes{color:var(--green)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px 36px;margin:20px 0 42px;font-size:15px}
+.notes p{margin:0}.notes b{color:var(--ink);margin-right:8px}
+section{padding-top:30px;border-top:2px solid}
+#comparison{margin:20px 0 0}
+@media(max-width:820px){dl{grid-template-columns:1fr 1fr}.options{gap:12px}.legend{gap:8px 14px}.notes{grid-template-columns:1fr}}
+@media(max-width:560px){main{padding-top:15px}body{font-size:15px}.tag{font-size:12px}article select{padding:4px;font-size:14px}figure{padding:5px 0}.row{font-size:14px}dl{grid-template-columns:1fr;padding:10px 0}dl div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}dd{font-size:15px}dt{font-size:12px}.legend,.actions{font-size:13px}header{font-size:11px}.plates{gap:10px}}
+.tab[hidden]{display:none}
+.tab{padding-top:22px;border:0}
+nav{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:10px 24px}
+button{font:inherit;color:var(--ink);background:transparent;cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:4px 9px}
+button:hover,button:focus-visible{background:#ecebe2}
+nav button{font-size:16px;font-weight:650;padding:6px 0;border:0;border-radius:0;border-bottom:3px solid transparent}
+button[aria-pressed="true"]{color:var(--green);border-color:var(--green)}
+.switches{display:flex;flex-wrap:wrap;gap:6px}
+.switches button[aria-pressed="true"]{color:white;background:var(--green)}
+.specimen{max-width:900px;margin:0 auto}
+.time{width:100%;display:flex;align-items:center;gap:14px;font-size:14px;flex-wrap:wrap}
+.time input{flex:1;width:100%;min-width:90px;cursor:pointer}
+.time output{color:var(--green);font-size:14px;font-weight:bold;min-width:9em}
+@media(max-width:640px){.time{gap:7px;font-size:13px}.time output{font-size:13px}.time span{display:none}h1 span{display:block}}
+.result{font:600 22px/1.6 ui-monospace,Consolas,monospace;color:var(--green)}
+.caption{font-size:14px;line-height:1.6;margin:12px 0}
+.phaseA,.phaseB{width:13px;height:13px;border-radius:1px;background:#126c60;display:inline-block;margin:0 5px 0 0}
+.phaseB{background:#c95824}
+.reading{border-left:3px solid var(--orange);padding:4px 15px;margin-top:18px;font-size:15px}
+.foot{border-top:1px solid var(--line);margin-top:34px;padding-top:12px;font-size:13px;color:var(--muted)}
+#seeds dl{grid-template-columns:1fr 1fr}
+@media(max-width:640px){nav{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}nav button{font-size:14px;text-align:left}#seeds dl{display:block}#seeds .row{display:block}.result{display:block;font-size:18px}h1{font-size:27px;margin-top:22px}.caption{font-size:13px}.switches button{padding:4px 6px}.tab{padding-top:16px}.reading{font-size:14px}}
+@media print{main{width:100%;padding:0}.tab[hidden]{display:block}.tab{break-before:page}.plates{break-inside:avoid}nav{display:none}}
+</style>
+<main>
+<header><b>GALATEA</b><span>材料实验手册 ／ 二维晶格</span></header>
+<h1>怎样让材料<span>横向传递、纵向隔开？</span></h1>
+<p>三种元素，两条规则。正负相邻就连一根传递信号的杆。带锁角的负元还能撑住直角。整片能传多远、能否抗剪，等排好之后再测。</p>
+<nav aria-label="四项实验">
+<button aria-pressed="true" data-panel="growth">01　晶种与方向</button>
+<button aria-pressed="false" data-panel="swap">02　只换两个位置</button>
+<button aria-pressed="false" data-panel="thermal">03　快冷与慢冷</button>
+<button aria-pressed="false" data-panel="bracing">04　斜撑放在哪里</button>
+</nav>
+<section id="growth" class="tab">
+<p>两块晶种都按棋盘排列。右片只将下方晶种的正负顺序颠倒。慢冷 96 轮后松开固定，再让所有元素自由重排 24 轮。下方统计横向通、纵向断的样片数。</p>
+<div class="actions">
+<div class="switches" id="phaseSwitch"><button data-mode="before">加工前</button><button data-mode="grid">定形后</button><button data-mode="phase" aria-pressed="true">看分界</button></div>
+<div class="options"><label>晶种<select id="patch"><option value="8">2 × 8</option><option value="2">2 × 2</option></select></label><label>样本<select id="grain"></select></label></div>
+<label class="time">加工进度<input id="time" type="range" min="0" max="13" step="1" value="13" aria-label="查看重排过程"><output id="tick" for="time"></output><span>第 96 轮后松开固定</span></label>
+</div>
+<p class="caption" id="hint"></p>
+<div id="seeds" class="plates specimen"></div>
+<p id="diagnosis" class="reading"></p>
+<div class="switches"><button id="success">看一次横通纵断</button><button id="failure">看一次没能隔开</button></div>
+<p class="caption">同一编号的左右样片配比、晶种外的初始排列和抽签相同。图中传导量取自定形后，在相对两边施加单位势差。横向通路可从左往右，也可从右往左。</p>
+</section>
+<section id="thermal" class="tab" hidden>
+<h2>同一炉原料，冷却过程改变了什么？</h2>
+<p>每片有 128 个正元、64 个负元、64 个锁角元。每组尝试相同的 24,576 次邻位交换。快冷只在最后两轮阻止拆掉更多连接的交换，慢冷逐步收紧限制。打散组将慢冷成品重新洗牌。</p>
+<div class="switches" style="margin-bottom:14px"><button id="normal">慢冷后传得更多</button><button id="exception">连接更多却断了路</button></div>
+<div class="actions">
+  <label>初始样本<select id="sample"></select></label>
+  <div class="options">
+    <label><input type="checkbox" id="braces" checked>显示斜撑</label>
+    <label><input type="checkbox" id="focusPath">突出上下贯通的分量</label>
+  </div>
+</div>
+<div class="legend">
+  <span><i>+</i>正</span><span><i class="neg">−</i>负</span><span><i class="lock">−</i>锁角（负）</span>
+  <span><i class="rod"></i>连杆</span><span><i class="brace"></i>斜撑</span>
+</div>
+<div class="plates" id="samples"></div>
+<div class="notes">
+  <p><b>传导量</b>上下左右相邻的异极点成键，每根连杆都能传递信号。上下边界施加单位势差，测量通过整片的总流量。高亮范围包括贯通分量上的所有枝杈。</p>
+  <p><b>剪切刚度</b>让上下边界横向错开，刚度越大，同样位移所需的力越大。锁角点把每对互相垂直的连杆远端用斜撑连接。斜撑只参与承力，隐藏它们只改变图示。</p>
+</div>
+</section>
+<section id="swap" class="tab" hidden>
+  <h2>只交换两个位置，哪里通了？</h2>
+  <p id="pairInfo"></p>
+  <div class="plates small specimen" id="pair"></div>
+  <p id="comparison"></p>
+  <button id="swapPath">只突出贯通的分量</button>
+</section>
+<section id="bracing" class="tab" hidden>
+  <h2>同样多的斜撑，能同样抗剪吗？</h2>
+  <p>两张棋盘都有 480 根传导杆、64 个锁角元和 225 根斜撑。斜撑用绿色虚线表示，两根叠在同一位置时图中只见一条。固定底边，把顶边轻轻向右推。</p>
+  <div class="plates specimen" id="frames"></div>
+  <p class="reading">左片下方有整排四边形可以一起歪斜。右片的斜撑分散到每一层。两片传导量相同，抵抗横向变形的能力不同。这里测的是初始剪切刚度，断裂还需要另外的规则。</p>
+</section>
+<div class="foot">Project Galatea　／　材料 01　　16 × 16 主样片　·　所有读数使用模型单位　·　页面可离线使用</div>
+</main>
+<script>
+const DATA=__DATA__;
+const $=id=>document.getElementById(id);
+const choices=Object.keys(DATA.labels);
+const sides=['fast','slow'];
+const sign=c=>c==='+';
+function lattice(grid,highlight,showBraces,other,phase=false,frame=0){
+  const n=grid.length,w=grid[0].length,cells=grid.join(''), adj=Array.from(cells,()=>[]);
+  const x=i=>i%w*24+15,y=i=>Math.floor(i/w)*24+17;
+  const rods=[],braces=[];
+  function connect(i,j){
+    if(sign(cells[i])===sign(cells[j]))return;
+    adj[i].push(j);adj[j].push(i);rods.push([i,j]);
+  }
+  adj.forEach((_,i)=>{
+    if(i%w)connect(i,i-1);
+    if(i>=w)connect(i,i-w);
+  });
+  const seen=new Set(),span=new Set();
+  for(let i=0;i<w;i++){
+    if(seen.has(i))continue;
+    const group=[i];seen.add(i);
+    for(const j of group)for(const k of adj[j])if(!seen.has(k)){
+      group.push(k);seen.add(k);
+    }
+    if(group.some(j=>j>=(n-1)*w))group.forEach(j=>span.add(j));
+  }
+  if(showBraces)adj.forEach((list,i)=>{
+    if(cells[i]!=='x')return;
+    for(const a of list)for(const b of list)if(y(a)===y(i)&&x(b)===x(i))braces.push([a,b]);
+  });
+  const opacity=i=>highlight&&!span.has(i)?0.17:1;
+  const lines=pairs=>pairs.map(([a,b])=>'<line opacity="'+opacity(a)+'" x1="'+x(a)+'" y1="'+y(a)+'" x2="'+x(b)+'" y2="'+y(b)+'"/>').join('');
+  const nodes=Array.from(cells,(c,i)=>{
+    if(phase){
+      const a=sign(c)===Boolean((i%w+Math.floor(i/w))%2);
+      return '<rect x="'+(x(i)-12)+'" y="'+(y(i)-12)+'" width="24.1" height="24.1" fill="'+(a?'#126c60':'#c95824')+'"/>';
+    }
+    const mark=other&&other[i]!==c?'<circle r="10" stroke="#232722" stroke-width="0.9" fill="none"/>':'';
+    const shape=c==='x'?'<rect x="-7" y="-7" width="14" height="14" rx="2" fill="#126c60"/>':'<circle r="7.1" fill="'+(sign(c)?'#c95824':'#30628b')+'"/>';
+    return '<g opacity="'+opacity(i)+'" transform="translate('+x(i)+' '+y(i)+')">'+mark+shape+'<path stroke="white" stroke-width="1.55" d="M-3.7 0H3.7'+(sign(c)?'M0 -3.7V3.7':'')+'"/></g>';
+  }).join('');
+  const width=w*24+6,height=n*24+10;
+  const svg='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+n+' 行 '+w+' 列晶格，'+(span.size?'上下贯通':'上下未贯通')+'"><path stroke="#848779" stroke-width="1.4" d="M8 3H'+(width-8)+'M8 '+(height-3)+'H'+(width-8)+'"/><g stroke="#126c60" stroke-width="1.6" stroke-dasharray="3 2">'+lines(braces)+'</g><g stroke="#515750" stroke-width="3.2">'+lines(rods)+'</g>'+nodes+'</svg>';
+  if(!frame)return {svg,through:span.size>0};
+  const masks=[2,n-4].map(r=>'<rect x="'+(3+(w-frame)*12)+'" y="'+(5+r*24)+'" width="'+frame*24+'" height="48" fill="none" stroke="white" stroke-width="4"/><rect x="'+(3+(w-frame)*12)+'" y="'+(5+r*24)+'" width="'+frame*24+'" height="48" fill="none" stroke="#1c2422" stroke-width="2.5" stroke-dasharray="5 3"/>').join('');
+  return {svg:svg.replace('</svg>',masks+'</svg>'),through:span.size>0};
+}
+function format(v){
+  if(!v)return '0';
+  return Math.abs(v)<0.001?v.toExponential(2):String(+v.toPrecision(4));
+}
+let focusPair=false;
+function render(id,d,main,lock=false){
+  const {svg,through}=lattice(d.grid,main?$('focusPath').checked:!lock&&focusPair,lock||main&&$('braces').checked,main||lock?null:DATA.pair.find(p=>p!==d).grid.join(''));
+  const metrics=[['上下贯通',through?'是':'否'],['传导量',format(d.g)],['剪切刚度',format(d.k)],['成键数',d.b]];
+  $(id).innerHTML='<figure>'+svg+'</figure><dl>'+metrics.map(([label,value])=>'<div><dt>'+label+'</dt><dd class="'+(value==='是'?'yes':'')+'">'+value+'</dd></div>').join('')+'</dl>';
+}
+function refresh(){
+  const entry=DATA.cases[$('sample').selectedIndex];
+  sides.forEach((key,i)=>render('result'+i,entry[key],true));
+}
+DATA.cases.forEach((d,i)=>$('sample').add(new Option(String(d.seed),i)));
+$('sample').selectedIndex=1;
+sides.forEach((key,i)=>{
+  $('samples').insertAdjacentHTML('beforeend','<article><div class="row"><b class="tag">'+(i?'B':'A')+'</b><select aria-label="'+(i?'右':'左')+'侧处理方式" id="method'+i+'"></select></div><div id="result'+i+'"></div></article>');
+  const selector=$('method'+i);
+  choices.forEach(k=>selector.add(new Option(DATA.labels[k],k)));
+  selector.value=key;
+  selector.onchange=()=>{
+    if(sides[1-i]===selector.value){
+      sides[1-i]=sides[i];$('method'+(1-i)).value=sides[i];
+    }
+    sides[i]=selector.value;refresh();
+  };
+});
+for(const id of ['sample','braces','focusPath'])$(id).onchange=refresh;
+refresh();
+DATA.pair.forEach((d,i)=>{
+  $('pair').insertAdjacentHTML('beforeend','<article><div class="row"><b>小样 '+(i?'乙':'甲')+'</b></div><div id="mini'+i+'"></div></article>');
+  render('mini'+i,d,false);
+});
+const [a,b]=DATA.pair,grid=a.grid,plus=grid.join('').split('+').length-1;
+const total=(grid.length-1)*grid[0].length+grid.length*(grid[0].length-1);
+$('pairInfo').textContent='两片各有 '+plus+' 个正点、'+(grid.join('').length-plus)+' 个负点。只数上下左右的邻接，两片都有 '+a.b+' 对异极接触、'+(total-a.b)+' 对同极接触。黑圈标出排列不同的位置。';
+$('comparison').textContent='两片的四周边界完全相同。右片从右上角出发，沿五根杆可以一直走到底边。每根杆的电阻为 1，五根串联，总传导量就是 1/5。';
+$('swapPath').onclick=()=>{focusPair=!focusPair;DATA.pair.forEach((d,i)=>render('mini'+i,d,false));$('swapPath').textContent=focusPair?'显示所有元素':'只突出贯通的分量'};
+DATA.layouts.forEach((d,i)=>{
+  $('frames').insertAdjacentHTML('beforeend','<article><div class="row"><b>'+(i?'隔行分散':'集中在上半片')+'</b></div><div id="frame'+i+'"></div></article>');
+  render('frame'+i,d,false,true);
+});
+function cooling(index){
+  $('sample').selectedIndex=index;
+  ['fast','slow'].forEach((v,i)=>{$('method'+i).value=v;sides[i]=v});
+  $('focusPath').checked=false;refresh();
+}
+$('normal').onclick=()=>cooling(1);
+$('exception').onclick=()=>cooling(DATA.cases.findIndex(d=>d.seed===11141));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(p=>p.hidden=p.id!==b.dataset.panel);
+  document.querySelectorAll('nav button').forEach(t=>t.setAttribute('aria-pressed',t===b));
+});
+let mode='phase';
+const group=()=>DATA.seeded.filter(d=>d.width===Number($('patch').value));
+function grow(){
+  const rows=group(),sample=rows[$('grain').selectedIndex];
+  const detail=mode==='phase',step=Number($('time').value),t=DATA.ticks[step],start=t<120;
+  $('tick').textContent='第 '+t+' 轮 · '+(t===0?'初始':t<96?'慢冷':t===96?'松开固定':t<120?'自由重排':'定形');
+  $('hint').innerHTML=(detail?'<i class="phaseA"></i>与<i class="phaseB"></i>表示两种相反的棋盘排法。同色格子共边就能传递，跨颜色或只碰到角就不通。':'橙色为正元，蓝色为负元，绿色方块为带锁角的负元。')+' 虚线框标出两块晶种的初始位置。';
+  $('seeds').innerHTML=['same','opposite'].map((key,i)=>{
+    const d=sample[key],count=rows.reduce((s,r)=>s+r[key].directional,0);
+    const img=lattice(d.steps[step].match(/.{16}/g),false,false,null,detail,sample.width).svg;
+    return '<article><div class="row"><b>'+(i?'下块反相':'两块同相')+'</b><span class="result">'+count+' / '+rows.length+'</span></div><figure>'+img+'</figure><dl><div><dt>定形后 · 横向传导量</dt><dd>'+format(d.x)+'</dd></div><div><dt>定形后 · 纵向传导量</dt><dd>'+format(d.y)+'</dd></div></dl></article>';
+  }).join('');
+  const d=sample.opposite;
+  $('diagnosis').textContent='样本 '+sample.seed+' 定形后　'+(d.directional?'右片形成横向通路，上下两边被分隔开。':d.y>0?'右片仍有上下通路。局部错位没有隔开整片。':'右片的两个方向都没有贯通。')+(start?' 当前展示第 '+t+' 轮，拖到最右侧可对照最终读数。':'');
+  document.querySelectorAll('#phaseSwitch button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.mode===mode));
+}
+group().forEach(r=>$('grain').add(new Option(String(r.seed),r.seed)));
+$('grain').onchange=$('patch').onchange=grow;
+$('time').oninput=()=>{if(mode!=='phase')mode=Number($('time').value)===0?'before':'grid';grow()};
+document.querySelectorAll('#phaseSwitch button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;if(mode!=='phase')$('time').value=mode==='before'?0:DATA.ticks.length-1;grow()});
+for(const k of ['success','failure'])$(k).onclick=()=>{
+  $('grain').selectedIndex=group().findIndex(r=>k==='success'?r.opposite.directional:r.opposite.y>0);
+  mode='phase';$('time').value=DATA.ticks.length-1;grow();
+};
+grow();
+</script>
+</html>

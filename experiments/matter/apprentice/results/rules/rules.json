@@ -1,0 +1,10236 @@
+[
+  {
+    "branch": "2",
+    "key": 12601609,
+    "first": 0,
+    "second": 0,
+    "n": 12,
+    "a": 0,
+    "b": 0,
+    "grain": "rows",
+    "target": "013",
+    "examples": 3,
+    "leaves": 3,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 30,
+    "blind": 30,
+    "clock": 18,
+    "original": 18,
+    "feedback": 19,
+    "tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          -3,
+          6
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            2,
+            0,
+            13
+          ],
+          "count": 3
+        },
+        "high": {
+          "move": [
+            3,
+            -2,
+            23
+          ],
+          "count": 3
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          -3,
+          6
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            2,
+            0,
+            13
+          ],
+          "count": 3
+        },
+        "high": {
+          "move": [
+            3,
+            -2,
+            23
+          ],
+          "count": 3
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        -3,
+        6
+      ],
+      [
+        2,
+        0,
+        13
+      ],
+      [
+        3,
+        -2,
+        23
+      ]
+    ],
+    "demo_ids": [
+      61,
+      73,
+      81
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          -3,
+          6
+        ],
+        [
+          2,
+          0,
+          13
+        ],
+        [
+          3,
+          -2,
+          23
+        ]
+      ],
+      [
+        [
+          0,
+          -3,
+          6
+        ],
+        [
+          2,
+          0,
+          13
+        ],
+        [
+          3,
+          -2,
+          23
+        ]
+      ],
+      [
+        [
+          0,
+          -3,
+          6
+        ],
+        [
+          2,
+          0,
+          13
+        ],
+        [
+          3,
+          -2,
+          23
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "2",
+    "key": 12601609,
+    "first": 0,
+    "second": 1,
+    "n": 12,
+    "a": 0,
+    "b": 1,
+    "grain": "rows",
+    "target": "013",
+    "examples": 2,
+    "leaves": 4,
+    "blind_leaves": 4,
+    "tests": 64,
+    "hit": 12,
+    "blind": 0,
+    "clock": 33,
+    "original": 33,
+    "feedback": 21,
+    "tree": {
+      "field": "hand",
+      "threshold": 1,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -5,
+            4
+          ],
+          "count": 4
+        },
+        "high": {
+          "field": "warm",
+          "threshold": 0,
+          "low": {
+            "move": [
+              2,
+              0,
+              13
+            ],
+            "count": 2
+          },
+          "high": {
+            "move": [
+              0,
+              -5,
+              4
+            ],
+            "count": 2
+          }
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          0,
+          19
+        ],
+        "count": 2
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -5,
+            4
+          ],
+          "count": 2
+        },
+        "high": {
+          "move": [
+            0,
+            -6,
+            12
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            2,
+            0,
+            13
+          ],
+          "count": 2
+        },
+        "high": {
+          "move": [
+            0,
+            -5,
+            4
+          ],
+          "count": 2
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        -5,
+        4
+      ],
+      [
+        2,
+        0,
+        13
+      ],
+      [
+        0,
+        -5,
+        4
+      ],
+      [
+        0,
+        -6,
+        12
+      ],
+      [
+        0,
+        -3,
+        13
+      ],
+      [
+        3,
+        0,
+        19
+      ]
+    ],
+    "demo_ids": [
+      68,
+      78
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          -5,
+          4
+        ],
+        [
+          2,
+          0,
+          13
+        ],
+        [
+          0,
+          -5,
+          4
+        ],
+        [
+          0,
+          -6,
+          12
+        ],
+        [
+          0,
+          -3,
+          13
+        ],
+        [
+          3,
+          0,
+          19
+        ]
+      ],
+      [
+        [
+          0,
+          -3,
+          4
+        ],
+        [
+          2,
+          0,
+          13
+        ],
+        [
+          0,
+          -3,
+          4
+        ],
+        [
+          3,
+          0,
+          19
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "2",
+    "key": 12601609,
+    "first": 1,
+    "second": 0,
+    "n": 12,
+    "a": 1,
+    "b": 0,
+    "grain": "rows",
+    "target": "013",
+    "examples": 1,
+    "leaves": 2,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 32,
+    "blind": 32,
+    "clock": 15,
+    "original": 15,
+    "feedback": 30,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          0,
+          13
+        ],
+        "count": 1
+      },
+      "high": {
+        "move": [
+          3,
+          -1,
+          14
+        ],
+        "count": 1
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          0,
+          13
+        ],
+        "count": 1
+      },
+      "high": {
+        "move": [
+          3,
+          -1,
+          14
+        ],
+        "count": 1
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        0,
+        13
+      ],
+      [
+        3,
+        -1,
+        14
+      ]
+    ],
+    "demo_ids": [
+      59
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          0,
+          13
+        ],
+        [
+          3,
+          -1,
+          14
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "2",
+    "key": 12601609,
+    "first": 1,
+    "second": 1,
+    "n": 12,
+    "a": 1,
+    "b": 1,
+    "grain": "rows",
+    "target": "013",
+    "examples": 1,
+    "leaves": 3,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 7,
+    "blind": 7,
+    "clock": 7,
+    "original": 7,
+    "feedback": 10,
+    "tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            2,
+            2,
+            9
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            0,
+            -5,
+            4
+          ],
+          "count": 1
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          -2,
+          23
+        ],
+        "count": 1
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            2,
+            2,
+            9
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            0,
+            -5,
+            4
+          ],
+          "count": 1
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          -2,
+          23
+        ],
+        "count": 1
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        2,
+        9
+      ],
+      [
+        0,
+        -5,
+        4
+      ],
+      [
+        3,
+        -2,
+        23
+      ]
+    ],
+    "demo_ids": [
+      64
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          2,
+          9
+        ],
+        [
+          0,
+          -5,
+          4
+        ],
+        [
+          3,
+          -2,
+          23
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "3",
+    "key": 12601609,
+    "first": 0,
+    "second": 1,
+    "n": 12,
+    "a": 0,
+    "b": 1,
+    "grain": "rows",
+    "target": "013",
+    "examples": 3,
+    "leaves": 4,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 48,
+    "blind": 0,
+    "clock": 21,
+    "original": 21,
+    "feedback": 48,
+    "tree": {
+      "field": "hand",
+      "threshold": 1,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            2,
+            1,
+            15
+          ],
+          "count": 3
+        },
+        "high": {
+          "move": [
+            0,
+            -2,
+            2
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            1,
+            -3,
+            1
+          ],
+          "count": 6
+        },
+        "high": {
+          "move": [
+            3,
+            -3,
+            8
+          ],
+          "count": 3
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          1,
+          15
+        ],
+        "count": 3
+      },
+      "high": {
+        "move": [
+          1,
+          -3,
+          1
+        ],
+        "count": 13
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        1,
+        15
+      ],
+      [
+        1,
+        -3,
+        1
+      ],
+      [
+        1,
+        -3,
+        1
+      ],
+      [
+        0,
+        -2,
+        2
+      ],
+      [
+        0,
+        -2,
+        2
+      ],
+      [
+        3,
+        -3,
+        8
+      ]
+    ],
+    "demo_ids": [
+      68,
+      69,
+      71
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          1,
+          15
+        ],
+        [
+          0,
+          -2,
+          2
+        ],
+        [
+          0,
+          -2,
+          2
+        ],
+        [
+          0,
+          -2,
+          2
+        ],
+        [
+          0,
+          -2,
+          2
+        ],
+        [
+          3,
+          -3,
+          8
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          15
+        ],
+        [
+          1,
+          -3,
+          1
+        ],
+        [
+          1,
+          -3,
+          1
+        ],
+        [
+          1,
+          -3,
+          1
+        ],
+        [
+          1,
+          -3,
+          1
+        ],
+        [
+          3,
+          -3,
+          8
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          15
+        ],
+        [
+          1,
+          -4,
+          1
+        ],
+        [
+          1,
+          -4,
+          1
+        ],
+        [
+          3,
+          -7,
+          8
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "3",
+    "key": 12601609,
+    "first": 1,
+    "second": 0,
+    "n": 12,
+    "a": 1,
+    "b": 0,
+    "grain": "rows",
+    "target": "013",
+    "examples": 3,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 50,
+    "blind": 0,
+    "clock": 10,
+    "original": 10,
+    "feedback": 51,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          1,
+          15
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            1,
+            -3,
+            1
+          ],
+          "count": 5
+        },
+        "high": {
+          "move": [
+            3,
+            -3,
+            7
+          ],
+          "count": 3
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          1,
+          15
+        ],
+        "count": 3
+      },
+      "high": {
+        "move": [
+          1,
+          -3,
+          1
+        ],
+        "count": 8
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        1,
+        15
+      ],
+      [
+        1,
+        5,
+        1
+      ],
+      [
+        3,
+        -4,
+        7
+      ],
+      [
+        1,
+        -3,
+        1
+      ],
+      [
+        1,
+        -3,
+        1
+      ],
+      [
+        3,
+        -3,
+        7
+      ]
+    ],
+    "demo_ids": [
+      58,
+      59,
+      62
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          1,
+          15
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          3,
+          -4,
+          7
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          15
+        ],
+        [
+          1,
+          -3,
+          1
+        ],
+        [
+          1,
+          -3,
+          1
+        ],
+        [
+          1,
+          -3,
+          1
+        ],
+        [
+          1,
+          -3,
+          1
+        ],
+        [
+          3,
+          -3,
+          7
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          15
+        ],
+        [
+          3,
+          -3,
+          7
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "6",
+    "key": 27007074,
+    "first": 0,
+    "second": 0,
+    "n": 12,
+    "a": 0,
+    "b": 0,
+    "grain": "rows",
+    "target": "010",
+    "examples": 1,
+    "leaves": 3,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 7,
+    "blind": 7,
+    "clock": 5,
+    "original": 5,
+    "feedback": 7,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          -2,
+          2
+        ],
+        "count": 1
+      },
+      "high": {
+        "field": "light",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            2,
+            15
+          ],
+          "count": 3
+        },
+        "high": {
+          "move": [
+            2,
+            2,
+            19
+          ],
+          "count": 1
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          -2,
+          2
+        ],
+        "count": 1
+      },
+      "high": {
+        "field": "light",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            2,
+            15
+          ],
+          "count": 3
+        },
+        "high": {
+          "move": [
+            2,
+            2,
+            19
+          ],
+          "count": 1
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        -2,
+        2
+      ],
+      [
+        1,
+        2,
+        15
+      ],
+      [
+        1,
+        -3,
+        3
+      ],
+      [
+        1,
+        2,
+        15
+      ],
+      [
+        2,
+        2,
+        19
+      ]
+    ],
+    "demo_ids": [
+      83
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          -2,
+          2
+        ],
+        [
+          1,
+          2,
+          15
+        ],
+        [
+          1,
+          -3,
+          3
+        ],
+        [
+          1,
+          2,
+          15
+        ],
+        [
+          2,
+          2,
+          19
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "6",
+    "key": 27007074,
+    "first": 0,
+    "second": 1,
+    "n": 12,
+    "a": 0,
+    "b": 1,
+    "grain": "rows",
+    "target": "010",
+    "examples": 1,
+    "leaves": 4,
+    "blind_leaves": 4,
+    "tests": 64,
+    "hit": 8,
+    "blind": 8,
+    "clock": 5,
+    "original": 5,
+    "feedback": 8,
+    "tree": {
+      "field": "light",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            8,
+            5
+          ],
+          "count": 1
+        },
+        "high": {
+          "field": "warm",
+          "threshold": 0,
+          "low": {
+            "move": [
+              0,
+              -2,
+              2
+            ],
+            "count": 1
+          },
+          "high": {
+            "move": [
+              1,
+              -3,
+              3
+            ],
+            "count": 1
+          }
+        }
+      },
+      "high": {
+        "move": [
+          2,
+          -2,
+          17
+        ],
+        "count": 1
+      }
+    },
+    "blind_tree": {
+      "field": "light",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            8,
+            5
+          ],
+          "count": 1
+        },
+        "high": {
+          "field": "warm",
+          "threshold": 0,
+          "low": {
+            "move": [
+              0,
+              -2,
+              2
+            ],
+            "count": 1
+          },
+          "high": {
+            "move": [
+              1,
+              -3,
+              3
+            ],
+            "count": 1
+          }
+        }
+      },
+      "high": {
+        "move": [
+          2,
+          -2,
+          17
+        ],
+        "count": 1
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        8,
+        5
+      ],
+      [
+        0,
+        -2,
+        2
+      ],
+      [
+        1,
+        -3,
+        3
+      ],
+      [
+        2,
+        -2,
+        17
+      ]
+    ],
+    "demo_ids": [
+      74
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          8,
+          5
+        ],
+        [
+          0,
+          -2,
+          2
+        ],
+        [
+          1,
+          -3,
+          3
+        ],
+        [
+          2,
+          -2,
+          17
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "6",
+    "key": 27007074,
+    "first": 1,
+    "second": 0,
+    "n": 12,
+    "a": 1,
+    "b": 0,
+    "grain": "rows",
+    "target": "010",
+    "examples": 1,
+    "leaves": 4,
+    "blind_leaves": 4,
+    "tests": 64,
+    "hit": 1,
+    "blind": 1,
+    "clock": 0,
+    "original": 0,
+    "feedback": 1,
+    "tree": {
+      "field": "light",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            6,
+            22
+          ],
+          "count": 1
+        },
+        "high": {
+          "field": "warm",
+          "threshold": 0,
+          "low": {
+            "move": [
+              0,
+              0,
+              1
+            ],
+            "count": 1
+          },
+          "high": {
+            "move": [
+              1,
+              -3,
+              3
+            ],
+            "count": 1
+          }
+        }
+      },
+      "high": {
+        "move": [
+          2,
+          -3,
+          23
+        ],
+        "count": 1
+      }
+    },
+    "blind_tree": {
+      "field": "light",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            6,
+            22
+          ],
+          "count": 1
+        },
+        "high": {
+          "field": "warm",
+          "threshold": 0,
+          "low": {
+            "move": [
+              0,
+              0,
+              1
+            ],
+            "count": 1
+          },
+          "high": {
+            "move": [
+              1,
+              -3,
+              3
+            ],
+            "count": 1
+          }
+        }
+      },
+      "high": {
+        "move": [
+          2,
+          -3,
+          23
+        ],
+        "count": 1
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        6,
+        22
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        -3,
+        3
+      ],
+      [
+        2,
+        -3,
+        23
+      ]
+    ],
+    "demo_ids": [
+      81
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          6,
+          22
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          -3,
+          3
+        ],
+        [
+          2,
+          -3,
+          23
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "6",
+    "key": 27007074,
+    "first": 1,
+    "second": 1,
+    "n": 12,
+    "a": 1,
+    "b": 1,
+    "grain": "rows",
+    "target": "010",
+    "examples": 3,
+    "leaves": 5,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 55,
+    "blind": 0,
+    "clock": 25,
+    "original": 22,
+    "feedback": 56,
+    "tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          6,
+          22
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 0,
+        "low": {
+          "field": "warm",
+          "threshold": 0,
+          "low": {
+            "move": [
+              0,
+              2,
+              17
+            ],
+            "count": 3
+          },
+          "high": {
+            "move": [
+              2,
+              8,
+              3
+            ],
+            "count": 3
+          }
+        },
+        "high": {
+          "field": "hand",
+          "threshold": 1,
+          "low": {
+            "move": [
+              3,
+              2,
+              21
+            ],
+            "count": 5
+          },
+          "high": {
+            "move": [
+              0,
+              -4,
+              23
+            ],
+            "count": 3
+          }
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          6,
+          22
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            2,
+            17
+          ],
+          "count": 3
+        },
+        "high": {
+          "move": [
+            3,
+            2,
+            21
+          ],
+          "count": 11
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        6,
+        22
+      ],
+      [
+        0,
+        2,
+        17
+      ],
+      [
+        0,
+        -4,
+        23
+      ],
+      [
+        3,
+        2,
+        21
+      ],
+      [
+        3,
+        2,
+        21
+      ],
+      [
+        2,
+        8,
+        3
+      ],
+      [
+        2,
+        4,
+        3
+      ]
+    ],
+    "demo_ids": [
+      53,
+      64,
+      71
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          6,
+          22
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          0,
+          -3,
+          23
+        ],
+        [
+          3,
+          2,
+          21
+        ],
+        [
+          3,
+          2,
+          21
+        ],
+        [
+          2,
+          8,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          6,
+          22
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          0,
+          -4,
+          23
+        ],
+        [
+          2,
+          6,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          22
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          0,
+          -4,
+          23
+        ],
+        [
+          3,
+          2,
+          21
+        ],
+        [
+          3,
+          2,
+          21
+        ],
+        [
+          3,
+          2,
+          21
+        ],
+        [
+          2,
+          4,
+          3
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4000,
+    "first": 0,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 1,
+    "grain": "shift",
+    "target": "013",
+    "examples": 1,
+    "leaves": 3,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 0,
+    "blind": 0,
+    "clock": 0,
+    "original": 0,
+    "feedback": 37,
+    "tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            3,
+            21
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            2,
+            -4,
+            5
+          ],
+          "count": 1
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          -1,
+          3
+        ],
+        "count": 1
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            3,
+            21
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            2,
+            -4,
+            5
+          ],
+          "count": 1
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          -1,
+          3
+        ],
+        "count": 1
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        3,
+        21
+      ],
+      [
+        2,
+        -4,
+        5
+      ],
+      [
+        3,
+        -1,
+        3
+      ]
+    ],
+    "demo_ids": [
+      14
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          3,
+          21
+        ],
+        [
+          2,
+          -4,
+          5
+        ],
+        [
+          3,
+          -1,
+          3
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4001,
+    "first": 0,
+    "second": 0,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "013",
+    "examples": 3,
+    "leaves": 4,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 49,
+    "blind": 48,
+    "clock": 44,
+    "original": 22,
+    "feedback": 52,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          -2,
+          5
+        ],
+        "count": 6
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 1,
+        "low": {
+          "move": [
+            3,
+            0,
+            21
+          ],
+          "count": 3
+        },
+        "high": {
+          "field": "hand",
+          "threshold": 2,
+          "low": {
+            "move": [
+              0,
+              -3,
+              2
+            ],
+            "count": 2
+          },
+          "high": {
+            "move": [
+              3,
+              0,
+              13
+            ],
+            "count": 3
+          }
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          -2,
+          5
+        ],
+        "count": 6
+      },
+      "high": {
+        "move": [
+          3,
+          0,
+          13
+        ],
+        "count": 8
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        -2,
+        5
+      ],
+      [
+        3,
+        0,
+        13
+      ],
+      [
+        0,
+        -3,
+        2
+      ],
+      [
+        3,
+        0,
+        13
+      ],
+      [
+        1,
+        -2,
+        5
+      ],
+      [
+        3,
+        0,
+        21
+      ],
+      [
+        1,
+        -2,
+        5
+      ],
+      [
+        3,
+        0,
+        13
+      ]
+    ],
+    "demo_ids": [
+      8,
+      9,
+      10
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          -2,
+          5
+        ],
+        [
+          0,
+          -3,
+          2
+        ],
+        [
+          0,
+          -3,
+          2
+        ],
+        [
+          3,
+          0,
+          13
+        ]
+      ],
+      [
+        [
+          1,
+          -2,
+          5
+        ],
+        [
+          3,
+          0,
+          13
+        ]
+      ],
+      [
+        [
+          1,
+          -2,
+          5
+        ],
+        [
+          3,
+          1,
+          17
+        ],
+        [
+          1,
+          -2,
+          5
+        ],
+        [
+          3,
+          0,
+          21
+        ],
+        [
+          1,
+          -2,
+          5
+        ],
+        [
+          3,
+          0,
+          21
+        ],
+        [
+          1,
+          -2,
+          5
+        ],
+        [
+          3,
+          0,
+          13
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4003,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 0,
+    "grain": "shift",
+    "target": "010",
+    "examples": 1,
+    "leaves": 3,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 21,
+    "blind": 21,
+    "clock": 21,
+    "original": 21,
+    "feedback": 32,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -5,
+            19
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            2,
+            -6,
+            17
+          ],
+          "count": 3
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          -9,
+          20
+        ],
+        "count": 3
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -5,
+            19
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            2,
+            -6,
+            17
+          ],
+          "count": 3
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          -9,
+          20
+        ],
+        "count": 3
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        -5,
+        19
+      ],
+      [
+        2,
+        -6,
+        17
+      ],
+      [
+        3,
+        -9,
+        20
+      ],
+      [
+        2,
+        -6,
+        17
+      ],
+      [
+        3,
+        -9,
+        20
+      ],
+      [
+        2,
+        -6,
+        17
+      ],
+      [
+        3,
+        -9,
+        20
+      ]
+    ],
+    "demo_ids": [
+      2
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          -5,
+          19
+        ],
+        [
+          2,
+          -6,
+          17
+        ],
+        [
+          3,
+          -9,
+          20
+        ],
+        [
+          2,
+          -6,
+          17
+        ],
+        [
+          3,
+          -9,
+          20
+        ],
+        [
+          2,
+          -6,
+          17
+        ],
+        [
+          3,
+          -9,
+          20
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4004,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 0,
+    "grain": "shift",
+    "target": "010",
+    "examples": 4,
+    "leaves": 4,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 52,
+    "blind": 0,
+    "clock": 42,
+    "original": 42,
+    "feedback": 59,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "field": "warm",
+          "threshold": 0,
+          "low": {
+            "move": [
+              2,
+              1,
+              8
+            ],
+            "count": 4
+          },
+          "high": {
+            "move": [
+              1,
+              -4,
+              19
+            ],
+            "count": 4
+          }
+        },
+        "high": {
+          "move": [
+            0,
+            1,
+            18
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          2,
+          -4,
+          24
+        ],
+        "count": 7
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            2,
+            1,
+            8
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            1,
+            -4,
+            19
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          2,
+          -4,
+          24
+        ],
+        "count": 11
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        1,
+        8
+      ],
+      [
+        1,
+        -4,
+        19
+      ],
+      [
+        2,
+        -4,
+        24
+      ],
+      [
+        2,
+        -4,
+        24
+      ],
+      [
+        0,
+        1,
+        18
+      ]
+    ],
+    "demo_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          1,
+          8
+        ],
+        [
+          1,
+          -4,
+          19
+        ],
+        [
+          2,
+          -4,
+          24
+        ],
+        [
+          2,
+          -4,
+          24
+        ],
+        [
+          0,
+          1,
+          18
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          8
+        ],
+        [
+          1,
+          -4,
+          19
+        ],
+        [
+          2,
+          -4,
+          24
+        ],
+        [
+          0,
+          1,
+          18
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          8
+        ],
+        [
+          1,
+          -4,
+          19
+        ],
+        [
+          2,
+          -4,
+          24
+        ],
+        [
+          2,
+          -4,
+          24
+        ],
+        [
+          0,
+          1,
+          18
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          8
+        ],
+        [
+          1,
+          -4,
+          19
+        ],
+        [
+          2,
+          -4,
+          24
+        ],
+        [
+          2,
+          -4,
+          24
+        ],
+        [
+          0,
+          1,
+          18
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4005,
+    "first": 0,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "010",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 64,
+    "blind": 0,
+    "clock": 60,
+    "original": 60,
+    "feedback": 64,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            1,
+            22
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            0,
+            -7,
+            6
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          1,
+          5,
+          20
+        ],
+        "count": 8
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          1,
+          22
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          1,
+          5,
+          20
+        ],
+        "count": 12
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        1,
+        22
+      ],
+      [
+        1,
+        5,
+        20
+      ],
+      [
+        1,
+        5,
+        20
+      ],
+      [
+        1,
+        5,
+        20
+      ],
+      [
+        0,
+        -4,
+        6
+      ]
+    ],
+    "demo_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          1,
+          22
+        ],
+        [
+          1,
+          5,
+          20
+        ],
+        [
+          1,
+          5,
+          20
+        ],
+        [
+          1,
+          5,
+          20
+        ],
+        [
+          0,
+          -4,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          22
+        ],
+        [
+          1,
+          5,
+          20
+        ],
+        [
+          1,
+          5,
+          20
+        ],
+        [
+          1,
+          5,
+          20
+        ],
+        [
+          0,
+          -6,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          22
+        ],
+        [
+          1,
+          5,
+          20
+        ],
+        [
+          0,
+          -7,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          22
+        ],
+        [
+          1,
+          3,
+          20
+        ],
+        [
+          0,
+          -7,
+          6
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4007,
+    "first": 0,
+    "second": 0,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "012",
+    "examples": 3,
+    "leaves": 4,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 35,
+    "blind": 35,
+    "clock": 40,
+    "original": 40,
+    "feedback": 42,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          5,
+          8
+        ],
+        "count": 7
+      },
+      "high": {
+        "field": "light",
+        "threshold": 0,
+        "low": {
+          "move": [
+            3,
+            5,
+            8
+          ],
+          "count": 2
+        },
+        "high": {
+          "field": "hand",
+          "threshold": 1,
+          "low": {
+            "move": [
+              2,
+              -4,
+              21
+            ],
+            "count": 5
+          },
+          "high": {
+            "move": [
+              2,
+              -2,
+              3
+            ],
+            "count": 3
+          }
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          5,
+          8
+        ],
+        "count": 7
+      },
+      "high": {
+        "field": "light",
+        "threshold": 0,
+        "low": {
+          "move": [
+            3,
+            5,
+            8
+          ],
+          "count": 2
+        },
+        "high": {
+          "move": [
+            2,
+            -2,
+            3
+          ],
+          "count": 8
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        3,
+        7,
+        10
+      ],
+      [
+        3,
+        5,
+        8
+      ],
+      [
+        2,
+        -4,
+        21
+      ],
+      [
+        3,
+        5,
+        8
+      ],
+      [
+        2,
+        -4,
+        21
+      ],
+      [
+        3,
+        5,
+        8
+      ],
+      [
+        3,
+        -4,
+        11
+      ],
+      [
+        2,
+        -2,
+        3
+      ]
+    ],
+    "demo_ids": [
+      8,
+      10,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          3,
+          7,
+          10
+        ],
+        [
+          3,
+          5,
+          8
+        ],
+        [
+          2,
+          -4,
+          21
+        ],
+        [
+          3,
+          5,
+          8
+        ],
+        [
+          2,
+          -4,
+          21
+        ],
+        [
+          3,
+          5,
+          8
+        ],
+        [
+          3,
+          -4,
+          11
+        ],
+        [
+          2,
+          -2,
+          3
+        ]
+      ],
+      [
+        [
+          3,
+          5,
+          10
+        ],
+        [
+          3,
+          5,
+          8
+        ],
+        [
+          2,
+          -2,
+          3
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          10
+        ],
+        [
+          2,
+          -9,
+          21
+        ],
+        [
+          3,
+          3,
+          8
+        ],
+        [
+          2,
+          -9,
+          21
+        ],
+        [
+          3,
+          3,
+          8
+        ],
+        [
+          2,
+          -2,
+          3
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4008,
+    "first": 0,
+    "second": 0,
+    "n": 16,
+    "a": 0,
+    "b": 1,
+    "grain": "shift",
+    "target": "010",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 64,
+    "blind": 0,
+    "clock": 63,
+    "original": 64,
+    "feedback": 64,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            2,
+            2,
+            24
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            1,
+            -1,
+            13
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          2,
+          -6,
+          21
+        ],
+        "count": 8
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          2,
+          24
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          2,
+          -6,
+          21
+        ],
+        "count": 12
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        2,
+        24
+      ],
+      [
+        2,
+        -6,
+        21
+      ],
+      [
+        2,
+        -6,
+        21
+      ],
+      [
+        2,
+        -4,
+        21
+      ],
+      [
+        1,
+        -1,
+        13
+      ]
+    ],
+    "demo_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          2,
+          24
+        ],
+        [
+          2,
+          -4,
+          21
+        ],
+        [
+          2,
+          -4,
+          21
+        ],
+        [
+          2,
+          -4,
+          21
+        ],
+        [
+          1,
+          -1,
+          13
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          24
+        ],
+        [
+          1,
+          -1,
+          13
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          24
+        ],
+        [
+          2,
+          -6,
+          21
+        ],
+        [
+          2,
+          -6,
+          21
+        ],
+        [
+          1,
+          -1,
+          13
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          24
+        ],
+        [
+          2,
+          -6,
+          21
+        ],
+        [
+          2,
+          -6,
+          21
+        ],
+        [
+          2,
+          -6,
+          21
+        ],
+        [
+          1,
+          -1,
+          13
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4009,
+    "first": 0,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "013",
+    "examples": 2,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 26,
+    "blind": 0,
+    "clock": 4,
+    "original": 4,
+    "feedback": 26,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          0,
+          23
+        ],
+        "count": 2
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            1,
+            -5,
+            1
+          ],
+          "count": 7
+        },
+        "high": {
+          "move": [
+            0,
+            -7,
+            23
+          ],
+          "count": 2
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          0,
+          23
+        ],
+        "count": 2
+      },
+      "high": {
+        "move": [
+          1,
+          -5,
+          1
+        ],
+        "count": 9
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        0,
+        23
+      ],
+      [
+        1,
+        -5,
+        1
+      ],
+      [
+        0,
+        -7,
+        23
+      ],
+      [
+        1,
+        -5,
+        1
+      ],
+      [
+        1,
+        -5,
+        1
+      ],
+      [
+        1,
+        -5,
+        1
+      ],
+      [
+        1,
+        -5,
+        1
+      ],
+      [
+        0,
+        -7,
+        23
+      ]
+    ],
+    "demo_ids": [
+      10,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          0,
+          23
+        ],
+        [
+          1,
+          -5,
+          1
+        ],
+        [
+          0,
+          -7,
+          23
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          23
+        ],
+        [
+          1,
+          -5,
+          1
+        ],
+        [
+          1,
+          -5,
+          1
+        ],
+        [
+          1,
+          -5,
+          1
+        ],
+        [
+          1,
+          -5,
+          1
+        ],
+        [
+          1,
+          -5,
+          1
+        ],
+        [
+          1,
+          -5,
+          1
+        ],
+        [
+          0,
+          -7,
+          23
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4011,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 0,
+    "grain": "shift",
+    "target": "013",
+    "examples": 1,
+    "leaves": 3,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 15,
+    "blind": 15,
+    "clock": 11,
+    "original": 11,
+    "feedback": 23,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            5,
+            3
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            0,
+            2,
+            14
+          ],
+          "count": 2
+        }
+      },
+      "high": {
+        "move": [
+          2,
+          -4,
+          1
+        ],
+        "count": 2
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            5,
+            3
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            0,
+            2,
+            14
+          ],
+          "count": 2
+        }
+      },
+      "high": {
+        "move": [
+          2,
+          -4,
+          1
+        ],
+        "count": 2
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        5,
+        3
+      ],
+      [
+        0,
+        2,
+        14
+      ],
+      [
+        2,
+        -4,
+        1
+      ],
+      [
+        0,
+        2,
+        14
+      ],
+      [
+        2,
+        -4,
+        1
+      ]
+    ],
+    "demo_ids": [
+      1
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          5,
+          3
+        ],
+        [
+          0,
+          2,
+          14
+        ],
+        [
+          2,
+          -4,
+          1
+        ],
+        [
+          0,
+          2,
+          14
+        ],
+        [
+          2,
+          -4,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4012,
+    "first": 1,
+    "second": 0,
+    "n": 16,
+    "a": 0,
+    "b": 0,
+    "grain": "shift",
+    "target": "013",
+    "examples": 3,
+    "leaves": 4,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 53,
+    "blind": 0,
+    "clock": 28,
+    "original": 28,
+    "feedback": 53,
+    "tree": {
+      "field": "hand",
+      "threshold": 2,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "field": "turned",
+          "threshold": 0,
+          "low": {
+            "move": [
+              0,
+              -4,
+              6
+            ],
+            "count": 3
+          },
+          "high": {
+            "move": [
+              2,
+              1,
+              18
+            ],
+            "count": 3
+          }
+        },
+        "high": {
+          "move": [
+            0,
+            0,
+            4
+          ],
+          "count": 9
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          5,
+          7
+        ],
+        "count": 3
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -4,
+            6
+          ],
+          "count": 3
+        },
+        "high": {
+          "move": [
+            2,
+            1,
+            18
+          ],
+          "count": 3
+        }
+      },
+      "high": {
+        "move": [
+          0,
+          0,
+          4
+        ],
+        "count": 12
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        -4,
+        6
+      ],
+      [
+        2,
+        1,
+        18
+      ],
+      [
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        4
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        3,
+        5,
+        7
+      ]
+    ],
+    "demo_ids": [
+      0,
+      1,
+      2
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          -4,
+          6
+        ],
+        [
+          2,
+          1,
+          18
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          3,
+          5,
+          7
+        ]
+      ],
+      [
+        [
+          0,
+          -4,
+          6
+        ],
+        [
+          2,
+          1,
+          18
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          3,
+          5,
+          7
+        ]
+      ],
+      [
+        [
+          0,
+          -4,
+          6
+        ],
+        [
+          2,
+          1,
+          18
+        ],
+        [
+          3,
+          5,
+          7
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4014,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 1,
+    "grain": "shift",
+    "target": "013",
+    "examples": 4,
+    "leaves": 4,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 22,
+    "blind": 22,
+    "clock": 31,
+    "original": 8,
+    "feedback": 35,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            -5,
+            20
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            0,
+            2,
+            9
+          ],
+          "count": 10
+        }
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            2,
+            2,
+            13
+          ],
+          "count": 9
+        },
+        "high": {
+          "move": [
+            2,
+            5,
+            24
+          ],
+          "count": 4
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            -5,
+            20
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            0,
+            2,
+            9
+          ],
+          "count": 10
+        }
+      },
+      "high": {
+        "move": [
+          2,
+          2,
+          13
+        ],
+        "count": 13
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        -5,
+        20
+      ],
+      [
+        0,
+        2,
+        9
+      ],
+      [
+        2,
+        2,
+        13
+      ],
+      [
+        0,
+        4,
+        5
+      ],
+      [
+        2,
+        2,
+        13
+      ],
+      [
+        0,
+        2,
+        9
+      ],
+      [
+        0,
+        3,
+        2
+      ],
+      [
+        2,
+        5,
+        24
+      ]
+    ],
+    "demo_ids": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          -4,
+          20
+        ],
+        [
+          0,
+          2,
+          9
+        ],
+        [
+          2,
+          5,
+          24
+        ]
+      ],
+      [
+        [
+          1,
+          -5,
+          20
+        ],
+        [
+          0,
+          2,
+          9
+        ],
+        [
+          2,
+          2,
+          13
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          2,
+          2,
+          13
+        ],
+        [
+          0,
+          2,
+          9
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          5,
+          24
+        ]
+      ],
+      [
+        [
+          1,
+          -5,
+          20
+        ],
+        [
+          0,
+          2,
+          9
+        ],
+        [
+          2,
+          2,
+          13
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          2,
+          2,
+          13
+        ],
+        [
+          0,
+          2,
+          9
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          5,
+          24
+        ]
+      ],
+      [
+        [
+          1,
+          -5,
+          20
+        ],
+        [
+          0,
+          2,
+          9
+        ],
+        [
+          2,
+          2,
+          13
+        ],
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          2,
+          2,
+          13
+        ],
+        [
+          0,
+          2,
+          9
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          24
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4015,
+    "first": 0,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "013",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 63,
+    "blind": 0,
+    "clock": 48,
+    "original": 34,
+    "feedback": 63,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          0,
+          13
+        ],
+        "count": 4
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            0,
+            -3,
+            2
+          ],
+          "count": 6
+        },
+        "high": {
+          "move": [
+            2,
+            0,
+            8
+          ],
+          "count": 4
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          0,
+          13
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          0,
+          -3,
+          2
+        ],
+        "count": 10
+      }
+    },
+    "clock_moves": [
+      [
+        3,
+        0,
+        13
+      ],
+      [
+        0,
+        -3,
+        2
+      ],
+      [
+        0,
+        -3,
+        2
+      ],
+      [
+        0,
+        -3,
+        2
+      ],
+      [
+        2,
+        0,
+        8
+      ]
+    ],
+    "demo_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          3,
+          0,
+          13
+        ],
+        [
+          0,
+          -3,
+          2
+        ],
+        [
+          2,
+          0,
+          8
+        ]
+      ],
+      [
+        [
+          3,
+          0,
+          13
+        ],
+        [
+          2,
+          0,
+          8
+        ]
+      ],
+      [
+        [
+          3,
+          0,
+          13
+        ],
+        [
+          0,
+          -3,
+          2
+        ],
+        [
+          0,
+          -3,
+          2
+        ],
+        [
+          0,
+          -3,
+          2
+        ],
+        [
+          2,
+          0,
+          8
+        ]
+      ],
+      [
+        [
+          3,
+          0,
+          13
+        ],
+        [
+          0,
+          -3,
+          2
+        ],
+        [
+          0,
+          -3,
+          2
+        ],
+        [
+          2,
+          0,
+          8
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4017,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 0,
+    "grain": "shift",
+    "target": "013",
+    "examples": 4,
+    "leaves": 4,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 58,
+    "blind": 58,
+    "clock": 63,
+    "original": 63,
+    "feedback": 59,
+    "tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          3,
+          21
+        ],
+        "count": 4
+      },
+      "high": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            -1,
+            4
+          ],
+          "count": 7
+        },
+        "high": {
+          "field": "hand",
+          "threshold": 2,
+          "low": {
+            "move": [
+              0,
+              0,
+              7
+            ],
+            "count": 5
+          },
+          "high": {
+            "move": [
+              0,
+              0,
+              7
+            ],
+            "count": 4
+          }
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          3,
+          21
+        ],
+        "count": 4
+      },
+      "high": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            -1,
+            4
+          ],
+          "count": 7
+        },
+        "high": {
+          "move": [
+            0,
+            0,
+            7
+          ],
+          "count": 9
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        3,
+        3,
+        21
+      ],
+      [
+        1,
+        -1,
+        4
+      ],
+      [
+        1,
+        6,
+        3
+      ],
+      [
+        0,
+        0,
+        7
+      ],
+      [
+        1,
+        -1,
+        4
+      ],
+      [
+        0,
+        0,
+        7
+      ],
+      [
+        1,
+        -1,
+        4
+      ],
+      [
+        0,
+        0,
+        7
+      ]
+    ],
+    "demo_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "examples_moves": [
+      [
+        [
+          3,
+          3,
+          21
+        ],
+        [
+          1,
+          -1,
+          4
+        ],
+        [
+          1,
+          6,
+          3
+        ],
+        [
+          0,
+          0,
+          7
+        ],
+        [
+          1,
+          -1,
+          4
+        ],
+        [
+          0,
+          0,
+          7
+        ],
+        [
+          1,
+          -1,
+          4
+        ],
+        [
+          0,
+          0,
+          7
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          21
+        ],
+        [
+          1,
+          -1,
+          4
+        ],
+        [
+          0,
+          0,
+          7
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          21
+        ],
+        [
+          1,
+          -1,
+          4
+        ],
+        [
+          0,
+          0,
+          7
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          21
+        ],
+        [
+          1,
+          -1,
+          4
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          0,
+          0,
+          7
+        ],
+        [
+          1,
+          -1,
+          4
+        ],
+        [
+          0,
+          0,
+          7
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4018,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 1,
+    "grain": "shift",
+    "target": "013",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 46,
+    "blind": 0,
+    "clock": 26,
+    "original": 26,
+    "feedback": 46,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          -3,
+          18
+        ],
+        "count": 4
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            0,
+            -3,
+            1
+          ],
+          "count": 13
+        },
+        "high": {
+          "move": [
+            3,
+            -6,
+            5
+          ],
+          "count": 4
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          -3,
+          18
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          0,
+          -3,
+          1
+        ],
+        "count": 17
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        -3,
+        18
+      ],
+      [
+        0,
+        -3,
+        1
+      ],
+      [
+        0,
+        -3,
+        1
+      ],
+      [
+        0,
+        -3,
+        1
+      ],
+      [
+        0,
+        -3,
+        1
+      ],
+      [
+        0,
+        -3,
+        1
+      ],
+      [
+        3,
+        -4,
+        5
+      ]
+    ],
+    "demo_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          -3,
+          18
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          3,
+          -4,
+          5
+        ]
+      ],
+      [
+        [
+          2,
+          -3,
+          18
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          3,
+          -6,
+          5
+        ]
+      ],
+      [
+        [
+          2,
+          -3,
+          18
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          3,
+          -6,
+          5
+        ]
+      ],
+      [
+        [
+          2,
+          -3,
+          18
+        ],
+        [
+          0,
+          -3,
+          1
+        ],
+        [
+          3,
+          -6,
+          5
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4019,
+    "first": 0,
+    "second": 0,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "010",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 64,
+    "blind": 0,
+    "clock": 47,
+    "original": 6,
+    "feedback": 64,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            2,
+            13
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            2,
+            -3,
+            19
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          1,
+          -3,
+          24
+        ],
+        "count": 7
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          2,
+          13
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          1,
+          -3,
+          24
+        ],
+        "count": 11
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        2,
+        13
+      ],
+      [
+        1,
+        -3,
+        24
+      ],
+      [
+        1,
+        -3,
+        24
+      ],
+      [
+        2,
+        -3,
+        19
+      ]
+    ],
+    "demo_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          2,
+          13
+        ],
+        [
+          1,
+          -3,
+          24
+        ],
+        [
+          2,
+          -3,
+          19
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          13
+        ],
+        [
+          1,
+          -3,
+          24
+        ],
+        [
+          1,
+          -3,
+          24
+        ],
+        [
+          2,
+          -3,
+          19
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          13
+        ],
+        [
+          1,
+          -3,
+          24
+        ],
+        [
+          1,
+          -3,
+          24
+        ],
+        [
+          2,
+          -3,
+          19
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          13
+        ],
+        [
+          1,
+          -3,
+          24
+        ],
+        [
+          1,
+          -3,
+          24
+        ],
+        [
+          2,
+          -3,
+          19
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4020,
+    "first": 1,
+    "second": 0,
+    "n": 16,
+    "a": 0,
+    "b": 0,
+    "grain": "shift",
+    "target": "013",
+    "examples": 2,
+    "leaves": 4,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 50,
+    "blind": 0,
+    "clock": 21,
+    "original": 21,
+    "feedback": 54,
+    "tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          1,
+          14
+        ],
+        "count": 2
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "field": "warm",
+          "threshold": 0,
+          "low": {
+            "move": [
+              1,
+              -2,
+              18
+            ],
+            "count": 2
+          },
+          "high": {
+            "move": [
+              1,
+              3,
+              1
+            ],
+            "count": 7
+          }
+        },
+        "high": {
+          "move": [
+            2,
+            -4,
+            22
+          ],
+          "count": 2
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          1,
+          14
+        ],
+        "count": 2
+      },
+      "high": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            -2,
+            18
+          ],
+          "count": 2
+        },
+        "high": {
+          "move": [
+            1,
+            3,
+            1
+          ],
+          "count": 9
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        3,
+        1,
+        14
+      ],
+      [
+        1,
+        -2,
+        18
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        0,
+        -4,
+        23
+      ],
+      [
+        2,
+        -4,
+        22
+      ]
+    ],
+    "demo_ids": [
+      0,
+      1
+    ],
+    "examples_moves": [
+      [
+        [
+          3,
+          1,
+          14
+        ],
+        [
+          1,
+          -2,
+          18
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          -4,
+          23
+        ],
+        [
+          2,
+          -4,
+          22
+        ]
+      ],
+      [
+        [
+          3,
+          1,
+          14
+        ],
+        [
+          1,
+          -2,
+          18
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          -5,
+          22
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4021,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "010",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 64,
+    "blind": 0,
+    "clock": 57,
+    "original": 57,
+    "feedback": 64,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            3,
+            1,
+            24
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            1,
+            -7,
+            15
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          -4,
+          21
+        ],
+        "count": 5
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          1,
+          24
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          3,
+          -4,
+          21
+        ],
+        "count": 9
+      }
+    },
+    "clock_moves": [
+      [
+        3,
+        1,
+        24
+      ],
+      [
+        3,
+        -3,
+        21
+      ],
+      [
+        3,
+        -4,
+        21
+      ],
+      [
+        1,
+        -4,
+        15
+      ]
+    ],
+    "demo_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          3,
+          1,
+          24
+        ],
+        [
+          3,
+          -4,
+          21
+        ],
+        [
+          3,
+          -4,
+          21
+        ],
+        [
+          1,
+          -4,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          1,
+          24
+        ],
+        [
+          3,
+          -3,
+          21
+        ],
+        [
+          1,
+          -6,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          1,
+          24
+        ],
+        [
+          3,
+          -3,
+          21
+        ],
+        [
+          3,
+          -5,
+          21
+        ],
+        [
+          1,
+          -7,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          1,
+          24
+        ],
+        [
+          1,
+          -7,
+          15
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4023,
+    "first": 0,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 1,
+    "grain": "shift",
+    "target": "011",
+    "examples": 1,
+    "leaves": 2,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 57,
+    "blind": 57,
+    "clock": 13,
+    "original": 13,
+    "feedback": 24,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          0,
+          19
+        ],
+        "count": 1
+      },
+      "high": {
+        "move": [
+          0,
+          3,
+          20
+        ],
+        "count": 1
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          0,
+          19
+        ],
+        "count": 1
+      },
+      "high": {
+        "move": [
+          0,
+          3,
+          20
+        ],
+        "count": 1
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        0,
+        19
+      ],
+      [
+        0,
+        3,
+        20
+      ]
+    ],
+    "demo_ids": [
+      7
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          0,
+          19
+        ],
+        [
+          0,
+          3,
+          20
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4025,
+    "first": 1,
+    "second": 0,
+    "n": 16,
+    "a": 0,
+    "b": 1,
+    "grain": "shift",
+    "target": "010",
+    "examples": 3,
+    "leaves": 3,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 15,
+    "blind": 15,
+    "clock": 3,
+    "original": 3,
+    "feedback": 21,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          5,
+          6
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "light",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            1,
+            16
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            1,
+            8,
+            17
+          ],
+          "count": 3
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          5,
+          6
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "light",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            1,
+            16
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            1,
+            8,
+            17
+          ],
+          "count": 3
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        3,
+        5,
+        6
+      ],
+      [
+        0,
+        -4,
+        13
+      ],
+      [
+        0,
+        1,
+        16
+      ],
+      [
+        1,
+        8,
+        17
+      ]
+    ],
+    "demo_ids": [
+      4,
+      5,
+      7
+    ],
+    "examples_moves": [
+      [
+        [
+          3,
+          5,
+          6
+        ],
+        [
+          0,
+          -4,
+          13
+        ],
+        [
+          0,
+          1,
+          16
+        ],
+        [
+          1,
+          8,
+          17
+        ]
+      ],
+      [
+        [
+          3,
+          5,
+          6
+        ],
+        [
+          0,
+          -6,
+          13
+        ],
+        [
+          0,
+          1,
+          16
+        ],
+        [
+          1,
+          8,
+          17
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          6
+        ],
+        [
+          1,
+          3,
+          17
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4026,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 1,
+    "grain": "shift",
+    "target": "011",
+    "examples": 4,
+    "leaves": 5,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 38,
+    "blind": 51,
+    "clock": 49,
+    "original": 26,
+    "feedback": 46,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          -3,
+          18
+        ],
+        "count": 4
+      },
+      "high": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -7,
+            20
+          ],
+          "count": 4
+        },
+        "high": {
+          "field": "hand",
+          "threshold": 1,
+          "low": {
+            "move": [
+              2,
+              -5,
+              23
+            ],
+            "count": 4
+          },
+          "high": {
+            "field": "hand",
+            "threshold": 2,
+            "low": {
+              "move": [
+                1,
+                -4,
+                1
+              ],
+              "count": 2
+            },
+            "high": {
+              "move": [
+                0,
+                -2,
+                3
+              ],
+              "count": 2
+            }
+          }
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          -3,
+          18
+        ],
+        "count": 4
+      },
+      "high": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -7,
+            20
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            2,
+            -5,
+            23
+          ],
+          "count": 8
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        -3,
+        18
+      ],
+      [
+        0,
+        -7,
+        20
+      ],
+      [
+        2,
+        -5,
+        23
+      ],
+      [
+        1,
+        -4,
+        1
+      ],
+      [
+        0,
+        -2,
+        3
+      ],
+      [
+        1,
+        1,
+        18
+      ],
+      [
+        2,
+        -5,
+        23
+      ]
+    ],
+    "demo_ids": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          -3,
+          18
+        ],
+        [
+          0,
+          -4,
+          20
+        ],
+        [
+          2,
+          -4,
+          23
+        ]
+      ],
+      [
+        [
+          1,
+          -3,
+          18
+        ],
+        [
+          0,
+          -6,
+          20
+        ],
+        [
+          2,
+          -5,
+          23
+        ]
+      ],
+      [
+        [
+          1,
+          -3,
+          18
+        ],
+        [
+          0,
+          -7,
+          20
+        ],
+        [
+          1,
+          -4,
+          1
+        ],
+        [
+          1,
+          -4,
+          1
+        ],
+        [
+          0,
+          -2,
+          3
+        ],
+        [
+          1,
+          1,
+          18
+        ],
+        [
+          2,
+          -5,
+          23
+        ]
+      ],
+      [
+        [
+          1,
+          -3,
+          18
+        ],
+        [
+          0,
+          -7,
+          20
+        ],
+        [
+          2,
+          -5,
+          23
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4027,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 0,
+    "grain": "shift",
+    "target": "011",
+    "examples": 1,
+    "leaves": 3,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 44,
+    "blind": 44,
+    "clock": 22,
+    "original": 22,
+    "feedback": 47,
+    "tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          0,
+          18
+        ],
+        "count": 1
+      },
+      "high": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            3,
+            3,
+            11
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            0,
+            -5,
+            23
+          ],
+          "count": 1
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          0,
+          18
+        ],
+        "count": 1
+      },
+      "high": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            3,
+            3,
+            11
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            0,
+            -5,
+            23
+          ],
+          "count": 1
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        0,
+        18
+      ],
+      [
+        3,
+        3,
+        11
+      ],
+      [
+        0,
+        -5,
+        23
+      ]
+    ],
+    "demo_ids": [
+      3
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          0,
+          18
+        ],
+        [
+          3,
+          3,
+          11
+        ],
+        [
+          0,
+          -5,
+          23
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4029,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 1,
+    "grain": "shift",
+    "target": "010",
+    "examples": 1,
+    "leaves": 2,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 28,
+    "blind": 28,
+    "clock": 2,
+    "original": 2,
+    "feedback": 3,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          1,
+          24
+        ],
+        "count": 1
+      },
+      "high": {
+        "move": [
+          1,
+          3,
+          14
+        ],
+        "count": 1
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          1,
+          24
+        ],
+        "count": 1
+      },
+      "high": {
+        "move": [
+          1,
+          3,
+          14
+        ],
+        "count": 1
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        1,
+        24
+      ],
+      [
+        1,
+        3,
+        14
+      ]
+    ],
+    "demo_ids": [
+      6
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          1,
+          24
+        ],
+        [
+          1,
+          3,
+          14
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4031,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 1,
+    "grain": "shift",
+    "target": "013",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 59,
+    "blind": 0,
+    "clock": 55,
+    "original": 55,
+    "feedback": 61,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          0,
+          8
+        ],
+        "count": 4
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            3,
+            5,
+            23
+          ],
+          "count": 6
+        },
+        "high": {
+          "move": [
+            1,
+            -9,
+            16
+          ],
+          "count": 4
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          0,
+          8
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          3,
+          5,
+          23
+        ],
+        "count": 10
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        0,
+        8
+      ],
+      [
+        3,
+        5,
+        23
+      ],
+      [
+        3,
+        5,
+        23
+      ],
+      [
+        3,
+        5,
+        23
+      ],
+      [
+        3,
+        5,
+        23
+      ],
+      [
+        1,
+        -4,
+        16
+      ]
+    ],
+    "demo_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          0,
+          8
+        ],
+        [
+          3,
+          5,
+          23
+        ],
+        [
+          3,
+          5,
+          23
+        ],
+        [
+          3,
+          5,
+          23
+        ],
+        [
+          3,
+          5,
+          23
+        ],
+        [
+          1,
+          -4,
+          16
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          8
+        ],
+        [
+          1,
+          -6,
+          16
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          8
+        ],
+        [
+          3,
+          5,
+          23
+        ],
+        [
+          3,
+          5,
+          23
+        ],
+        [
+          1,
+          -9,
+          16
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          8
+        ],
+        [
+          1,
+          -9,
+          16
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4032,
+    "first": 0,
+    "second": 0,
+    "n": 16,
+    "a": 0,
+    "b": 0,
+    "grain": "shift",
+    "target": "013",
+    "examples": 2,
+    "leaves": 6,
+    "blind_leaves": 4,
+    "tests": 64,
+    "hit": 19,
+    "blind": 0,
+    "clock": 19,
+    "original": 19,
+    "feedback": 5,
+    "tree": {
+      "field": "hand",
+      "threshold": 2,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "field": "turned",
+          "threshold": 0,
+          "low": {
+            "move": [
+              1,
+              4,
+              6
+            ],
+            "count": 2
+          },
+          "high": {
+            "move": [
+              0,
+              -9,
+              1
+            ],
+            "count": 3
+          }
+        },
+        "high": {
+          "field": "light",
+          "threshold": 0,
+          "low": {
+            "move": [
+              0,
+              0,
+              18
+            ],
+            "count": 4
+          },
+          "high": {
+            "field": "hand",
+            "threshold": 1,
+            "low": {
+              "move": [
+                2,
+                -4,
+                17
+              ],
+              "count": 3
+            },
+            "high": {
+              "move": [
+                2,
+                -4,
+                17
+              ],
+              "count": 1
+            }
+          }
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          0,
+          24
+        ],
+        "count": 2
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            4,
+            6
+          ],
+          "count": 2
+        },
+        "high": {
+          "move": [
+            0,
+            -9,
+            1
+          ],
+          "count": 3
+        }
+      },
+      "high": {
+        "field": "light",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            0,
+            18
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            2,
+            -4,
+            17
+          ],
+          "count": 6
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        4,
+        6
+      ],
+      [
+        0,
+        0,
+        18
+      ],
+      [
+        0,
+        -1,
+        16
+      ],
+      [
+        0,
+        0,
+        18
+      ],
+      [
+        2,
+        -4,
+        17
+      ],
+      [
+        2,
+        -4,
+        17
+      ],
+      [
+        2,
+        -4,
+        17
+      ],
+      [
+        3,
+        0,
+        24
+      ]
+    ],
+    "demo_ids": [
+      0,
+      3
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          4,
+          6
+        ],
+        [
+          0,
+          0,
+          18
+        ],
+        [
+          0,
+          -1,
+          16
+        ],
+        [
+          0,
+          0,
+          18
+        ],
+        [
+          2,
+          -4,
+          17
+        ],
+        [
+          2,
+          -4,
+          17
+        ],
+        [
+          2,
+          -4,
+          17
+        ],
+        [
+          3,
+          0,
+          24
+        ]
+      ],
+      [
+        [
+          1,
+          3,
+          6
+        ],
+        [
+          0,
+          0,
+          18
+        ],
+        [
+          3,
+          0,
+          24
+        ],
+        [
+          0,
+          -9,
+          1
+        ],
+        [
+          0,
+          -9,
+          1
+        ],
+        [
+          1,
+          3,
+          6
+        ],
+        [
+          3,
+          0,
+          24
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4033,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "013",
+    "examples": 2,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 28,
+    "blind": 22,
+    "clock": 35,
+    "original": 35,
+    "feedback": 27,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          0,
+          16
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 1,
+        "low": {
+          "move": [
+            1,
+            -4,
+            5
+          ],
+          "count": 2
+        },
+        "high": {
+          "move": [
+            2,
+            1,
+            15
+          ],
+          "count": 3
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          0,
+          16
+        ],
+        "count": 3
+      },
+      "high": {
+        "move": [
+          2,
+          1,
+          15
+        ],
+        "count": 5
+      }
+    },
+    "clock_moves": [
+      [
+        3,
+        0,
+        16
+      ],
+      [
+        1,
+        -4,
+        5
+      ],
+      [
+        2,
+        -2,
+        14
+      ],
+      [
+        3,
+        0,
+        16
+      ],
+      [
+        1,
+        -4,
+        5
+      ],
+      [
+        2,
+        1,
+        15
+      ]
+    ],
+    "demo_ids": [
+      8,
+      9
+    ],
+    "examples_moves": [
+      [
+        [
+          3,
+          0,
+          16
+        ],
+        [
+          1,
+          -4,
+          5
+        ],
+        [
+          2,
+          -2,
+          14
+        ],
+        [
+          3,
+          0,
+          16
+        ],
+        [
+          1,
+          -4,
+          5
+        ],
+        [
+          2,
+          1,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          0,
+          16
+        ],
+        [
+          2,
+          1,
+          15
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4034,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "011",
+    "examples": 3,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 61,
+    "blind": 0,
+    "clock": 48,
+    "original": 48,
+    "feedback": 55,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          -1,
+          17
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 1,
+        "low": {
+          "move": [
+            3,
+            -5,
+            3
+          ],
+          "count": 3
+        },
+        "high": {
+          "move": [
+            0,
+            -4,
+            24
+          ],
+          "count": 3
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          -1,
+          17
+        ],
+        "count": 3
+      },
+      "high": {
+        "move": [
+          0,
+          -4,
+          24
+        ],
+        "count": 6
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        -1,
+        17
+      ],
+      [
+        0,
+        -4,
+        24
+      ],
+      [
+        3,
+        -5,
+        3
+      ]
+    ],
+    "demo_ids": [
+      8,
+      9,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          -1,
+          17
+        ],
+        [
+          0,
+          -4,
+          24
+        ],
+        [
+          3,
+          -4,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          -1,
+          17
+        ],
+        [
+          0,
+          -4,
+          24
+        ],
+        [
+          3,
+          -5,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          -1,
+          17
+        ],
+        [
+          0,
+          -4,
+          24
+        ],
+        [
+          3,
+          -5,
+          3
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4035,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "010",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 64,
+    "blind": 0,
+    "clock": 40,
+    "original": 40,
+    "feedback": 64,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            2,
+            -4,
+            11
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            3,
+            -3,
+            19
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          2,
+          0,
+          22
+        ],
+        "count": 7
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          -4,
+          11
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          2,
+          0,
+          22
+        ],
+        "count": 11
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        -4,
+        11
+      ],
+      [
+        2,
+        0,
+        22
+      ],
+      [
+        2,
+        0,
+        22
+      ],
+      [
+        3,
+        -3,
+        19
+      ],
+      [
+        3,
+        -3,
+        19
+      ]
+    ],
+    "demo_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          -4,
+          11
+        ],
+        [
+          2,
+          0,
+          22
+        ],
+        [
+          2,
+          0,
+          22
+        ],
+        [
+          3,
+          -3,
+          19
+        ]
+      ],
+      [
+        [
+          2,
+          -4,
+          11
+        ],
+        [
+          3,
+          -3,
+          19
+        ]
+      ],
+      [
+        [
+          2,
+          -4,
+          11
+        ],
+        [
+          2,
+          0,
+          22
+        ],
+        [
+          2,
+          0,
+          22
+        ],
+        [
+          2,
+          0,
+          22
+        ],
+        [
+          3,
+          -3,
+          19
+        ]
+      ],
+      [
+        [
+          2,
+          -4,
+          11
+        ],
+        [
+          2,
+          0,
+          22
+        ],
+        [
+          2,
+          0,
+          22
+        ],
+        [
+          3,
+          -3,
+          19
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4036,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 1,
+    "grain": "shift",
+    "target": "013",
+    "examples": 3,
+    "leaves": 6,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 43,
+    "blind": 0,
+    "clock": 35,
+    "original": 35,
+    "feedback": 46,
+    "tree": {
+      "field": "hand",
+      "threshold": 2,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            3,
+            -1,
+            7
+          ],
+          "count": 3
+        },
+        "high": {
+          "field": "turned",
+          "threshold": 0,
+          "low": {
+            "move": [
+              2,
+              5,
+              10
+            ],
+            "count": 3
+          },
+          "high": {
+            "field": "hand",
+            "threshold": 0,
+            "low": {
+              "move": [
+                1,
+                -2,
+                10
+              ],
+              "count": 2
+            },
+            "high": {
+              "field": "hand",
+              "threshold": 1,
+              "low": {
+                "move": [
+                  3,
+                  2,
+                  3
+                ],
+                "count": 3
+              },
+              "high": {
+                "move": [
+                  2,
+                  2,
+                  8
+                ],
+                "count": 2
+              }
+            }
+          }
+        }
+      },
+      "high": {
+        "move": [
+          0,
+          -2,
+          21
+        ],
+        "count": 3
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          -1,
+          7
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            2,
+            5,
+            10
+          ],
+          "count": 3
+        },
+        "high": {
+          "move": [
+            3,
+            2,
+            3
+          ],
+          "count": 10
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        3,
+        -1,
+        7
+      ],
+      [
+        2,
+        5,
+        10
+      ],
+      [
+        2,
+        2,
+        8
+      ],
+      [
+        3,
+        2,
+        3
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        3,
+        2,
+        3
+      ],
+      [
+        0,
+        -2,
+        21
+      ]
+    ],
+    "demo_ids": [
+      12,
+      13,
+      14
+    ],
+    "examples_moves": [
+      [
+        [
+          3,
+          -1,
+          7
+        ],
+        [
+          2,
+          5,
+          10
+        ],
+        [
+          2,
+          2,
+          8
+        ],
+        [
+          3,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          1
+        ],
+        [
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          -2,
+          21
+        ]
+      ],
+      [
+        [
+          3,
+          -1,
+          7
+        ],
+        [
+          2,
+          5,
+          10
+        ],
+        [
+          1,
+          -2,
+          10
+        ],
+        [
+          1,
+          -2,
+          10
+        ],
+        [
+          3,
+          2,
+          3
+        ],
+        [
+          0,
+          -2,
+          21
+        ]
+      ],
+      [
+        [
+          3,
+          -1,
+          7
+        ],
+        [
+          2,
+          5,
+          10
+        ],
+        [
+          0,
+          -2,
+          21
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4040,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 1,
+    "grain": "shift",
+    "target": "013",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 37,
+    "blind": 0,
+    "clock": 23,
+    "original": 34,
+    "feedback": 37,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          -3,
+          7
+        ],
+        "count": 4
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            0,
+            -4,
+            16
+          ],
+          "count": 11
+        },
+        "high": {
+          "move": [
+            1,
+            5,
+            24
+          ],
+          "count": 4
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          2,
+          -3,
+          7
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          0,
+          -4,
+          16
+        ],
+        "count": 15
+      }
+    },
+    "clock_moves": [
+      [
+        2,
+        -3,
+        7
+      ],
+      [
+        0,
+        -3,
+        12
+      ],
+      [
+        0,
+        -4,
+        16
+      ],
+      [
+        0,
+        -5,
+        16
+      ],
+      [
+        1,
+        5,
+        24
+      ],
+      [
+        0,
+        -4,
+        16
+      ],
+      [
+        1,
+        5,
+        24
+      ]
+    ],
+    "demo_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "examples_moves": [
+      [
+        [
+          2,
+          -3,
+          7
+        ],
+        [
+          0,
+          -3,
+          12
+        ],
+        [
+          0,
+          -4,
+          16
+        ],
+        [
+          0,
+          -4,
+          16
+        ],
+        [
+          0,
+          -4,
+          16
+        ],
+        [
+          0,
+          -4,
+          16
+        ],
+        [
+          1,
+          5,
+          24
+        ]
+      ],
+      [
+        [
+          2,
+          -3,
+          7
+        ],
+        [
+          0,
+          -3,
+          12
+        ],
+        [
+          0,
+          -3,
+          12
+        ],
+        [
+          0,
+          -5,
+          16
+        ],
+        [
+          1,
+          5,
+          24
+        ]
+      ],
+      [
+        [
+          2,
+          -3,
+          7
+        ],
+        [
+          1,
+          5,
+          24
+        ]
+      ],
+      [
+        [
+          2,
+          -3,
+          7
+        ],
+        [
+          0,
+          -5,
+          16
+        ],
+        [
+          0,
+          -5,
+          16
+        ],
+        [
+          0,
+          -5,
+          16
+        ],
+        [
+          1,
+          3,
+          24
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4041,
+    "first": 1,
+    "second": 0,
+    "n": 16,
+    "a": 0,
+    "b": 1,
+    "grain": "shift",
+    "target": "013",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 52,
+    "blind": 0,
+    "clock": 48,
+    "original": 48,
+    "feedback": 62,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          0,
+          5
+        ],
+        "count": 4
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            2,
+            6,
+            13
+          ],
+          "count": 6
+        },
+        "high": {
+          "move": [
+            0,
+            -1,
+            10
+          ],
+          "count": 4
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          0,
+          5
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          2,
+          6,
+          13
+        ],
+        "count": 10
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        0,
+        5
+      ],
+      [
+        2,
+        6,
+        13
+      ],
+      [
+        2,
+        6,
+        13
+      ],
+      [
+        2,
+        6,
+        13
+      ],
+      [
+        2,
+        6,
+        13
+      ],
+      [
+        0,
+        -1,
+        10
+      ]
+    ],
+    "demo_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          0,
+          5
+        ],
+        [
+          2,
+          6,
+          13
+        ],
+        [
+          2,
+          6,
+          13
+        ],
+        [
+          2,
+          6,
+          13
+        ],
+        [
+          2,
+          6,
+          13
+        ],
+        [
+          0,
+          -1,
+          10
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          5
+        ],
+        [
+          2,
+          6,
+          13
+        ],
+        [
+          2,
+          6,
+          13
+        ],
+        [
+          0,
+          -1,
+          10
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          5
+        ],
+        [
+          0,
+          -1,
+          10
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          5
+        ],
+        [
+          0,
+          -1,
+          10
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4042,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "010",
+    "examples": 2,
+    "leaves": 2,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 19,
+    "blind": 19,
+    "clock": 10,
+    "original": 10,
+    "feedback": 19,
+    "tree": {
+      "field": "light",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          -5,
+          8
+        ],
+        "count": 3
+      },
+      "high": {
+        "move": [
+          3,
+          -1,
+          12
+        ],
+        "count": 2
+      }
+    },
+    "blind_tree": {
+      "field": "light",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          -5,
+          8
+        ],
+        "count": 3
+      },
+      "high": {
+        "move": [
+          3,
+          -1,
+          12
+        ],
+        "count": 2
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        -5,
+        8
+      ],
+      [
+        1,
+        -5,
+        8
+      ],
+      [
+        3,
+        -1,
+        12
+      ]
+    ],
+    "demo_ids": [
+      10,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          -5,
+          8
+        ],
+        [
+          1,
+          -5,
+          8
+        ],
+        [
+          3,
+          -1,
+          12
+        ]
+      ],
+      [
+        [
+          1,
+          -5,
+          8
+        ],
+        [
+          3,
+          -1,
+          12
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4043,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 1,
+    "grain": "shift",
+    "target": "013",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 48,
+    "blind": 0,
+    "clock": 33,
+    "original": 33,
+    "feedback": 48,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          3,
+          19
+        ],
+        "count": 4
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            2,
+            4,
+            18
+          ],
+          "count": 18
+        },
+        "high": {
+          "move": [
+            1,
+            3,
+            3
+          ],
+          "count": 4
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          3,
+          19
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          2,
+          4,
+          18
+        ],
+        "count": 22
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        3,
+        19
+      ],
+      [
+        2,
+        4,
+        18
+      ],
+      [
+        2,
+        4,
+        18
+      ],
+      [
+        2,
+        4,
+        18
+      ],
+      [
+        2,
+        4,
+        18
+      ],
+      [
+        2,
+        4,
+        18
+      ],
+      [
+        2,
+        4,
+        18
+      ],
+      [
+        1,
+        3,
+        3
+      ]
+    ],
+    "demo_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          3,
+          19
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          19
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          19
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          19
+        ],
+        [
+          2,
+          3,
+          18
+        ],
+        [
+          2,
+          3,
+          18
+        ],
+        [
+          2,
+          3,
+          18
+        ],
+        [
+          2,
+          3,
+          18
+        ],
+        [
+          1,
+          3,
+          3
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4048,
+    "first": 0,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 1,
+    "grain": "shift",
+    "target": "010",
+    "examples": 3,
+    "leaves": 4,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 60,
+    "blind": 0,
+    "clock": 1,
+    "original": 3,
+    "feedback": 54,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            3,
+            5,
+            14
+          ],
+          "count": 3
+        },
+        "high": {
+          "field": "light",
+          "threshold": 0,
+          "low": {
+            "move": [
+              2,
+              6,
+              20
+            ],
+            "count": 6
+          },
+          "high": {
+            "move": [
+              0,
+              1,
+              2
+            ],
+            "count": 3
+          }
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          8,
+          11
+        ],
+        "count": 7
+      }
+    },
+    "blind_tree": {
+      "field": "light",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            3,
+            5,
+            14
+          ],
+          "count": 3
+        },
+        "high": {
+          "move": [
+            2,
+            6,
+            20
+          ],
+          "count": 6
+        }
+      },
+      "high": {
+        "move": [
+          3,
+          8,
+          11
+        ],
+        "count": 10
+      }
+    },
+    "clock_moves": [
+      [
+        3,
+        5,
+        14
+      ],
+      [
+        2,
+        -4,
+        23
+      ],
+      [
+        2,
+        6,
+        20
+      ],
+      [
+        3,
+        8,
+        11
+      ],
+      [
+        2,
+        6,
+        20
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        -2,
+        4
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "demo_ids": [
+      4,
+      5,
+      7
+    ],
+    "examples_moves": [
+      [
+        [
+          3,
+          5,
+          14
+        ],
+        [
+          2,
+          -4,
+          23
+        ],
+        [
+          2,
+          6,
+          20
+        ],
+        [
+          2,
+          -4,
+          23
+        ],
+        [
+          2,
+          6,
+          20
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          3,
+          5,
+          14
+        ],
+        [
+          2,
+          -6,
+          23
+        ],
+        [
+          2,
+          6,
+          20
+        ],
+        [
+          3,
+          8,
+          11
+        ],
+        [
+          3,
+          8,
+          11
+        ],
+        [
+          3,
+          8,
+          11
+        ],
+        [
+          3,
+          -2,
+          4
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          14
+        ],
+        [
+          3,
+          3,
+          11
+        ],
+        [
+          3,
+          3,
+          11
+        ],
+        [
+          3,
+          3,
+          11
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4049,
+    "first": 0,
+    "second": 0,
+    "n": 16,
+    "a": 0,
+    "b": 0,
+    "grain": "shift",
+    "target": "010",
+    "examples": 1,
+    "leaves": 3,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 26,
+    "blind": 26,
+    "clock": 26,
+    "original": 26,
+    "feedback": 27,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -3,
+            5
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            3,
+            3,
+            23
+          ],
+          "count": 3
+        }
+      },
+      "high": {
+        "move": [
+          1,
+          0,
+          1
+        ],
+        "count": 3
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -3,
+            5
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            3,
+            3,
+            23
+          ],
+          "count": 3
+        }
+      },
+      "high": {
+        "move": [
+          1,
+          0,
+          1
+        ],
+        "count": 3
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        -3,
+        5
+      ],
+      [
+        3,
+        3,
+        23
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        3,
+        3,
+        23
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        3,
+        3,
+        23
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "demo_ids": [
+      2
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          -3,
+          5
+        ],
+        [
+          3,
+          3,
+          23
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          3,
+          3,
+          23
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          3,
+          3,
+          23
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4051,
+    "first": 0,
+    "second": 0,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "010",
+    "examples": 2,
+    "leaves": 5,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 50,
+    "blind": 0,
+    "clock": 63,
+    "original": 60,
+    "feedback": 45,
+    "tree": {
+      "field": "hand",
+      "threshold": 1,
+      "low": {
+        "field": "hand",
+        "threshold": 0,
+        "low": {
+          "field": "warm",
+          "threshold": 0,
+          "low": {
+            "move": [
+              3,
+              1,
+              20
+            ],
+            "count": 2
+          },
+          "high": {
+            "move": [
+              2,
+              -2,
+              23
+            ],
+            "count": 2
+          }
+        },
+        "high": {
+          "move": [
+            3,
+            -5,
+            21
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            1,
+            3,
+            3
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            3,
+            -5,
+            21
+          ],
+          "count": 1
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          1,
+          20
+        ],
+        "count": 2
+      },
+      "high": {
+        "move": [
+          3,
+          -5,
+          21
+        ],
+        "count": 11
+      }
+    },
+    "clock_moves": [
+      [
+        3,
+        1,
+        20
+      ],
+      [
+        3,
+        -5,
+        21
+      ],
+      [
+        3,
+        -5,
+        21
+      ],
+      [
+        3,
+        -5,
+        21
+      ],
+      [
+        2,
+        -2,
+        23
+      ],
+      [
+        3,
+        -5,
+        21
+      ],
+      [
+        3,
+        -5,
+        21
+      ],
+      [
+        2,
+        -2,
+        23
+      ]
+    ],
+    "demo_ids": [
+      10,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          3,
+          1,
+          20
+        ],
+        [
+          3,
+          -5,
+          21
+        ],
+        [
+          3,
+          -5,
+          21
+        ],
+        [
+          3,
+          -5,
+          21
+        ],
+        [
+          2,
+          -2,
+          23
+        ]
+      ],
+      [
+        [
+          3,
+          1,
+          20
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          3,
+          -5,
+          21
+        ],
+        [
+          3,
+          -5,
+          21
+        ],
+        [
+          2,
+          -2,
+          23
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4052,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "013",
+    "examples": 1,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 32,
+    "blind": 0,
+    "clock": 5,
+    "original": 5,
+    "feedback": 22,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          1,
+          22
+        ],
+        "count": 1
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 2,
+        "low": {
+          "move": [
+            2,
+            -4,
+            21
+          ],
+          "count": 2
+        },
+        "high": {
+          "move": [
+            1,
+            -2,
+            22
+          ],
+          "count": 1
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          3,
+          1,
+          22
+        ],
+        "count": 1
+      },
+      "high": {
+        "move": [
+          2,
+          -4,
+          21
+        ],
+        "count": 3
+      }
+    },
+    "clock_moves": [
+      [
+        3,
+        1,
+        22
+      ],
+      [
+        2,
+        -4,
+        21
+      ],
+      [
+        2,
+        -4,
+        21
+      ],
+      [
+        1,
+        -2,
+        22
+      ]
+    ],
+    "demo_ids": [
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          3,
+          1,
+          22
+        ],
+        [
+          2,
+          -4,
+          21
+        ],
+        [
+          2,
+          -4,
+          21
+        ],
+        [
+          1,
+          -2,
+          22
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4054,
+    "first": 0,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "012",
+    "examples": 4,
+    "leaves": 3,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 63,
+    "blind": 60,
+    "clock": 30,
+    "original": 30,
+    "feedback": 56,
+    "tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          2,
+          11
+        ],
+        "count": 4
+      },
+      "high": {
+        "field": "hand",
+        "threshold": 1,
+        "low": {
+          "move": [
+            3,
+            8,
+            8
+          ],
+          "count": 1
+        },
+        "high": {
+          "move": [
+            2,
+            4,
+            6
+          ],
+          "count": 4
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "warm",
+      "threshold": 0,
+      "low": {
+        "move": [
+          0,
+          2,
+          11
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          2,
+          4,
+          6
+        ],
+        "count": 5
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        2,
+        11
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        2,
+        4,
+        6
+      ]
+    ],
+    "demo_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          2,
+          11
+        ],
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          11
+        ],
+        [
+          3,
+          8,
+          8
+        ],
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          11
+        ],
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          11
+        ],
+        [
+          2,
+          3,
+          6
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4055,
+    "first": 1,
+    "second": 0,
+    "n": 16,
+    "a": 1,
+    "b": 1,
+    "grain": "shift",
+    "target": "010",
+    "examples": 4,
+    "leaves": 4,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 64,
+    "blind": 0,
+    "clock": 39,
+    "original": 32,
+    "feedback": 64,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "field": "warm",
+          "threshold": 0,
+          "low": {
+            "move": [
+              0,
+              -1,
+              15
+            ],
+            "count": 4
+          },
+          "high": {
+            "move": [
+              1,
+              6,
+              16
+            ],
+            "count": 4
+          }
+        },
+        "high": {
+          "move": [
+            2,
+            -4,
+            24
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          0,
+          2,
+          17
+        ],
+        "count": 9
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -1,
+            15
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            1,
+            6,
+            16
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          0,
+          2,
+          17
+        ],
+        "count": 13
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        -1,
+        15
+      ],
+      [
+        1,
+        6,
+        16
+      ],
+      [
+        0,
+        2,
+        17
+      ],
+      [
+        0,
+        2,
+        17
+      ],
+      [
+        2,
+        -4,
+        24
+      ],
+      [
+        0,
+        2,
+        17
+      ],
+      [
+        2,
+        -4,
+        24
+      ]
+    ],
+    "demo_ids": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          -1,
+          15
+        ],
+        [
+          1,
+          6,
+          16
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          2,
+          -4,
+          24
+        ]
+      ],
+      [
+        [
+          0,
+          -1,
+          15
+        ],
+        [
+          1,
+          6,
+          16
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          2,
+          -4,
+          24
+        ]
+      ],
+      [
+        [
+          0,
+          -1,
+          15
+        ],
+        [
+          1,
+          5,
+          16
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          2,
+          -4,
+          24
+        ]
+      ],
+      [
+        [
+          0,
+          -1,
+          15
+        ],
+        [
+          1,
+          3,
+          16
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          2,
+          -4,
+          24
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4056,
+    "first": 0,
+    "second": 0,
+    "n": 16,
+    "a": 0,
+    "b": 1,
+    "grain": "shift",
+    "target": "011",
+    "examples": 3,
+    "leaves": 2,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 28,
+    "blind": 23,
+    "clock": 22,
+    "original": 26,
+    "feedback": 58,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          -8,
+          23
+        ],
+        "count": 8
+      },
+      "high": {
+        "move": [
+          0,
+          -5,
+          3
+        ],
+        "count": 3
+      }
+    },
+    "blind_tree": {
+      "field": "light",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          -8,
+          23
+        ],
+        "count": 6
+      },
+      "high": {
+        "move": [
+          0,
+          -5,
+          3
+        ],
+        "count": 5
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        -8,
+        23
+      ],
+      [
+        1,
+        -8,
+        23
+      ],
+      [
+        0,
+        -5,
+        3
+      ],
+      [
+        1,
+        -5,
+        1
+      ],
+      [
+        0,
+        -5,
+        3
+      ]
+    ],
+    "demo_ids": [
+      5,
+      6,
+      7
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          -6,
+          23
+        ],
+        [
+          1,
+          -6,
+          23
+        ],
+        [
+          0,
+          -5,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          -8,
+          23
+        ],
+        [
+          1,
+          -8,
+          23
+        ],
+        [
+          0,
+          -5,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          -8,
+          23
+        ],
+        [
+          1,
+          -8,
+          23
+        ],
+        [
+          1,
+          -5,
+          1
+        ],
+        [
+          1,
+          -5,
+          1
+        ],
+        [
+          0,
+          -5,
+          3
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4057,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 0,
+    "b": 0,
+    "grain": "shift",
+    "target": "010",
+    "examples": 3,
+    "leaves": 4,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 58,
+    "blind": 0,
+    "clock": 24,
+    "original": 20,
+    "feedback": 38,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -4,
+            8
+          ],
+          "count": 3
+        },
+        "high": {
+          "field": "light",
+          "threshold": 0,
+          "low": {
+            "move": [
+              2,
+              2,
+              12
+            ],
+            "count": 7
+          },
+          "high": {
+            "move": [
+              1,
+              -4,
+              1
+            ],
+            "count": 3
+          }
+        }
+      },
+      "high": {
+        "move": [
+          0,
+          -6,
+          19
+        ],
+        "count": 8
+      }
+    },
+    "blind_tree": {
+      "field": "light",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            -4,
+            8
+          ],
+          "count": 3
+        },
+        "high": {
+          "move": [
+            2,
+            2,
+            12
+          ],
+          "count": 7
+        }
+      },
+      "high": {
+        "move": [
+          0,
+          -6,
+          19
+        ],
+        "count": 11
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        -4,
+        8
+      ],
+      [
+        2,
+        2,
+        12
+      ],
+      [
+        0,
+        -4,
+        8
+      ],
+      [
+        0,
+        -4,
+        8
+      ],
+      [
+        0,
+        -4,
+        19
+      ],
+      [
+        1,
+        -4,
+        1
+      ],
+      [
+        0,
+        -6,
+        19
+      ],
+      [
+        1,
+        -6,
+        1
+      ]
+    ],
+    "demo_ids": [
+      0,
+      1,
+      3
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          -4,
+          8
+        ],
+        [
+          2,
+          2,
+          12
+        ],
+        [
+          0,
+          -4,
+          8
+        ],
+        [
+          0,
+          -4,
+          8
+        ],
+        [
+          0,
+          -4,
+          19
+        ],
+        [
+          1,
+          -4,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          -6,
+          8
+        ],
+        [
+          2,
+          2,
+          12
+        ],
+        [
+          0,
+          -6,
+          8
+        ],
+        [
+          0,
+          -6,
+          8
+        ],
+        [
+          0,
+          -6,
+          19
+        ],
+        [
+          0,
+          -6,
+          19
+        ],
+        [
+          0,
+          -6,
+          19
+        ],
+        [
+          1,
+          -6,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          -8,
+          8
+        ],
+        [
+          2,
+          2,
+          12
+        ],
+        [
+          2,
+          2,
+          12
+        ],
+        [
+          2,
+          2,
+          12
+        ],
+        [
+          2,
+          2,
+          12
+        ],
+        [
+          2,
+          2,
+          12
+        ],
+        [
+          1,
+          -8,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4058,
+    "first": 1,
+    "second": 0,
+    "n": 16,
+    "a": 0,
+    "b": 0,
+    "grain": "shift",
+    "target": "010",
+    "examples": 3,
+    "leaves": 5,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 53,
+    "blind": 32,
+    "clock": 62,
+    "original": 43,
+    "feedback": 62,
+    "tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          1,
+          4
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "light",
+        "threshold": 0,
+        "low": {
+          "move": [
+            3,
+            -7,
+            22
+          ],
+          "count": 6
+        },
+        "high": {
+          "field": "hand",
+          "threshold": 0,
+          "low": {
+            "move": [
+              0,
+              5,
+              16
+            ],
+            "count": 3
+          },
+          "high": {
+            "field": "hand",
+            "threshold": 1,
+            "low": {
+              "move": [
+                1,
+                5,
+                18
+              ],
+              "count": 2
+            },
+            "high": {
+              "move": [
+                3,
+                -3,
+                17
+              ],
+              "count": 2
+            }
+          }
+        }
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          1,
+          4
+        ],
+        "count": 3
+      },
+      "high": {
+        "field": "light",
+        "threshold": 0,
+        "low": {
+          "move": [
+            3,
+            -7,
+            22
+          ],
+          "count": 6
+        },
+        "high": {
+          "move": [
+            0,
+            5,
+            16
+          ],
+          "count": 7
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        3,
+        -7,
+        22
+      ],
+      [
+        3,
+        -7,
+        22
+      ],
+      [
+        3,
+        -3,
+        17
+      ],
+      [
+        1,
+        5,
+        18
+      ],
+      [
+        3,
+        -3,
+        17
+      ],
+      [
+        0,
+        5,
+        16
+      ]
+    ],
+    "demo_ids": [
+      0,
+      2,
+      3
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          3,
+          -4,
+          22
+        ],
+        [
+          1,
+          5,
+          18
+        ],
+        [
+          3,
+          -3,
+          17
+        ],
+        [
+          1,
+          5,
+          18
+        ],
+        [
+          3,
+          -3,
+          17
+        ],
+        [
+          0,
+          5,
+          16
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          3,
+          -7,
+          22
+        ],
+        [
+          3,
+          -7,
+          22
+        ],
+        [
+          3,
+          -7,
+          22
+        ],
+        [
+          0,
+          5,
+          16
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          3,
+          -7,
+          22
+        ],
+        [
+          3,
+          -7,
+          22
+        ],
+        [
+          0,
+          3,
+          16
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4059,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 1,
+    "grain": "shift",
+    "target": "010",
+    "examples": 4,
+    "leaves": 5,
+    "blind_leaves": 4,
+    "tests": 64,
+    "hit": 15,
+    "blind": 0,
+    "clock": 9,
+    "original": 8,
+    "feedback": 59,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "field": "light",
+        "threshold": 0,
+        "low": {
+          "field": "turned",
+          "threshold": 0,
+          "low": {
+            "field": "warm",
+            "threshold": 0,
+            "low": {
+              "move": [
+                1,
+                -4,
+                3
+              ],
+              "count": 4
+            },
+            "high": {
+              "move": [
+                2,
+                -1,
+                23
+              ],
+              "count": 4
+            }
+          },
+          "high": {
+            "move": [
+              1,
+              4,
+              15
+            ],
+            "count": 4
+          }
+        },
+        "high": {
+          "move": [
+            3,
+            0,
+            22
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          1,
+          -6,
+          5
+        ],
+        "count": 10
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            -4,
+            3
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            2,
+            -1,
+            23
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "field": "light",
+        "threshold": 0,
+        "low": {
+          "move": [
+            1,
+            4,
+            15
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            1,
+            -6,
+            5
+          ],
+          "count": 14
+        }
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        -4,
+        3
+      ],
+      [
+        2,
+        -1,
+        23
+      ],
+      [
+        1,
+        4,
+        15
+      ],
+      [
+        1,
+        -3,
+        21
+      ],
+      [
+        1,
+        -6,
+        5
+      ],
+      [
+        1,
+        -6,
+        5
+      ],
+      [
+        3,
+        0,
+        22
+      ],
+      [
+        3,
+        0,
+        22
+      ]
+    ],
+    "demo_ids": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          -4,
+          3
+        ],
+        [
+          2,
+          -1,
+          23
+        ],
+        [
+          1,
+          4,
+          15
+        ],
+        [
+          3,
+          0,
+          22
+        ]
+      ],
+      [
+        [
+          1,
+          -4,
+          3
+        ],
+        [
+          2,
+          -1,
+          23
+        ],
+        [
+          1,
+          4,
+          15
+        ],
+        [
+          1,
+          -3,
+          21
+        ],
+        [
+          1,
+          -6,
+          5
+        ],
+        [
+          1,
+          -6,
+          5
+        ],
+        [
+          1,
+          -3,
+          21
+        ],
+        [
+          3,
+          0,
+          22
+        ]
+      ],
+      [
+        [
+          1,
+          -4,
+          3
+        ],
+        [
+          2,
+          -1,
+          23
+        ],
+        [
+          1,
+          4,
+          15
+        ],
+        [
+          1,
+          -3,
+          21
+        ],
+        [
+          1,
+          -6,
+          5
+        ],
+        [
+          1,
+          -6,
+          5
+        ],
+        [
+          3,
+          0,
+          22
+        ]
+      ],
+      [
+        [
+          1,
+          -4,
+          3
+        ],
+        [
+          2,
+          -1,
+          23
+        ],
+        [
+          1,
+          3,
+          15
+        ],
+        [
+          1,
+          -6,
+          5
+        ],
+        [
+          1,
+          -3,
+          21
+        ],
+        [
+          1,
+          -6,
+          5
+        ],
+        [
+          3,
+          0,
+          22
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4061,
+    "first": 0,
+    "second": 0,
+    "n": 16,
+    "a": 1,
+    "b": 0,
+    "grain": "shift",
+    "target": "011",
+    "examples": 2,
+    "leaves": 2,
+    "blind_leaves": 2,
+    "tests": 64,
+    "hit": 21,
+    "blind": 21,
+    "clock": 14,
+    "original": 7,
+    "feedback": 27,
+    "tree": {
+      "field": "light",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          2,
+          3
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          0,
+          -3,
+          13
+        ],
+        "count": 2
+      }
+    },
+    "blind_tree": {
+      "field": "light",
+      "threshold": 0,
+      "low": {
+        "move": [
+          1,
+          2,
+          3
+        ],
+        "count": 4
+      },
+      "high": {
+        "move": [
+          0,
+          -3,
+          13
+        ],
+        "count": 2
+      }
+    },
+    "clock_moves": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        -3,
+        13
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        -3,
+        13
+      ]
+    ],
+    "demo_ids": [
+      8,
+      11
+    ],
+    "examples_moves": [
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          -3,
+          13
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          -3,
+          13
+        ]
+      ]
+    ]
+  },
+  {
+    "branch": "",
+    "key": 4062,
+    "first": 1,
+    "second": 1,
+    "n": 16,
+    "a": 1,
+    "b": 1,
+    "grain": "shift",
+    "target": "010",
+    "examples": 4,
+    "leaves": 4,
+    "blind_leaves": 3,
+    "tests": 64,
+    "hit": 64,
+    "blind": 0,
+    "clock": 51,
+    "original": 51,
+    "feedback": 64,
+    "tree": {
+      "field": "hand",
+      "threshold": 0,
+      "low": {
+        "field": "turned",
+        "threshold": 0,
+        "low": {
+          "field": "warm",
+          "threshold": 0,
+          "low": {
+            "move": [
+              0,
+              4,
+              23
+            ],
+            "count": 4
+          },
+          "high": {
+            "move": [
+              1,
+              6,
+              3
+            ],
+            "count": 4
+          }
+        },
+        "high": {
+          "move": [
+            3,
+            2,
+            1
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          0,
+          8,
+          19
+        ],
+        "count": 6
+      }
+    },
+    "blind_tree": {
+      "field": "turned",
+      "threshold": 0,
+      "low": {
+        "field": "warm",
+        "threshold": 0,
+        "low": {
+          "move": [
+            0,
+            4,
+            23
+          ],
+          "count": 4
+        },
+        "high": {
+          "move": [
+            1,
+            6,
+            3
+          ],
+          "count": 4
+        }
+      },
+      "high": {
+        "move": [
+          0,
+          8,
+          19
+        ],
+        "count": 10
+      }
+    },
+    "clock_moves": [
+      [
+        0,
+        4,
+        23
+      ],
+      [
+        1,
+        6,
+        3
+      ],
+      [
+        0,
+        8,
+        19
+      ],
+      [
+        0,
+        8,
+        19
+      ],
+      [
+        3,
+        2,
+        1
+      ]
+    ],
+    "demo_ids": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "examples_moves": [
+      [
+        [
+          0,
+          4,
+          23
+        ],
+        [
+          1,
+          6,
+          3
+        ],
+        [
+          0,
+          8,
+          19
+        ],
+        [
+          0,
+          8,
+          19
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          4,
+          23
+        ],
+        [
+          1,
+          6,
+          3
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          4,
+          23
+        ],
+        [
+          1,
+          5,
+          3
+        ],
+        [
+          0,
+          5,
+          19
+        ],
+        [
+          0,
+          5,
+          19
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          23
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          0,
+          3,
+          19
+        ],
+        [
+          0,
+          3,
+          19
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ]
+    ]
+  }
+]

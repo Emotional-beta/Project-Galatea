@@ -1,0 +1,32 @@
+own single 64 books 256 pairs 1024 trials Counter({'010': 67, '013': 64, '101': 63, '011': 24, '102': 21, '012': 10, '103': 7})
+hit: 381 trials, 135 once, 108 twice
+shuffled: 48 trials, 23 once, 15 twice
+chance: 45 trials, 41 once, 4 twice
+literal: 45 trials, 41 once, 4 twice
+wins with no fallback 374/381
+own coupled 64 books 256 pairs 704 trials Counter({'abstain': 80, '013': 74, '010': 68, '011': 24, '012': 10})
+associations per book Counter({'12': 64})
+hit: 382 trials, 136 once, 106 twice
+shuffled: 49 trials, 25 once, 15 twice
+chance: 48 trials, 44 once, 4 twice
+literal: 48 trials, 44 once, 4 twice
+wins with no fallback 382/382
+repeat vs single/hit -0.0078 [-0.0312, +0.0156]
+repeat vs coupled/shuffled +0.3555 [+0.2695, +0.4453]
+repeat vs coupled/chance +0.3984 [+0.3125, +0.4883]
+firm single 43 books 172 pairs 688 trials Counter({'013': 172})
+hit: 180 trials, 84 once, 49 twice
+shuffled: 24 trials, 16 once, 6 twice
+chance: 25 trials, 24 once, 1 twice
+literal: 25 trials, 24 once, 1 twice
+wins with no fallback 162/180
+firm coupled 43 books 172 pairs 688 trials Counter({'013': 172})
+associations per book Counter({'12': 43})
+hit: 174 trials, 83 once, 47 twice
+shuffled: 24 trials, 16 once, 6 twice
+chance: 25 trials, 24 once, 1 twice
+literal: 25 trials, 24 once, 1 twice
+wins with no fallback 156/174
+repeat vs single/hit -0.0116 [-0.0291, +0.0000]
+repeat vs coupled/shuffled +0.2384 [+0.1570, +0.3140]
+repeat vs coupled/chance +0.2674 [+0.1919, +0.3430]

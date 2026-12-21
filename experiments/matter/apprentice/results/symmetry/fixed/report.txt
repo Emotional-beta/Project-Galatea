@@ -1,0 +1,16 @@
+learners=64
+visits=10240
+cards=1024
+random_success=500
+possible_success=999
+group_correct=1015
+group_success=999
+group_mae=0.21156933911687426
+plain_correct=509
+plain_success=500
+plain_mae=0.57860778663427
+broken_correct=85
+broken_success=44
+broken_mae=0.525382951591776
+test_runs=2048
+residual=0

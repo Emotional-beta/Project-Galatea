@@ -1,0 +1,30 @@
+609 stable | entries 116 to 157 | proposal sets changed 3
+Fixed proposals, firm: 12 -> 9 | lost cards [3, 6, 7, 13, 15] | gained cards [5, 8]
+entry 118 313 11:10 prefix 12 -> 12 without 8 recovered [] lost [5]
+entry 122 314 11:00 prefix 12 -> 13 without 8 recovered [15] lost [5, 16]
+entry 123 315 18:00 prefix 13 -> 6 without 10 recovered [13] lost []
+entry 125 316 08:00 prefix 6 -> 7 without 9 recovered [10] lost [5]
+entry 129 324 20:40 prefix 7 -> 8 without 8 recovered [] lost [5]
+entry 130 324 21:10 prefix 8 -> 9 without 9 recovered [] lost []
+entry 132 325 06:50 prefix 9 -> 5 without 8 recovered [7, 15] lost [5, 12, 16]
+entry 135 326 08:20 prefix 5 -> 7 without 9 recovered [] lost []
+entry 136 327 11:30 prefix 7 -> 6 without 8 recovered [] lost [16]
+entry 137 327 19:10 prefix 6 -> 7 without 10 recovered [4, 15] lost [5]
+entry 138 328 14:50 prefix 7 -> 7 without 8 recovered [] lost [16]
+entry 139 328 15:00 prefix 7 -> 7 without 8 recovered [] lost [5]
+entry 142 328 16:40 prefix 7 -> 7 without 8 recovered [] lost [5]
+entry 153 336 19:00 prefix 7 -> 8 without 7 recovered [] lost [5, 9]
+entry 154 336 07:30 prefix 8 -> 8 without 8 recovered [] lost [16]
+entry 156 338 17:40 prefix 8 -> 9 without 8 recovered [] lost [5]
+Card 1 new draws | 310,338: [18, 17] / 24
+Card 3 new draws | 310,338: [12, 7] / 24
+Card 4 new draws | 310,338: [14, 14] / 24
+Card 5 new draws | 310,338: [15, 15] / 24
+Card 6 new draws | 310,338: [5, 12] / 24
+Card 7 new draws | 310,338: [23, 1] / 24
+Card 8 new draws | 310,338: [10, 18] / 24
+Card 12 new draws | 310,338: [23, 22] / 24
+Card 13 new draws | 310,338: [18, 18] / 24
+Card 15 new draws | 310,338: [22, 13] / 24
+Card 16 new draws | 310,338: [23, 7] / 24
+All new draws | 310,338: [263, 224] / 384

@@ -1,0 +1,34 @@
+Chosen both, dose per column 8
+batch 6, n=16, cut=8, N=128
+chosen ratio=0.856736 pass75=0.906250 seam=11.890625 damage=7.070312 k=0.301130 count=116
+control ratio=0.454268 pass75=0.140625 seam=3.281250 damage=7.179688 k=0.159669 count=18
+mirror ratio=0.000000 pass75=0.000000 seam=0.000000 damage=3.085938 k=0.000000 count=0
+cold ratio=0.000000 pass75=0.000000 seam=0.000000 damage=0.000000 k=0.000000 count=0
+half ratio=0.518711 pass75=0.265625 seam=3.742188 damage=1.132812 k=0.182319 count=34
+high ratio=0.490555 pass75=0.000000 seam=13.695312 damage=49.007812 k=0.172423 count=0
+chosen minus control ratio 0.402468 [0.353845,0.453103] higher 124 lower 4
+chosen minus mirror ratio 0.856736 [0.843874,0.869158] higher 128 lower 0
+chosen minus half ratio 0.338025 [0.289703,0.385452] higher 116 lower 12
+chosen minus high ratio 0.366181 [0.346166,0.386452] higher 126 lower 2
+batch 7, n=24, cut=12, N=64
+chosen ratio=0.900376 pass75=0.984375 seam=17.875000 damage=9.390625 k=0.310515 count=63
+control ratio=0.083900 pass75=0.015625 seam=0.546875 damage=9.953125 k=0.028935 count=1
+mirror ratio=0.000000 pass75=0.000000 seam=0.000000 damage=3.812500 k=0.000000 count=0
+cold ratio=0.000000 pass75=0.000000 seam=0.000000 damage=0.000000 k=0.000000 count=0
+half ratio=0.624619 pass75=0.265625 seam=5.468750 damage=1.578125 k=0.215414 count=17
+high ratio=0.670410 pass75=0.062500 seam=20.953125 damage=59.703125 k=0.231206 count=4
+chosen minus control ratio 0.816476 [0.767799,0.862002] higher 64 lower 0
+chosen minus mirror ratio 0.900376 [0.886730,0.913842] higher 64 lower 0
+chosen minus half ratio 0.275756 [0.229788,0.325594] higher 63 lower 1
+chosen minus high ratio 0.229966 [0.209429,0.248623] higher 63 lower 1
+batch 8, n=16, cut=6, N=64
+chosen ratio=0.842955 pass75=0.875000 seam=12.140625 damage=7.671875 k=0.296286 count=56
+control ratio=0.672642 pass75=0.406250 seam=6.421875 damage=8.187500 k=0.236424 count=26
+mirror ratio=0.000000 pass75=0.000000 seam=0.000000 damage=3.281250 k=0.000000 count=0
+cold ratio=0.000000 pass75=0.000000 seam=0.000000 damage=0.000000 k=0.000000 count=0
+half ratio=0.606219 pass75=0.312500 seam=4.765625 damage=1.359375 k=0.213077 count=20
+high ratio=0.494832 pass75=0.000000 seam=13.640625 damage=48.093750 k=0.173926 count=0
+chosen minus control ratio 0.170313 [0.121909,0.224063] higher 54 lower 10
+chosen minus mirror ratio 0.842955 [0.820276,0.864640] higher 64 lower 0
+chosen minus half ratio 0.236736 [0.179207,0.294427] higher 54 lower 10
+chosen minus high ratio 0.348123 [0.319599,0.376771] higher 64 lower 0

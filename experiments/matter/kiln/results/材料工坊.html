@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>材料工坊 · Galatea</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202c29;--green:#106e60;--rust:#bc4617;--line:#c9cdc3;--muted:#52615d}
+body{margin:0;background:#f8f7ef;color:var(--ink);font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1340px,94%);margin:auto;padding:20px 0 50px}
+header,nav,.row,.group,figcaption,.stats{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.row,figcaption,.stats{justify-content:space-between}
+header{border-bottom:2px solid;padding-bottom:13px}
+strong{letter-spacing:.12em}
+strong:before{content:"";display:inline-block;width:13px;height:13px;background:var(--rust);transform:rotate(45deg);box-shadow:5px -5px var(--green);margin-right:16px}
+button,select{font:inherit;color:inherit;background:#fffef9;border:1px solid #b7beb5;padding:6px 13px;border-radius:5px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed=true],#play{background:var(--green);border-color:var(--green);color:white}
+#fire,#warm[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:white}
+#fire{font-weight:700;padding:9px 21px}
+nav button{border:0;background:transparent;font-size:14px}
+h1{font:700 clamp(28px,3.6vw,50px)/1.25 SimSun,serif;margin:24px 0 8px}
+p{margin:0;color:var(--muted);max-width:80ch}
+.bar{margin:18px 0 14px;padding:11px 0;border-block:1px solid var(--line)}
+label,small,.legend,summary{font-size:13px;color:var(--muted)}
+input{accent-color:var(--green);vertical-align:middle}
+label,summary{cursor:pointer}
+#tick{font:700 18px monospace;white-space:nowrap}
+#samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0}
+#samples.single{grid-template-columns:1fr;max-width:920px;margin-inline:auto}
+figure{margin:0;background:#152522;color:#f6f6ec;border-radius:8px;overflow:hidden;padding:12px}
+figcaption{padding:0 4px 9px;font-size:13px;color:#c3d1cb;gap:4px}
+figcaption b{font-size:15px;color:#fff}
+canvas{width:100%;display:block}
+#a{touch-action:none;cursor:crosshair}
+.stats{padding:9px 4px 0;font-size:12px;color:#bfd1cc}
+.stats b{font-size:18px;color:#fff;margin-left:5px}
+.legend{margin:6px 0 12px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.brush{padding:12px 0;border-block:1px solid var(--line)}
+.history{margin-top:19px}
+.reading{font-size:14px;border-left:3px solid var(--green);margin:10px 0 14px;padding:4px 12px;color:var(--ink)}
+.dim{font-size:13px;color:var(--muted)}
+#account p{max-width:none}
+figure{display:flex;flex-direction:column}
+figure[hidden]{display:none}
+.stats{gap:7px}
+figcaption{min-height:36px}
+.metric{color:#b1f6d9}
+button:disabled{opacity:.5;cursor:default}
+a{color:var(--green);text-underline-offset:4px}
+.tall figure canvas{width:min(100%,440px);max-height:none;margin:auto}
+#choice{margin-top:8px}
+.legend span{white-space:nowrap}
+#plot{height:110px;margin:7px 0}
+details{border-top:1px solid var(--line);padding:10px 0;font-size:13px}
+@media(max-width:800px){#samples{grid-template-columns:1fr}main{padding-top:12px}button,select{padding:6px 9px;font-size:14px}.group{gap:6px}figure{padding:8px}nav{gap:2px;width:100%;display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:13px;padding:8px 0}h1{margin-top:16px;text-wrap:balance}.bar{margin-top:12px}.stats b{font-size:16px}.stats{justify-content:space-around}.reading{line-height:1.8}}
+</style>
+<main>
+<header><strong>GALATEA　材料工坊</strong><nav id="scenes" aria-label="实验"></nav><a href="六处缺口.html">试推 7×7 薄片 ↗</a></header>
+<h1 id="title"></h1><p id="desc"></p>
+<div id="choice" hidden><label>右侧试法　<select id="method"><option value="over">沿缝四倍加热</option><option value="edge">等量加热最上沿</option><option value="mirror">下半片左右翻面</option><option value="cold">保持原状</option></select></label></div>
+<div class="row bar">
+<div class="group"><button id="fire"></button><button id="play"></button><button id="one">单步</button>
+<button id="finish">走到终点</button><select id="speed" aria-label="播放速度"><option value="2">2 步/秒</option><option value="8">8 步/秒</option><option value="24" selected>24 步/秒</option><option value="60">60 步/秒</option></select><span id="tick"></span></div>
+<div class="group"><small id="seed"></small><button id="reset">重置</button><button id="shuffle">换种子</button></div></div>
+<div class="row"><div class="group" id="views"><button>热量</button><button>成键</button><button>物质</button></div><label><input id="compare" type="checkbox" checked> 显示同种子对照</label></div>
+<div id="reading" class="reading" aria-live="polite"></div>
+<section id="samples">
+<figure><figcaption><b>A　样片</b>点击或拖动涂抹</figcaption><canvas id="a" aria-label="可涂抹的样片"></canvas><div class="stats" id="sa"></div></figure>
+<figure id="ref"><figcaption><b>B　对照</b><span id="control"></span></figcaption><canvas id="b" aria-label="对照样片"></canvas><div class="stats" id="sb"></div></figure>
+</section>
+<div class="group legend" id="legend"></div>
+<div class="row brush"><div class="group"><b>画笔</b><button id="warm">＋ 加热</button><button id="cool">− 冷却</button>
+<label>半径 <select id="radius"><option>0</option><option selected>1</option><option>2</option><option>3</option></select> 格</label>
+<label>每格 <select id="power"><option>1</option><option>3</option><option>4</option><option selected>6</option><option>12</option><option>20</option></select></label><label><input type="checkbox" id="sync"> 同时涂抹对照</label></div><small>预设操作同时启动两片，画笔可以单独使用</small></div>
+<section class="history"><div class="row"><b>成键数随时间变化</b><div class="group"><span style="color:var(--green)">━ A 样片</span><span id="key" style="color:var(--rust)">┄ B 对照</span></div></div><canvas id="plot" aria-label="成键数历史折线图"></canvas></section>
+<details id="fork"><summary>从同一时刻再试一次</summary>
+<div class="group" style="margin:8px 0">
+<button id="keep">记下此刻</button><button id="restore" disabled>回到记录点</button><small id="saved">两片、热量和抽签进度一起保存在本页，重置或切换实验后清空。</small>
+</div><form class="group" id="bySeed">
+<label>指定种子 <input id="seedNumber" type="number" required min="1" max="4294967295" style="width:115px"></label>
+<button type="submit">按此种子重开</button></form></details>
+<details><summary>检查能量账</summary><p>内能 = 热量 − 键能绝对值。内能变化应等于外界净加热减去单独收走的成键热。每步都按格点重新核对。</p><div id="account"></div></details>
+<details><summary>怎样读这张图？</summary>
+<p>每格有一个颗粒。普通正负元各有四个口，异号相邻且有空口才能接上。锁角元还会撑住直角。每个口只能接一根键。亮线是已有的键。单口元最多接一根。</p>
+<p>发起成键的颗粒要有至少 4 份热量。接上一根普通键放出 4 份，拆掉要付回 4 份，还须留下 4 份。周围有键的格子更常交换热。台面没有持续供热，点加热按钮或画笔才有外部输入。</p>
+<p>预设从当前状态开始。勾选同步涂抹可让两片接收相同的画笔操作。相同种子、相同操作时刻可以重现轨迹。需要从头比较时按重置。抗剪读数表示小幅横推时的初始刚度，完整样片为 100%。</p>
+</details>
+</main>
+<script>
+const Workshop = (() => {
+  const scenes = [
+    {id:'front', title:'热脉冲', seed:32595120, duration:384,
+      description:'只给左缘第七行一个格子加热 12。左片保留成键热，右片将它另收，观察最右四列成键。',
+      action:'单点加热', control:'另收成键热'},
+    {id:'sheet', title:'升降温', seed:968215929, duration:352,
+      description:'完整片每格加热 10。第 96 轮右片清零，左片随后每 8 轮每格取走至多 1，第 352 轮清零。',
+      action:'加热并冷却', control:'快速冷却'},
+    {id:'bath', title:'浸泡', seed:1636365747, duration:512,
+      description:'中间八列为完整片。左侧实验用单口负元浸泡，右侧用无口介质。每格加热 6，追踪移出原片至少两列的颗粒。',
+      action:'全场加热', control:'无口介质'},
+    {id:'prior', title:'旧片加热', seed:271195151, duration:256,
+      description:'材料 01 的反相样片 41000，右片转置。固定颗粒和键，两片最左列每格加热 64，比较最右四列得热。',
+      action:'左列加热', control:'转置样片'}
+  ];
+  const old = [
+    '++-+-+x+-+x+-+-+', '+-+x+-+x+x+x+-+-', '-+-+x+x+-+-+-+x+', '+-+-+x+-+x+-+-+-',
+    '-+-+x+-+x+-+x+-+', '+x+-+-+-+-+-+x+-', 'x+-+x+-+-+x+-+x+', '+x+x+-+x+-+x+-+-',
+    '+x+-+x+-+-+-+x+-', 'x+x+x+-+x+-+x+x+', '+x+x+x+x+x+-+x+-', 'x+x+x+-+x+-+x+-+',
+    '+-+x+-+x+x+-+-+x', 'x+x+-+x+x+-+x+x+', 'x-+-+-+x+x+-+x+-', '-+x+x+x+x+-+x+x+'
+  ];
+  const pole=[0,1,-1,-1,-1,1], power=[0,2,2,2,5,5], ports=[0,4,4,4,1,1];
+  function create(id, seed, control=false) {
+    const wide=id==='front'||id==='bath';
+    const width=wide?28:16, height=wide?12:16, size=width*height;
+    const z=new Uint8Array(size), deg=new Uint8Array(size), b=new Uint8Array(2*size);
+    const w={id,control,width,height,z,deg,b,tick:0,rng:seed>>>0,external:0,start:0,
+      h:new Float64Array(size),ids:Int32Array.from(z,(_,i)=>i),counters:new Float64Array(7),triggeredAt:null};
+    if (!w.rng) throw new Error('随机种子须非零');
+    for(let i=0;i<size;i++){
+      const x=i%width,y=Math.floor(i/width);
+      if(id==='prior') z[i]=' +-x'.indexOf(control?old[x][y]:old[y][x]);
+      else if(id!=='bath'||(x>=10&&x<18)) z[i]=(x+y)%2?1:y%2?2:3;
+    }
+    if(id!=='front') for(let e=0;e<2*size;e++){
+      const i=e>>1,j=i+(e%2?width:1);
+      if(j>=size||(!(e%2)&&!(j%width))||pole[z[i]]*pole[z[j]]!==-1) continue;
+      b[e]=1; deg[i]++; deg[j]++;
+      w.start-=power[z[i]]*power[z[j]];
+    }
+    if(id==='bath'&&!control) for(let i=0;i<size;i++) if(!z[i]) z[i]=4;
+    return w;
+  }
+  function next(x){
+    x^=x<<13; x^=x>>>17;
+    return (x^(x<<5))>>>0;
+  }
+  function swap(a,i,j){ const v=a[i]; a[i]=a[j]; a[j]=v; }
+  function evolve(w){
+    const {width,z,h,b,deg,ids,counters}=w, size=z.length, scale=1/4294967296;
+    const freeze=w.id==='prior', trap=w.id==='front'&&w.control;
+    let r=w.rng;
+    for(let k=0;k<4*size;k++){
+      // Consume the whole proposal before rejecting any edge.
+      const e=Math.floor((r=next(r))*scale*(2*size)), op=(r=next(r))>>>30;
+      const u=(r=next(r))*scale,v=(r=next(r))*scale,t=(r=next(r))*scale;
+      const i=e>>1,j=i+(e%2?width:1);
+      if(j>=size||(!(e%2)&&!(j%width))) continue;
+      if(op<2){
+        if(u < (b[e] ? .94 : .18)){
+          const sum=h[i]+h[j];
+          h[i]=Math.floor(v*(sum+1)); h[j]=sum-h[i];
+        }
+      } else if(op===2){
+        if(freeze||pole[z[i]]*pole[z[j]]!==-1) continue;
+        const a=u<.5?i:j, energy=power[z[i]]*power[z[j]];
+        if(b[e]){
+          if(h[a]<4+energy) continue;
+          b[e]=0; deg[i]--; deg[j]--; h[a]-=energy;
+          counters[1]++; counters[4]+=energy;
+        } else if(h[a]>=4&&deg[i]<ports[z[i]]&&deg[j]<ports[z[j]]){
+          b[e]=1; deg[i]++; deg[j]++;
+          counters[0]++; counters[3]+=energy;
+          if(trap) counters[2]+=energy;
+          else h[a]+=energy;
+        }
+      } else if(!freeze&&u<.24){
+        let a=i,c=j;
+        if(deg[i]||deg[j]){
+          if(!b[e]||deg[i]!==1||deg[j]!==1) continue;
+          const anchor=v<.5?i:j, d=Math.floor(4*t);
+          a=v<.5?j:i;
+          if((d===0&&anchor%width===0)||(d===1&&(anchor+1)%width===0)) continue;
+          c=anchor+(d===0?-1:d===1?1:d===2?-width:width);
+          if(c<0||c>=size||deg[c]) continue;
+          b[e]=0; b[2*Math.min(anchor,c)+Number(d>=2)]=1;
+          deg[a]=0; deg[c]=1; counters[6]++;
+        }
+        swap(z,a,c); swap(h,a,c); swap(ids,a,c); counters[5]++;
+      }
+    }
+    w.rng=r; w.tick++;
+  }
+  function apply(w,i,amount){
+    const delta=Math.max(-w.h[i],amount);
+    w.h[i]+=delta; w.external+=delta;
+  }
+  function trigger(w,dose=w.id==='sheet'?10:w.id==='bath'?6:64){
+    w.triggeredAt=w.tick;
+    if(w.id==='front') apply(w,6*w.width,12);
+    else for(let i=0;i<w.h.length;i+=w.id==='prior'?w.width:1)
+      apply(w,i,dose);
+  }
+  function brush(w,center,radius,amount){
+    const width=w.width;
+    for(let i=0;i<w.h.length;i++){
+      const dx=i%width-center%width,dy=Math.floor(i/width)-Math.floor(center/width);
+      if(dx*dx+dy*dy<=radius*radius) apply(w,i,amount);
+    }
+  }
+  function step(w,n=1){
+    for(let k=0;k<n;k++){
+      evolve(w);
+      if(w.id!=='sheet'||w.triggeredAt===null) continue;
+      const age=w.tick-w.triggeredAt;
+      if(w.control?age===96:age>96&&age<=352&&age%8===0)
+        for(let i=0;i<w.h.length;i++) apply(w,i,w.control||age===352?-w.h[i]:-1);
+    }
+    return w;
+  }
+  function spanning({width,b,z},vertical=false){
+    const todo=new Set();
+    if(vertical){for(let i=0;i<width;i++) todo.add(i)}
+    else {for(let i=0;i<z.length;i+=width) todo.add(i)}
+    for(const i of todo){
+      if(vertical?i>=z.length-width:i%width===width-1) return true;
+      if(b[2*i]) todo.add(i+1);
+      if(b[2*i-2]) todo.add(i-1);
+      if(b[2*i+1]) todo.add(i+width);
+      if(b[2*(i-width)+1]) todo.add(i-width);
+    }
+    return false;
+  }
+  function read(w){
+    const {width,z,h,b,deg,ids,external}=w, removed=w.counters[2];
+    let links=0, heat=0, stored=0, free=0, metric=0;
+    for(let i=0;i<z.length;i++){
+      const x=i%width;
+      heat+=h[i]; if(!deg[i]) free++;
+      links+=b[2*i]+b[2*i+1];
+      if(b[2*i]) stored+=power[z[i]]*power[z[i+1]];
+      if(b[2*i+1]) stored+=power[z[i]]*power[z[i+width]];
+      if(w.id==='front'&&x>=width-4) metric+=b[2*i]+b[2*i+1];
+      if(w.id==='sheet'&&ids[i]!==i) metric++;
+      if(w.id==='bath'&&ids[i]%width>=10&&ids[i]%width<18&&(x<=8||x>=19)) metric++;
+      if(w.id==='prior'&&x>=width-4) metric+=h[i];
+    }
+    const metricLabel={front:'远端成键',sheet:'移位颗粒',bath:'外移颗粒',prior:'远端热量'}[w.id];
+    return {links,heat,stored,external,residual:heat-stored+removed-w.start-external,
+      free,span:spanning(w),vertical:w.id==='sheet'&&spanning(w,true),removed,metric,metricLabel};
+  }
+  return {scenes,create,step,trigger,brush,read};
+})();
+if(typeof module!=='undefined') module.exports=Workshop;
+
+// Static small-displacement shear, same boundary conditions as ../elastic.py.
+// Assemble the banded normal equations only when the player requests a reading.
+function testShear(w){
+  const width=w.width, height=w.height, n=width*height;
+  const bars=[], size=2*(n-2*width), half=2*(width+1)+1, stride=half+1;
+  const matrix=new Float64Array(size*stride), rhs=new Float64Array(size);
+  function bar(i,j){
+    const dx=j%width-i%width, dy=Math.floor(j/width)-Math.floor(i/width);
+    const len=Math.hypot(dx,dy), a=dx/len,b=dy/len;
+    const cols=[2*(i-width),2*(i-width)+1,2*(j-width),2*(j-width)+1];
+    const c=[a,b,-a,-b], base=a*(Number(i<width)-Number(j<width));
+    bars.push([cols,c,base]);
+    for(let p=0;p<4;p++){
+      const r=cols[p]; if(r<0||r>=size)continue;
+      rhs[r]-=c[p]*base;
+      for(let q=0;q<4;q++){
+        const s=cols[q]; if(s<0||s>r)continue;
+        matrix[r*stride+r-s]+=c[p]*c[q];
+      }
+    }
+  }
+  for(let i=0;i<n;i++){
+    if(w.b[i*2])bar(i,i+1);
+    if(w.b[i*2+1])bar(i,i+width);
+    if(w.z[i]!==3)continue;
+    const x=i%width, a=[],b=[];
+    if(x&&w.b[2*i-2])a.push(i-1);
+    if(w.b[2*i])a.push(i+1);
+    if(i>=width&&w.b[2*(i-width)+1])b.push(i-width);
+    if(w.b[2*i+1])b.push(i+width);
+    for(const j of a)for(const k of b)bar(j,k);
+  }
+  // Lower triangular Cholesky factor. Skip all disjoint bands.
+  for(let i=0;i<size;i++){
+    const row=i*stride, low=Math.max(0,i-half);
+    matrix[row]+=1e-12;
+    for(let j=low;j<=i;j++){
+      let d=matrix[row+i-j];
+      for(let k=low;k<j;k++)d-=matrix[row+i-k]*matrix[j*stride+j-k];
+      if(i===j){
+        if(!(d>0))throw Error('singular regularized lattice');
+        matrix[row]=Math.sqrt(d);
+      }else matrix[row+i-j]=d/matrix[j*stride];
+    }
+    for(let j=low;j<i;j++) rhs[i]-=matrix[row+i-j]*rhs[j];
+    rhs[i]/=matrix[row];
+  }
+  for(let i=size-1;i>=0;i--){
+    for(let j=i+1;j<Math.min(size,i+half+1);j++)rhs[i]-=matrix[j*stride+j-i]*rhs[j];
+    rhs[i]/=matrix[i*stride];
+  }
+  let k=0;
+  for(const [cols,c,base] of bars){
+    let extension=base;
+    for(let t=0;t<4;t++)if(cols[t]>=0&&cols[t]<size)extension+=c[t]*rhs[cols[t]];
+    k+=extension*extension;
+  }
+  return k<1e-10?0:k;
+}
+if(typeof module!=='undefined')module.exports=testShear;
+
+// Preparation, external operations and readings for the workshop.
+const Bench=(()=>{
+ const joint={id:'repair',seed:1994624013,title:'接上更多键，为什么反而更软？',
+  description:'两片沿黄线贴合。A 在接缝上下两行各加 4 份热。第 96 步移走剩余热量，再等 32 步测抗剪刚度。选一种右侧试法，比较缝内新键和缝外缺口。',
+  action:'沿缝加热',control:'沿缝四倍加热',duration:128};
+ const reheat={id:'reheat',seed:323571753,title:'放凉以后，能把这段时间删掉吗？',
+  description:'同一片材料急冷后静置 512 步。A 保留颗粒移动，B 略去移动，两片从同一次抽签继续。现在每格再加热 6 份，随后一起缓冷。这里从静置结束开始计时。',
+  action:'再加热并缓冷',control:'略去静置时的移动',duration:352};
+ const W=Workshop;
+ const scenes=[joint,...W.scenes,reheat];
+ const intact=0.35148515321551554;
+ function rested(seed,omit){
+   const run=W.create('sheet',seed,true);
+   W.trigger(run);W.step(run,352);
+   const before=structuredClone(run);
+   W.step(run,512);
+   const w=omit?before:run;
+   w.rng=run.rng;
+   w.reheat=true;w.tick=0;w.triggeredAt=null;w.control=false;
+   w.beforeIds=before.ids.slice();
+   return w;
+ }
+ function create(id,seed,control,trial){
+   if(id==='reheat')return rested(seed,control);
+   if(id!=='repair')return W.create(id,seed,control);
+   const w=W.create('sheet',seed,false);
+   w.id='repair';w.control=control;
+   w.trial=control?(trial||document.getElementById('method').value):'chosen';
+   if(w.trial==='mirror'){
+     for(let y=8;y<16;y++)for(let x=0;x<8;x++){
+       const a=16*y+x, b=16*y+15-x;
+       for(const k of ['ids','z']){const v=w[k][a];w[k][a]=w[k][b];w[k][b]=v}
+     }
+   }
+   for(let i=112;i<128;i++){
+     w.b[2*i+1]=0;w.deg[i]--;w.deg[i+16]--;
+   }
+   w.start=-464*4;
+   return w;
+ }
+ function step(w,n){
+   if(w.id!=='repair')return W.step(w,n);
+   for(let i=0;i<n;i++){
+     W.step(w,1);
+     if(w.triggeredAt!==null&&w.tick-w.triggeredAt===96){
+       for(let j=0;j<w.h.length;j++){w.external-=w.h[j];w.h[j]=0}
+     }
+   }
+ }
+ function trigger(w){
+   if(w.reheat)return W.trigger(w,6);
+   if(w.id!=='repair')return W.trigger(w);
+   w.triggeredAt=w.tick;
+   if(w.trial==='cold')return;
+   const edge=w.trial==='edge';
+   for(let i=edge?0:112;i<(edge?16:144);i++){
+     const q=edge?8:w.trial==='over'?16:4;
+     w.h[i]+=q;w.external+=q;
+   }
+ }
+ function read(w){
+   const r=W.read(w);
+   if(w.reheat){
+     const moved=w.ids.reduce((n,v,i)=>n+(v!==w.beforeIds[i]),0);
+     return {...r,metric:moved,metricLabel:'静置前至今移位'};
+   }
+   if(w.id==='repair'){
+     let seam=0;
+     for(let i=112;i<128;i++)seam+=w.b[2*i+1];
+     return {...r,metric:seam,metricLabel:'接缝键',damage:464-r.links+seam};
+   }
+   return r;
+ }
+ function describe(A,B,a,b,visible,end,playing){
+   const rows=visible?[a,b]:[a],ws=visible?[A,B]:[A];
+   const pair=f=>rows.map((r,i)=>(i?'B ':'A ')+f(r,i)).join('　／　');
+   const status=end===null?'':A.tick===end?'本次读数　':'';
+   if(rows.some(r=>r.residual!==0))return '能量账存在差额，请查看下方明细。';
+   if(A.id==='repair'||A.id==='sheet'){
+     const k=(playing&&A.tick%8!==0)?'暂停或到终点时测量刚度':('相对完整片的抗剪刚度　'+pair((r,i)=>(100*testShear(ws[i])/intact).toFixed(1)+'%'));
+     if(A.reheat&&visible){
+       const diff=(x,y)=>x.reduce((n,v,i)=>n+(v!==y[i]),0);
+       return status+k+'　·　两片有 '+diff(A.z,B.z)+' 格种类不同，'+diff(A.b,B.b)+' 处连接不同';
+     }
+     return status+k;
+   }
+   if(A.id==='front')return status+'最右四列内的键（最多 80 根）　'+pair(r=>r.metric)+'。左边只加热一次，观察右端能否接上 16 根。';
+   if(A.id==='bath'){
+     return status+'原片 96 颗中外移至少两列的数量　'+pair(r=>r.metric)+'。沿外缘变色的颗粒来自中间的片材。';
+   }
+   return status+'远端四列的热量　'+pair(r=>r.metric)+'。右片将原来的上下方向换到左右方向。';
+ }
+ return {scenes,create,step,trigger,brush:W.brush,read,describe};
+})();
+if(typeof module!=='undefined')module.exports=Bench;
+
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), W=Bench;
+let scene,seed,A,B,playing=false,mode=0,sign=1,history=[],last=0,drag=null,hover=-1,end=null,checkpoint=null;
+const savedHint=$('saved').textContent;
+const colors=['#586668','#ffbd78','#72ded0','#b39afa','#7abaf5','#ff907d'];
+const thermal=h=>'rgb('+[33+219*Math.min(1,h/12),54+Math.min(190,h*7),55+Math.max(0,h-12)*8].join(',')+')';
+function pressed(el,v){el.setAttribute('aria-pressed',v)}
+function view(n){
+ mode=n;
+ [...$('views').children].forEach((b,i)=>pressed(b,i===n));
+ const items=n===2?['介质','正元','负元','锁角负元','单口负元','单口正元'].map((s,i)=>[colors[i],s]):n===1?[['#405451','无键'],['#77e1c9','已成键']]:[0,4,8,12,20].map(h=>[thermal(h),h===20?'20+':h]);
+ $('legend').innerHTML=(n===0?'每格热量 ':'')+items.map(([c,s])=>'<span><i style="background:'+c+'"></i>'+s+'</span>').join('')+'　连线表示键'+(scene.id==='repair'?' · 黄线标记接缝，红点标记缝外缺键':scene.id==='reheat'?' · 对照时，红框标记颗粒种类不同的格子':'');
+ render();
+}
+function panel(id,w,r){
+ const canvas=$(id),g=canvas.getContext('2d'),s=40,X=w.width,Y=w.height;
+ if(canvas.width!==X*s||canvas.height!==Y*s){canvas.width=X*s;canvas.height=Y*s}
+ g.fillStyle='#0b1817';g.fillRect(0,0,canvas.width,canvas.height);
+ for(let i=0;i<X*Y;i++){
+  const x=i%X*s,y=Math.floor(i/X)*s;
+  const linked=w.b[i*2]||w.b[i*2+1]||(x&&w.b[i*2-2])||(y&&w.b[(i-X)*2+1]);
+  g.fillStyle=mode===2?colors[w.z[i]]:mode===1?(linked?'#77e1c9':'#405451'):thermal(w.h[i]);
+  g.fillRect(x+2,y+2,s-4,s-4);
+ }
+ g.beginPath();
+ for(let i=0;i<X*Y;i++){
+  const x=i%X*s+20,y=Math.floor(i/X)*s+20;
+  if(w.b[2*i]){g.moveTo(x,y);g.lineTo(x+s,y)}
+  if(w.b[2*i+1]){g.moveTo(x,y);g.lineTo(x,y+s)}
+ }
+ g.lineCap='round';g.strokeStyle='#10201d';g.lineWidth=9;g.stroke();g.strokeStyle=mode===0?'#baffed':'#fffdf0';g.lineWidth=4;g.stroke();
+ if(id==='a'&&hover>=0){
+  g.beginPath();g.arc(hover%X*s+20,Math.floor(hover/X)*s+20,(.48+Number($('radius').value))*s,0,Math.PI*2);
+  g.strokeStyle='#fff';g.lineWidth=3;g.stroke();
+ }
+ if(scene.id==='repair'){
+  g.save();g.strokeStyle='#edcc50';g.lineWidth=3;g.setLineDash([11,8]);g.beginPath();g.moveTo(0,Y*s/2);g.lineTo(X*s,Y*s/2);g.stroke();g.restore();
+  const dot=(x,y)=>{g.beginPath();g.arc(x,y,5.7,0,Math.PI*2);g.fill();g.stroke()};
+  g.save();g.fillStyle='#ee5830';g.strokeStyle='#4f1a08';g.lineWidth=1.5;
+  for(let i=0;i<X*Y;i++){
+    const x=i%X,y=Math.floor(i/X);
+    if(x+1<X&&!w.b[2*i])dot((x+1)*s,(y+.5)*s);
+    if(y+1<Y&&y!==7&&!w.b[2*i+1])dot((x+.5)*s,(y+1)*s);
+  }
+  g.restore();
+ }else if(scene.id==='reheat'&&$('compare').checked){
+  g.save();g.strokeStyle='#e9361c';g.lineWidth=5;
+  for(let i=0;i<X*Y;i++)if(A.z[i]!==B.z[i])g.strokeRect(i%X*s+4,Math.floor(i/X)*s+4,s-8,s-8);
+  g.restore();
+ }else if(scene.id==='front'||scene.id==='prior'||scene.id==='bath'){
+  g.save();g.strokeStyle='#d8f5cd';g.lineWidth=3;g.setLineDash([8,7]);g.beginPath();
+  for(const col of (scene.id==='bath'?[10,18]:[X-4])){g.moveTo(col*s,0);g.lineTo(col*s,Y*s)}
+  g.stroke();g.restore();
+ }
+ const fourth=scene.id==='repair'?['缝外缺键',r.damage]:w.id==='sheet'?['上下',r.vertical?'贯通':'未通']:['横向',r.span?'贯通':'未通'];
+ $('s'+id).innerHTML=[['成键',r.links],['总热量',r.heat],[r.metricLabel,r.metric],fourth].map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('');
+}
+function plot(){
+ const c=$('plot'),g=c.getContext('2d'),width=c.clientWidth;
+ c.width=2*width;c.height=220;g.scale(2,2);
+ const visible=$('compare').checked,lo=history[0][0],range=Math.max(1,A.tick-lo);
+ let max=1, min=Infinity;for(const row of history){max=Math.max(max,row[1],visible?row[2]:0);min=Math.min(min,row[1],visible?row[2]:Infinity)}
+ min=Math.max(0,min-5);max+=2;
+ g.font='12px monospace';g.fillStyle='#52615d';
+ for(const y of [10,85]){g.fillText(y===10?max:min,1,y+4);g.fillStyle='#c9cdc3';g.fillRect(38,y,width-46,1);g.fillStyle='#52615d'}
+ g.fillText(lo+' 步',38,105);g.textAlign='right';g.fillText(A.tick+' 步',width-8,105);
+ for(let i=1;i<=(visible?2:1);i++){
+  g.beginPath();g.strokeStyle=i===1?'#106e60':'#bc4617';g.lineWidth=2;g.setLineDash(i===1?[]:[6,4]);
+  for(const row of history)g.lineTo(38+(row[0]-lo)/range*(width-46),85-75*(row[i]-min)/(max-min));
+  g.stroke();
+ }
+}
+function render(){
+ const a=W.read(A),b=W.read(B),visible=$('compare').checked;
+ $('ref').hidden=$('key').hidden=!visible;$('samples').classList.toggle('single',!visible);
+ panel('a',A,a);if(visible)panel('b',B,b);
+ $('account').innerHTML=[a,b].slice(0,visible?2:1).map((r,i)=>'<p>'+(i?'B':'A')+'　键能绝对值 '+r.stored+'　净外加热 '+r.external+'　另收成键热 '+r.removed+'　误差 '+r.residual+'　无键格 '+r.free+'</p>').join('');
+ $('tick').textContent='第 '+A.tick+' 步'+(end!==null&&A.tick<=end?' / '+end:'');
+ $('reading').textContent=W.describe(A,B,a,b,visible,end,playing);
+ $('finish').textContent=end===null?'一键跑完预设':A.tick<end?'走到终点':'继续试一次';
+ if(history.length&&history.at(-1)[0]===A.tick)history.pop();
+ history.push([A.tick,a.links,b.links]);if(history.length>600)history.shift();plot();
+}
+function play(v){playing=v;last=performance.now();$('play').textContent=v?'Ⅱ 暂停':'▶ 播放'}
+function reset(){
+ play(false);history=[];hover=-1;drag=null;end=null;
+ checkpoint=null;$('restore').disabled=true;$('saved').textContent=savedHint;
+ $('seedNumber').value=seed;
+ A=W.create(scene.id,seed,false);B=W.create(scene.id,seed,true);
+ $('control').textContent=scene.id==='repair'?$('method').selectedOptions[0].textContent:scene.control;
+ $('samples').classList.toggle('tall',A.height===A.width);
+ $('seed').textContent='种子 '+seed;view(mode);
+}
+function select(s){
+ scene=s;seed=s.seed;mode=['bath','reheat'].includes(scene.id)?2:scene.id==='repair'?1:0;
+ $('choice').hidden=scene.id!=='repair';
+ [...$('scenes').children].forEach((b,i)=>pressed(b,W.scenes[i]===s));
+ for(const [id,val] of Object.entries({title:s.title,desc:s.description,fire:s.action,control:s.control}))$(id).textContent=val;
+ reset();
+}
+W.scenes.forEach((s,i)=>{
+ const button=document.createElement('button');button.textContent='0'+(i+1)+' '+({front:'热脉冲',sheet:'升降温',bath:'浸泡',prior:'旧材料',repair:'接缝',reheat:'再加热'})[s.id];button.onclick=()=>select(s);$('scenes').append(button);
+});
+[...$('views').children].forEach((b,i)=>b.onclick=()=>view(i));
+function advance(){W.step(A,1);W.step(B,1);if(A.tick===end)play(false);render()}
+function frame(t){
+ if(playing){
+  const dt=1000/Number($('speed').value);
+  last=Math.max(last,t-4*dt);
+  while(playing&&t-last>=dt){advance();last+=dt}
+ }
+ requestAnimationFrame(frame);
+}
+$('play').onclick=()=>{play(!playing);render()};
+$('one').onclick=()=>{play(false);advance()};
+function trigger(){W.trigger(A);W.trigger(B);end=A.tick+scene.duration}
+$('fire').onclick=()=>{trigger();play(true);render()};
+$('finish').onclick=()=>{
+ play(false);if(end===null||A.tick>=end)trigger();
+ while(A.tick<end){W.step(A,1);W.step(B,1);history.push([A.tick,W.read(A).links,W.read(B).links]);if(history.length>600)history.shift()}
+ render();
+};
+$('method').onchange=reset;
+$('reset').onclick=reset;
+$('shuffle').onclick=()=>{seed=1+Math.floor(Math.random()*999999);reset()};
+$('bySeed').onsubmit=e=>{e.preventDefault();seed=Number($('seedNumber').value);reset()};
+$('keep').onclick=()=>{
+ play(false);checkpoint=structuredClone({A,B,end,history});$('restore').disabled=false;
+ $('saved').textContent='已记下第 '+A.tick+' 步。重置或切换实验后清空。';render();
+};
+$('restore').onclick=()=>{
+ if(!checkpoint)return;
+ play(false);({A,B,end,history}=structuredClone(checkpoint));drag=null;hover=-1;render();
+};
+$('compare').onchange=render;
+function brush(v){sign=v;pressed($('warm'),v>0);pressed($('cool'),v<0)}
+$('warm').onclick=()=>brush(1);$('cool').onclick=()=>brush(-1);
+function move(e){
+ const rect=$('a').getBoundingClientRect(),x=Math.floor((e.clientX-rect.left)*A.width/rect.width),y=Math.floor((e.clientY-rect.top)*A.height/rect.height);
+ const i=x<0||x>=A.width||y<0||y>=A.height?-1:y*A.width+x;
+ if(i===hover)return;
+ hover=i;
+ if(drag===e.pointerId&&i>=0){
+  const args=[i,Number($('radius').value),sign*Number($('power').value)];
+  W.brush(A,...args);if($('sync').checked)W.brush(B,...args);
+ }
+ render();
+}
+$('a').onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;drag=e.pointerId;$('a').setPointerCapture(drag);hover=-1;move(e)};
+$('a').onpointermove=move;
+$('a').onlostpointercapture=()=>{drag=null;hover=-1;render()};
+$('a').onpointerleave=()=>{hover=-1;render()};
+window.addEventListener('resize',plot);
+brush(1);select(W.scenes[0]);requestAnimationFrame(frame);
+})();
+</script>
+</html>

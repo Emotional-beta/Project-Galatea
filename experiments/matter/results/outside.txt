@@ -1,0 +1,11 @@
+same start 73 end 1 gained 1 lost 73
+opposite start 102 end 154 gained 94 lost 42
+neither started directional 129 end same/opposite 0 76
+holes x  same 0.767783  opposite 0.707426  diff -0.060358  [-0.081280, -0.040760]
+holes y  same 0.547168  opposite 0.168554  diff -0.378614  [-0.405265, -0.351169]
+holes dx  same 0.220615  opposite 0.538871  diff 0.318256  [0.276964, 0.357664]
+holes directional  same 0.003906  opposite 0.601562  diff 0.597656  [0.535156, 0.660156]
+centre x  same 1.045708  opposite 1.026868  diff -0.018841  [-0.046013, 0.005292]
+centre y  same 1.035679  opposite 0.480025  diff -0.555654  [-0.618433, -0.492477]
+centre dx  same 0.010029  opposite 0.546843  diff 0.536813  [0.466050, 0.605643]
+centre directional  same 0.003906  opposite 0.503906  diff 0.500000  [0.437500, 0.562500]

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>河湾里 · Project Galatea</title>
+<style>
+:root{--ink:#242d28;--green:#234e42;--rust:#a54a2b;--rule:#cfc9ba;--paper:#f8f5ec}
+*{box-sizing:border-box}
+body{margin:auto;color:var(--ink);background:var(--paper);font:16px/1.65 "Microsoft YaHei",sans-serif;width:93%;max-width:1920px}
+header,nav,.row,.group,figcaption,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.row,figcaption,.bar{justify-content:space-between}
+header{padding:22px 0 16px;border-bottom:2px solid var(--ink)}
+h1,h2,h3,b{font-family:Georgia,"Songti SC",SimSun,serif;margin:0}
+h1{font-size:clamp(32px,3vw,52px);letter-spacing:.07em;line-height:1.2}
+small{font:italic 16px Georgia;letter-spacing:.02em;color:var(--rust)}
+nav{gap:clamp(16px,3vw,56px)}
+a{color:var(--green);text-underline-offset:6px}
+nav a{text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--rust);font-weight:bold}
+.row{margin:22px 0 14px}
+button{cursor:pointer;color:inherit;background:none;border:0;font:inherit;padding:6px 13px;border-radius:2px}
+.group{gap:4px}
+button[aria-pressed=true]{background:var(--green);color:white}
+button:hover,a:hover{color:var(--rust)}
+button[aria-pressed=true]:hover{background:#386454;color:white}
+#styles button{font-weight:bold;font-size:18px}
+b{font-size:1.25em;margin-right:.55em;color:var(--rust)}
+[aria-pressed=true] b{color:#f6ddae}
+#options,figcaption,p,footer{font-size:14px;color:#596059}
+#options button{border:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vw;align-items:end}
+.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+.duo{display:flex;justify-content:center;align-items:end;gap:1px}
+.duo .plate{position:relative;overflow:hidden;aspect-ratio: .55;width:50%;margin:0}
+.duo .plate img{height:100%;position:absolute;top:0;width:auto;left:50%;transform:translateX(var(--center))}
+.faces .duo .plate{aspect-ratio: .9}
+.faces .duo .plate img{height:var(--portrait)}
+.tiny .duo .plate{max-width:35.2px}
+.duo .plate:focus-visible{outline-offset:-4px}
+.caption{font-size:15px;line-height:1.8;margin:15px 0 6px}
+.caption strong{font-size:16px;color:var(--green);margin-right:.8em}
+.book{margin-bottom:10px;padding:26px 0 20px;border-bottom:1px solid var(--rule)}
+.book .row{margin:12px 0}.book .group{gap:8px}.book p{margin:8px 0}
+.book select{background:var(--paper);font:inherit;padding:6px 10px;color:var(--ink);border:1px solid #8e958b}
+.readout{display:grid;grid-template-columns:minmax(175px,.8fr) minmax(180px,1fr) minmax(210px,1.15fr);gap:clamp(18px,3.5vw,65px);align-items:center;margin:20px 0 12px}
+.sample{display:flex;flex-direction:column;align-items:center}
+.sample .plate{width:auto;max-width:100%;height:clamp(285px,30vw,500px);position:relative;overflow:hidden;aspect-ratio:var(--cut)}
+.sample img{width:auto;height:100%;position:absolute;top:0;left:50%;transform:translateX(var(--mid))}
+.sample small{font:14px "Microsoft YaHei",sans-serif;color:#63675c;margin-top:8px}
+.palette{display:flex;width:88%;height:clamp(285px,30vw,500px);flex-direction:column;gap:2px;border:1px solid var(--rule)}
+.palette i{flex:1;display:block}
+.palette i:first-child{flex:2}
+.readout .chip{flex:0 0 13px;height:13px;border-radius:50%;border:1px solid #0002}
+.readout .slot{align-items:baseline!important}
+.readout h3.details{margin-top:22px}
+.book .stats{border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+.book .row{border-bottom:1px solid var(--rule);padding-bottom:14px}
+.readout h3{font-size:19px;margin-bottom:12px}
+.readout .attr,.readout .slot{display:flex;align-items:center;gap:12px;line-height:2.1;font-size:14px}
+.attr label,.slot span{color:#63675c;min-width:4em}
+.attr i{flex:1;height:6px;background:#e4dfd2}
+.attr i span{width:var(--n);height:100%;background:var(--green);display:block}
+.attr output{min-width:44px;font-variant-numeric:tabular-nums}
+.desc{max-width:52em}
+.book .desc{font-size:15px}
+figure{margin:0}
+.plate{display:block;padding:0;width:100%;margin:auto;cursor:zoom-in;border-radius:0}
+img{width:100%;display:block}
+figcaption{padding:11px 0;border-bottom:1px solid var(--rule)}
+strong{font-size:18px;color:var(--ink)}
+.gray img{filter:grayscale(1)}
+.tiny .plate{max-width:96px}
+.tiny{margin-top:48px}
+p{margin:12px 0}
+h2{font-size:28px}
+h3{font-size:22px}
+article{display:grid;grid-template-columns:minmax(0,3.9fr) minmax(230px,1.1fr);gap:3vw;padding:32px 0;border-bottom:1px solid var(--rule)}
+article aside{align-self:center}
+article b{display:block;font:italic 24px Georgia;margin-bottom:10px}
+article p{line-height:1.9;font-size:15px}
+article .drawing{max-width:1120px}
+footer{display:flex;gap:14px 28px;flex-wrap:wrap;margin:40px 0;padding-top:18px;border-top:1px solid var(--ink)}
+footer a:first-child{font-weight:600}
+dialog{border:0;max-width:none;max-height:none;width:100%;height:100%;padding:0;background:#1c211f;color:white}
+dialog[open]{display:flex;flex-direction:column}
+.bar{padding:8px 3%}
+.bar button:hover{color:#f6ddae}
+#view{flex:1;overflow:auto;display:flex;min-height:0}
+#sheet{position:relative;margin:auto;flex:none}
+#zoom{object-fit:contain;cursor:zoom-in}
+#zoom.large{cursor:zoom-out}
+#ruler{position:absolute;inset:0;pointer-events:none}
+#ruler i{height:0;position:absolute;border-top:1px solid #ae3815;box-shadow:0 1px 0 #fff9}
+#guide{background:#29342f;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 3%;font-size:14px}
+#guide label{font-variant-numeric:tabular-nums;min-width:9.4em}
+#height{accent-color:#efbc64;flex:1;min-width:100px}
+#guide span{color:#c2cec7;font-size:13px}
+#toggleGuide[aria-pressed=true]{color:#222;background:#f0ce98}
+[hidden]{display:none!important}
+@media(max-width:780px){
+header{padding:16px 0 3px}nav{width:100%;justify-content:space-between;font-size:clamp(13px,3.8vw,15px);gap:6px}
+.grid:not(.tiny),article{grid-template-columns:1fr;gap:16px}
+.grid.duos:not(.tiny){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.grid.duos figcaption{justify-content:center}
+.grid.duos figcaption span{display:none}
+.grid.duos figcaption strong{font-size:13px}
+.readout{grid-template-columns:minmax(115px,.8fr) minmax(170px,1fr);gap:20px 14px}
+.readout .garments{grid-column:1/-1}
+.readout h3{font-size:17px;margin-bottom:4px}
+.readout .attr{font-size:12px;gap:6px}
+.attr output{min-width:34px}
+.readout h3.details{margin-top:14px}
+.book .readout p{font-size:13px}
+.book .sample small{font-size:12px}
+.book .group{gap:3px}
+.book button{padding:5px 8px}
+.book select{font-size:15px;max-width:100%}
+.caption{font-size:14px}.caption strong{font-size:15px}
+article aside{grid-row:1}article{padding:22px 0}article b{display:inline}
+#styles button{font-size:16px;padding:6px}
+.row{margin-top:14px}.group{gap:3px}#options button{padding:5px 8px}
+figcaption{font-size:13px;gap:3px}strong{font-size:16px}
+.tiny figcaption{flex-direction:column}.tiny span{display:none}
+.bar{gap:2px;font-size:14px}.bar button{padding:6px 8px}
+}
+@media(max-width:360px){
+.readout{grid-template-columns:minmax(100px,.8fr) minmax(145px,1fr);gap:12px}
+.sample .plate,.palette{height:232px}
+.book .group{font-size:14px}
+}
+</style>
+<header>
+<div class="group"><h1>河湾里</h1>　<small>Project Galatea</small></div>
+<nav><a href="#A" id="home">人物选型</a><a href="#compare">三款对照</a><a href="#town">住处</a><a href="#people">居民细节</a><a href="#closet">衣橱</a></nav>
+</header>
+<main>
+<div class="row" id="controls"><div class="group" id="styles"></div><div class="group" id="options"></div></div>
+<div id="plates"></div>
+</main>
+<footer>
+<a href="Blender/河湾里-三视图.blend" download>Blender 三视图参考板 ↓</a>
+<a href="README.md">设计总览</a><a href="建模交接.md">建模交接</a><a href="设计依据.md">设计依据</a>
+<a href="居民生成.md">居民生成</a><a href="复算/residents.json">生成参数 JSON</a>
+<a href="从院子到聚落的证据.md">从院子到聚落的证据</a><a href="亲缘与换装的证据.md">亲缘与换装的证据</a>
+<a href="图版/生成提示.md">图版制作记录</a>
+</footer>
+<dialog aria-label="图版放大">
+<div class="bar"><span id="title"></span><div class="group">
+<button id="toggleGuide" aria-pressed="false" hidden>对位线</button><button data-scale="1">适屏</button><button data-scale="2">2×</button><button data-scale="4">4×</button><button id="close">关闭 ✕</button>
+</div></div>
+<div id="guide" hidden><label for="height">距鞋底约 <output id="cm" for="height">95</output> cm</label><input type="range" id="height" min="0" value="95" max="182"><span>各列按发顶和鞋底换算，含鞋与发型</span></div>
+<div id="view" tabindex="0"><div id="sheet"><img id="zoom" alt=""><div id="ruler" hidden></div></div></div>
+</dialog>
+<script src="复算/图鉴.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+const looks={A:'手绘塑形',B:'木刻造型',C:'自然写实'}
+const cast={adam:'亚当',eve:'夏娃'}
+const take={
+ A:['推荐先做 A','两人的眉眼、鼻梁和下颌适合近看。走进河湾里，头发和衣服上的大块笔触也能接住树影。'],
+ B:['远景最鲜明','头和手的占比最大。木刻边缘很好认，做抓握和拥抱时，需要为短前臂和厚手掌另调动作。'],
+ C:['适合近距离观察','和 A 相比，两人的身材比例变化很小。主要差别在眼睑、发丝、胡茬和布料褶皱，适合以对话为主的镜头。']
+}
+const sets={
+town:[
+['quay','雨停了','亚当在调车座，夏娃拎菜回来。她可以在桌边停一下，也可以照常回家。'],
+['district','河湾里住满以后','公交停在街北，南面是河和步行桥。四幢住宅之间，旧厂棚里留下一张长桌，西边洗衣，东边修车。'],
+['plan','同一段回家路','从河岸往西户走，红线经过长桌，蓝线贴着隔墙，图上长度只差约 1.2%。灰点线是绕远的后巷。先让亚当与夏娃各有一扇能关上的门。'],
+['room','晚上，灯亮了','橙色外套留在门边，帆布袋的提手开了线。餐桌也可以是临时针线台。透过窗子，能看见白天走过的旧棚。'],
+['home','起步的一户','住宅外轮廓 6.0 × 7.2 米，阳台另计。换鞋处能挂外套，卧室滑门可以合上。另一户可以镜像布置，住久了再让它们慢慢变得不同。']],
+people:[
+['heads','头脸与轮廓','A 款。亚当的短密卷发、宽鼻和方圆下颌，夏娃的低髻、高颧和窄颏，从正面转向侧面时都要保留。'],
+['age','认得出夏娃吗','7、16、28、50、76 岁的造型推演。摘掉耳钉，换过发型，让眼尾、鼻翼和下巴在年龄变化里仍然有迹可循。'],
+['kin','两个成年同胞试样','上下两行各是一个人，造型取自同一对外貌来源。用相近的发式、相同的衣领，比较脸长、颧高和鼻梁。'],
+['face-distance','只从两个人开始','同一批脸形连续混合 12 轮。逐项平均会让脸越长越像。每个部位保留两份参数，即使没有新的来源，脸形差异也能保留下来。图上比较 14 项参数。<a href="复算/连续混合.md">看第二种组合方式</a>'],
+['wardrobe','同一个衣橱','从左到右是暖天、下雨和天冷。两人保留原裤，随天气换外套、鞋和围巾。凉天穿搭见人物三视图。'],
+['lineup','六位街坊','按生成清单试画。左起为 0、3、4、7、11、18 号。年龄和姿态由画稿设定。两件芥末黄夹克在人群里尤其值得比一比。']]}
+let style='A',person='pair',gray=false,tiny=false,paired=false,faces=false
+let resident='adam',weather='凉'
+const dyes={'深蓝绿':'#214b46','陶橙':'#bc5325','雾蓝':'#819aaa','橄榄绿':'#777c43','芥末黄':'#bd831f','酒红':'#793439','灰紫':'#997886','深靛蓝':'#2f3951','米白':'#f5ebd5','白':'#fffdfa','炭灰':'#464240','深灰':'#544f4c','砂色':'#d2ae88','浅卡其':'#d6b689'}
+function dye(value){return Object.entries(dyes).find(([word])=>value.startsWith(word))?.[1]||'#bdb3a0'}
+function sketch(outfit){
+ const n=riverbend.lineup.indexOf(resident),eve=resident==='eve'
+ const image=(file,center,width,height,range,title)=>'<div class="sample"><button class="plate" style="--cut:'+range+'/'+height+';--mid:'+(-100*center/width)+'%" aria-label="放大 '+title+'"><img src="图版/'+file+'.png" alt="'+title+'"></button><small>'+title+'</small></div>'
+ if(resident in cast && weather!=='换'){
+  const title=cast[resident]+' · '+weather+'天'
+  if(weather==='凉')return image('A-'+resident,eve?294:311,1536,1024,505,title)
+  const [cx,crop]=({暖:[[220,253],[458,211]],雨:[[918,286],[1183,249]],冷:[[1650,280],[1914,254]]})[weather][eve?1:0]
+  return image('wardrobe',cx,2172,724,crop,title)
+ }
+ if(n>=0&&weather==='凉')return image('lineup',[300,621,934,1240,1545,1841][n],2172,724,302,'街坊图左 '+(n+1)+' · 凉天')
+ return '<div class="sample"><div class="palette" aria-hidden="true">'+Object.values(outfit).filter(Boolean).map(v=>'<i style="background:'+dye(v)+'"></i>').join('')+'</div><small>穿搭配色 · 按清单顺序</small></div>'
+}
+function drawBook(){
+ const options={adam:'亚当',eve:'夏娃','sib-0':'同胞试样 1','sib-1':'同胞试样 2','new-1':'独立试样 1'}
+ riverbend.lineup.forEach((id,i)=>options[id]='街坊图左 '+(i+1)+' · '+id)
+ const chosen=riverbend.cards[resident]
+ const lookup=weather==='换'?'凉':weather
+ const count=riverbend.counts[lookup]
+ const block=document.createElement('section'),outfit=chosen.outfits[weather]
+ block.className='book'
+ const weatherLabel={暖:'暖天',凉:'凉天',雨:'雨天',冷:'冷天',换:'凉天换一套'}
+ const traits=['脸宽','脸长','鼻根深','颧高','下颌宽'].map(key=>
+   '<div class="attr"><label>'+key+'</label><i><span style="--n:'+chosen.shape[key]*100+'%"></span></i><output>'+chosen.shape[key].toFixed(3)+'</output></div>').join('')
+ const clothes=Object.entries(outfit).filter(([,v])=>v).map(([k,v])=>
+   '<div class="slot"><span>'+k+'</span><i class="chip" style="background:'+dye(v)+'"></i>'+v+'</div>').join('')
+ block.innerHTML='<h2>谁在穿这件衣服</h2><div class="row"><select id="reader" aria-label="选择居民">'+Object.entries(options).map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('')+'</select><div id="seasons" class="group"></div></div>'+
+   '<div class="readout" aria-live="polite">'+sketch(outfit)+
+   '<div><h3>成年外观</h3><p class="desc">'+chosen.height+' cm　'+chosen.hair+(chosen.age?'　'+chosen.age+' 岁':'')+'</p><h3 class="details">局部参数</h3>'+traits+'<p>取值 0 到 1。换装时保留身体和脸部参数。</p></div>'+
+   '<div class="garments"><h3>'+weatherLabel[weather]+'穿搭</h3>'+clothes+'<p><a href="居民生成.md">外貌与衣物规则</a>　<a href="复算/生成算例.md">计算方法</a></p></div></div>'+
+   '<p class="stats">另看 256 人的'+weatherLabel[lookup]+'默认搭配。整套有 '+count['整套主衣']['组合']+' 种，只看最外层上衣有 '+count['最外层上衣']['组合']+' 种，加上发式后有 '+count['上衣加发式']['组合']+' 种。</p>'
+ const previous=$('plates').querySelector('.book')
+ if(previous)previous.replaceWith(block)
+ else $('plates').append(block)
+ $('reader').value=resident
+ $('reader').onchange=e=>{resident=e.target.value;drawBook();$('reader').focus({preventScroll:true})}
+ for(const [id,label] of Object.entries(weatherLabel)){
+  const el=document.createElement('button');el.id='outfit-'+id;el.textContent=label
+  el.setAttribute('aria-pressed',weather===id)
+  el.onclick=()=>{weather=id;drawBook();$(el.id).focus({preventScroll:true})}
+  $('seasons').append(el)
+ }
+}
+function button(label,pressed,action){
+ const el=document.createElement('button')
+ el.innerHTML=label
+ el.setAttribute('aria-pressed',pressed)
+ el.onclick=()=>{action();render();document.getElementById(el.id)?.focus({preventScroll:true})}
+ return el
+}
+function add(group,key,...args){
+ const el=button(...args);el.id='pick-'+key;$(group).append(el)
+}
+function plate(file,label,width=100,limit='100%'){
+ const diagram=['plan','home','face-distance'].includes(file)
+ return '<button class="plate'+(diagram?' drawing':'')+'" style="max-width:'+(diagram?'1120px':limit)+';width:'+width+'%" aria-label="放大 '+label+'"><img src="图版/'+file+(diagram?'.svg':'.png')+'" alt="'+label+'"></button>'
+}
+function front(s,p){
+ const center={A:[311,294],B:[307,274],C:[306,293]}[s][p==='adam'?0:1]
+ const label=s+' · '+looks[s]+' '+cast[p]+' 三视图'
+ return '<button class="plate" style="--center:'+(-100*center/1536)+'%;--portrait:'+(s==='B'?321:485)+'%" aria-label="放大 '+label+'"><img src="图版/'+s+'-'+p+'.png" alt="'+label+'"></button>'
+}
+function render(){
+ const focusId=document.activeElement.id
+ const hash=location.hash.slice(1)
+ const page=['A','B','C','town','people','compare','closet'].includes(hash)?hash:'A'
+ const compare=page==='compare',story=sets[page]
+ if(looks[page])style=page
+ $('home').href='#'+style
+ document.querySelectorAll('nav a').forEach(a=>{
+ if(a.hash==='#'+page)a.setAttribute('aria-current','page')
+ else a.removeAttribute('aria-current')})
+ $('controls').hidden=!!story||page==='closet'
+ const root=$('plates')
+ if(page==='closet'){
+  root.replaceChildren()
+  drawBook()
+  return
+ }
+ if(story){
+ root.innerHTML=story.map(([file,label,copy],i)=>'<article>'+plate(file,label)+'<aside><h3><b>0'+(i+1)+'</b>'+label+'</h3><p>'+copy+'</p></aside></article>').join('')
+ if(page==='people')drawBook()
+ return
+ }
+ $('styles').replaceChildren();$('options').replaceChildren()
+ if(compare){
+ for(const [key,label] of Object.entries({pair:'双人正面',adam:'亚当三视图',eve:'夏娃三视图'}))add('styles',key,label,key===person,()=>person=key)
+ if(person==='pair')add('options','face','看脸',faces,()=>{faces=!faces;tiny=false})
+ }
+ else{
+ for(const key in looks)add('styles',key,'<b>'+key+'</b>'+looks[key],style===key,()=>{location.hash=key})
+ add('options','pair','近似同尺',paired,()=>paired=!paired)
+ }
+ add('options','tiny','64 px',tiny,()=>{tiny=!tiny;faces=false})
+ add('options','gray','灰度',gray,()=>gray=!gray)
+ if(compare&&person==='pair'){
+ root.innerHTML='<div class="grid triple duos '+(gray?'gray ':'')+(tiny?'tiny ':'')+(faces?'faces':'')+'">'+Object.keys(looks).map(s=>'<figure><div class="duo">'+front(s,'adam')+front(s,'eve')+'</div><figcaption><strong>'+s+' · '+looks[s]+'</strong><span>'+({A:'水粉笔触',B:'切面木纹',C:'细密织物'})[s]+'</span></figcaption></figure>').join('')+'</div><p class="caption">'+(faces?'各款分别放大至相近的脸部尺寸，方便看眉眼、鼻翼与发际。':'每款左边是亚当，右边是夏娃。按图幅等高显示，比较头身比例、材质和轮廓。')+' 点击任一人查看完整三视图。</p>'
+ return
+ }
+ const list=compare?Object.keys(looks).map(k=>[k,person]):Object.keys(cast).map(k=>[style,k])
+ root.innerHTML='<div class="grid '+(compare?'triple ':'')+(gray?'gray ':'')+(tiny?'tiny':'')+'">'+list.map(([s,p])=>{
+ const name=s+' · '+looks[s],who=cast[p]
+ const ratio=!compare&&paired&&p==='eve'?166/176:1
+ return '<figure>'+plate(s+'-'+p,name+' '+who+' 三视图',ratio*100,tiny?96*ratio+'px':'100%')+'<figcaption><strong>'+(compare?name:who)+'</strong><span>'+(compare?who:(p==='adam'?176:166)+' cm')+'　正面 / 侧面 / 背面</span></figcaption></figure>'
+ }).join('')+'</div>'+(compare?'':'<p class="caption"><strong>'+take[style][0]+'</strong>'+take[style][1]+'</p>')+'<p>'+(compare?'三款沿用同一套衣装，比较身体比例和材质表现。':(paired?'按暂定裸足身高比缩放，鞋底和头发会影响对齐。':'图版按相同高度展示。打开「近似同尺」可看两人身高差。'))+(tiny?' 缩略图高约 64 px。':'')+' 点击图版放大。</p>'
+ if(focusId.startsWith('pick-'))$(focusId)?.focus({preventScroll:true})
+}
+const modal=document.querySelector('dialog'),zoom=$('zoom'),view=$('view')
+// 每列的发顶、鞋底与 Blender/build.py 一致。三条线对应同一个建模高度。
+const ends={
+ 'A-adam':[[16,1008],[17,1005],[16,1006]],'A-eve':[[17,1004],[19,1004],[18,1004]],
+ 'B-adam':[[16,1007],[19,1007],[16,1007]],'B-eve':[[20,1004],[21,1004],[21,1004]],
+ 'C-adam':[[17,1007],[21,1005],[18,1006]],'C-eve':[[17,1003],[17,1003],[19,1004]]
+}
+const range=$('height')
+let sheetName
+function lines(){
+ const ratio=range.value/range.max
+ $('cm').textContent=range.value
+ $('ruler').innerHTML=ends[sheetName].map(([top,foot],i)=>{
+   const y=(foot-ratio*(foot-top))/1024
+   return '<i style="left:'+i*100/3+'%;width:33.33333%;top:'+y*100+'%"></i>'
+ }).join('')
+}
+range.oninput=lines
+function showRuler(on){
+ $('guide').hidden=$('ruler').hidden=!on
+ $('toggleGuide').setAttribute('aria-pressed',on)
+ if(on)lines()
+}
+$('toggleGuide').onclick=()=>{
+ const x=(view.scrollLeft+view.clientWidth/2- Math.max(0,(view.clientWidth-zoom.width)/2))/zoom.width
+ const y=(view.scrollTop+view.clientHeight/2- Math.max(0,(view.clientHeight-zoom.height)/2))/zoom.height
+ showRuler($('guide').hidden)
+ fit(scale,x,y)
+}
+let scale=1
+function fit(n,x=.5,y=.5){
+ scale=n
+ const w=Math.min(view.clientWidth,view.clientHeight*zoom.naturalWidth/zoom.naturalHeight)*n
+ zoom.style.width=w+'px';zoom.classList.toggle('large',n>1)
+ view.scrollLeft=w*x-view.clientWidth/2
+ view.scrollTop=zoom.offsetHeight*y-view.clientHeight/2
+}
+$('plates').onclick=e=>{
+ const target=e.target.closest('.plate')
+ if(!target)return
+ const img=target.firstElementChild
+ sheetName=img.getAttribute('src').split('/').pop().split('.')[0]
+ $('toggleGuide').hidden=!(sheetName in ends)
+ showRuler(false)
+ range.max=sheetName.endsWith('adam')?182:171
+ range.value=sheetName.endsWith('adam')?95:100
+ $('title').textContent=img.alt.replace(' 三视图','')
+ zoom.alt=img.alt;view.classList.toggle('gray',!!target.closest('.gray'))
+ zoom.onload=()=>fit(1)
+ modal.showModal();zoom.src=img.src
+}
+zoom.onclick=e=>fit(scale===1?2:1,e.offsetX/zoom.width,e.offsetY/zoom.height)
+for(const el of document.querySelectorAll('[data-scale]'))el.onclick=()=>fit(+el.dataset.scale)
+$('close').onclick=()=>modal.close()
+window.onresize=()=>{if(modal.open)fit(scale)}
+window.onhashchange=()=>{if(modal.open)modal.close();render()}
+render()
+</script>
+</html>

@@ -1,0 +1,5 @@
+use,comparison,difference,lo,hi,better,worse,n
+firm,random_probe,0.06640625,0.0234375,0.109375,14,4,32
+firm,pooled,0.078125,0.03515625,0.12109375,16,4,32
+firm,copy,0.1171875,0.046875,0.19140625,16,5,32
+firm,chance,0.3046875,0.23828125,0.3671875,27,0,32

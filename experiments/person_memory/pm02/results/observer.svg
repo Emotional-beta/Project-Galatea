@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" xmlns="http://www.w3.org/2000/svg" width="1020" height="480" viewBox="0 0 1020 480">
+  <title>动作分歧有多常见，旧经历有多容易辨认？</title>
+  <rect width="1020" height="480" fill="#fafbf9" />
+  <text font-size="25" text-anchor="start" font-weight="700" x="35" y="43" fill="#142f41">动作分歧有多常见，旧经历有多容易辨认？</text>
+  <text font-size="15" text-anchor="start" font-weight="400" x="35" y="74" fill="#485f72">木块实验　每批 256 人，每人三条分支，每条分支使用 4 对随机流。两种经历先验各半。</text>
+  <polyline stroke-width="2.5" stroke-dasharray="none" points="684.00,38.00 723.00,38.00" stroke="#142f41" fill="none" />
+  <circle stroke-width="2" cx="684" cy="38" r="5.5" fill="white" stroke="#142f41" />
+  <circle stroke-width="2" cx="723" cy="38" r="5.5" fill="white" stroke="#142f41" />
+  <text font-size="15" text-anchor="start" font-weight="400" x="736" y="43" fill="#142f41">批次 15311</text>
+  <polyline stroke-width="2.5" stroke-dasharray="7 5" points="843.00,38.00 882.00,38.00" stroke="#142f41" fill="none" />
+  <rect x="840" y="35" width="6" height="6" fill="#142f41" stroke="white" />
+  <rect x="879" y="35" width="6" height="6" fill="#142f41" stroke="white" />
+  <text font-size="15" text-anchor="start" font-weight="400" x="895" y="43" fill="#142f41">批次 12307</text>
+  <text font-size="18" text-anchor="start" font-weight="700" x="77" y="122" fill="#142f41">至少一次动作不同的路径占比（%）</text>
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="388.0" fill="#485f72">0</text>
+  <line x1="77" x2="477" y1="383.0" y2="383.0" stroke="#889da4" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="358.57142857142856" fill="#485f72">5</text>
+  <line x1="77" x2="477" y1="353.57142857142856" y2="353.57142857142856" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="329.14285714285717" fill="#485f72">10</text>
+  <line x1="77" x2="477" y1="324.14285714285717" y2="324.14285714285717" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="299.7142857142857" fill="#485f72">15</text>
+  <line x1="77" x2="477" y1="294.7142857142857" y2="294.7142857142857" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="270.2857142857143" fill="#485f72">20</text>
+  <line x1="77" x2="477" y1="265.2857142857143" y2="265.2857142857143" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="240.85714285714286" fill="#485f72">25</text>
+  <line x1="77" x2="477" y1="235.85714285714286" y2="235.85714285714286" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="211.42857142857142" fill="#485f72">30</text>
+  <line x1="77" x2="477" y1="206.42857142857142" y2="206.42857142857142" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="64" y="182.0" fill="#485f72">35</text>
+  <line x1="77" x2="477" y1="177.0" y2="177.0" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="middle" font-weight="400" x="77.0" y="409" fill="#485f72">1</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="107.76923076923077" y="409" fill="#485f72">12</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="174.90209790209792" y="409" fill="#485f72">36</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="275.6013986013986" y="409" fill="#485f72">72</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="477.0" y="409" fill="#485f72">144</text>
+  <text font-size="16" text-anchor="middle" font-weight="400" x="277" y="449" fill="#485f72">共同覆盖四次后的自主生活时长（拍）</text>
+  <text font-size="15" text-anchor="start" font-weight="600" x="77" y="151" fill="#007770">━  两条路径共用抽签结果</text>
+  <polyline stroke-width="2.5" stroke-dasharray="none" points="77.00,378.02 107.77,338.93 174.90,291.61 275.60,237.96 477.00,211.14" stroke="#007770" fill="none" />
+  <circle stroke-width="2" cx="77.0" cy="378.0186011904762" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="107.76923076923077" cy="338.93377976190476" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="174.90209790209792" cy="291.61049107142856" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="275.6013986013986" cy="237.96465773809524" r="5.5" fill="white" stroke="#007770" />
+  <circle stroke-width="2" cx="477.0" cy="211.14174107142858" r="5.5" fill="white" stroke="#007770" />
+  <polyline stroke-width="2.5" stroke-dasharray="7 5" points="77.00,378.59 107.77,338.74 174.90,287.97 275.60,227.43 477.00,202.33" stroke="#007770" fill="none" />
+  <rect x="74.0" y="375.5933779761905" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="104.76923076923077" y="335.7421875" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="171.90209790209792" y="284.9702380952381" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="272.6013986013986" y="224.42708333333334" width="6" height="6" fill="#007770" stroke="white" />
+  <rect x="474.0" y="199.32849702380952" width="6" height="6" fill="#007770" stroke="white" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="572" y="122" fill="#142f41">最优辨识率（%）</text>
+  <text font-size="15" text-anchor="end" font-weight="400" x="559" y="388.0" fill="#485f72">50</text>
+  <line x1="572" x2="972" y1="383.0" y2="383.0" stroke="#889da4" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="559" y="336.5" fill="#485f72">50.5</text>
+  <line x1="572" x2="972" y1="331.5" y2="331.5" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="559" y="285.0" fill="#485f72">51</text>
+  <line x1="572" x2="972" y1="280.0" y2="280.0" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="559" y="233.5" fill="#485f72">51.5</text>
+  <line x1="572" x2="972" y1="228.5" y2="228.5" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="end" font-weight="400" x="559" y="182.0" fill="#485f72">52</text>
+  <line x1="572" x2="972" y1="177.0" y2="177.0" stroke="#d7dfdf" />
+  <text font-size="15" text-anchor="middle" font-weight="400" x="572.0" y="409" fill="#485f72">1</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="602.7692307692307" y="409" fill="#485f72">12</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="669.9020979020979" y="409" fill="#485f72">36</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="770.6013986013986" y="409" fill="#485f72">72</text>
+  <text font-size="15" text-anchor="middle" font-weight="400" x="972.0" y="409" fill="#485f72">144</text>
+  <text font-size="16" text-anchor="middle" font-weight="400" x="772" y="449" fill="#485f72">共同覆盖四次后的自主生活时长（拍）</text>
+  <text font-size="15" text-anchor="start" font-weight="600" x="572" y="151" fill="#bb4c20">━  抽签结果不可见，随机猜测为 50%</text>
+  <polyline stroke-width="2.5" stroke-dasharray="none" points="572.00,356.39 602.77,305.59 669.90,260.90 770.60,218.57 972.00,204.79" stroke="#bb4c20" fill="none" />
+  <circle stroke-width="2" cx="572.0" cy="356.387622301385" r="5.5" fill="white" stroke="#bb4c20" />
+  <circle stroke-width="2" cx="602.7692307692307" cy="305.591791532178" r="5.5" fill="white" stroke="#bb4c20" />
+  <circle stroke-width="2" cx="669.9020979020979" cy="260.90296118561366" r="5.5" fill="white" stroke="#bb4c20" />
+  <circle stroke-width="2" cx="770.6013986013986" cy="218.57192506938225" r="5.5" fill="white" stroke="#bb4c20" />
+  <circle stroke-width="2" cx="972.0" cy="204.7937606044962" r="5.5" fill="white" stroke="#bb4c20" />
+  <polyline stroke-width="2.5" stroke-dasharray="7 5" points="572.00,355.74 602.77,304.89 669.90,257.07 770.60,217.77 972.00,198.76" stroke="#bb4c20" fill="none" />
+  <rect x="569.0" y="352.74400817985384" width="6" height="6" fill="#bb4c20" stroke="white" />
+  <rect x="599.7692307692307" y="301.89183269054035" width="6" height="6" fill="#bb4c20" stroke="white" />
+  <rect x="666.9020979020979" y="254.06530201198393" width="6" height="6" fill="#bb4c20" stroke="white" />
+  <rect x="767.6013986013986" y="214.77217231632693" width="6" height="6" fill="#bb4c20" stroke="white" />
+  <rect x="969.0" y="195.7561502343196" width="6" height="6" fill="#bb4c20" stroke="white" />
+</svg>

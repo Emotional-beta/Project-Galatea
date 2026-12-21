@@ -1,0 +1,20 @@
+first books=52, cards=208, most likely groups=Counter({'[0, 1, 2, 3]': 52})
+hit: hits=50, once=18, twice=14
+broken: hits=50, once=18, twice=14
+pooled: hits=50, once=18, twice=14
+active: hits=56, once=22, twice=15
+chance: hits=7, once=6, twice=1
+all books=96, cards=384, most likely groups=Counter({'[0, 1, 2, 3]': 96})
+hit: hits=100, once=38, twice=27
+broken: hits=100, once=38, twice=27
+pooled: hits=100, once=38, twice=27
+active: hits=126, once=49, twice=35
+chance: hits=13, once=12, twice=1
+{'subset': 'first', 'versus': 'broken', 'difference': 0.0, 'lo': 0.0, 'hi': 0.0, 'better': 0, 'worse': 0, 'n': 52}
+{'subset': 'first', 'versus': 'pooled', 'difference': 0.0, 'lo': 0.0, 'hi': 0.0, 'better': 0, 'worse': 0, 'n': 52}
+{'subset': 'first', 'versus': 'active', 'difference': -0.028846153846153848, 'lo': -0.09134615384615384, 'hi': 0.028846153846153848, 'better': 3, 'worse': 5, 'n': 52}
+{'subset': 'first', 'versus': 'chance', 'difference': 0.20673076923076922, 'lo': 0.10096153846153846, 'hi': 0.3125, 'better': 17, 'worse': 4, 'n': 52}
+{'subset': 'all', 'versus': 'broken', 'difference': 0.0, 'lo': 0.0, 'hi': 0.0, 'better': 0, 'worse': 0, 'n': 96}
+{'subset': 'all', 'versus': 'pooled', 'difference': 0.0, 'lo': 0.0, 'hi': 0.0, 'better': 0, 'worse': 0, 'n': 96}
+{'subset': 'all', 'versus': 'active', 'difference': -0.06770833333333333, 'lo': -0.1171875, 'hi': -0.0234375, 'better': 4, 'worse': 16, 'n': 96}
+{'subset': 'all', 'versus': 'chance', 'difference': 0.2265625, 'lo': 0.15364583333333334, 'hi': 0.3072916666666667, 'better': 36, 'worse': 6, 'n': 96}

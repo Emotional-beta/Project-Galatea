@@ -1,0 +1,48 @@
+controlled shift firm /256
+all: 256 | hit=94, mispair=8, random=10, copy=40, last_ever=57, joint=20, joint_no_copy=16
+no matched precedent: 142 | hit=7, mispair=7, random=7, copy=7, last_ever=6, joint=0, joint_no_copy=0
+no success at all: 24 | hit=0, mispair=0, random=0, copy=0, last_ever=0, joint=0, joint_no_copy=0
+new buttons and zero fallback: 30 | hit=30, mispair=1, random=1, copy=7, last_ever=10, joint=20, joint_no_copy=16
+joint subjects 15, last buttons changed 20
+controlled shift soft /256
+all: 256 | hit=220, mispair=16, random=33, copy=127, last_ever=192, joint=6, joint_no_copy=2
+no matched precedent: 4 | hit=1, mispair=1, random=1, copy=1, last_ever=0, joint=0, joint_no_copy=0
+no success at all: 0 | hit=0, mispair=0, random=0, copy=0, last_ever=0, joint=0, joint_no_copy=0
+new buttons and zero fallback: 32 | hit=32, mispair=4, random=6, copy=18, last_ever=26, joint=6, joint_no_copy=2
+joint subjects 6, last buttons changed 5
+controlled all firm /512
+all: 512 | hit=162, mispair=14, random=22, copy=90, last_ever=101, joint=31, joint_no_copy=23
+no matched precedent: 284 | hit=12, mispair=12, random=12, copy=12, last_ever=10, joint=0, joint_no_copy=0
+no success at all: 48 | hit=1, mispair=1, random=1, copy=1, last_ever=0, joint=0, joint_no_copy=0
+new buttons and zero fallback: 48 | hit=48, mispair=1, random=1, copy=15, last_ever=17, joint=31, joint_no_copy=23
+joint subjects 20, last buttons changed 30
+controlled all soft /512
+all: 512 | hit=445, mispair=37, random=76, copy=276, last_ever=389, joint=10, joint_no_copy=2
+no matched precedent: 8 | hit=1, mispair=1, random=1, copy=1, last_ever=0, joint=0, joint_no_copy=0
+no success at all: 0 | hit=0, mispair=0, random=0, copy=0, last_ever=0, joint=0, joint_no_copy=0
+new buttons and zero fallback: 57 | hit=57, mispair=5, random=11, copy=32, last_ever=47, joint=10, joint_no_copy=2
+joint subjects 9, last buttons changed 9
+lives shift firm /64
+all: 64 | hit=23, mispair=3, random=4, copy=14, last_ever=9, joint=8, joint_no_copy=4
+no matched precedent: 40 | hit=3, mispair=3, random=3, copy=3, last_ever=0, joint=0, joint_no_copy=0
+no success at all: 0 | hit=0, mispair=0, random=0, copy=0, last_ever=0, joint=0, joint_no_copy=0
+new buttons and zero fallback: 8 | hit=8, mispair=0, random=0, copy=4, last_ever=0, joint=8, joint_no_copy=4
+joint subjects 6, last buttons changed 8
+lives shift soft /64
+all: 64 | hit=52, mispair=0, random=5, copy=29, last_ever=46, joint=2, joint_no_copy=2
+no matched precedent: 4 | hit=0, mispair=0, random=0, copy=0, last_ever=1, joint=0, joint_no_copy=0
+no success at all: 0 | hit=0, mispair=0, random=0, copy=0, last_ever=0, joint=0, joint_no_copy=0
+new buttons and zero fallback: 6 | hit=6, mispair=0, random=0, copy=2, last_ever=4, joint=2, joint_no_copy=2
+joint subjects 2, last buttons changed 2
+lives all firm /128
+all: 128 | hit=40, mispair=4, random=4, copy=19, last_ever=12, joint=15, joint_no_copy=9
+no matched precedent: 80 | hit=3, mispair=3, random=3, copy=3, last_ever=0, joint=0, joint_no_copy=0
+no success at all: 0 | hit=0, mispair=0, random=0, copy=0, last_ever=0, joint=0, joint_no_copy=0
+new buttons and zero fallback: 16 | hit=16, mispair=0, random=0, copy=7, last_ever=1, joint=15, joint_no_copy=9
+joint subjects 6, last buttons changed 14
+lives all soft /128
+all: 128 | hit=107, mispair=0, random=13, copy=66, last_ever=92, joint=5, joint_no_copy=3
+no matched precedent: 8 | hit=0, mispair=0, random=0, copy=0, last_ever=1, joint=0, joint_no_copy=0
+no success at all: 0 | hit=0, mispair=0, random=0, copy=0, last_ever=0, joint=0, joint_no_copy=0
+new buttons and zero fallback: 15 | hit=15, mispair=0, random=2, copy=6, last_ever=10, joint=5, joint_no_copy=3
+joint subjects 3, last buttons changed 5

@@ -1,0 +1,13 @@
+{
+  "fit_events": 33724,
+  "15311": {
+    "active": 32779,
+    "free": 67811,
+    "min_active": 7
+  },
+  "12307": {
+    "active": 32086,
+    "free": 67984,
+    "min_active": 9
+  }
+}
