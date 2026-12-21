@@ -1,0 +1,5 @@
+{
+  "start":408, "days":28, "fit_days":14, "action_chance":0.1,
+  "wind_chance":0.09, "lever_seed":303201, "wind_seed":303202, "wiring_seed":303203,
+  "workers":4, "cut_observations":16
+}

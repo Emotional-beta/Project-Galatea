@@ -1,0 +1,5 @@
+{
+  "start":380, "days":28, "train_days":14, "weight":0.5, "alpha":1.0,
+  "seed":303101, "workers":6, "test_span":14, "bootstrap":5000,
+  "conditions":["fixed","live","one_a","one_b","replay"]
+}

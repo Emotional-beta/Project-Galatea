@@ -1,0 +1,344 @@
+[
+  {
+    "type": "room",
+    "desk": 1,
+    "title": "534 号第一次预测伸手",
+    "description": "12908 批 · 稳定童年 · 日常主线。两人各有自己的位置和记忆。",
+    "nameA": "甲 · 534",
+    "nameB": "乙 · 540",
+    "source": "raw/main/stable-12908.npz",
+    "slot": 5358,
+    "frames": [
+      {
+        "time": "第 502 天 13:00",
+        "remaining": 0,
+        "picture": 7,
+        "stowed": false,
+        "a": null,
+        "seeA": false,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "进屋",
+        "ownA": "进屋",
+        "senseA": "现在在屋外。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": false,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向上走",
+        "ownB": "向下走",
+        "senseB": "没看见另一幅轮廓。盘已空出。",
+        "caption": "甲进屋，乙向上走。"
+      },
+      {
+        "time": "第 502 天 13:10",
+        "remaining": 0,
+        "picture": 7,
+        "stowed": false,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向左走",
+        "ownA": "向左走",
+        "senseA": "看见另一幅轮廓。盘已空出。动作前，预计对方会伸手的概率为 50.0%。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向下走",
+        "ownB": "向上走",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲先估计乙会伸手的概率为 50.0%。甲向左走，乙向下走。这是她启用这份桌边记忆后的第一道题。"
+      },
+      {
+        "time": "第 502 天 13:20",
+        "remaining": 0,
+        "picture": 7,
+        "stowed": false,
+        "a": [
+          -1,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向右走",
+        "ownA": "向右走",
+        "senseA": "看见另一幅轮廓。盘已空出。动作前，预计对方会伸手的概率为 40.4%。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向上走",
+        "ownB": "向下走",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲先估计乙会伸手的概率为 40.4%。甲向右走，乙向上走。"
+      },
+      {
+        "time": "第 502 天 13:30",
+        "remaining": 0,
+        "picture": 7,
+        "stowed": false,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "原地停留",
+        "ownA": "原地停留",
+        "senseA": "看见另一幅轮廓。盘已空出。动作前，预计对方会伸手的概率为 34.5%。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向下走",
+        "ownB": "向上走",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲先估计乙会伸手的概率为 34.5%。甲原地停留，乙向下走。"
+      },
+      {
+        "time": "第 502 天 13:40",
+        "remaining": 0,
+        "picture": 7,
+        "stowed": false,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "出门",
+        "ownA": "出门",
+        "senseA": "看见另一幅轮廓。盘已空出。动作前，预计对方会伸手的概率为 30.9%。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲先估计乙会伸手的概率为 30.9%。甲出门，乙原地停留。连续三次没见乙伸手，第四次动手前甲的估计已降到三成。"
+      },
+      {
+        "time": "第 502 天 13:50",
+        "remaining": 0,
+        "picture": 7,
+        "stowed": false,
+        "a": null,
+        "seeA": false,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "在屋外",
+        "ownA": "在屋外",
+        "senseA": "现在在屋外。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": false,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "没看见另一幅轮廓。盘已空出。",
+        "caption": "甲在屋外，乙原地停留。"
+      }
+    ]
+  },
+  {
+    "type": "room",
+    "desk": 1,
+    "title": "同一位桌伴，接连两次伸手",
+    "description": "12908 批 · 稳定童年 · 日常主线。两人各有自己的位置和记忆。",
+    "nameA": "甲 · 534",
+    "nameB": "乙 · 540",
+    "source": "raw/main/stable-12908.npz",
+    "slot": 5977,
+    "frames": [
+      {
+        "time": "第 506 天 20:10",
+        "remaining": 1,
+        "picture": 5,
+        "stowed": false,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向下走",
+        "ownA": "向下走",
+        "senseA": "看见另一幅轮廓。盘还没空。",
+        "b": [
+          0,
+          0
+        ],
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向右走",
+        "ownB": "向左走",
+        "senseB": "看见另一幅轮廓。盘还没空。",
+        "caption": "甲向下走，乙向右走。"
+      },
+      {
+        "time": "第 506 天 20:20",
+        "remaining": 0,
+        "picture": 5,
+        "stowed": false,
+        "a": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "伸手未转成",
+        "ownA": "伸手未转成",
+        "senseA": "看见另一幅轮廓。盘已空出。动作前，预计对方会伸手的概率为 27.7%。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "伸手转盘",
+        "ownB": "伸手转盘",
+        "senseB": "看见另一幅轮廓。盘已空出。动作前，预计对方会伸手的概率为 50.7%。",
+        "caption": "甲先估计乙会伸手的概率为 27.7%。甲伸手未转成，乙伸手转盘。两人同时伸手，只有一人能转成。"
+      },
+      {
+        "time": "第 506 天 20:30",
+        "remaining": 2,
+        "picture": 6,
+        "stowed": false,
+        "a": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向上走",
+        "ownA": "向上走",
+        "senseA": "看见另一幅轮廓。盘还没空。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘还没空。",
+        "caption": "甲向上走，乙原地停留。"
+      },
+      {
+        "time": "第 506 天 20:40",
+        "remaining": 1,
+        "picture": 6,
+        "stowed": false,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向下走",
+        "ownA": "向下走",
+        "senseA": "看见另一幅轮廓。盘还没空。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘还没空。",
+        "caption": "甲向下走，乙原地停留。"
+      },
+      {
+        "time": "第 506 天 20:50",
+        "remaining": 0,
+        "picture": 6,
+        "stowed": false,
+        "a": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "伸手未转成",
+        "ownA": "伸手未转成",
+        "senseA": "看见另一幅轮廓。盘已空出。动作前，预计对方会伸手的概率为 35.9%。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "伸手转盘",
+        "ownB": "伸手转盘",
+        "senseB": "看见另一幅轮廓。盘已空出。动作前，预计对方会伸手的概率为 57.5%。",
+        "caption": "甲先估计乙会伸手的概率为 35.9%。甲伸手未转成，乙伸手转盘。盘子空出后，二人又一起伸手。"
+      },
+      {
+        "time": "第 506 天 21:00",
+        "remaining": 2,
+        "picture": 7,
+        "stowed": false,
+        "a": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向左走",
+        "ownA": "向左走",
+        "senseA": "看见另一幅轮廓。盘还没空。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘还没空。",
+        "caption": "甲向左走，乙原地停留。"
+      }
+    ]
+  }
+]

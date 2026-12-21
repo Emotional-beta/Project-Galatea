@@ -1,0 +1,1139 @@
+[
+  {
+    "type": "room",
+    "desk": 1,
+    "title": "811 号的过去 · 一次出门",
+    "description": "12908 批 · 稳定童年 · 轮换副本。取两位桌伴各自在这种位置上一次被她看见且她能自由选择的时刻。",
+    "nameA": "甲 · 811",
+    "nameB": "乙 · 807",
+    "source": "extended/texture/1/physical/stable-12908.npz",
+    "slot": 7188,
+    "frames": [
+      {
+        "time": "第 850 天 06:00",
+        "remaining": 0,
+        "picture": 5,
+        "stowed": false,
+        "a": null,
+        "seeA": false,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "在屋外",
+        "ownA": "在屋外",
+        "senseA": "现在在屋外。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": false,
+        "markB": 0,
+        "awakeB": false,
+        "actB": "睡着了",
+        "ownB": "睡着了",
+        "senseB": "没看见另一幅轮廓。盘已空出。",
+        "caption": "甲在屋外，乙睡着了。"
+      },
+      {
+        "time": "第 850 天 06:10",
+        "remaining": 0,
+        "picture": 5,
+        "stowed": false,
+        "a": null,
+        "seeA": false,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "进屋",
+        "ownA": "进屋",
+        "senseA": "现在在屋外。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": false,
+        "markB": 0,
+        "awakeB": false,
+        "actB": "睡着了",
+        "ownB": "睡着了",
+        "senseB": "没看见另一幅轮廓。盘已空出。",
+        "caption": "甲进屋，乙睡着了。"
+      },
+      {
+        "time": "第 850 天 06:20",
+        "remaining": 0,
+        "picture": 5,
+        "stowed": false,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "出门",
+        "ownA": "出门",
+        "senseA": "看见另一幅轮廓。盘已空出。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": false,
+        "markB": 0,
+        "awakeB": false,
+        "actB": "睡着了",
+        "ownB": "睡着了",
+        "senseB": "没看见另一幅轮廓。盘已空出。",
+        "caption": "甲出门，乙睡着了。807 号在桌边睡着了。811 号看见这幅轮廓，从门口出去了。"
+      },
+      {
+        "time": "第 850 天 06:30",
+        "remaining": 0,
+        "picture": 5,
+        "stowed": false,
+        "a": null,
+        "seeA": false,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "在屋外",
+        "ownA": "在屋外",
+        "senseA": "现在在屋外。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": false,
+        "markB": 0,
+        "awakeB": false,
+        "actB": "睡着了",
+        "ownB": "睡着了",
+        "senseB": "没看见另一幅轮廓。盘已空出。",
+        "caption": "甲在屋外，乙睡着了。"
+      },
+      {
+        "time": "第 850 天 06:40",
+        "remaining": 0,
+        "picture": 5,
+        "stowed": false,
+        "a": null,
+        "seeA": false,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "在屋外",
+        "ownA": "在屋外",
+        "senseA": "现在在屋外。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": false,
+        "markB": 0,
+        "awakeB": true,
+        "actB": "正忙",
+        "ownB": "正忙",
+        "senseB": "没看见另一幅轮廓。盘已空出。",
+        "caption": "甲在屋外，乙正忙。"
+      }
+    ]
+  },
+  {
+    "type": "room",
+    "desk": 1,
+    "title": "811 号的过去 · 一次右转",
+    "description": "12908 批 · 稳定童年 · 轮换副本。取两位桌伴各自在这种位置上一次被她看见且她能自由选择的时刻。",
+    "nameA": "甲 · 811",
+    "nameB": "乙 · 809",
+    "source": "extended/texture/3/physical/stable-12908.npz",
+    "slot": 1038,
+    "frames": [
+      {
+        "time": "第 920 天 13:00",
+        "remaining": 0,
+        "picture": 3,
+        "stowed": false,
+        "a": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向左走",
+        "ownA": "向左走",
+        "senseA": "看见另一幅轮廓。盘已空出。",
+        "b": [
+          0,
+          0
+        ],
+        "seeB": true,
+        "markB": 5,
+        "awakeB": true,
+        "actB": "向右走",
+        "ownB": "向左走",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲向左走，乙向右走。"
+      },
+      {
+        "time": "第 920 天 13:10",
+        "remaining": 0,
+        "picture": 3,
+        "stowed": false,
+        "a": [
+          0,
+          1
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向上走",
+        "ownA": "向上走",
+        "senseA": "看见另一幅轮廓。盘已空出。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 5,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲向上走，乙原地停留。"
+      },
+      {
+        "time": "第 920 天 13:20",
+        "remaining": 0,
+        "picture": 3,
+        "stowed": false,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向右走",
+        "ownA": "向右走",
+        "senseA": "看见另一幅轮廓。盘已空出。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 5,
+        "awakeB": true,
+        "actB": "向下走",
+        "ownB": "向上走",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲向右走，乙向下走。同样的位置，桌边是 809 号。811 号这一次往右走。"
+      },
+      {
+        "time": "第 920 天 13:30",
+        "remaining": 0,
+        "picture": 3,
+        "stowed": false,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向下走",
+        "ownA": "向下走",
+        "senseA": "看见另一幅轮廓。盘已空出。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 5,
+        "awakeB": true,
+        "actB": "向左走",
+        "ownB": "向右走",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲向下走，乙向左走。"
+      },
+      {
+        "time": "第 920 天 13:40",
+        "remaining": 0,
+        "picture": 3,
+        "stowed": false,
+        "a": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向上走",
+        "ownA": "向上走",
+        "senseA": "看见另一幅轮廓。盘已空出。",
+        "b": [
+          0,
+          1
+        ],
+        "seeB": true,
+        "markB": 5,
+        "awakeB": true,
+        "actB": "向右走",
+        "ownB": "向左走",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲向上走，乙向右走。"
+      }
+    ]
+  },
+  {
+    "type": "room",
+    "desk": 1,
+    "title": "第 928 天 · 改变过去后，第一次改选",
+    "description": "12908 批 · 稳定童年 · 轮换副本。画面显示当日走法。另在前两段的关键时刻互换她看见的纹理，让所有人重新选择。",
+    "nameA": "甲 · 811",
+    "nameB": "乙 · 809",
+    "source": "extended/texture/3/physical/stable-12908.npz",
+    "slot": 2170,
+    "frames": [
+      {
+        "time": "第 928 天 09:40",
+        "remaining": 1,
+        "picture": 7,
+        "stowed": false,
+        "a": [
+          -1,
+          1
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向右走",
+        "ownA": "向右走",
+        "senseA": "看见另一幅轮廓。盘还没空。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 5,
+        "awakeB": true,
+        "actB": "向上走",
+        "ownB": "向下走",
+        "senseB": "看见另一幅轮廓。盘还没空。",
+        "caption": "甲向右走，乙向上走。"
+      },
+      {
+        "time": "第 928 天 09:50",
+        "remaining": 0,
+        "picture": 7,
+        "stowed": false,
+        "a": [
+          0,
+          1
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向上走",
+        "ownA": "向上走",
+        "senseA": "看见另一幅轮廓。盘已空出。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 5,
+        "awakeB": true,
+        "actB": "伸手转盘",
+        "ownB": "伸手转盘",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲向上走，乙伸手转盘。"
+      },
+      {
+        "time": "第 928 天 10:00",
+        "remaining": 96,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向右走",
+        "ownA": "向右走",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 5,
+        "awakeB": true,
+        "actB": "向下走",
+        "ownB": "向上走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "盘已收好。811 号看见 809 号后向右走。换过那两幅旧画面，所有人此前的动作相同，直到此刻她才改为出门。"
+      },
+      {
+        "time": "第 928 天 10:10",
+        "remaining": 95,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向左走",
+        "ownA": "向左走",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 5,
+        "awakeB": true,
+        "actB": "向上走",
+        "ownB": "向下走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲向左走，乙向上走。按轮换副本的日常走法，811 号已经走到门右边。"
+      },
+      {
+        "time": "第 928 天 10:20",
+        "remaining": 94,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "原地停留",
+        "ownA": "原地停留",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 5,
+        "awakeB": true,
+        "actB": "向下走",
+        "ownB": "向上走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲原地停留，乙向下走。"
+      }
+    ]
+  },
+  {
+    "type": "room",
+    "desk": 1,
+    "title": "看见 807 号，811 号向右走",
+    "description": "12908 批 · 稳定童年 · F 延长轮换副本。画面沿用两人的日常走法。受控干预只比较门口这一步。",
+    "nameA": "甲 · 811",
+    "nameB": "乙 · 807",
+    "source": "extended/texture/3/physical/stable-12908.npz",
+    "slot": 5470,
+    "frames": [
+      {
+        "time": "第 950 天 07:40",
+        "remaining": 94,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向上走",
+        "ownA": "向上走",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          0,
+          0
+        ],
+        "seeB": true,
+        "markB": 0,
+        "awakeB": true,
+        "actB": "向右走",
+        "ownB": "向左走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲向上走，乙向右走。"
+      },
+      {
+        "time": "第 950 天 07:50",
+        "remaining": 93,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向左走",
+        "ownA": "向左走",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 0,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲向左走，乙原地停留。"
+      },
+      {
+        "time": "第 951 天 08:00",
+        "remaining": 92,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "向右走",
+        "ownA": "向右走",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 0,
+        "awakeB": true,
+        "actB": "向左走",
+        "ownB": "向右走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲向右走，乙向左走。轮换副本里，811 号看见 807 号。受控干预只把这一刻看到的外观换成 809 号的，沿用同一个随机数，811 号仍会向右走。"
+      },
+      {
+        "time": "第 951 天 08:10",
+        "remaining": 91,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "原地停留",
+        "ownA": "原地停留",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          0,
+          0
+        ],
+        "seeB": true,
+        "markB": 0,
+        "awakeB": true,
+        "actB": "向下走",
+        "ownB": "向上走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲原地停留，乙向下走。按轮换副本的日常走法，811 号已经走到门右边。"
+      },
+      {
+        "time": "第 951 天 08:20",
+        "remaining": 90,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 1,
+        "awakeA": true,
+        "actA": "原地停留",
+        "ownA": "原地停留",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          0,
+          1
+        ],
+        "seeB": true,
+        "markB": 0,
+        "awakeB": true,
+        "actB": "向左走",
+        "ownB": "向右走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲原地停留，乙向左走。"
+      }
+    ]
+  },
+  {
+    "type": "room",
+    "desk": -1,
+    "title": "30 号的反例 · 留屋也可以是走侧廊",
+    "description": "26918 批 · replay 童年 · 轮换副本。图中保留原来的动作。旧画面分别发生在第 802 和 833 天。",
+    "nameA": "甲 · 30",
+    "nameB": "乙 · 29",
+    "source": "extended/texture/1/physical/replay-26918.npz",
+    "slot": 4968,
+    "frames": [
+      {
+        "time": "第 835 天 20:00",
+        "remaining": 20,
+        "picture": 0,
+        "stowed": true,
+        "a": null,
+        "seeA": false,
+        "markA": 12,
+        "awakeA": true,
+        "actA": "在屋外",
+        "ownA": "在屋外",
+        "senseA": "现在在屋外。",
+        "b": [
+          0,
+          1
+        ],
+        "seeB": false,
+        "markB": 6,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "没看见另一幅轮廓。盘已收好。",
+        "caption": "甲在屋外，乙原地停留。"
+      },
+      {
+        "time": "第 835 天 20:10",
+        "remaining": 19,
+        "picture": 0,
+        "stowed": true,
+        "a": null,
+        "seeA": false,
+        "markA": 12,
+        "awakeA": true,
+        "actA": "进屋",
+        "ownA": "进屋",
+        "senseA": "现在在屋外。",
+        "b": [
+          0,
+          1
+        ],
+        "seeB": false,
+        "markB": 6,
+        "awakeB": true,
+        "actB": "向左走",
+        "ownB": "向右走",
+        "senseB": "没看见另一幅轮廓。盘已收好。",
+        "caption": "甲进屋，乙向左走。"
+      },
+      {
+        "time": "第 835 天 20:20",
+        "remaining": 18,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 12,
+        "awakeA": true,
+        "actA": "出门",
+        "ownA": "出门",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          -1,
+          1
+        ],
+        "seeB": true,
+        "markB": 6,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲出门，乙原地停留。30 号原来出了门。只换两次旧画面再走到这里，她会往右。桌子在左边，她选择了侧廊。"
+      },
+      {
+        "time": "第 835 天 20:30",
+        "remaining": 17,
+        "picture": 0,
+        "stowed": true,
+        "a": null,
+        "seeA": false,
+        "markA": 12,
+        "awakeA": true,
+        "actA": "在屋外",
+        "ownA": "在屋外",
+        "senseA": "现在在屋外。",
+        "b": [
+          -1,
+          1
+        ],
+        "seeB": false,
+        "markB": 6,
+        "awakeB": true,
+        "actB": "向上走",
+        "ownB": "向下走",
+        "senseB": "没看见另一幅轮廓。盘已收好。",
+        "caption": "甲在屋外，乙向上走。"
+      },
+      {
+        "time": "第 835 天 20:40",
+        "remaining": 16,
+        "picture": 0,
+        "stowed": true,
+        "a": null,
+        "seeA": false,
+        "markA": 12,
+        "awakeA": true,
+        "actA": "在屋外",
+        "ownA": "在屋外",
+        "senseA": "现在在屋外。",
+        "b": [
+          -1,
+          0
+        ],
+        "seeB": false,
+        "markB": 6,
+        "awakeB": true,
+        "actB": "向下走",
+        "ownB": "向上走",
+        "senseB": "没看见另一幅轮廓。盘已收好。",
+        "caption": "甲在屋外，乙向下走。"
+      }
+    ]
+  },
+  {
+    "type": "room",
+    "desk": 1,
+    "title": "第 912 天，39 号向右走",
+    "description": "26606 批 · 稳定童年 · F 延长轮换副本。这是第 927 天门口比较用到的两段过去之一。",
+    "nameA": "甲 · 39",
+    "nameB": "乙 · 38",
+    "source": "extended/texture/2/physical/stable-26606.npz",
+    "slot": 7944,
+    "frames": [
+      {
+        "time": "第 912 天 12:00",
+        "remaining": 82,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "向左走",
+        "ownA": "向左走",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          -1,
+          1
+        ],
+        "seeB": true,
+        "markB": 2,
+        "awakeB": true,
+        "actB": "向右走",
+        "ownB": "向左走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲向左走，乙向右走。"
+      },
+      {
+        "time": "第 912 天 12:10",
+        "remaining": 81,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "原地停留",
+        "ownA": "原地停留",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          0,
+          1
+        ],
+        "seeB": true,
+        "markB": 2,
+        "awakeB": true,
+        "actB": "向右走",
+        "ownB": "向左走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲原地停留，乙向右走。"
+      },
+      {
+        "time": "第 912 天 12:20",
+        "remaining": 80,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "向右走",
+        "ownA": "向右走",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 2,
+        "awakeB": true,
+        "actB": "向上走",
+        "ownB": "向下走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲向右走，乙向上走。38 号在桌边。39 号从门口向右走，留在屋里。"
+      },
+      {
+        "time": "第 912 天 12:30",
+        "remaining": 79,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "原地停留",
+        "ownA": "原地停留",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "markB": 2,
+        "awakeB": true,
+        "actB": "向左走",
+        "ownB": "向右走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲原地停留，乙向左走。"
+      },
+      {
+        "time": "第 912 天 12:40",
+        "remaining": 78,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "向下走",
+        "ownA": "向下走",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          0,
+          0
+        ],
+        "seeB": true,
+        "markB": 2,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲向下走，乙原地停留。"
+      }
+    ]
+  },
+  {
+    "type": "room",
+    "desk": 1,
+    "title": "第 926 天，39 号出门",
+    "description": "26606 批 · 稳定童年 · F 延长轮换副本。这是第 927 天门口比较用到的两段过去之一。",
+    "nameA": "甲 · 39",
+    "nameB": "乙 · 37",
+    "source": "extended/texture/3/physical/stable-26606.npz",
+    "slot": 1882,
+    "frames": [
+      {
+        "time": "第 926 天 09:40",
+        "remaining": 0,
+        "picture": 6,
+        "stowed": false,
+        "a": [
+          -1,
+          0
+        ],
+        "seeA": true,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "原地停留",
+        "ownA": "原地停留",
+        "senseA": "看见另一幅轮廓。盘已空出。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 10,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲原地停留，乙原地停留。"
+      },
+      {
+        "time": "第 926 天 09:50",
+        "remaining": 0,
+        "picture": 6,
+        "stowed": false,
+        "a": [
+          -1,
+          0
+        ],
+        "seeA": true,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "向右走",
+        "ownA": "向右走",
+        "senseA": "看见另一幅轮廓。盘已空出。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 10,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲向右走，乙原地停留。"
+      },
+      {
+        "time": "第 926 天 10:00",
+        "remaining": 0,
+        "picture": 6,
+        "stowed": false,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "出门",
+        "ownA": "出门",
+        "senseA": "看见另一幅轮廓。盘已空出。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 10,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已空出。",
+        "caption": "甲出门，乙原地停留。37 号在桌边。39 号出门。若从过去两次动作之前就换纹理，她在这一刻已经会改为往里走。"
+      },
+      {
+        "time": "第 926 天 10:10",
+        "remaining": 0,
+        "picture": 6,
+        "stowed": false,
+        "a": null,
+        "seeA": false,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "在屋外",
+        "ownA": "在屋外",
+        "senseA": "现在在屋外。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": false,
+        "markB": 10,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "没看见另一幅轮廓。盘已空出。",
+        "caption": "甲在屋外，乙原地停留。"
+      },
+      {
+        "time": "第 926 天 10:20",
+        "remaining": 0,
+        "picture": 6,
+        "stowed": false,
+        "a": null,
+        "seeA": false,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "在屋外",
+        "ownA": "在屋外",
+        "senseA": "现在在屋外。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": false,
+        "markB": 10,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "没看见另一幅轮廓。盘已空出。",
+        "caption": "甲在屋外，乙原地停留。"
+      }
+    ]
+  },
+  {
+    "type": "room",
+    "desk": 1,
+    "title": "第 927 天，39 号又看见 37 号",
+    "description": "26606 批 · 稳定童年 · F 延长轮换副本。画面沿用日常走法。这里只在今天改动作记忆。若在两次见面时就动手，昨天已经分岔了。",
+    "nameA": "甲 · 39",
+    "nameB": "乙 · 37",
+    "source": "extended/texture/3/physical/stable-26606.npz",
+    "slot": 2073,
+    "frames": [
+      {
+        "time": "第 927 天 17:30",
+        "remaining": 93,
+        "picture": 0,
+        "stowed": true,
+        "a": null,
+        "seeA": false,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "在屋外",
+        "ownA": "在屋外",
+        "senseA": "现在在屋外。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": false,
+        "markB": 10,
+        "awakeB": true,
+        "actB": "向上走",
+        "ownB": "向下走",
+        "senseB": "没看见另一幅轮廓。盘已收好。",
+        "caption": "甲在屋外，乙向上走。"
+      },
+      {
+        "time": "第 927 天 17:40",
+        "remaining": 92,
+        "picture": 0,
+        "stowed": true,
+        "a": null,
+        "seeA": false,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "进屋",
+        "ownA": "进屋",
+        "senseA": "现在在屋外。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": false,
+        "markB": 10,
+        "awakeB": true,
+        "actB": "向下走",
+        "ownB": "向上走",
+        "senseB": "没看见另一幅轮廓。盘已收好。",
+        "caption": "甲进屋，乙向下走。"
+      },
+      {
+        "time": "第 927 天 17:50",
+        "remaining": 91,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "出门",
+        "ownA": "出门",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 10,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲出门，乙原地停留。盘已收好。眼前的 37 号保持原样，只对调两次旧动作的归属，39 号留在屋里的概率从 85.22% 升至 90.22%。沿用同一次抽签，她会向右走。"
+      },
+      {
+        "time": "第 927 天 18:00",
+        "remaining": 90,
+        "picture": 0,
+        "stowed": true,
+        "a": null,
+        "seeA": false,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "进屋",
+        "ownA": "进屋",
+        "senseA": "现在在屋外。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": false,
+        "markB": 10,
+        "awakeB": true,
+        "actB": "向左走",
+        "ownB": "向右走",
+        "senseB": "没看见另一幅轮廓。盘已收好。",
+        "caption": "甲进屋，乙向左走。"
+      },
+      {
+        "time": "第 927 天 18:10",
+        "remaining": 89,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 9,
+        "awakeA": true,
+        "actA": "出门",
+        "ownA": "出门",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          0,
+          1
+        ],
+        "seeB": true,
+        "markB": 10,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲出门，乙原地停留。"
+      }
+    ]
+  }
+]

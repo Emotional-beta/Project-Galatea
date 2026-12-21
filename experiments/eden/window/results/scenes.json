@@ -1,0 +1,308 @@
+[
+  {
+    "title": "两人交替停走",
+    "description": "12908 批 · 稳定童年 · 东南窗。十四天里每天互见。这段动作来自各自原有的生活选择。",
+    "source": "raw/stable-12908.npz",
+    "slot": 78,
+    "nameA": "甲 · 1013",
+    "nameB": "乙 · 1016",
+    "frames": [
+      {
+        "time": "第 367 天 21:00",
+        "caption": "乙还在赶往果树，甲向上走。",
+        "a": [
+          0,
+          1
+        ],
+        "actA": "向上走",
+        "awakeA": true,
+        "markA": 12,
+        "seeA": false,
+        "senseA": "没看见轮廓。向上走。",
+        "b": [
+          -2,
+          -4
+        ],
+        "actB": "去找食物",
+        "awakeB": true,
+        "markB": 4,
+        "seeB": false,
+        "senseB": "没看见轮廓。去找食物。"
+      },
+      {
+        "time": "第 367 天 21:10",
+        "caption": "两人开始互见。甲向左走，乙进食。",
+        "a": [
+          0,
+          0
+        ],
+        "actA": "向左走",
+        "awakeA": true,
+        "markA": 12,
+        "seeA": true,
+        "senseA": "窗内有轮廓。向左走。",
+        "b": [
+          0,
+          0
+        ],
+        "actB": "进食",
+        "awakeB": true,
+        "markB": 4,
+        "seeB": true,
+        "senseB": "窗内有轮廓。进食。"
+      },
+      {
+        "time": "第 367 天 21:20",
+        "caption": "甲向右走一格，乙停留。",
+        "a": [
+          -1,
+          0
+        ],
+        "actA": "向右走",
+        "awakeA": true,
+        "markA": 12,
+        "seeA": true,
+        "senseA": "窗内有轮廓。向右走。",
+        "b": [
+          0,
+          0
+        ],
+        "actB": "停留",
+        "awakeB": true,
+        "markB": 4,
+        "seeB": true,
+        "senseB": "窗内有轮廓。停留。"
+      },
+      {
+        "time": "第 367 天 21:30",
+        "caption": "甲停下，乙向右走一格。",
+        "a": [
+          0,
+          0
+        ],
+        "actA": "停留",
+        "awakeA": true,
+        "markA": 12,
+        "seeA": true,
+        "senseA": "窗内有轮廓。停留。",
+        "b": [
+          0,
+          0
+        ],
+        "actB": "向右走",
+        "awakeB": true,
+        "markB": 4,
+        "seeB": true,
+        "senseB": "窗内有轮廓。向右走。"
+      },
+      {
+        "time": "第 367 天 21:40",
+        "caption": "乙往回走，甲仍停留。",
+        "a": [
+          0,
+          0
+        ],
+        "actA": "停留",
+        "awakeA": true,
+        "markA": 12,
+        "seeA": true,
+        "senseA": "窗内有轮廓。停留。",
+        "b": [
+          1,
+          0
+        ],
+        "actB": "向左走",
+        "awakeB": true,
+        "markB": 4,
+        "seeB": true,
+        "senseB": "窗内有轮廓。向左走。"
+      },
+      {
+        "time": "第 367 天 21:50",
+        "caption": "第五刻互见。甲向下走，乙停留。",
+        "a": [
+          0,
+          0
+        ],
+        "actA": "向下走",
+        "awakeA": true,
+        "markA": 12,
+        "seeA": true,
+        "senseA": "窗内有轮廓。向下走。",
+        "b": [
+          0,
+          0
+        ],
+        "actB": "停留",
+        "awakeB": true,
+        "markB": 4,
+        "seeB": true,
+        "senseB": "窗内有轮廓。停留。"
+      },
+      {
+        "time": "第 367 天 22:00",
+        "caption": "乙睡着了。甲还能看到窗内的轮廓。",
+        "a": [
+          0,
+          1
+        ],
+        "actA": "向左走",
+        "awakeA": true,
+        "markA": 12,
+        "seeA": true,
+        "senseA": "窗内有轮廓。向左走。",
+        "b": [
+          0,
+          0
+        ],
+        "actB": "睡眠",
+        "awakeB": false,
+        "markB": 4,
+        "seeB": false,
+        "senseB": "没看见轮廓。睡眠。"
+      }
+    ]
+  },
+  {
+    "title": "十四天里只遇见这一回",
+    "description": "26606 批 · 稳定童年 · 东南窗。互见持续四刻，第二、三刻两人都能自由选择。",
+    "source": "raw/stable-26606.npz",
+    "slot": 1087,
+    "nameA": "甲 · 4",
+    "nameB": "乙 · 5",
+    "frames": [
+      {
+        "time": "第 374 天 21:10",
+        "caption": "甲还在去果树的路上，乙已经进食。",
+        "a": [
+          -2,
+          -6
+        ],
+        "actA": "去找食物",
+        "awakeA": true,
+        "markA": 9,
+        "seeA": false,
+        "senseA": "没看见轮廓。去找食物。",
+        "b": [
+          0,
+          0
+        ],
+        "actB": "进食",
+        "awakeB": true,
+        "markB": 9,
+        "seeB": false,
+        "senseB": "没看见轮廓。进食。"
+      },
+      {
+        "time": "第 374 天 21:20",
+        "caption": "两人开始互见。甲进食，乙向上走。",
+        "a": [
+          0,
+          0
+        ],
+        "actA": "进食",
+        "awakeA": true,
+        "markA": 9,
+        "seeA": true,
+        "senseA": "窗内有轮廓。进食。",
+        "b": [
+          0,
+          0
+        ],
+        "actB": "向上走",
+        "awakeB": true,
+        "markB": 9,
+        "seeB": true,
+        "senseB": "窗内有轮廓。向上走。"
+      },
+      {
+        "time": "第 374 天 21:30",
+        "caption": "甲向右走，乙操作花具。",
+        "a": [
+          0,
+          0
+        ],
+        "actA": "向右走",
+        "awakeA": true,
+        "markA": 9,
+        "seeA": true,
+        "senseA": "窗内有轮廓。向右走。",
+        "b": [
+          0,
+          -1
+        ],
+        "actB": "操作花具",
+        "awakeB": true,
+        "markB": 9,
+        "seeB": true,
+        "senseB": "窗内有轮廓。操作花具。"
+      },
+      {
+        "time": "第 374 天 21:40",
+        "caption": "两人都在操作花具。",
+        "a": [
+          1,
+          0
+        ],
+        "actA": "操作花具",
+        "awakeA": true,
+        "markA": 9,
+        "seeA": true,
+        "senseA": "窗内有轮廓。操作花具。",
+        "b": [
+          0,
+          -1
+        ],
+        "actB": "操作花具",
+        "awakeB": true,
+        "markB": 9,
+        "seeB": true,
+        "senseB": "窗内有轮廓。操作花具。"
+      },
+      {
+        "time": "第 374 天 21:50",
+        "caption": "甲开始赶往另一棵树，乙停留。",
+        "a": [
+          1,
+          0
+        ],
+        "actA": "去找食物",
+        "awakeA": true,
+        "markA": 9,
+        "seeA": true,
+        "senseA": "窗内有轮廓。去找食物。",
+        "b": [
+          0,
+          -1
+        ],
+        "actB": "停留",
+        "awakeB": true,
+        "markB": 9,
+        "seeB": true,
+        "senseB": "窗内有轮廓。停留。"
+      },
+      {
+        "time": "第 374 天 22:00",
+        "caption": "甲已经走出窗边，乙睡着了。",
+        "a": [
+          -7,
+          0
+        ],
+        "actA": "去找食物",
+        "awakeA": true,
+        "markA": 9,
+        "seeA": false,
+        "senseA": "没看见轮廓。去找食物。",
+        "b": [
+          0,
+          -1
+        ],
+        "actB": "睡眠",
+        "awakeB": false,
+        "markB": 9,
+        "seeB": false,
+        "senseB": "没看见轮廓。睡眠。"
+      }
+    ]
+  }
+]

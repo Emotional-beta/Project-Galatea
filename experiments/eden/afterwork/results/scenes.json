@@ -1,0 +1,236 @@
+[
+  {
+    "type": "room",
+    "desk": -1,
+    "title": "看见熟悉轮廓时出门",
+    "description": "12908 批 · 稳定童年 · 日常主线。盘已收好。在当时的位置和同一抽签下做一次换纹理比较。",
+    "nameA": "甲 · 705",
+    "nameB": "乙 · 695",
+    "source": "raw/main/stable-12908.npz",
+    "slot": 1014,
+    "frames": [
+      {
+        "time": "第 528 天 09:00",
+        "remaining": 11,
+        "picture": 0,
+        "stowed": true,
+        "a": null,
+        "seeA": false,
+        "markA": 2,
+        "awakeA": true,
+        "actA": "进屋",
+        "ownA": "进屋",
+        "senseA": "现在在屋外。",
+        "b": [
+          -1,
+          1
+        ],
+        "seeB": false,
+        "markB": 1,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "没看见另一幅轮廓。盘已收好。",
+        "caption": "甲进屋，乙原地停留。"
+      },
+      {
+        "time": "第 528 天 09:10",
+        "remaining": 10,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 2,
+        "awakeA": true,
+        "actA": "原地停留",
+        "ownA": "原地停留",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          -1,
+          1
+        ],
+        "seeB": true,
+        "markB": 1,
+        "awakeB": true,
+        "actB": "向上走",
+        "ownB": "向下走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲原地停留，乙向上走。"
+      },
+      {
+        "time": "第 528 天 09:20",
+        "remaining": 9,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 2,
+        "awakeA": true,
+        "actA": "出门",
+        "ownA": "出门",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          -1,
+          0
+        ],
+        "seeB": true,
+        "markB": 1,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲出门，乙原地停留。只换成没有这段运动史的新纹理，甲会向右走。留在屋内的概率分别为 78.1% 和 76.5%。"
+      },
+      {
+        "time": "第 528 天 09:30",
+        "remaining": 8,
+        "picture": 0,
+        "stowed": true,
+        "a": null,
+        "seeA": false,
+        "markA": 2,
+        "awakeA": true,
+        "actA": "在屋外",
+        "ownA": "在屋外",
+        "senseA": "现在在屋外。",
+        "b": [
+          -1,
+          0
+        ],
+        "seeB": false,
+        "markB": 1,
+        "awakeB": true,
+        "actB": "向下走",
+        "ownB": "向上走",
+        "senseB": "没看见另一幅轮廓。盘已收好。",
+        "caption": "甲在屋外，乙向下走。"
+      }
+    ]
+  },
+  {
+    "type": "room",
+    "desk": -1,
+    "title": "看见熟悉轮廓时往里走",
+    "description": "12908 批 · 稳定童年 · 日常主线。盘已收好。在当时的位置和同一抽签下做一次换纹理比较。",
+    "nameA": "甲 · 705",
+    "nameB": "乙 · 695",
+    "source": "raw/main/stable-12908.npz",
+    "slot": 1950,
+    "frames": [
+      {
+        "time": "第 534 天 21:00",
+        "remaining": 40,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 2,
+        "awakeA": true,
+        "actA": "原地停留",
+        "ownA": "原地停留",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          -1,
+          1
+        ],
+        "seeB": true,
+        "markB": 1,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲原地停留，乙原地停留。"
+      },
+      {
+        "time": "第 534 天 21:10",
+        "remaining": 39,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 2,
+        "awakeA": true,
+        "actA": "原地停留",
+        "ownA": "原地停留",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          -1,
+          1
+        ],
+        "seeB": true,
+        "markB": 1,
+        "awakeB": true,
+        "actB": "原地停留",
+        "ownB": "原地停留",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲原地停留，乙原地停留。"
+      },
+      {
+        "time": "第 534 天 21:20",
+        "remaining": 38,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 2,
+        "awakeA": true,
+        "actA": "向下走",
+        "ownA": "向下走",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          -1,
+          1
+        ],
+        "seeB": true,
+        "markB": 1,
+        "awakeB": true,
+        "actB": "向上走",
+        "ownB": "向下走",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲向下走，乙向上走。只换成没有这段运动史的新纹理，甲会出门。留在屋内的概率分别为 92.3% 和 88.4%。"
+      },
+      {
+        "time": "第 534 天 21:30",
+        "remaining": 37,
+        "picture": 0,
+        "stowed": true,
+        "a": [
+          0,
+          1
+        ],
+        "seeA": true,
+        "markA": 2,
+        "awakeA": true,
+        "actA": "正忙",
+        "ownA": "正忙",
+        "senseA": "看见另一幅轮廓。盘已收好。",
+        "b": [
+          -1,
+          0
+        ],
+        "seeB": true,
+        "markB": 1,
+        "awakeB": true,
+        "actB": "正忙",
+        "ownB": "正忙",
+        "senseB": "看见另一幅轮廓。盘已收好。",
+        "caption": "甲正忙，乙正忙。"
+      }
+    ]
+  }
+]

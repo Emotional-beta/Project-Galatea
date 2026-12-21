@@ -1,0 +1,7 @@
+{
+  "start": 366, "days": 14, "width": 117, "window_width": 3, "window_depth": 3,
+  "window_seed": 303001, "appearance_seed": 303002, "bootstrap_seed": 303003,
+  "draws": 5000, "pages": 96, "workers": 6,
+  "initial": [12908, 15311, 12307], "check": [27019], "example": 12301,
+  "arms": ["stable", "replay", "change"]
+}

@@ -1,0 +1,6 @@
+{
+  "start":520, "days":56, "workers":5, "stored_slots":96,
+  "habit_weight":0.5, "prior_moves":6, "food_jitter":0.004,
+  "begin_seed":303502, "choice_seed":303503, "resamples":5000,
+  "bootstrap_seed":303505, "horizon":5, "study_visits":20, "start_wait":2
+}

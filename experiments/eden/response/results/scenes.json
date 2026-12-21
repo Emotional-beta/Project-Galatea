@@ -1,0 +1,314 @@
+[
+  {
+    "title": "原走法，甲向右起步",
+    "description": "12908 批 · 稳定童年。原起点的完整分支。每帧先显示动作前位置，再列出这一刻的动作。",
+    "nameA": "甲 · 534",
+    "nameB": "乙 · 540",
+    "source": "534-540.npz · original",
+    "tick": 57662,
+    "frames": [
+      {
+        "time": "第 401 天 18:20",
+        "caption": "甲向右走一格，乙停留。",
+        "a": [
+          0,
+          0
+        ],
+        "b": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向右走",
+        "senseA": "窗内有轮廓。向右走。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "停留",
+        "senseB": "窗内有轮廓。停留。"
+      },
+      {
+        "time": "第 401 天 18:30",
+        "caption": "乙看到甲的新位置，向下走。甲向左走。",
+        "a": [
+          1,
+          0
+        ],
+        "b": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向左走",
+        "senseA": "窗内有轮廓。向左走。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向下走",
+        "senseB": "窗内有轮廓。向下走。"
+      },
+      {
+        "time": "第 401 天 18:40",
+        "caption": "甲看见乙在下排，向右走。",
+        "a": [
+          0,
+          0
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向右走",
+        "senseA": "窗内有轮廓。向右走。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向下走",
+        "senseB": "窗内有轮廓。向下走。"
+      }
+    ]
+  },
+  {
+    "title": "改起步，乙改了方向",
+    "description": "12908 批 · 稳定童年。只指定甲第一步向上，其余动作取自改起步后的完整分支。",
+    "nameA": "甲 · 534",
+    "nameB": "乙 · 540",
+    "source": "534-540.npz · alternate",
+    "tick": 57662,
+    "frames": [
+      {
+        "time": "第 401 天 18:20",
+        "caption": "甲改为向上走，乙仍停留。",
+        "a": [
+          0,
+          0
+        ],
+        "b": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向上走",
+        "senseA": "窗内有轮廓。向上走。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "停留",
+        "senseB": "窗内有轮廓。停留。"
+      },
+      {
+        "time": "第 401 天 18:30",
+        "caption": "乙这次向上走，甲仍向左走。",
+        "a": [
+          0,
+          -1
+        ],
+        "b": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向左走",
+        "senseA": "窗内有轮廓。向左走。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向上走",
+        "senseB": "窗内有轮廓。向上走。"
+      },
+      {
+        "time": "第 401 天 18:40",
+        "caption": "两人的位置都与原来不同。甲向上走。",
+        "a": [
+          -1,
+          -1
+        ],
+        "b": [
+          1,
+          -1
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向上走",
+        "senseA": "窗内有轮廓。向上走。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向下走",
+        "senseB": "窗内有轮廓。向下走。"
+      }
+    ]
+  },
+  {
+    "title": "只换回传画面，甲改了方向",
+    "description": "12908 批 · 稳定童年。保持原走法至第三刻。地图显示身体位置，甲的窗内显示替换后的投影。",
+    "nameA": "甲 · 534",
+    "nameB": "乙 · 540",
+    "source": "534-540.npz · swap",
+    "tick": 57662,
+    "frames": [
+      {
+        "time": "第 401 天 18:20",
+        "caption": "保持原起步，甲向右走。",
+        "a": [
+          0,
+          0
+        ],
+        "b": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向右走",
+        "senseA": "窗内有轮廓。向右走。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "停留",
+        "senseB": "窗内有轮廓。停留。"
+      },
+      {
+        "time": "第 401 天 18:30",
+        "caption": "乙向下走，甲向左走。前两刻与原来一致。",
+        "a": [
+          1,
+          0
+        ],
+        "b": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向左走",
+        "senseA": "窗内有轮廓。向左走。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向下走",
+        "senseB": "窗内有轮廓。向下走。"
+      },
+      {
+        "time": "第 401 天 18:40",
+        "caption": "乙身体在下排。只把甲眼前的轮廓换到上排，同一抽值下甲由向右改为向上。",
+        "a": [
+          0,
+          0
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "projectionA": [
+          1,
+          -1
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向上走",
+        "senseA": "窗内有轮廓。向上走。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向下走",
+        "senseB": "窗内有轮廓。向下走。"
+      }
+    ]
+  },
+  {
+    "title": "回传画面变了，甲仍向下走",
+    "description": "12908 批 · 稳定童年。地图保留实时轨迹，第三刻只换甲的窗景。替代动作取自同起点的干预记录。",
+    "nameA": "甲 · 534",
+    "nameB": "乙 · 540",
+    "source": "probes/stable-12908.npz · 211 + raw/live/stable-12908.npz",
+    "tick": 58397,
+    "frames": [
+      {
+        "time": "第 406 天 20:50",
+        "caption": "甲原来向上走，干预另试向下走。乙停留。",
+        "a": [
+          -1,
+          0
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向上走",
+        "senseA": "窗内有轮廓。向上走。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "停留",
+        "senseB": "窗内有轮廓。停留。"
+      },
+      {
+        "time": "第 406 天 21:00",
+        "caption": "乙原来向上走。若甲改起步，乙会向右走。",
+        "a": [
+          -1,
+          -1
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "停留",
+        "senseA": "窗内有轮廓。停留。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "向上走",
+        "senseB": "窗内有轮廓。向上走。"
+      },
+      {
+        "time": "第 406 天 21:10",
+        "caption": "甲看见乙原位置和替代位置时都向下走。乙改变了动作，甲的动作没变。",
+        "a": [
+          -1,
+          -1
+        ],
+        "b": [
+          0,
+          -1
+        ],
+        "projectionA": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 4,
+        "awakeA": true,
+        "actA": "向下走",
+        "senseA": "窗内有轮廓。向下走。",
+        "seeB": true,
+        "markB": 4,
+        "awakeB": true,
+        "actB": "停留",
+        "senseB": "窗内有轮廓。停留。"
+      }
+    ]
+  }
+]

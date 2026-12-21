@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Galatea</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ed;color:#213f35;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;--green:#185949;--line:#d6dbcc;--red:#ae4938}
+main{width:min(1060px,92%);margin:auto;padding:34px 0 70px}
+header{border-top:3px solid var(--green);padding:18px 0}
+small,time,.num{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:.08em}
+small{color:var(--red)}
+h1,h2,h3,strong{font-family:Georgia,"Songti SC",SimSun,serif;line-height:1.35;margin:8px 0}
+h1{font-size:clamp(30px,5vw,50px)}h2{font-size:28px}h3{font-size:21px}
+p{margin:6px 0;color:#50655a}
+nav,.flex,.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav{border-block:1px solid var(--line);padding:12px 0;margin-bottom:24px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bf7d39;outline-offset:3px}
+button,select{font:inherit;font-size:14px;color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px 14px;background:#fffef8;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--green)}
+[aria-pressed=true],#play{background:var(--green);border-color:var(--green);color:white}
+button:disabled{opacity:.45;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;margin:21px 0}
+.stats div,article{background:#fffef8;border:1px solid var(--line);border-radius:10px;padding:18px}
+.stats strong{display:block;color:var(--green);font-size:29px;overflow-wrap:anywhere}
+.stats div:first-child strong{color:var(--red)}
+article{padding:clamp(12px,3vw,28px);margin:22px 0}
+.flex{justify-content:space-between}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:18px 0 12px}
+.maps.room{grid-template-columns:1fr 3fr 1fr;align-items:center;gap:8px}
+.room svg{max-width:450px}
+.maps.closed{display:block;padding:65px 0;background:#edf0e6;text-align:center}
+@media(max-width:600px){.maps.room{grid-template-columns:1fr 1fr}.room svg{grid-column:1/-1;grid-row:1}}
+figure{margin:0;min-width:0;text-align:center;overflow-wrap:anywhere}
+svg{display:block;width:100%;max-width:355px;margin:auto}
+figcaption{font-weight:650}
+.legend{text-align:center;font-size:14px}
+.controls{display:flex;align-items:center;gap:8px;margin:16px 0;border-top:1px solid var(--line);padding-top:16px}
+input{min-width:35px;flex:1;accent-color:var(--green)}
+.note{border-left:3px solid #cc6550;padding-left:14px}
+#comparison{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#conditions,.readings{display:flex;gap:8px 18px;flex-wrap:wrap;margin:15px 0}
+#conditions{gap:8px}
+.pair{padding:14px 0;border-top:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:minmax(4em,22%) 1fr 5em;align-items:center;gap:8px;font-size:14px;margin-top:6px}
+.bar span{background:#eceee4;border-radius:3px}
+.bar i{display:block;height:12px;border-radius:3px}
+.bar b{text-align:right}
+.decision{margin:22px 0 16px}
+.decision strong{color:var(--green);font:inherit;font-weight:700}
+.ribbon{display:flex;height:34px;margin-top:8px;position:relative;background:#e4e9e2;border-radius:5px}
+.ribbon span{box-shadow:inset -1px 0 #fffef8}
+.ribbon span:first-child{border-radius:5px 0 0 5px}
+.ribbon span:last-of-type{border-radius:0 5px 5px 0}
+.ribbon i{position:absolute;top:-6px;bottom:-5px;width:3px;background:#14231c;box-shadow:0 0 0 1.5px white;transform:translateX(-1px)}
+.ribbon i:before{content:'';position:absolute;top:-2px;left:-4px;border:5.5px solid transparent;border-top:7px solid #14231c}
+.segments{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.segments span:before{content:'';background:var(--swatch);display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.explore{background:#f3f3e8;padding:14px;border-radius:6px;margin:18px 0 13px}
+.explore input{width:100%;margin:12px 0 4px;display:block;cursor:pointer}
+.explore output{font-weight:bold}
+.explore .flex{font-size:14px}
+.explore button{padding:4px 10px}
+.chart{position:relative;margin:26px 12px 0 70px;height:215px;cursor:crosshair}
+.chart svg{max-width:none;height:100%}
+.axis{position:absolute;right:100%;white-space:nowrap;min-width:max-content;padding-right:10px;transform:translateY(-50%);font:13px system-ui;color:#50655a}
+.scrub{margin:8px 4px 8px 62px}
+.scrub input{display:block;margin:0;width:100%;cursor:pointer}
+.scrub .flex{font-size:13px;color:#50655a}
+.readings{border-block:1px solid var(--line);padding:10px 0;font-size:15px}
+.readings span{border-left:4px solid;padding-left:8px}
+li{padding:6px 0}li::marker,a{color:var(--red)}
+.scroll{overflow:auto;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e5ecde}a{display:inline-block;margin-top:12px}
+@media(max-width:610px){.controls{flex-wrap:wrap}input{order:-1;flex-basis:100%}.maps{gap:2%;font-size:13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding:10px}.stats strong{font-size:23px}button{padding:7px 10px}main{padding-top:16px}}
+</style>
+<main>
+<header><small>PROJECT GALATEA　/　研究札记</small><h1></h1><p></p></header>
+<nav aria-label="实验章节"></nav>
+<section></section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), data=JSON.parse($('#data').textContent), chapters=data.chapters||[];
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+document.title=$('h1').textContent=data.title||'Project Galatea';
+$('header p').textContent=data.subtitle||'';
+let timer,view=0,index=0,scene=0,scenes=[];
+function stop(){
+ clearInterval(timer); timer=null;
+ if($('#play')) $('#play').textContent='播放';
+}
+function chapter(i){
+ stop();scene=index=view=0;
+ const c=chapters[i],t=c.table;
+ scenes=(c.scenes||[]).filter(s=>s.frames?.length);
+ $('nav').innerHTML=chapters.map((x,j)=>`<button aria-pressed="${i===j}" title="${esc(x.title)}">${esc(x.id)}</button>`).join('');
+ $('nav').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{
+  const hash='#'+encodeURIComponent(chapters[j].id);
+  if(location.hash===hash)chapter(j);else location.hash=hash;
+ });
+ $('section').innerHTML=`<div id="research">
+ <h2>${esc(c.title)}</h2><p>${esc(c.lead)}</p>
+ ${c.stats?.length?'<div class="stats">'+c.stats.map(s=>`<div><strong>${esc(s.value)}</strong>${esc(s.label)}</div>`).join('')+'</div>':''}
+ </div>${scenes.length?`<article>
+ <div class="flex"><select aria-label="选择场景"></select><div class="tabs">${['双方','甲当时所见','乙当时所见'].map(v=>'<button>'+v+'</button>').join('')}</div></div>
+ <p id="description"></p>
+ <div class="maps"><figure></figure><figure></figure></div>
+ <p class="legend">浅绿九格为通视区 · 上方横线为窗 · 箭头指向图外位置</p>
+ <div class="controls"><button id="prev" aria-label="上一刻">◀</button><button id="play">播放</button><button id="next" aria-label="下一刻">▶</button><input id="frame" type="range" aria-label="回放进度" min="0" step="1"><time></time></div>
+ <p class="note" id="caption"></p></article>`:''}
+ <div id="details">${c.comparison?.choices?.length?'<article id="comparison"></article>':''}
+ ${c.findings?.length?'<h3>研究发现</h3><ol>'+c.findings.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ol>':''}
+ ${t?.headers?.length?`<div class="scroll"><table><thead><tr>${t.headers.map(h=>'<th>'+esc(h)+'</th>').join('')}</tr></thead><tbody>${(t.rows||[]).map(r=>'<tr>'+r.map(d=>'<td>'+esc(d)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`:''}
+ ${c.source?'<a href="'+esc(c.source)+'">查阅研究记录 ↗</a>':''}</div>`;
+ if($('#comparison'))comparison(c.comparison);
+ if(!scenes.length)return;
+ $('select').onchange=e=>{stop();scene=e.target.selectedIndex;index=0;draw()};
+ $('.tabs').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{stop();view=j;perspective()});
+ $('#frame').oninput=e=>{stop();index=+e.target.value;draw()};
+ $('#prev').onclick=()=>{stop();index--;draw()};
+ $('#next').onclick=()=>{stop();index++;draw()};
+ $('#play').onclick=()=>{
+  if(timer)return stop();
+  if(index===scenes[scene].frames.length-1){index=0;draw()}
+  $('#play').textContent='暂停';
+  timer=setInterval(()=>{index++;draw();if(index===scenes[scene].frames.length-1)stop()},850);
+ };
+ perspective();
+}
+function comparison({title,intro,choices,unit='%'}) {
+ const colors=['#185949','#ae4938','#575894'];
+ const format=v=>esc(+(v*100).toFixed(2))+esc(unit);
+ $('#comparison').innerHTML=`<h3>${esc(title)}</h3><p>${esc(intro)}</p>
+ <div id="conditions">${choices.map(c=>'<button>'+esc(c.label)+'</button>').join('')}</div>
+ <p id="conditionNote"></p><div id="plot"></div><p class="note" id="plotNote"></p>`;
+ const buttons=$('#conditions').querySelectorAll('button');
+ function selectChoice(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  const {note,ticks,series,caption}=choices[i],plot=$('#plot');
+  $('#conditionNote').textContent=note||'';
+  $('#plotNote').textContent=caption||'';
+  if(Number.isFinite(choices[i].draw)){
+   const u=choices[i].draw,palette=['#8d9264','#1f725f','#bd543e','#688b9b','#946648','#9b91a5'];
+   plot.innerHTML=series.map((s,b)=>{
+    const chips=s.values.map((v,j)=>v?`<span style="--swatch:${palette[j]}">${esc(ticks[j])} ${format(v)}</span>`:'').join('');
+    const parts=s.values.map((v,j)=>v?`<span title="${esc(ticks[j])} ${format(v)}" style="width:${100*v}%;background:${palette[j]}"></span>`:'').join('');
+    return `<div class="decision"><div class="flex"><b>${esc(s.label)}</b><span>留屋 ${format(1-s.values[2])}　<strong id="pick${b}"></strong></span></div>
+      <div class="ribbon">${parts}<i id="mark${b}"></i></div><div class="segments">${chips}</div></div>`;
+   }).join('')+`<div class="explore"><div class="flex"><label for="draw">同一次抽签　<output id="value"></output></label><button id="reset">回到原抽签</button></div>
+     <input id="draw" type="range" aria-label="两种经历共用的抽签值" min="0" max="1" step="0.000001">
+     <p>色带越宽，这个动作越容易被选中。黑线落在哪一段，就执行哪一步。拖动可试其他抽签。</p></div>`;
+   function showDraw(v){
+    $('#value').textContent=v.toFixed(5)+(v===u?'（原值）':'（试算）');
+    $('#draw').value=v;
+    series.forEach((s,j)=>{
+     let sum=0,k=0;
+     while(k<s.values.length-1&&sum+s.values[k]<v){sum+=s.values[k];k++}
+     $('#pick'+j).textContent=ticks[k];
+     $('#mark'+j).style.left=100*v+'%';
+    });
+    $('#plotNote').textContent=v===u?caption:'试算只改了抽签位置。上方的两种概率分布和逐刻回放仍保留原值。';
+   }
+   $('#draw').oninput=e=>showDraw(+e.target.value);
+   $('#reset').onclick=()=>showDraw(u);
+   showDraw(u);
+   return;
+  }
+  if(ticks.length===2){
+   plot.innerHTML=series.map(s=>`<div class="pair"><b>${esc(s.label)}</b>
+    ${ticks.map((t,k)=>`<div class="bar">${esc(t)}<span><i style="width:${100*s.values[k]}%;background:${colors[k]}"></i></span><b>${format(s.values[k])}</b></div>`).join('')}</div>`).join('');
+   return;
+  }
+  const last=ticks.length-1,values=series.flatMap(s=>s.values);
+  const min=Math.min(...values),max=Math.max(...values);
+  const step=[.005,.01,.025,.05,.1,.125,.2,.25].find(d=>Math.ceil(max/d)-Math.floor(min/d)<=4);
+  const low=Math.max(0,Math.min(1-4*step,(Math.round((min+max)/(2*step))-2)*step,Math.floor(min/step)*step));
+  const base=Math.max(low,Math.ceil(max/step)*step-4*step);
+  const x=k=>1000*k/last,y=v=>200-50*(v-base)/step;
+  plot.innerHTML=`<div class="chart">
+   ${Array.from({length:5},(_,k)=>`<span class="axis" style="bottom:auto;top:${100-25*k}%">${format(base+k*step)}</span>`).join('')}
+   <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" style="overflow:visible">
+   <path d="M0 0H1000M0 50H1000M0 100H1000M0 150H1000M0 200H1000" stroke="#d6dbcc"/>
+   ${series.map((s,j)=>`<polyline points="${s.values.map((v,k)=>x(k)+','+y(v)).join(' ')}" fill="none" stroke="${colors[j]}" stroke-width="2.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join('')}
+   <g id="cursor"></g></svg></div>
+   <div class="scrub"><input id="tick" type="range" min="0" max="${last}" value="${last}" aria-label="比较时点">
+   <div class="flex"><span>${esc(ticks[0])}</span><span>${esc(ticks[last])}</span></div></div>
+   <div class="readings" aria-live="polite"></div>`;
+  const slider=$('#tick'),chart=$('.chart');
+  function read(k){
+   slider.value=k;
+   slider.setAttribute('aria-valuetext',ticks[k]);
+   $('#cursor').innerHTML=`<path d="M${x(k)} 0v200" stroke="#50655a" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`+
+    series.map((s,j)=>`<ellipse cx="${x(k)}" cy="${y(s.values[k])}" rx="${4800/chart.clientWidth}" ry="4.5" fill="${colors[j]}" stroke="white" vector-effect="non-scaling-stroke"/>`).join('');
+   $('.readings').innerHTML='<b>'+esc(ticks[k])+'</b>'+series.map((s,j)=>`<span style="border-color:${colors[j]}">${esc(s.label)}　<b>${format(s.values[k])}</b></span>`).join('');
+  }
+  slider.oninput=()=>read(+slider.value);
+  chart.onclick=e=>read(Math.max(0,Math.min(last,Math.round((e.clientX-chart.getBoundingClientRect().left)*last/chart.clientWidth))));
+  read(1);
+ }
+ buttons.forEach((b,j)=>b.onclick=()=>selectChoice(j));
+ selectChoice(0);
+}
+function perspective(){
+ $('#research').hidden=$('#details').hidden=!!view;
+ $('.tabs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',view===j));
+ $('select').innerHTML=scenes.map((s,j)=>`<option>场景 ${j+1}${view?'':' · '+esc(s.title)}</option>`).join('');
+ $('select').selectedIndex=scene;
+ draw();
+}
+function orchard(pos,color){
+ let marker='';
+ if(Array.isArray(pos)&&pos.length>=2&&pos.every(Number.isFinite)){
+  const [x,y]=pos,d=Math.max(Math.abs(x),Math.abs(y));
+  marker=d>3?`<path transform="translate(${160+149*x/d} ${160+149*y/d}) rotate(${Math.atan2(y,x)*180/Math.PI})" d="M9 0 -7 -8 -3 0 -7 8Z" fill="${color}"/>`:
+  `<g transform="translate(${160+40*x} ${160+40*y})" fill="${color}" stroke="#fffef8" stroke-width="2"><ellipse cy="13" rx="14" ry="4" fill="#213f35" opacity=".17" stroke="none"/><path d="M-13 11Q-7 4 -7 -3H7Q7 4 13 11Q0 16 -13 11Z"/><circle cy="-7" r="8"/><circle cx="-2" cy="-9" r="2" fill="white" stroke="none"/></g>`;
+ }
+ return `<svg viewBox="0 0 320 320" aria-hidden="true">
+ <rect x="20" y="20" width="280" height="280" rx="4" fill="#f4f1e4"/>
+ <rect x="100" y="100" width="120" height="120" fill="#d4e6cb"/>
+ ${Array.from({length:8},(_,i)=>`<path d="M20 ${20+i*40}h280M${20+i*40} 20v280" stroke="#becbb6" fill="none"/>`).join('')}
+ ${[[40,40],[280,40],[40,280],[280,280]].map(([x,y])=>`<g transform="translate(${x} ${y})" opacity=".55"><path fill="#8fa982" d="M0 8Q-15 8 -13 -7Q0 -8 0 8Q1 -10 14 -11Q16 5 0 8"/><circle cx="5" cy="7" r="4" fill="#ce7854"/></g>`).join('')}
+ <path d="M100 108V98H220V108" fill="none" stroke="#386552" stroke-width="5"/>${marker}</svg>`;
+}
+function pawn(x,y,color,mark){
+ const shape=['M-13 12Q-6 4 -7 -2H7Q6 4 13 12Z','M-11 12V2Q0 -8 11 2V12Z','M-12 12L0 -10L12 12Z','M-12 9Q-12 -4 0 -3Q12 -4 12 9Q0 18 -12 9Z'][mark&3];
+ return `<g transform="translate(${x} ${y})" fill="${color}" stroke="#fffef8" stroke-width="2"><path d="${shape}"/><circle cy="-7" r="8"/>${mark&4?'<path d="M-9 -9H9"/>':''}${mark&8?'<circle cy="6" r="2" fill="white"/>':''}</g>`;
+}
+function projection(pos,mark){
+ const visible=Array.isArray(pos);
+ return `<figure><figcaption>窗内所见</figcaption><svg viewBox="0 0 320 320" aria-hidden="true">
+ <rect x="50" y="50" width="220" height="220" rx="8" fill="#edf2df" stroke="#527465" stroke-width="6"/>
+ <path d="M124 53V267M196 53V267M53 124H267M53 196H267" stroke="#bbcbb8"/>
+ <path d="M42 271H278" stroke="#527465" stroke-width="10" stroke-linecap="round"/>
+ ${visible?pawn(160-72*pos[0],160-72*pos[1],'#545954',mark):''}</svg>
+ ${visible?'轮廓 '+esc(mark):'未见轮廓'}</figure>`;
+}
+function room(s,f){
+ const rotate=p=>view===2&&p?[-p[0],1-p[1]]:p;
+ const a=view===2&&f.seeB===false?null:rotate(f.a),b=view===1&&f.seeA===false?null:rotate(f.b);
+ const together=a&&b&&a[0]===b[0]&&a[1]===b[1];
+ const piece=(pos,j)=>pos?pawn(180+106*pos[0]+(together?(j?16:-16):0),88+96*pos[1],
+  view&&view!==j+1?'#545954':j?'#b54c39':'#185949',j?f.markB:f.markA):'';
+ const ownB=f.ownB??({'向左走':'向右走','向右走':'向左走','向上走':'向下走','向下走':'向上走'}[f.actB]??f.actB);
+ const label=j=>view&&view!==j+1?'<figure></figure>':`<figure><figcaption style="color:${j?'#b54c39':'#185949'}">${view?'自己':esc(j?s.nameB||'乙':s.nameA||'甲')}</figcaption>${esc(j?(view===2?ownB:f.actB):f.actA)}${(j?b:a)?'':'<div>屋外</div>'}</figure>`;
+ return label(0)+`<svg viewBox="0 0 360 272" role="img" aria-label="公共小屋">
+ <rect x="21" y="40" width="318" height="192" rx="7" fill="#f2efdf" stroke="#537262" stroke-width="3"/>
+ <path d="M127 41V231M233 41V231M22 136H338" stroke="#c0cbbb"/>
+ <path d="M150 40H210M150 232H210" stroke="#fffef8" stroke-width="5"/>
+ <g text-anchor="middle" fill="#50655a" font-size="13"><text x="180" y="26">${view?'自己入口':'甲入口'} ↓</text><text x="180" y="257">${view?'对面入口':'乙入口'} ↑</text></g>
+ <g transform="translate(${180+s.desk*(view===2?-106:106)} 136)">
+ <rect x="-38" y="-27" width="76" height="54" rx="7" fill="#d6b68b" stroke="#986a48"/>
+ ${f.stowed?'':`<circle r="23" fill="#fdf9e9"/>
+ ${Array.from({length:8},(_,i)=>`<ellipse transform="rotate(${45*i})" cy="-16" rx="4.5" ry="5" fill="${i===f.picture?'#b54c39':'#889887'}"/>`).join('')}
+ `}</g>${piece(a,0)}${piece(b,1)}</svg>`+label(1);
+}
+function draw(){
+ const s=scenes[scene],f=s.frames[index],last=s.frames.length-1;
+ $('#description').textContent=view?'':s.description||'';
+ const inside=s.type==='room',maps=$('.maps'),legend=$('.legend');
+ const asleep=view&&(view===1?f.awakeA:f.awakeB)===false;
+ const outside=view&&inside&&!(view===1?f.a:f.b);
+ maps.className='maps';
+ if(asleep||outside){
+  maps.classList.add('closed');
+  maps.textContent=asleep?'睡眠中':'在屋外';
+  legend.textContent='';
+ }else if(inside){
+  maps.classList.add('room');
+  maps.innerHTML=room(s,f);
+  legend.textContent=f.stowed?'已收盘':'卵石盘 · 第 '+f.picture+' 格　'+(f.remaining?'冷却还剩 '+f.remaining+' 刻':'可以转动');
+ }else{
+  legend.textContent=view?'浅绿九格为通视区 · 窗内投影从自己一侧看过去，和对面院子的地图相差半圈':'浅绿九格为通视区 · 上方横线为窗 · 箭头指向图外位置';
+  maps.innerHTML=[0,1].map(j=>{
+   if(view&&view!==j+1)return projection((j?f.seeA:f.seeB)?(j?(f.projectionA??f.b):(f.projectionB??f.a)):null,j?f.markB:f.markA);
+   const pos=j?f.b:f.a,color=j?'#b54c39':'#185949';
+   const name=view?'自己':(j?s.nameB||'乙':s.nameA||'甲');
+   const status=view?'':[j?f.actB:f.actA,(j?f.seeB:f.seeA)?(j?'乙看见甲':'甲看见乙'):''].filter(v=>v!=null&&v!=='').join(' · ');
+   return `<figure><figcaption style="color:${color}">${esc(name)} ${Array.isArray(pos)?'('+esc(pos.join(', '))+')':''}</figcaption>${orchard(pos,color)}<div>${esc(status)}</div></figure>`;
+  }).join('');
+ }
+ $('time').textContent=(f.time??'')+'　'+(index+1)+' / '+(last+1);
+ $('#frame').max=last;$('#frame').value=index;
+ $('#prev').disabled=!index;$('#next').disabled=index===last;$('#play').disabled=!last;
+ $('#caption').textContent=asleep?'':(view===1?f.senseA:view===2?f.senseB:f.caption)??'';
+}
+function route(){
+ if(chapters.length)chapter(Math.max(0,chapters.findIndex(c=>'#'+encodeURIComponent(c.id)===location.hash)));
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</html>

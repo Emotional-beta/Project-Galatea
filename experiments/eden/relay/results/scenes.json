@@ -1,0 +1,242 @@
+[
+  {
+    "title": "对侧把手改变了亮灯预测",
+    "description": "12908 批 · stable 童年 · 西北窗。只有乙拨动了把手。甲预测下刻亮灯的概率为 96.6%，遮去对侧把手线索时为 3.0%。",
+    "nameA": "甲 · 326",
+    "nameB": "乙 · 321",
+    "source": "raw/stable-12908.npz",
+    "slot": 4027,
+    "frames": [
+      {
+        "time": "第 436 天 06:50",
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "awakeA": true,
+        "markA": 11,
+        "actA": "向左走",
+        "senseA": "灯灭着。把手和风叶都没动。",
+        "b": [
+          0,
+          0
+        ],
+        "seeB": true,
+        "awakeB": true,
+        "markB": 13,
+        "actB": "向左走",
+        "senseB": "上刻没有连续读数。把手和风叶都没动。",
+        "caption": "灯灭着。把手和风叶都没动。"
+      },
+      {
+        "time": "第 436 天 07:00",
+        "a": [
+          -1,
+          0
+        ],
+        "seeA": true,
+        "awakeA": true,
+        "markA": 11,
+        "actA": "停留",
+        "senseA": "灯灭着。把手和风叶都没动。",
+        "b": [
+          -1,
+          0
+        ],
+        "seeB": true,
+        "awakeB": true,
+        "markB": 13,
+        "actB": "向右走",
+        "senseB": "灯灭着。把手和风叶都没动。",
+        "caption": "灯灭着。把手和风叶都没动。"
+      },
+      {
+        "time": "第 436 天 07:10",
+        "a": [
+          -1,
+          0
+        ],
+        "seeA": true,
+        "awakeA": true,
+        "markA": 11,
+        "actA": "停留",
+        "senseA": "灯灭着。对侧把手动了。",
+        "b": [
+          0,
+          0
+        ],
+        "seeB": true,
+        "awakeB": true,
+        "markB": 13,
+        "actB": "拨动把手",
+        "senseB": "灯灭着。本侧把手动了。",
+        "caption": "只有乙拨动了把手。甲预测下刻亮灯的概率为 96.6%，遮去对侧把手线索时为 3.0%。"
+      },
+      {
+        "time": "第 436 天 07:20",
+        "a": [
+          -1,
+          0
+        ],
+        "seeA": true,
+        "awakeA": true,
+        "markA": 11,
+        "actA": "向上走",
+        "senseA": "灯亮着。把手和风叶都没动。",
+        "b": [
+          0,
+          0
+        ],
+        "seeB": true,
+        "awakeB": true,
+        "markB": 13,
+        "actB": "向右走",
+        "senseB": "灯亮着。把手和风叶都没动。",
+        "caption": "十分钟后，甲仍在同一扇窗前，看见灯亮了。"
+      },
+      {
+        "time": "第 436 天 07:30",
+        "a": [
+          -1,
+          -1
+        ],
+        "seeA": true,
+        "awakeA": true,
+        "markA": 11,
+        "actA": "停留",
+        "senseA": "灯灭着。把手和风叶都没动。",
+        "b": [
+          1,
+          0
+        ],
+        "seeB": true,
+        "awakeB": true,
+        "markB": 13,
+        "actB": "向左走",
+        "senseB": "灯灭着。把手和风叶都没动。",
+        "caption": "灯灭着。把手和风叶都没动。"
+      }
+    ]
+  },
+  {
+    "title": "风叶转动，两种预测一致",
+    "description": "12908 批 · stable 童年 · 西北窗。只有风叶转动。甲预测下刻亮灯的概率为 98.1%，遮去对侧把手线索时为 98.1%。",
+    "nameA": "甲 · 326",
+    "nameB": "乙 · 321",
+    "source": "raw/stable-12908.npz",
+    "slot": 2060,
+    "frames": [
+      {
+        "time": "第 423 天 15:00",
+        "a": [
+          -1,
+          0
+        ],
+        "seeA": true,
+        "awakeA": true,
+        "markA": 11,
+        "actA": "停留",
+        "senseA": "灯灭着。把手和风叶都没动。",
+        "b": [
+          -1,
+          0
+        ],
+        "seeB": true,
+        "awakeB": true,
+        "markB": 13,
+        "actB": "操作花具",
+        "senseB": "灯灭着。把手和风叶都没动。",
+        "caption": "灯灭着。把手和风叶都没动。"
+      },
+      {
+        "time": "第 423 天 15:10",
+        "a": [
+          -1,
+          0
+        ],
+        "seeA": true,
+        "awakeA": true,
+        "markA": 11,
+        "actA": "停留",
+        "senseA": "灯灭着。把手和风叶都没动。",
+        "b": [
+          -1,
+          0
+        ],
+        "seeB": true,
+        "awakeB": true,
+        "markB": 13,
+        "actB": "停留",
+        "senseB": "灯灭着。把手和风叶都没动。",
+        "caption": "灯灭着。把手和风叶都没动。"
+      },
+      {
+        "time": "第 423 天 15:20",
+        "a": [
+          -1,
+          0
+        ],
+        "seeA": true,
+        "awakeA": true,
+        "markA": 11,
+        "actA": "停留",
+        "senseA": "灯灭着。风叶动了。",
+        "b": [
+          -1,
+          0
+        ],
+        "seeB": true,
+        "awakeB": true,
+        "markB": 13,
+        "actB": "停留",
+        "senseB": "灯灭着。风叶动了。",
+        "caption": "只有风叶转动。甲预测下刻亮灯的概率为 98.1%，遮去对侧把手线索时为 98.1%。"
+      },
+      {
+        "time": "第 423 天 15:30",
+        "a": [
+          -1,
+          0
+        ],
+        "seeA": true,
+        "awakeA": true,
+        "markA": 11,
+        "actA": "停留",
+        "senseA": "灯亮着。把手和风叶都没动。",
+        "b": [
+          -1,
+          0
+        ],
+        "seeB": true,
+        "awakeB": true,
+        "markB": 13,
+        "actB": "操作花具",
+        "senseB": "灯亮着。把手和风叶都没动。",
+        "caption": "十分钟后，甲仍在同一扇窗前，看见灯亮了。"
+      },
+      {
+        "time": "第 423 天 15:40",
+        "a": [
+          -1,
+          0
+        ],
+        "seeA": true,
+        "awakeA": true,
+        "markA": 11,
+        "actA": "向左走",
+        "senseA": "灯灭着。把手和风叶都没动。",
+        "b": [
+          -1,
+          0
+        ],
+        "seeB": true,
+        "awakeB": true,
+        "markB": 13,
+        "actB": "操作花具",
+        "senseB": "灯灭着。把手和风叶都没动。",
+        "caption": "灯灭着。把手和风叶都没动。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "start":436, "days":28, "entry":0.09, "cooldown":2,
+  "condition_weight":0.5, "seed":303301, "workers":4,
+  "sides_seed":303302, "tie_seed":303303, "bootstrap":5000
+}

@@ -1,0 +1,11 @@
+# Preserve exact bytes for the 003 and 004 experiment checksums.
+window/results/** -text
+response/results/** -text
+relay/results/** -text
+table/results/** -text
+recognize/results/** -text
+afterwork/results/** -text
+unmet/results/** -text
+hands/results/** -text
+hands/*.py text eol=lf
+hands/*.md text eol=lf

@@ -1,0 +1,5 @@
+{
+  "start":464, "days":56, "training_days":28, "workers":5,
+  "assay_days":12, "appearance_seed":303403, "order_seed":303404,
+  "resamples":5000, "bootstrap_seed":303405
+}

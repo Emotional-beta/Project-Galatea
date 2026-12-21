@@ -1,0 +1,9 @@
+results/raw/
+results/flowers/
+results/branches/
+!view.template.html
+!results/伊甸园-003复盘.html
+*.log
+A-index-check.txt
+log-initial.txt
+log-confirm.txt

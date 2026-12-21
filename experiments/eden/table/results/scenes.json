@@ -1,0 +1,266 @@
+[
+  {
+    "type": "room",
+    "desk": 1,
+    "title": "遮挡后，甲没有伸手",
+    "description": "12307 批 · stable 童年 · 乙转盘后的第三刻，用同一次抽样比较甲的动作。",
+    "nameA": "甲 · 495",
+    "nameB": "乙 · 489",
+    "source": "raw/shared/stable-12307.npz",
+    "slot": 1181,
+    "frames": [
+      {
+        "time": "第 445 天 12:20",
+        "picture": 1,
+        "remaining": 0,
+        "a": [
+          0,
+          0
+        ],
+        "seeA": true,
+        "markA": 6,
+        "awakeA": true,
+        "actA": "向右走",
+        "senseA": "看见屋内的轮廓。石盘可以转动，但还够不到。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 8,
+        "awakeB": true,
+        "actB": "伸手转盘",
+        "senseB": "看见屋内的轮廓。石盘就在手边，可以转动。",
+        "caption": "乙转动了卵石盘。下一刻图案前进一格。"
+      },
+      {
+        "time": "第 445 天 12:30",
+        "picture": 2,
+        "remaining": 2,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 6,
+        "awakeA": true,
+        "actA": "向下走",
+        "senseA": "看见屋内的轮廓。石盘仍在冷却。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 8,
+        "awakeB": true,
+        "actB": "停留",
+        "senseB": "看见屋内的轮廓。石盘仍在冷却。",
+        "caption": "石盘进入冷却，两人都要等两刻才能再转。"
+      },
+      {
+        "time": "第 445 天 12:40",
+        "picture": 2,
+        "remaining": 1,
+        "a": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 6,
+        "awakeA": true,
+        "actA": "停留",
+        "senseA": "看见屋内的轮廓。石盘仍在冷却。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 8,
+        "awakeB": true,
+        "actB": "向左走",
+        "senseB": "看见屋内的轮廓。石盘仍在冷却。",
+        "caption": "冷却还剩一刻。"
+      },
+      {
+        "time": "第 445 天 12:50",
+        "picture": 2,
+        "remaining": 0,
+        "a": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 6,
+        "awakeA": true,
+        "actA": "伸手转盘",
+        "senseA": "看见屋内的轮廓。石盘就在手边，可以转动。",
+        "b": [
+          0,
+          1
+        ],
+        "seeB": true,
+        "markB": 8,
+        "awakeB": true,
+        "actB": "向右走",
+        "senseB": "看见屋内的轮廓。石盘可以转动，但还够不到。",
+        "caption": "石盘恢复可用。甲看见轮廓时伸手，遮住轮廓时停留。换成同位置的装置，甲也伸手。可见与遮挡时的伸手概率分别为 15.7% 和 12.5%。"
+      },
+      {
+        "time": "第 445 天 13:00",
+        "picture": 3,
+        "remaining": 2,
+        "a": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 6,
+        "awakeA": true,
+        "actA": "向上走",
+        "senseA": "看见屋内的轮廓。石盘仍在冷却。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 8,
+        "awakeB": true,
+        "actB": "向左走",
+        "senseB": "看见屋内的轮廓。石盘仍在冷却。",
+        "caption": "甲转动成功，石盘再次冷却。"
+      }
+    ]
+  },
+  {
+    "type": "room",
+    "desk": 1,
+    "title": "遮挡前后，甲都停留",
+    "description": "12307 批 · stable 童年 · 乙转盘后的第三刻，用同一次抽样比较甲的动作。",
+    "nameA": "甲 · 495",
+    "nameB": "乙 · 489",
+    "source": "raw/shared/stable-12307.npz",
+    "slot": 1189,
+    "frames": [
+      {
+        "time": "第 445 天 13:40",
+        "picture": 3,
+        "remaining": 0,
+        "a": [
+          1,
+          1
+        ],
+        "seeA": true,
+        "markA": 6,
+        "awakeA": true,
+        "actA": "向上走",
+        "senseA": "看见屋内的轮廓。石盘就在手边，可以转动。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 8,
+        "awakeB": true,
+        "actB": "伸手转盘",
+        "senseB": "看见屋内的轮廓。石盘就在手边，可以转动。",
+        "caption": "乙转动了卵石盘。下一刻图案前进一格。"
+      },
+      {
+        "time": "第 445 天 13:50",
+        "picture": 4,
+        "remaining": 2,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 6,
+        "awakeA": true,
+        "actA": "停留",
+        "senseA": "看见屋内的轮廓。石盘仍在冷却。",
+        "b": [
+          1,
+          1
+        ],
+        "seeB": true,
+        "markB": 8,
+        "awakeB": true,
+        "actB": "向左走",
+        "senseB": "看见屋内的轮廓。石盘仍在冷却。",
+        "caption": "石盘进入冷却，两人都要等两刻才能再转。"
+      },
+      {
+        "time": "第 445 天 14:00",
+        "picture": 4,
+        "remaining": 1,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 6,
+        "awakeA": true,
+        "actA": "停留",
+        "senseA": "看见屋内的轮廓。石盘仍在冷却。",
+        "b": [
+          0,
+          1
+        ],
+        "seeB": true,
+        "markB": 8,
+        "awakeB": true,
+        "actB": "停留",
+        "senseB": "看见屋内的轮廓。石盘仍在冷却。",
+        "caption": "冷却还剩一刻。"
+      },
+      {
+        "time": "第 445 天 14:10",
+        "picture": 4,
+        "remaining": 0,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 6,
+        "awakeA": true,
+        "actA": "停留",
+        "senseA": "看见屋内的轮廓。石盘就在手边，可以转动。",
+        "b": [
+          0,
+          1
+        ],
+        "seeB": true,
+        "markB": 8,
+        "awakeB": true,
+        "actB": "停留",
+        "senseB": "看见屋内的轮廓。石盘可以转动，但还够不到。",
+        "caption": "石盘恢复可用。无论看见轮廓、遮住轮廓，还是换成同位置的装置，甲都停留。可见与遮挡时的伸手概率分别为 10.5% 和 12.2%。"
+      },
+      {
+        "time": "第 445 天 14:20",
+        "picture": 4,
+        "remaining": 0,
+        "a": [
+          1,
+          0
+        ],
+        "seeA": true,
+        "markA": 6,
+        "awakeA": true,
+        "actA": "停留",
+        "senseA": "看见屋内的轮廓。石盘就在手边，可以转动。",
+        "b": [
+          0,
+          1
+        ],
+        "seeB": true,
+        "markB": 8,
+        "awakeB": true,
+        "actB": "停留",
+        "senseB": "看见屋内的轮廓。石盘可以转动，但还够不到。",
+        "caption": "两人都没有转盘，图案停在原处。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "start":576, "days":56, "workers":4, "resamples":5000, "bootstrap_seed":303605,
+  "test_slots":12, "common_hits":4, "repair":8, "min_p":0.5, "probe_seed":303604,
+  "late_routes":[3,4,5]
+}
