@@ -1,0 +1,5 @@
+﻿group,seed,arm,id,cluster,elder_seed,elder_id,elder_arm,previous_arm,original,block,begin,shut,end,kind,j,probe,tick,child_pos0,child_pos1,initial,alternative,child0,child1,elder0,elder1,strict,both_mass,returned
+initial,46501,replay,2,12908-957,12908,957,replay,change,0,1,121680,124560,125136,strict,27,51,121707,8,12,1,2,2,0,3,2,1,1,1
+initial,46501,stable,29,15311-128,15311,129,stable,change,0,1,121680,124560,125136,unchanged,61,332,121741,8,18,3,1,2,3,2,2,0,0,1
+replication,46503,change,103,26227-34,26227,35,change,replay,0,0,118224,121104,121680,strict,157,1407,118381,6,8,1,2,0,1,3,2,1,1,1
+replication,46502,stable,89,26817-38,26817,38,stable,replay,0,2,125136,128016,128592,unchanged,16,936,125152,17,13,1,2,3,1,2,2,0,0,1

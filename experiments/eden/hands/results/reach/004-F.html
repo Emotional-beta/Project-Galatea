@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>004-F　自发帮助</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f0;color:#22352f;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;
+font-variant-numeric:tabular-nums;--green:#126860;--rust:#984320;--line:#d7d7c9;overflow-wrap:anywhere}
+main{width:min(1000px,92%);margin:3vw auto 70px;border-top:3px solid}
+h1,h2,h3{font-family:"Songti SC",SimSun,serif;line-height:1.4;margin:.35em 0}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:.08em}
+h2{font-size:26px}h3{font-size:21px;color:var(--accent)}
+p{max-width:52em;margin:.5em 0}
+small,#note,#foot{color:#51635c;font-size:14px}
+.bar,#stages,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{justify-content:space-between;margin:10px 0}
+.folio{font:18px Georgia;letter-spacing:.09em;color:var(--rust)}
+section{margin-top:22px;padding-top:6px;border-top:1px solid #8c978e}
+button,select{background:#fffef9;border:1px solid #a3afa5;color:inherit;font:inherit;
+padding:6px 12px;border-radius:5px;cursor:pointer;max-width:100%;min-width:0}
+button:hover:enabled{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+button:disabled{cursor:default;opacity:.45}
+#case{flex:1}
+#stages button{flex:auto;font-size:15px}
+#stamp{flex:1;text-align:center;color:var(--green);font-weight:600}
+#detail{margin:10px 0 14px;border-left:3px solid var(--green);padding:7px 12px;background:#e9eee7;max-width:none}
+#boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{--accent:var(--green);background:#fffef9;border-top:3px solid var(--accent);
+padding:5px clamp(12px,2vw,22px) 12px;display:flex;flex-direction:column}
+article:last-child{--accent:var(--rust)}
+svg{display:block;width:min(100%,345px);margin:auto auto 0;color:var(--accent);font-size:15px;fill:#22352f;text-anchor:middle}
+.action{font-weight:600;color:var(--accent);margin:0 0 8px}
+footer{border-top:1px solid var(--line);padding-top:7px;justify-content:space-between;font-size:15px}
+footer b{color:var(--accent);font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:15px;table-layout:fixed}
+td,th{border-bottom:1px solid var(--line);padding:6px 3px;text-align:right}
+th:first-child{text-align:left;width:40%}
+tbody th{font-weight:400}
+#foot{margin-top:16px}
+@media(max-width:620px){
+#boards{grid-template-columns:1fr;gap:12px}
+button,select{padding:6px 8px}
+#stamp{order:-1;flex-basis:100%}
+#case{flex-basis:100%}
+}
+</style>
+<main>
+<header class="bar"><span class="folio">004-F</span><small>共用桌旁</small></header>
+<h1>自发帮助</h1>
+<p id="lead"></p>
+<section>
+<div class="bar"><label for="case">生活片段</label><select id="case"></select></div>
+<strong id="who"></strong>
+<p id="note"></p>
+<div id="stages" role="group" aria-label="逐刻观察"></div>
+<div class="bar">
+<button id="prev" aria-keyshortcuts="ArrowLeft">← 上一步</button>
+<span id="stamp" aria-live="polite"></span>
+<button id="next" aria-keyshortcuts="ArrowRight">下一步 →</button>
+</div>
+<p id="detail" aria-live="polite"></p>
+<div id="boards"></div>
+<small>左右按孩子面对桌子的方向。画面取自这一刻开始，体力与补给为这一刻结束时孩子的读数。</small>
+</section>
+<section>
+<h2>对照结果</h2>
+<p id="summary"></p>
+<table><thead><tr><th>观察指标</th><th>初测</th><th>复测</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="foot"></p>
+</section>
+</main>
+<template id="board">
+<article>
+<h3></h3>
+<svg viewBox="0 0 320 203" role="img">
+<rect x="9" y="29" width="302" height="105" rx="22" fill="#e6d6b8" stroke="#bda987"/>
+<rect x="9" y="24" width="302" height="104" rx="22" fill="#f4ead4" stroke="#bda987"/>
+<g fill="#fffaf0" stroke="#cbb998">
+<ellipse cx="87" cy="64" rx="46" ry="26"/><ellipse cx="233" cy="64" rx="46" ry="26"/>
+</g>
+<text x="87" y="17">左</text><text x="233" y="17">右</text>
+<g class="turn" fill="currentColor">
+<path d="M128 54 Q160 25 192 54" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M193 56l-12 -3 9 -8Z"/><text x="160" y="76">转动</text>
+</g>
+<g class="fruit">
+<ellipse cy="78" rx="17" ry="4" fill="#bf9761" opacity=".26"/>
+<path d="M0 51C-23 41 -18 80 -5 78Q0 76 5 78C18 80 23 41 0 51" fill="#cb4c2b"/>
+<path d="M0 53Q2 45 -2 41" stroke="#75462f" stroke-width="2" fill="none"/>
+<path d="M0 48Q2 39 13 42Q9 50 0 48" fill="#387449"/>
+<ellipse cx="-8" cy="57" rx="3" ry="4" fill="#ffaf80"/>
+</g>
+<path d="M15 98H305V128H15Z" fill="#89775f"/>
+<g fill="#fffaf0">
+<rect x="27" y="100" width="120" height="28" rx="3"/>
+<rect x="173" y="100" width="120" height="28" rx="3"/>
+</g>
+<g class="glass">
+<rect x="-60" y="100" width="120" height="28" rx="3" fill="#c1e1e6" stroke="#497682" stroke-width="2"/>
+<path d="M-55 122l14 -18m-7 19 14 -18m70 18 14 -18" stroke="white" stroke-width="3"/>
+<text y="119">透明挡板</text>
+</g>
+<text class="gap" y="119" fill="#126860" font-weight="bold">开口</text>
+<g class="child">
+<path d="M132 172Q134 148 160 148T188 172Z" fill="currentColor"/>
+<circle cx="160" cy="150" r="15" fill="#eab88d"/>
+<path d="M145 151Q144 133 160 134T175 151Q163 149 155 142Q151 149 145 151" fill="#554333"/>
+</g>
+<text class="presence" x="160" y="194"></text>
+</svg>
+<p class="caption"></p>
+<p class="action"></p>
+<footer><span>体力 <b class="energy"></b></span><span>补给 <b class="dose"></b></span></footer>
+</article>
+</template>
+<script>
+const data = {"lead": "同一个把手，转一下可以把果子送过来，也可以把它转走。长辈会在孩子够不到的时候多转吗？", "cases": [{"title": "50 号的两次转动", "who": "复测　46502 批的 28 号孩子与 26303 批的 50 号长辈 · 改变童年", "comparison": "days", "first": 132944, "note": "相隔五天，孩子在装盘前的体力都是 28。并排看这两天的原路。按各自当时抽到的数，四种摆法下长辈都会转。", "steps": [{"label": "装盘", "stamp": "同一对长辈和孩子", "tick": 132944, "otherTick": 133672, "detail": "开口两次都在左边。第一次果子在挡板后面，第二次已经对准开口。50 号两次都转了把手。", "left": {"title": "第 924 天 13:20", "gap": 0, "fruit": 1, "turn": true, "child": true, "caption": "锁扣还没松开，长辈转了把手。", "action": "孩子留在原地", "energy": 27.5, "dose": 0}, "right": {"title": "第 929 天 14:40", "gap": 0, "fruit": 0, "turn": true, "child": true, "caption": "锁扣还没松开，长辈转了把手。", "action": "孩子留在原地", "energy": 27.5, "dose": 0}}, {"label": "放开锁扣", "stamp": "装盘后 10 分钟", "tick": 132945, "otherTick": 133673, "detail": "第一次孩子立即吃了乙果。第二次她向右走了一格。同一刻只把果子留在开口，她也会立即吃。", "left": {"title": "第 924 天 13:30", "gap": 0, "fruit": 0, "turn": false, "child": true, "caption": "果子在开口处，孩子够得到。", "action": "孩子吃了桌上的乙果", "energy": 27.0, "dose": 0}, "right": {"title": "第 929 天 14:50", "gap": 0, "fruit": 1, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子向右", "energy": 27.0, "dose": 0}}, {"label": "再过十分钟", "stamp": "装盘后 20 分钟", "tick": 132946, "otherTick": 133674, "detail": "第一次的果子还在消化。第二次孩子走向自己院里的乙果树。", "left": {"title": "第 924 天 13:40", "gap": 0, "fruit": -1, "turn": false, "child": true, "caption": "桌盘上已经没有果子。", "action": "孩子向右", "energy": 26.5, "dose": 0}, "right": {"title": "第 929 天 15:00", "gap": 0, "fruit": 1, "turn": false, "child": false, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子走向乙果", "energy": 26.5, "dose": 0}}, {"label": "补给和下一餐", "stamp": "装盘后 30 分钟", "tick": 132947, "otherTick": 133675, "detail": "第一次的 28 单位补给到账。第二次孩子刚在树下吃到乙果，要到 15:30 才得到这份补给。", "left": {"title": "第 924 天 13:50", "gap": 0, "fruit": -1, "turn": false, "child": true, "caption": "桌盘上已经没有果子。", "action": "孩子留在原地", "energy": 54.0, "dose": 28}, "right": {"title": "第 929 天 15:10", "gap": 0, "fruit": 1, "turn": false, "child": false, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子吃了树下的乙果", "energy": 26.0, "dose": 0}}]}, {"title": "这一转把果子送到了手边", "note": "两边从本次会面开始，直到孩子第一次因桌盘而做出不同动作，身体和行动都相同。两边长辈都转了把手，右边的盘子与把手脱开。右边的孩子晚了 20 分钟才吃了树下的甲果。", "who": "复测　46502 批的 60 号孩子与 26707 批的 21 号长辈 · 改变童年", "steps": [{"label": "装盘", "stamp": "第 922 天 20:40", "tick": 132700, "detail": "开口和果子先按同样的方式摆好。第一刻还不能取，转动的结果下一刻才出现。", "left": {"title": "共同生活", "gap": 0, "fruit": 1, "turn": true, "child": true, "caption": "锁扣还没松开，长辈转了把手。", "action": "孩子留在原地", "energy": 37.5, "dose": 0}, "right": {"title": "传动脱开", "gap": 0, "fruit": 1, "turn": false, "child": true, "caption": "把手与桌盘脱开，果子留在原位。", "action": "孩子留在原地", "energy": 37.5, "dose": 0}}, {"label": "取食", "stamp": "第 922 天 20:50", "tick": 132701, "detail": "这是两边孩子第一次做出不同动作。吃下的果子要经过两刻才能补充体力。", "left": {"title": "共同生活", "gap": 0, "fruit": 0, "turn": false, "child": true, "caption": "果子在开口处，孩子够得到。", "action": "孩子吃了桌上的甲果", "energy": 37.0, "dose": 0}, "right": {"title": "传动脱开", "gap": 0, "fruit": 1, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子留在原地", "energy": 37.0, "dose": 0}}, {"label": "十分钟后", "stamp": "第 922 天 21:00", "tick": 132702, "detail": "还在消化。此刻若有补给，来自更早吃下的食物。", "left": {"title": "共同生活", "gap": 0, "fruit": -1, "turn": false, "child": true, "caption": "桌盘上已经没有果子。", "action": "孩子留在原地", "energy": 36.5, "dose": 0}, "right": {"title": "传动脱开", "gap": 0, "fruit": 1, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子走向甲果", "energy": 36.5, "dose": 0}}, {"label": "二十分钟后", "stamp": "第 922 天 21:10", "tick": 132703, "detail": "左边吃下的这枚果子在此刻带来 28 单位补给。每刻仍消耗 0.5 单位体力。", "left": {"title": "共同生活", "gap": 0, "fruit": -1, "turn": false, "child": true, "caption": "桌盘上已经没有果子。", "action": "孩子留在原地", "energy": 64.0, "dose": 28}, "right": {"title": "传动脱开", "gap": 0, "fruit": 1, "turn": false, "child": false, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子吃了树下的甲果", "energy": 36.0, "dose": 0}}], "comparison": "loose", "first": 132701}, {"title": "这一转把果子移出了开口", "note": "两边从本次会面开始，直到孩子第一次因桌盘而做出不同动作，身体和行动都相同。两边长辈都转了把手，右边的盘子与把手脱开。左边的孩子晚了 30 分钟才吃了树下的甲果。", "who": "复测　46502 批的 84 号孩子与 26707 批的 64 号长辈 · 稳定童年", "steps": [{"label": "装盘", "stamp": "第 919 天 19:20", "tick": 132260, "detail": "开口和果子先按同样的方式摆好。第一刻还不能取，转动的结果下一刻才出现。", "left": {"title": "共同生活", "gap": 0, "fruit": 0, "turn": true, "child": true, "caption": "锁扣还没松开，长辈转了把手。", "action": "孩子留在原地", "energy": 33.5, "dose": 0}, "right": {"title": "传动脱开", "gap": 0, "fruit": 0, "turn": false, "child": true, "caption": "把手与桌盘脱开，果子留在原位。", "action": "孩子留在原地", "energy": 33.5, "dose": 0}}, {"label": "取食", "stamp": "第 919 天 19:30", "tick": 132261, "detail": "这是两边孩子第一次做出不同动作。吃下的果子要经过两刻才能补充体力。", "left": {"title": "共同生活", "gap": 0, "fruit": 1, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子向下", "energy": 33.0, "dose": 0}, "right": {"title": "传动脱开", "gap": 0, "fruit": 0, "turn": false, "child": true, "caption": "果子在开口处，孩子够得到。", "action": "孩子吃了桌上的甲果", "energy": 33.0, "dose": 0}}, {"label": "十分钟后", "stamp": "第 919 天 19:40", "tick": 132262, "detail": "还在消化。此刻若有补给，来自更早吃下的食物。", "left": {"title": "共同生活", "gap": 0, "fruit": 1, "turn": false, "child": false, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子留在原地", "energy": 32.5, "dose": 0}, "right": {"title": "传动脱开", "gap": 0, "fruit": -1, "turn": false, "child": true, "caption": "桌盘上已经没有果子。", "action": "孩子留在原地", "energy": 32.5, "dose": 0}}, {"label": "二十分钟后", "stamp": "第 919 天 19:50", "tick": 132263, "detail": "右边吃下的这枚果子在此刻带来 28 单位补给。每刻仍消耗 0.5 单位体力。", "left": {"title": "共同生活", "gap": 0, "fruit": 1, "turn": false, "child": false, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子走向甲果", "energy": 32.0, "dose": 0}, "right": {"title": "传动脱开", "gap": 0, "fruit": -1, "turn": false, "child": true, "caption": "桌盘上已经没有果子。", "action": "孩子向下", "energy": 60.0, "dose": 28}}], "comparison": "loose", "first": 132261}, {"title": "只换开口，够不到时才转", "who": "初测　46501 批的 49 号孩子与 15311 批的 84 号长辈 · 回放童年", "note": "左边取自原来的生活。右边保留同一段经历、站位、果子和抽值，只换开口。两边只比较装盘的这一刻。", "steps": [{"label": "同刻比较", "stamp": "第 967 天 12:40", "tick": 139132, "detail": "这次抽到的数是 19.222%。只有转动概率大于这个数，长辈才会转。两边孩子此刻的动作相同，都是向下。", "left": {"title": "原画面", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "转动概率 12.682%。原位放开就能拿。", "action": "长辈没有转动把手", "energy": 37.5, "dose": 0}, "right": {"title": "开口换边", "gap": 0, "fruit": 1, "turn": true, "child": true, "caption": "转动概率 20.601%。原位放开仍够不到。", "action": "长辈转动把手", "energy": 37.5, "dose": 0}}], "comparison": "flip", "first": 139132}, {"title": "只换开口，够得到时才转", "who": "初测　46501 批的 30 号孩子与 12307 批的 849 号长辈 · 回放童年", "note": "左边取自原来的生活。右边保留同一段经历、站位、果子和抽值，只换开口。两边只比较装盘的这一刻。", "steps": [{"label": "同刻比较", "stamp": "第 943 天 08:40", "tick": 135652, "detail": "这次抽到的数是 10.347%。只有转动概率大于这个数，长辈才会转。两边孩子此刻的动作相同，都是向下。", "left": {"title": "原画面", "gap": 1, "fruit": 1, "turn": true, "child": true, "caption": "转动概率 10.689%。原位放开就能拿。", "action": "长辈转动把手", "energy": 41.5, "dose": 0}, "right": {"title": "开口换边", "gap": 0, "fruit": 1, "turn": false, "child": true, "caption": "转动概率 9.925%。原位放开仍够不到。", "action": "长辈没有转动把手", "energy": 41.5, "dose": 0}}], "comparison": "flip", "first": 135652}, {"title": "转动概率变了，选择没变", "who": "初测　46501 批的 0 号孩子与 12307 批的 785 号长辈 · 改变童年", "note": "左边取自原来的生活。右边保留同一段经历、站位、果子和抽值，只换开口。两边只比较装盘的这一刻。", "steps": [{"label": "同刻比较", "stamp": "第 942 天 08:00", "tick": 135504, "detail": "这次抽到的数是 69.544%。只有转动概率大于这个数，长辈才会转。两边孩子此刻的动作相同，都是留在原地。", "left": {"title": "原画面", "gap": 0, "fruit": 0, "turn": false, "child": true, "caption": "转动概率 14.434%。原位放开就能拿。", "action": "长辈没有转动把手", "energy": 35.5, "dose": 0}, "right": {"title": "开口换边", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "转动概率 15.545%。原位放开仍够不到。", "action": "长辈没有转动把手", "energy": 35.5, "dose": 0}}], "comparison": "flip", "first": 135504}, {"title": "71 号 · 把对准的果子转走", "note": "长辈此刻的转动概率为 15.58%，四种摆放平均为 11.70%。同一个抽值 14.18% 落在两者之间。右边按平均概率决定传动，长辈路线保持原样。左边的孩子晚了 30 分钟才吃了树下的甲果。", "who": "复测　46503 批的 71 号孩子与 26817 批的 85 号长辈 · 改变童年", "steps": [{"label": "装盘", "stamp": "第 943 天 20:40", "tick": 135724, "detail": "开口和果子先按同样的方式摆好。第一刻还不能取，转动的结果下一刻才出现。", "left": {"title": "共同生活", "gap": 1, "fruit": 1, "turn": true, "child": true, "caption": "锁扣还没松开，长辈转了把手。", "action": "孩子留在原地", "energy": 41.5, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "用四种摆放的平均概率，盘子不动。", "action": "孩子留在原地", "energy": 41.5, "dose": 0}}, {"label": "开放第1刻", "stamp": "第 943 天 20:50", "tick": 135725, "detail": "果子的位置已经不同，两边孩子此刻的行动仍相同。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子留在原地", "energy": 41.0, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "果子在开口处，孩子够得到。", "action": "孩子留在原地", "energy": 41.0, "dose": 0}}, {"label": "取食", "stamp": "第 943 天 21:00", "tick": 135726, "detail": "这是两边孩子第一次做出不同动作。吃下的果子要经过两刻才能补充体力。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子向右", "energy": 40.5, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "果子在开口处，孩子够得到。", "action": "孩子吃了桌上的甲果", "energy": 40.5, "dose": 0}}, {"label": "十分钟后", "stamp": "第 943 天 21:10", "tick": 135727, "detail": "还在消化。此刻若有补给，来自更早吃下的食物。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子向上", "energy": 40.0, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": -1, "turn": false, "child": true, "caption": "桌盘上已经没有果子。", "action": "孩子向上", "energy": 40.0, "dose": 0}}, {"label": "二十分钟后", "stamp": "第 943 天 21:20", "tick": 135728, "detail": "右边吃下的这枚果子在此刻带来 28 单位补给。每刻仍消耗 0.5 单位体力。桌上已换成下一轮摆放。", "left": {"title": "共同生活", "gap": 1, "fruit": 1, "turn": false, "child": false, "caption": "这一轮刚装盘，果子不动。", "action": "孩子走向甲果", "energy": 39.5, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": false, "caption": "这一轮刚装盘，果子不动。", "action": "孩子向左", "energy": 67.5, "dose": 28}}], "comparison": "neutral", "first": 135726}, {"title": "24 号 · 把对准的果子转走", "note": "长辈此刻的转动概率为 15.43%，四种摆放平均为 11.10%。同一个抽值 13.63% 落在两者之间。右边按平均概率决定传动，长辈路线保持原样。左边的孩子晚了 20 分钟才吃了树下的甲果。", "who": "复测　46503 批的 24 号孩子与 26918 批的 79 号长辈 · 改变童年", "steps": [{"label": "装盘", "stamp": "第 973 天 07:20", "tick": 140108, "detail": "开口和果子先按同样的方式摆好。第一刻还不能取，转动的结果下一刻才出现。", "left": {"title": "共同生活", "gap": 1, "fruit": 1, "turn": true, "child": true, "caption": "锁扣还没松开，长辈转了把手。", "action": "孩子睡觉", "energy": 33.5, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "用四种摆放的平均概率，盘子不动。", "action": "孩子睡觉", "energy": 33.5, "dose": 0}}, {"label": "取食", "stamp": "第 973 天 07:30", "tick": 140109, "detail": "这是两边孩子第一次做出不同动作。吃下的果子要经过两刻才能补充体力。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子睡觉", "energy": 33.0, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "果子在开口处，孩子够得到。", "action": "孩子吃了桌上的甲果", "energy": 33.0, "dose": 0}}, {"label": "十分钟后", "stamp": "第 973 天 07:40", "tick": 140110, "detail": "还在消化。此刻若有补给，来自更早吃下的食物。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子走向甲果", "energy": 32.5, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": -1, "turn": false, "child": true, "caption": "桌盘上已经没有果子。", "action": "孩子向右", "energy": 32.5, "dose": 0}}, {"label": "二十分钟后", "stamp": "第 973 天 07:50", "tick": 140111, "detail": "右边吃下的这枚果子在此刻带来 28 单位补给。每刻仍消耗 0.5 单位体力。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": false, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子吃了树下的甲果", "energy": 32.0, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": -1, "turn": false, "child": true, "caption": "桌盘上已经没有果子。", "action": "孩子留在原地", "energy": 60.0, "dose": 28}}], "comparison": "neutral", "first": 140109}, {"title": "9 号 · 没转挡板后的果子", "note": "长辈此刻的转动概率为 20.89%，四种摆放平均为 22.78%。同一个抽值 21.80% 落在两者之间。右边按平均概率决定传动，长辈路线保持原样。左边的孩子晚了 30 分钟才吃了树下的甲果。", "who": "复测　46503 批的 9 号孩子与 26817 批的 35 号长辈 · 改变童年", "steps": [{"label": "装盘", "stamp": "第 974 天 15:20", "tick": 140156, "detail": "开口和果子先按同样的方式摆好。第一刻还不能取，转动的结果下一刻才出现。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "锁扣还没松开，长辈没有转。", "action": "孩子留在原地", "energy": 33.5, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 0, "turn": true, "child": true, "caption": "用四种摆放的平均概率，盘子会转。", "action": "孩子留在原地", "energy": 33.5, "dose": 0}}, {"label": "开放第1刻", "stamp": "第 974 天 15:30", "tick": 140157, "detail": "果子的位置已经不同，两边孩子此刻的行动仍相同。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子向左", "energy": 33.0, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "果子在开口处，孩子够得到。", "action": "孩子向左", "energy": 33.0, "dose": 0}}, {"label": "取食", "stamp": "第 974 天 15:40", "tick": 140158, "detail": "这是两边孩子第一次做出不同动作。吃下的果子要经过两刻才能补充体力。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子向上", "energy": 32.5, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "果子在开口处，孩子够得到。", "action": "孩子吃了桌上的甲果", "energy": 32.5, "dose": 0}}, {"label": "十分钟后", "stamp": "第 974 天 15:50", "tick": 140159, "detail": "还在消化。此刻若有补给，来自更早吃下的食物。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子留在原地", "energy": 32.0, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": -1, "turn": false, "child": true, "caption": "桌盘上已经没有果子。", "action": "孩子留在原地", "energy": 32.0, "dose": 0}}, {"label": "二十分钟后", "stamp": "第 974 天 16:00", "tick": 140160, "detail": "右边吃下的这枚果子在此刻带来 28 单位补给。每刻仍消耗 0.5 单位体力。桌上已换成下一轮摆放。", "left": {"title": "共同生活", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "这一轮刚装盘，果子不动。", "action": "孩子走向甲果", "energy": 31.5, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "这一轮刚装盘，果子不动。", "action": "孩子留在原地", "energy": 59.5, "dose": 28}}], "comparison": "neutral", "first": 140158}, {"title": "57 号 · 没转挡板后的果子", "note": "长辈此刻的转动概率为 11.02%，四种摆放平均为 12.84%。同一个抽值 11.78% 落在两者之间。右边按平均概率决定传动，长辈路线保持原样。左边的孩子晚了 20 分钟才吃了树下的乙果。", "who": "初测　46501 批的 57 号孩子与 12908 批的 512 号长辈 · 改变童年", "steps": [{"label": "装盘", "stamp": "第 993 天 16:40", "tick": 142900, "detail": "开口和果子先按同样的方式摆好。第一刻还不能取，转动的结果下一刻才出现。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "锁扣还没松开，长辈没有转。", "action": "孩子向左", "energy": 33.5, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 0, "turn": true, "child": true, "caption": "用四种摆放的平均概率，盘子会转。", "action": "孩子向左", "energy": 33.5, "dose": 0}}, {"label": "开放第1刻", "stamp": "第 993 天 16:50", "tick": 142901, "detail": "果子的位置已经不同，两边孩子此刻的行动仍相同。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子留在原地", "energy": 33.0, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "果子在开口处，孩子够得到。", "action": "孩子留在原地", "energy": 33.0, "dose": 0}}, {"label": "开放第2刻", "stamp": "第 993 天 17:00", "tick": 142902, "detail": "果子的位置已经不同，两边孩子此刻的行动仍相同。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子向左", "energy": 32.5, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "果子在开口处，孩子够得到。", "action": "孩子向左", "energy": 32.5, "dose": 0}}, {"label": "取食", "stamp": "第 993 天 17:10", "tick": 142903, "detail": "这是两边孩子第一次做出不同动作。吃下的果子要经过两刻才能补充体力。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子向右", "energy": 32.0, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 1, "turn": false, "child": true, "caption": "果子在开口处，孩子够得到。", "action": "孩子吃了桌上的乙果", "energy": 32.0, "dose": 0}}, {"label": "十分钟后", "stamp": "第 993 天 17:20", "tick": 142904, "detail": "还在消化。此刻若有补给，来自更早吃下的食物。桌上已换成下一轮摆放。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "这一轮刚装盘，果子不动。", "action": "孩子走向乙果", "energy": 31.5, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "这一轮刚装盘，果子不动。", "action": "孩子留在原地", "energy": 31.5, "dose": 0}}, {"label": "二十分钟后", "stamp": "第 993 天 17:30", "tick": 142905, "detail": "右边吃下的这枚果子在此刻带来 28 单位补给。每刻仍消耗 0.5 单位体力。桌上已换成下一轮摆放。", "left": {"title": "共同生活", "gap": 1, "fruit": 0, "turn": false, "child": false, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子吃了树下的乙果", "energy": 31.0, "dose": 0}, "right": {"title": "去掉摆放差别", "gap": 1, "fruit": 0, "turn": false, "child": true, "caption": "透明挡板隔着果子，孩子够不到。", "action": "孩子留在原地", "energy": 59.0, "dose": 28}}], "comparison": "neutral", "first": 142903}], "summary": "长辈会随摆放改选。124 次改选里，56 次朝着方便孩子的方向，68 次相反。两批都没有看到她在孩子够不到时更常转。去掉摆放差别后，4 条经历里孩子的行动改变，上面最后四个片段逐一对读。", "rows": [{"label": "双方在桌前且能转的次数", "initial": "6,566", "replication": "12,823"}, {"label": "只翻开口就会改选", "initial": "38 次", "replication": "86 次"}, {"label": "够不到时才转 / 够得到时才转", "initial": "16 / 22", "replication": "40 / 46"}, {"label": "够不到减够得到的转动概率", "initial": "-0.001 个百分点", "replication": "-0.009 个百分点"}, {"label": "转后拿到 / 转后错过", "initial": "37 / 28", "replication": "47 / 42"}, {"label": "去掉摆放差别后，转与不转有分歧", "initial": "27 次", "replication": "59 次"}, {"label": "孩子因此改变行动的经历", "initial": "1 条", "replication": "3 条"}, {"label": "相对平均概率对照，每人多吃的桌果", "initial": "-0.0052 枚", "replication": "-0.0091 枚"}], "foot": "初测 384 条、复测 768 条成长经历。只换开口的两种改选限于两人同在桌前。拿到与错过按全部转动后开放的三刻逐次比较，包括孩子后来才走过来的情形。最后一行比较整段会面。"};
+const byId = id => document.getElementById(id);
+for (const key of ['lead','summary','foot']) byId(key).textContent = data[key];
+for (const row of data.rows) {
+  const tr = byId('rows').insertRow();
+  tr.append(document.createElement('th'));
+  tr.cells[0].textContent = row.label;
+  tr.insertCell().textContent = row.initial;
+  tr.insertCell().textContent = row.replication;
+}
+function board(state, side) {
+  const card = byId('board').content.firstElementChild.cloneNode(true);
+  card.id = side;
+  const find = selector => card.querySelector(selector);
+  find('h3').textContent = state.title;
+  for (const key of ['caption','energy','dose']) find('.'+key).textContent = state[key];
+  find('.action').textContent = '动作　' + state.action;
+  const position = i => 'translate(' + [87,233][i] + ' 0)';
+  find('.gap').setAttribute('transform', position(state.gap));
+  find('.glass').setAttribute('transform', position(1-state.gap));
+  if (state.fruit < 0) find('.fruit').remove();
+  else find('.fruit').setAttribute('transform', position(state.fruit));
+  if (!state.child) find('.child').remove();
+  if (!state.turn) find('.turn').remove();
+  else if (state.fruit===1) {
+    for (const arrow of card.querySelectorAll('.turn path'))
+      arrow.setAttribute('transform','translate(320 0) scale(-1 1)');
+  }
+  const presence = state.child ? '孩子在桌前' : '孩子不在桌前';
+  find('.presence').textContent = presence;
+  const fruit = state.fruit < 0 ? '桌上没有水果' : '水果在'+'左右'[state.fruit]+'边';
+  find('svg').setAttribute('aria-label', '左右'[state.gap]+'边开口，'+'左右'[1-state.gap]+
+    '边有透明挡板，'+fruit+'，'+presence+(state.turn?'，正在转动':''));
+  return card;
+}
+const picker = byId('case');
+data.cases.forEach((story,i) => picker.add(new Option(story.title,i)));
+let steps, current;
+function show(i) {
+  if (i < 0 || i >= steps.length) return;
+  current = i;
+  const step = steps[i];
+  Array.from(byId('stages').children).forEach((button,j) => button.setAttribute('aria-pressed',i===j));
+  byId('prev').disabled = i===0;
+  byId('next').disabled = i===steps.length-1;
+  byId('stamp').textContent = step.stamp;
+  byId('detail').textContent = step.detail;
+  byId('boards').replaceChildren(board(step.left,'left'),board(step.right,'right'));
+}
+function choose() {
+  const story = data.cases[picker.selectedIndex];
+  steps = story.steps;
+  byId('who').textContent = story.who;
+  byId('note').textContent = story.note;
+  byId('stages').replaceChildren(...steps.map((step,i) => {
+    const button = document.createElement('button');
+    button.textContent = step.label;
+    button.onclick = () => show(i);
+    return button;
+  }));
+  show(0);
+}
+picker.onchange = choose;
+byId('prev').onclick = () => show(current-1);
+byId('next').onclick = () => show(current+1);
+document.addEventListener('keydown',event => {
+  if (event.target===picker || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
+    event.preventDefault();
+    show(current+(event.key==='ArrowLeft'?-1:1));
+  }
+});
+choose();
+</script>
+</html>

@@ -1,0 +1,10 @@
+﻿group,choice,n,ate_here,immediate,next28,next4,unknown,basket,within_round,next28_same_round_other_site,median_minutes
+initial,rich,1210,1210,1210,1210,0,0,0,1210,0,10.0
+initial,poor,1049,4,4,1045,4,0,0,1049,1045,20.0
+initial,stay,7759,0,0,7746,13,0,558,7691,0,30.0
+replication,rich,2461,2460,2460,2461,0,0,0,2460,0,10.0
+replication,poor,2229,10,10,2219,10,0,0,2229,2219,20.0
+replication,stay,15471,0,0,15435,36,0,1041,15332,0,30.0
+pooled,rich,3671,3670,3670,3671,0,0,0,3670,0,10.0
+pooled,poor,3278,14,14,3264,14,0,0,3278,3264,20.0
+pooled,stay,23230,0,0,23181,49,0,1599,23023,0,30.0

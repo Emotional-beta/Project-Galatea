@@ -1,0 +1,4 @@
+﻿group,stage,n,births,clusters,opportunity,landing,probe,network,action,body
+initial,late,192,64,32,1,1,1,0,0,0
+replication,late,384,128,64,1,1,1,0,0,0
+pooled,late,576,192,96,1,1,1,0,0,0

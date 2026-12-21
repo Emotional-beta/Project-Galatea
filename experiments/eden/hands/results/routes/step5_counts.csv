@@ -1,0 +1,12 @@
+﻿group,state,n,meal_two,meal_tie,meal_four,low_two,low_tie,low_four
+all,total,840,37,732,71,16,788,36
+all,ate,24,24,0,0,11,13,0
+all,near_free,387,5,368,14,3,379,5
+all,away,335,6,286,43,2,309,24
+all,held,64,2,50,12,0,59,5
+all,away_held,30,0,28,2,0,28,2
+near,total,45,12,15,18,12,15,18
+near,ate,11,11,0,0,11,0,0
+near,near_free,16,0,13,3,0,13,3
+near,away,15,1,2,12,1,2,12
+near,held,3,0,0,3,0,0,3

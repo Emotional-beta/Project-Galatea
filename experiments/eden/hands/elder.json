@@ -1,0 +1,6 @@
+{
+  "start_day_end": 632, "train_days": 14, "test_days": 7,
+  "sequence_capacity": 16, "reserve": 64, "temperature": 4.0,
+  "explore": 0.06, "layout_seed": 404011, "draw_seed": 404012,
+  "bootstrap_seed": 404013, "resamples": 5000, "min_pairs_per_rule": 32
+}

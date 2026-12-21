@@ -1,0 +1,16 @@
+# Keep the full simulation arrays locally. Publish tables, manifests and replays.
+results/**/*.npz
+results/**/*.log
+!results/**/*.html
+# Include the measurements linked directly from the research reports.
+!results/canopy/arrivals/**/*.npz
+!results/canopy/contributions/**/*.npz
+!results/canopy/calendar/*.npz
+!results/canopy/choices/**/*.npz
+!results/canopy/journeys/*.npz
+!results/feel/test/linked/predict/replay-46501.npz
+!results/glimpse/trace/*.npz
+!results/glimpse/triplets/*.npz
+!results/glimpse/choices/**/*.npz
+!results/glimpse/panel/*.npz
+!results/timing/paired/stable-46501.npz

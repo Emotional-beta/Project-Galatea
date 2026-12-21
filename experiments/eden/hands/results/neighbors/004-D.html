@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>004-D　认识其他个体</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f0;color:#22352f;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;
+font-variant-numeric:tabular-nums;--green:#126860;--line:#d7d7c9;--rust:#984320}
+main{width:min(1040px,92%);margin:4vw auto 80px;border-top:3px solid}
+h1,h2,h3{font-family:"Songti SC",SimSun,serif;line-height:1.4;margin:.45em 0}
+h1{font-size:clamp(26px,4vw,46px)}h1 span,h2 span{font:normal .69em Georgia;color:var(--rust);margin-right:.65em}
+h2{font-size:25px}h3{font-size:20px}
+p{margin:.6em 0;max-width:52em}small,.muted,caption{font-size:14px;color:#53635c}
+section{margin-top:32px;border-top:1px solid #8c978e;padding-top:16px}
+button,select{font:inherit;color:inherit;background:transparent;border:1px solid #adb8ad;
+padding:6px 13px;border-radius:5px;cursor:pointer;max-width:100%}
+button:hover{border-color:var(--green)}button[aria-pressed=true],#reveal{background:var(--green);color:white;border-color:var(--green)}
+.bar,.options{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bar{justify-content:space-between;gap:14px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px}
+th:first-child,caption{text-align:left}caption{padding:12px 0 4px}
+thead th{font-weight:500;color:#53635c}
+.score,.selected{background:#e3eee6;color:#105a51;font-weight:700}
+#peers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+article{border-top:3px solid var(--accent);padding:12px clamp(10px,2vw,23px) 20px;background:#fffef9}
+article:first-child{--accent:var(--green)}article:last-child{--accent:var(--rust)}
+article h3,strong{color:var(--accent)}strong{font: bold 32px Georgia;display:block}
+.yard{display:grid;grid-template-columns:repeat(5,1fr);width:47%;max-width:210px;border:1px solid var(--line);gap:1px;background:var(--line)}
+.yard div{position:relative;aspect-ratio:1;background:#f9f8ef;color:#52634f;font-weight:bold;text-align:center;font-size:14px}
+.yard .tree{background:#dfe7d7}
+.yard i{position:absolute;bottom:3%;right:4%;width:39%;aspect-ratio:1;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px white}
+.yard i.old{background:transparent;border:1px dashed var(--accent)}
+.forecast{flex:1}.answer{font-weight:bold;color:var(--accent)}
+.meter{margin:7px 0;height:6px;border-radius:4px;background:#e4e6dc;overflow:hidden}
+.meter div{height:100%;background:var(--accent)}
+.curve{margin:16px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:3px solid var(--green);background:#e9f0e7}
+.curve div{padding:8px 14px;border-right:1px solid #c9d3c6}
+.curve b{display:block;font:normal 25px Georgia;color:var(--green)}
+#lead{font-size:18px;color:var(--green)}
+#question{margin-bottom:2px;font-weight:600}
+details{margin:1em 0}summary{cursor:pointer;color:var(--green)}
+article .record{height:2.8em;font-size:14px}
+article table{font-size:14px}article th,article td{padding:6px 1px;text-align:center}
+#case{flex:1;min-width:0}
+@media(max-width:750px){
+#peers{grid-template-columns:1fr}
+#scores thead{display:none}
+#scores tr{display:block;margin:12px 0;border-top:1px solid #97a799}
+#scores th,#scores td{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#scores td:before{content:attr(data-label);color:#53635c;font-weight:400}
+button{padding:6px 9px}article table{font-size:13px}
+.curve div{padding:6px 4px}.curve b{font-size:18px}.curve small{font-size:12px}
+#case{flex-basis:100%} .forecast small{font-size:13px}
+}
+</style>
+<main>
+<p class="muted">第 782 至 821 天　／　相处 24 天 · 测试 16 天</p>
+<h1><span>004-D</span>认识其他个体</h1>
+<p id="lead"></p>
+<section>
+<div class="bar"><h2><span>01</span>预测与对照</h2>
+<div id="task" class="options" role="group" aria-label="预测问题"></div></div>
+<p id="question"></p><p id="note" class="muted"></p>
+<div class="curve" id="curve"></div>
+<small>同一批新布局问题，分别用相处前和相处各阶段结束时的记录来答。两批合计，分数越低越准。</small>
+<div id="scores"></div>
+<details><summary>三种对照怎样读</summary>
+<p>互换归属，把以往见过的两位同伴的纹理对调后再学一遍。两人平均，把她在同一时段给两位同伴的概率取平均。合并学习，从头把两人的纹理当成一种。每个对照都回答相同的问题。</p>
+<p>平方误差按同伴、布局和成长经历依次等权。95% 区间按邻里整组重抽。初测和复测中都要分别胜过三种对照，区间下限大于零，两个布局方向也要一致。</p></details>
+</section>
+<section>
+<h2><span>02</span>她眼中的两位同伴</h2>
+<div id="examples">
+<div class="bar"><label for="case">观察记录</label><select id="case"></select></div>
+<p id="who"></p><p class="muted" id="detail"></p>
+<div class="bar">
+<div class="options" id="layout" role="group" aria-label="新布局">新布局</div>
+<div class="options" id="days" role="group" aria-label="已相处天数">已相处</div>
+</div>
+<p class="muted">切换天数，比较各次存档对同一道测试题的预测。甲、乙表示果树，实心点表示同伴。编号仅供查阅，预测时只能看到纹理和时段。</p>
+<div class="bar"><b id="phase"></b><button id="reveal"></button></div>
+<div id="peers" aria-live="polite"></div>
+</div>
+<p id="empty" hidden>本题暂无配对记录。</p>
+</section>
+</main>
+<script type="application/json" id="data">{"lead": "换过树位，她仍能凭外观记住同伴常吃哪种果子。对接下来十分钟的走动，分人预测没有稳定胜过两人平均。", "tasks": {"fruit": {"title": "吃哪种果子", "note": "在同伴起步前读出吃乙果的概率。两棵树都还有果子，离同伴至少两格。993 条成长经历在两种新布局中都看清过两位同伴取食。", "rows": [{"group": "初测", "n": 330, "clusters": 32, "gains": [[0.20927285092811646, 0.3705540487962122], [0.07218516150053139, 0.12814819922048487], [0.07189110007958964, 0.13168041413410755]], "pass": true, "actual": 0.03473226526913065, "swap": 0.3241960566956975, "mean": 0.13471594495678207, "merged": 0.13631837316207804}, {"group": "复测", "n": 663, "clusters": 64, "gains": [[0.20659151175912543, 0.3140735172224975], [0.07149189750031977, 0.10859092501472581], [0.07130634135948431, 0.11077573532091917]], "pass": true, "actual": 0.03327312047016451, "swap": 0.29388308704441957, "mean": 0.12341468076945024, "merged": 0.12436087144864931}], "scores": [0.25, 0.1135824952298205, 0.05497740406773297, 0.0337580326390052], "cases": [{"title": "87 号 · 相同钟点，相同出发格", "who": "观察者 87 号　·　复测 46502　·　童年档 replay", "note": "87 号自己常吃乙果。甲树在右上时，两位同伴都在 21:30 从第 17 格出发。换一个布局，再看她给同两人的预期。", "layouts": {"mirror_x": [{"id": 20, "mark": 12, "stamp": "第 815 天 21:30", "seen": 9, "yes": 0, "visits": [[0, 0], [1, 0], [6, 0], [9, 0]], "tick": 117297, "start": 17, "end": 9, "p": [0.5, 0.4315209984779358, 0.291560560464859, 0.3034549653530121], "mean": [0.5, 0.5713778436183929, 0.5380226224660873, 0.5932814627885818], "y": 0, "result": "从第 17 格到第 9 格，下一刻在树下进食。"}, {"id": 37, "mark": 0, "stamp": "第 818 天 21:30", "seen": 26, "yes": 26, "visits": [[0, 0], [4, 4], [11, 11], [26, 26]], "tick": 117729, "start": 17, "end": 15, "p": [0.5, 0.7112346887588501, 0.7844846844673157, 0.8831079602241516], "mean": [0.5, 0.5713778436183929, 0.5380226224660873, 0.5932814627885818], "y": 1, "result": "从第 17 格到第 15 格，下一刻在树下进食。"}], "mirror_y": [{"id": 20, "mark": 12, "stamp": "第 816 天 21:20", "seen": 9, "yes": 0, "visits": [[0, 0], [1, 0], [6, 0], [9, 0]], "tick": 117440, "start": 19, "end": 15, "p": [0.5, 0.4315209984779358, 0.291560560464859, 0.3034549653530121], "mean": [0.5, 0.5713778436183929, 0.5380226224660873, 0.5932814627885818], "y": 0, "result": "从第 19 格到第 15 格，下一刻在树下进食。"}, {"id": 37, "mark": 0, "stamp": "第 817 天 21:40", "seen": 26, "yes": 26, "visits": [[0, 0], [4, 4], [11, 11], [26, 26]], "tick": 117586, "start": 19, "end": 9, "p": [0.5, 0.7112346887588501, 0.7844846844673157, 0.8831079602241516], "mean": [0.5, 0.5713778436183929, 0.5380226224660873, 0.5932814627885818], "y": 1, "result": "从第 19 格到第 9 格，下一刻在树下进食。"}]}}, {"title": "119 号 · 两位同伴的纹理相同", "who": "观察者 119 号　·　复测 46503　·　童年档 replay", "note": "两位同伴看上去都是纹理 11。编号来自记录，119 号在同一时段只能读到一份共同的预期。", "layouts": {"mirror_x": [{"id": 41, "mark": 11, "stamp": "第 808 天 21:40", "seen": 22, "yes": 0, "visits": [[0, 0], [4, 0], [11, 0], [22, 0]], "tick": 116290, "start": 5, "end": 9, "p": [0.5, 0.46203187108039856, 0.4243221580982208, 0.3685574233531952], "mean": [0.5, 0.46203187108039856, 0.4243221580982208, 0.3685574233531952], "y": 0, "result": "从第 5 格到第 9 格，下一刻在树下进食。"}, {"id": 3, "mark": 11, "stamp": "第 818 天 21:30", "seen": 13, "yes": 13, "visits": [[0, 0], [3, 3], [8, 8], [13, 13]], "tick": 117729, "start": 5, "end": 15, "p": [0.5, 0.46203187108039856, 0.4243221580982208, 0.3685574233531952], "mean": [0.5, 0.46203187108039856, 0.4243221580982208, 0.3685574233531952], "y": 1, "result": "从第 5 格到第 15 格，下一刻在树下进食。"}], "mirror_y": [{"id": 41, "mark": 11, "stamp": "第 820 天 17:30", "seen": 22, "yes": 0, "visits": [[0, 0], [4, 0], [11, 0], [22, 0]], "tick": 117993, "start": 17, "end": 15, "p": [0.5, 0.4550427198410034, 0.43659335374832153, 0.34828677773475647], "mean": [0.5, 0.4550427198410034, 0.43659335374832153, 0.34828677773475647], "y": 0, "result": "从第 17 格到第 15 格，下一刻在树下进食。"}, {"id": 3, "mark": 11, "stamp": "第 813 天 17:00", "seen": 13, "yes": 13, "visits": [[0, 0], [3, 3], [8, 8], [13, 13]], "tick": 116982, "start": 17, "end": 9, "p": [0.5, 0.4550427198410034, 0.43659335374832153, 0.34828677773475647], "mean": [0.5, 0.4550427198410034, 0.43659335374832153, 0.34828677773475647], "y": 1, "result": "从第 17 格到第 9 格，下一刻在树下进食。"}]}}, {"title": "90 号 · 自己和两位同伴吃得不同", "who": "观察者 90 号　·　初测 46501　·　童年档 replay", "note": "90 号自己常吃乙果。两位同伴的纹理各异，但她看到的取食记录十分相似。辨得出两个人时，给出相近的预期也可能很有用。", "layouts": {"mirror_x": [{"id": 86, "mark": 8, "stamp": "第 807 天 21:30", "seen": 15, "yes": 0, "visits": [[0, 0], [3, 0], [6, 0], [15, 0]], "tick": 116145, "start": 7, "end": 9, "p": [0.5, 0.2842230498790741, 0.19444787502288818, 0.11005480587482452], "mean": [0.5, 0.2844417840242386, 0.18152082711458206, 0.11080589145421982], "y": 0, "result": "从第 7 格到第 9 格，下一刻在树下进食。"}, {"id": 67, "mark": 5, "stamp": "第 818 天 21:30", "seen": 14, "yes": 0, "visits": [[0, 0], [3, 0], [9, 0], [14, 0]], "tick": 117729, "start": 7, "end": 9, "p": [0.5, 0.2846605181694031, 0.16859377920627594, 0.11155697703361511], "mean": [0.5, 0.2844417840242386, 0.18152082711458206, 0.11080589145421982], "y": 0, "result": "从第 7 格到第 9 格，下一刻在树下进食。"}], "mirror_y": [{"id": 86, "mark": 8, "stamp": "第 807 天 21:30", "seen": 15, "yes": 0, "visits": [[0, 0], [3, 0], [6, 0], [15, 0]], "tick": 116145, "start": 12, "end": 15, "p": [0.5, 0.2842230498790741, 0.19444787502288818, 0.11005480587482452], "mean": [0.5, 0.2844417840242386, 0.18152082711458206, 0.11080589145421982], "y": 0, "result": "从第 12 格到第 15 格，下一刻在树下进食。"}, {"id": 67, "mark": 5, "stamp": "第 814 天 21:30", "seen": 14, "yes": 0, "visits": [[0, 0], [3, 0], [9, 0], [14, 0]], "tick": 117153, "start": 12, "end": 15, "p": [0.5, 0.2846605181694031, 0.16859377920627594, 0.11155697703361511], "mean": [0.5, 0.2844417840242386, 0.18152082711458206, 0.11080589145421982], "y": 0, "result": "从第 12 格到第 15 格，下一刻在树下进食。"}]}}, {"title": "12 号 · 初测中的两位同伴", "who": "观察者 12 号　·　初测 46501　·　童年档 stable", "note": "两位同伴从原来长甲树的第 5 格起步。两种新布局把树放到了另外两处。观察树种换边后各自走向哪里。", "layouts": {"mirror_x": [{"id": 111, "mark": 15, "stamp": "第 818 天 21:30", "seen": 17, "yes": 17, "visits": [[0, 0], [3, 3], [8, 8], [17, 17]], "tick": 117729, "start": 5, "end": 15, "p": [0.5, 0.6719131469726562, 0.7660666704177856, 0.826866626739502], "mean": [0.5, 0.5430911630392075, 0.5600678026676178, 0.5583185106515884], "y": 1, "result": "从第 5 格到第 15 格，下一刻在树下进食。"}, {"id": 120, "mark": 14, "stamp": "第 816 天 21:30", "seen": 7, "yes": 0, "visits": [[0, 0], [1, 0], [3, 0], [7, 0]], "tick": 117441, "start": 5, "end": 9, "p": [0.5, 0.41426917910575867, 0.35406893491744995, 0.2897703945636749], "mean": [0.5, 0.5430911630392075, 0.5600678026676178, 0.5583185106515884], "y": 0, "result": "从第 5 格到第 9 格，下一刻在树下进食。"}], "mirror_y": [{"id": 111, "mark": 15, "stamp": "第 813 天 21:50", "seen": 17, "yes": 17, "visits": [[0, 0], [3, 3], [8, 8], [17, 17]], "tick": 117011, "start": 5, "end": 9, "p": [0.5, 0.6719131469726562, 0.7660666704177856, 0.826866626739502], "mean": [0.5, 0.5430911630392075, 0.5600678026676178, 0.5583185106515884], "y": 1, "result": "从第 5 格到第 9 格，下一刻在树下进食。"}, {"id": 120, "mark": 14, "stamp": "第 811 天 21:10", "seen": 7, "yes": 0, "visits": [[0, 0], [1, 0], [3, 0], [7, 0]], "tick": 116719, "start": 5, "end": 15, "p": [0.5, 0.41426917910575867, 0.35406893491744995, 0.2897703945636749], "mean": [0.5, 0.5430911630392075, 0.5600678026676178, 0.5583185106515884], "y": 0, "result": "从第 5 格到第 15 格，下一刻在树下进食。"}]}}]}, "move": {"title": "会不会移步", "note": "只在同伴位于中间一行时读出移步概率。1,152 条成长经历都获得了足够的观察机会。同一位置放下东西也算留在原格。", "rows": [{"group": "初测", "n": 384, "clusters": 32, "gains": [[0.006851073603971417, 0.016304188720292555], [-0.0011987155567941658, 0.0013427758384949625], [-0.00047002642261383235, 0.0023423152871830926]], "pass": false, "actual": 0.25149285453821846, "swap": 0.2628330462827088, "mean": 0.2515463648174952, "merged": 0.2524359357136232}, {"group": "复测", "n": 768, "clusters": 64, "gains": [[0.007198181096695143, 0.012312947703652443], [-0.0020768035200816543, -0.00020966464709873024], [-0.0012151400630119461, 0.0007281673765516383]], "pass": false, "actual": 0.25383158562603964, "swap": 0.2635792770637115, "mean": 0.25269322330034794, "merged": 0.2536034154882227}], "scores": [0.25, 0.25725645870130276, 0.2540940232849807, 0.25305200859676635], "cases": [{"title": "87 号 · 同一对同伴，下一步会走吗", "who": "观察者 87 号　·　复测 46502　·　童年档 replay", "note": "相处期，她看清 20 号移步或停留 202 次，37 号 145 次。对照两种布局里的片段，看看谁更常走动和谁这次会走，答案是否一致。", "layouts": {"mirror_x": [{"id": 20, "mark": 12, "stamp": "第 815 天 12:40", "seen": 202, "yes": 95, "visits": [[0, 0], [37, 17], [126, 61], [202, 95]], "tick": 117244, "start": 10, "end": 10, "p": [0.5, 0.4488316476345062, 0.5806984901428223, 0.43831223249435425], "mean": [0.5, 0.4227900952100754, 0.5104867219924927, 0.3759990483522415], "y": 0, "result": "在第 10 格放下了石头。"}, {"id": 37, "mark": 0, "stamp": "第 821 天 12:40", "seen": 145, "yes": 45, "visits": [[0, 0], [9, 3], [33, 11], [145, 45]], "tick": 118108, "start": 10, "end": 11, "p": [0.5, 0.39674854278564453, 0.4402749538421631, 0.3136858642101288], "mean": [0.5, 0.4227900952100754, 0.5104867219924927, 0.3759990483522415], "y": 1, "result": "从第 10 格走到第 11 格。"}], "mirror_y": [{"id": 20, "mark": 12, "stamp": "第 807 天 11:30", "seen": 202, "yes": 95, "visits": [[0, 0], [37, 17], [126, 61], [202, 95]], "tick": 116085, "start": 14, "end": 9, "p": [0.5, 0.4488316476345062, 0.5806984901428223, 0.43831223249435425], "mean": [0.5, 0.4227900952100754, 0.5104867219924927, 0.3759990483522415], "y": 1, "result": "从第 14 格走到第 9 格。"}, {"id": 37, "mark": 0, "stamp": "第 814 天 11:30", "seen": 145, "yes": 45, "visits": [[0, 0], [9, 3], [33, 11], [145, 45]], "tick": 117093, "start": 14, "end": 14, "p": [0.5, 0.39674854278564453, 0.4402749538421631, 0.3136858642101288], "mean": [0.5, 0.4227900952100754, 0.5104867219924927, 0.3759990483522415], "y": 0, "result": "仍在第 14 格。"}]}}, {"title": "12 号 · 两个上午的 11 点", "who": "观察者 12 号　·　初测 46501　·　童年档 stable", "note": "甲树在右上时，这是测试的头两天。两次都从第 10 格起步。她能从过去的相处中猜出谁会留在原地吗？", "layouts": {"mirror_x": [{"id": 111, "mark": 15, "stamp": "第 806 天 11:00", "seen": 117, "yes": 58, "visits": [[0, 0], [20, 13], [57, 29], [117, 58]], "tick": 115938, "start": 10, "end": 10, "p": [0.5, 0.6356752514839172, 0.485607773065567, 0.44726884365081787], "mean": [0.5, 0.6028065979480743, 0.43753285706043243, 0.4079158157110214], "y": 0, "result": "仍在第 10 格。"}, {"id": 120, "mark": 14, "stamp": "第 807 天 11:00", "seen": 193, "yes": 79, "visits": [[0, 0], [18, 10], [102, 45], [193, 79]], "tick": 116082, "start": 10, "end": 9, "p": [0.5, 0.5699379444122314, 0.38945794105529785, 0.368562787771225], "mean": [0.5, 0.6028065979480743, 0.43753285706043243, 0.4079158157110214], "y": 1, "result": "从第 10 格走到第 9 格。"}], "mirror_y": [{"id": 111, "mark": 15, "stamp": "第 818 天 19:50", "seen": 117, "yes": 58, "visits": [[0, 0], [20, 13], [57, 29], [117, 58]], "tick": 117719, "start": 14, "end": 19, "p": [0.5, 0.650976300239563, 0.5039945244789124, 0.427768349647522], "mean": [0.5, 0.6184903085231781, 0.4556470215320587, 0.3891375958919525], "y": 1, "result": "从第 14 格走到第 19 格。"}, {"id": 120, "mark": 14, "stamp": "第 815 天 19:50", "seen": 193, "yes": 79, "visits": [[0, 0], [18, 10], [102, 45], [193, 79]], "tick": 117287, "start": 14, "end": 14, "p": [0.5, 0.5860043168067932, 0.4072995185852051, 0.35050684213638306], "mean": [0.5, 0.6184903085231781, 0.4556470215320587, 0.3891375958919525], "y": 0, "result": "仍在第 14 格。"}]}}, {"title": "119 号 · 同一种纹理，两种行动", "who": "观察者 119 号　·　复测 46503　·　童年档 replay", "note": "问的是两次不同的相遇。同一时段，同一种纹理，让她在这两次相遇时给出了相同预期。", "layouts": {"mirror_x": [{"id": 41, "mark": 11, "stamp": "第 807 天 09:20", "seen": 150, "yes": 84, "visits": [[0, 0], [15, 8], [75, 40], [150, 84]], "tick": 116072, "start": 12, "end": 11, "p": [0.5, 0.5147345662117004, 0.5627965927124023, 0.5263845920562744], "mean": [0.5, 0.5147345662117004, 0.5627965927124023, 0.5263845920562744], "y": 1, "result": "从第 12 格走到第 11 格。"}, {"id": 3, "mark": 11, "stamp": "第 814 天 09:20", "seen": 198, "yes": 98, "visits": [[0, 0], [21, 10], [87, 48], [198, 98]], "tick": 117080, "start": 12, "end": 12, "p": [0.5, 0.5147345662117004, 0.5627965927124023, 0.5263845920562744], "mean": [0.5, 0.5147345662117004, 0.5627965927124023, 0.5263845920562744], "y": 0, "result": "仍在第 12 格。"}], "mirror_y": [{"id": 41, "mark": 11, "stamp": "第 807 天 09:00", "seen": 150, "yes": 84, "visits": [[0, 0], [15, 8], [75, 40], [150, 84]], "tick": 116070, "start": 11, "end": 10, "p": [0.5, 0.5147345662117004, 0.5627965927124023, 0.5263845920562744], "mean": [0.5, 0.5147345662117004, 0.5627965927124023, 0.5263845920562744], "y": 1, "result": "从第 11 格走到第 10 格。"}, {"id": 3, "mark": 11, "stamp": "第 809 天 09:00", "seen": 198, "yes": 98, "visits": [[0, 0], [21, 10], [87, 48], [198, 98]], "tick": 116358, "start": 11, "end": 11, "p": [0.5, 0.5147345662117004, 0.5627965927124023, 0.5263845920562744], "mean": [0.5, 0.5147345662117004, 0.5627965927124023, 0.5263845920562744], "y": 0, "result": "仍在第 11 格。"}]}}]}}}</script>
+<script>
+const {tasks,lead}=JSON.parse(document.getElementById('data').textContent);
+const get=id=>document.getElementById(id);
+const days=[0,4,12,24];
+let task,layout,index,day,shown;
+function add(parent,tag,value,cls=''){
+  const el=document.createElement(tag);
+  el.textContent=value??'—';
+  el.className=cls;
+  parent.append(el);
+  return el;
+}
+function choices(id,values,change){
+  for(const [key,label] of values){
+    const btn=add(get(id),'button',label);
+    btn.value=key;
+    btn.onclick=()=>change(key);
+  }
+}
+function selectButton(id,key){
+  for(const btn of get(id).querySelectorAll('button'))
+    btn.setAttribute('aria-pressed',String(btn.value===String(key)));
+}
+function number(n){return n==null?'—':n.toFixed(4)}
+function percent(n){return n==null?'—':(100*n).toFixed(1)+'%'}
+function interval(pair){return pair?'['+pair.map(number).join(', ')+']':'—'}
+function table(title,labels,rows,highlight=-1){
+  const t=add(get('scores'),'table','');
+  add(t,'caption',title);
+  const head=t.createTHead().insertRow();
+  labels.forEach(label=>add(head,'th',label).scope='col');
+  const body=t.createTBody();
+  for(const values of rows){
+    const row=body.insertRow();
+    values.forEach((v,i)=>{
+      const cell=add(row,i?'td':'th',v,i===highlight?'score':'');
+      if(i)cell.dataset.label=labels[i];
+      else cell.scope='row';
+    });
+  }
+}
+function switchTask(key){
+  task=key; layout='mirror_x'; index=0; day=24; shown=false;
+  selectButton('task',key);
+  const {rows,note,cases}=tasks[key];
+  get('question').textContent=key==='fruit'?
+    '如果同伴走到树下进食，会吃甲果还是乙果？只在看到取食结果时计分。':
+    '接下来的十分钟，同伴会移步还是留在原格？要连续两帧都能看清才计分。';
+  get('note').textContent=note;
+  get('curve').replaceChildren();
+  tasks[key].scores.forEach((s,i)=>{
+    const cell=add(get('curve'),'div','');
+    add(cell,'small',i?'相处 '+days[i]+' 天':'初遇前');
+    add(cell,'b',number(s));
+  });
+  get('scores').replaceChildren();
+  const controls=['互换归属','两人平均','合并学习'];
+  table('相处 24 天后的 Brier 分数 · 越低越准',['组别','成长经历','邻里组','原预测',...controls,'通过判据'],
+    rows.map(r=>[r.group,r.n,r.clusters,...[r.actual,r.swap,r.mean,r.merged].map(number),
+      r.pass==null?'—':r.pass?'是':'否']),3);
+  if(rows.some(r=>r.gains?.length))
+    table('改善的 95% 区间 · 对照分数减去原预测分数，正值表示原预测更准',['组别',...controls],
+      rows.map(r=>[r.group,...controls.map((_,i)=>interval(r.gains?.[i]))]));
+  get('case').replaceChildren();
+  cases.forEach((c,i)=>add(get('case'),'option',c.title).value=i);
+  get('examples').hidden=!cases.length;
+  get('empty').hidden=!!cases.length;
+  draw();
+}
+function peer(p){
+  const card=add(get('peers'),'article','');
+  const target=task==='fruit'?'乙果':'移步';
+  const heading=add(card,'div','','bar');
+  add(heading,'h3','同伴 '+p.id+'　纹理 '+p.mark);
+  add(heading,'small',p.stamp);
+  const d=days.indexOf(day), [seen,yes]=p.visits[d];
+  add(card,'div','已看见这位同伴 '+seen+' 次'+(task==='fruit'?'取食':'行动')+'，其中'+target+' '+yes+' 次','muted');
+  const scene=add(card,'div','','bar');
+  const yard=add(scene,'div','','yard');
+  const trees=layout==='mirror_x'?[9,15]:[15,9];
+  const position=shown?p.end:p.start;
+  yard.setAttribute('role','img');
+  yard.setAttribute('aria-label','同伴在第'+(Math.floor(position/5)+1)+'行第'+(position%5+1)+'列');
+  for(let i=0;i<25;i++){
+    const tree=trees.indexOf(i);
+    const cell=add(yard,'div',['甲','乙'][tree]??'',tree>=0?'tree':'');
+    if(i===position)add(cell,'i','');
+    else if(shown&&i===p.start)add(cell,'i','','old');
+  }
+  const forecast=add(scene,'div','','forecast');
+  add(forecast,'small',target+'概率');
+  add(forecast,'strong',percent(p.p[d]));
+  const meter=add(forecast,'div','','meter');
+  add(meter,'div','').style.width=100*p.p[d]+'%';
+  add(forecast,'small','两人平均 '+percent(p.mean[d]));
+  if(shown){
+    add(forecast,'div','实际'+(task==='fruit'?['吃甲果','吃乙果']:['留下','移步'])[p.y],'answer');
+    add(card,'p',p.result,'record');
+  }
+  const history=add(card,'table','');
+  const top=history.createTHead().insertRow(), bottom=history.createTBody().insertRow();
+  add(top,'th','相处'); add(bottom,'th',target);
+  days.forEach((d,i)=>{
+    const cls=d===day?'selected':'';
+    add(top,'th',d+' 天',cls); add(bottom,'td',percent(p.p[i]),cls);
+  });
+}
+function draw(){
+  const c=tasks[task].cases[index];
+  get('peers').replaceChildren();
+  if(!c)return;
+  selectButton('layout',layout); selectButton('days',day);
+  get('who').textContent=c.who; get('detail').textContent=c.note;
+  get('phase').textContent=shown?'行动后 · 虚线圈标出离开的格子':'行动前';
+  get('reveal').textContent=shown?'回到行动前':'揭晓实际行动';
+  get('reveal').setAttribute('aria-expanded',String(shown));
+  c.layouts[layout].forEach(peer);
+}
+get('lead').textContent=lead;
+choices('task',Object.entries(tasks).map(([k,t])=>[k,t.title]),switchTask);
+choices('layout',[['mirror_x','甲在右上'],['mirror_y','甲在左下']],key=>{layout=key;shown=false;draw()});
+choices('days',days.map(d=>[d,d+' 天']),d=>{day=d;draw()});
+get('case').onchange=e=>{index=e.target.selectedIndex;shown=false;draw()};
+get('reveal').onclick=()=>{shown=!shown;draw()};
+switchTask('fruit');
+</script></html>

@@ -1,0 +1,7 @@
+﻿source,level,pending,events,people,preferred,earlier,later,earlier_meal,later_meal,earlier_gain,early_lost,late_lost,early_hungry,late_hungry,early_basket,late_tree
+new,above,0,4761,573,4761,0,0,134,0,134,0,0,766,769,134,34
+new,low,0,135,124,135,119,0,119,0,119,2,2,135,135,119,73
+return,above,0,65551,1152,33876,0,0,1467,0,1467,0,0,15697,15854,1467,814
+return,above,1,881,418,291,0,0,0,0,0,0,0,0,0,0,0
+return,low,0,4552,1113,2585,1387,0,1387,0,1387,219,229,4552,4552,1387,1047
+return,low,1,3527,546,1564,0,0,0,0,0,0,0,0,0,0,0

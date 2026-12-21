@@ -1,0 +1,4 @@
+﻿group,linked_coverage,linked_signal,reverse_coverage,reverse_signal,backgrounds,L,R,L_gain,R_gain,L_mixed,R_mixed,both,linked_est_gap,linked_swap_gain,linked_middle_gain,reverse_est_gap,reverse_swap_gain,reverse_middle_gain,information,learned,useful,replicated_information,replicated_learned,replicated_useful
+initial,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0
+replication,1,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,1,1,1,0,0,1,0,0
+pooled,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0

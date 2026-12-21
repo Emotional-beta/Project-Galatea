@@ -1,0 +1,8 @@
+{
+  "seeds":[46501,46502,46503], "n":128, "arms":["stable","replay","change"],
+  "groups":["solo","fruit","motion","full"], "locations":["old","moved"],
+  "elder_begin":94032, "birth":94160, "days_start":94320,
+  "watch_begin":94752, "window":84, "test_begin":94896, "end":95040,
+  "layout_seed":404021, "bootstrap_seed":404022, "min_clusters":12, "min_opportunities":48,
+  "sight_capacity":96
+}

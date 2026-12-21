@@ -1,0 +1,4 @@
+﻿seed,arm,born,yard,child_at,child_energy,j_at,j_energy,k1_at,k1_energy,meals,childhood_correct,takes,drops,check,days,tick,sha256
+46501,stable,128,128,9600,60,52800,36,96000,36,5,0.722453,5261,5263,reload,days-stable-46501.npz,0,b678a67fd42af21a12da6a2d9e4c6c78398567477df072c68abb56ed1a8eba52
+46501,replay,128,128,9600,60,52800,36,96000,36,5,0.708716,5175,5179,reload,days-replay-46501.npz,0,831df0407a71b318ad23e2e11f7bb76088204cf5096865d234285edc276fd44d
+46501,change,128,128,9600,60,52800,36,96000,36,5,0.61486,5305,5301,reload,days-change-46501.npz,0,e8d0f4c8c4412d102328abf2dfd56267a1bf58acfcb0d70fc61d621f20ffaa09

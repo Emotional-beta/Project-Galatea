@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>004-C　换了院子以后</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(14px,4vw,48px) 4%;max-width:1060px;background:#f7f5eb;color:#173f37;font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Songti SC",SimSun,serif}
+h1{font-size:clamp(22px,5vw,42px)}
+header{border-top:4px solid;padding:16px 0 22px}
+header p{margin-top:6px;max-width:49em}
+section{border-top:1px solid #b6c4b8;padding:18px 0 26px}
+h2{font-size:21px}
+.row,.legend,.nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.row,.nav{justify-content:space-between}
+.legend,small,#time,article p{font-size:14px;color:#48615b}
+i{display:inline-block;width:20px;height:9px;margin-right:6px;background:#236759}
+i.rev{background:#b35331}
+#bars{margin-top:12px}
+.pair{display:grid;grid-template-columns:minmax(86px,20%) 1fr;align-items:center;padding:6px 0;border-top:1px solid #dedfd3}
+.metric{display:grid;grid-template-columns:1fr 146px;align-items:center;font-size:14px;text-align:right}
+.track{background:#e4e6dc;height:10px}
+.track i{display:block;height:100%}
+button,select{font:inherit;color:inherit;background:#fffef7;border:1px solid #b6c4b8;border-radius:5px;cursor:pointer;padding:5px 12px;max-width:100%}
+button:hover:enabled,select:hover{border-color:#236759}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #c87642;outline-offset:2px}
+#note{margin:9px 0 14px}
+.nav{background:#e6ebe1;padding:9px;border-radius:7px}
+#time{flex:1;text-align:center}
+#yards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+article{background:#fffef7;border:1px solid #d7ddd2;border-radius:9px;text-align:center;padding:12px 6px}
+h3{font-size:17px}
+article svg{display:block;margin:10px auto;width:100%;max-width:250px}
+strong{color:#a14220}
+.legend svg{height:24px;width:24px;vertical-align:middle}
+#steps{display:grid;gap:4px;margin:12px 0}
+#steps button{padding:5px 1px;font-size:13px;line-height:1.4}
+#steps span{display:block;border-top:1px solid #ccd6cb;padding:5px 0}
+#steps [aria-current=true]{background:#174d43;color:white}
+#steps [aria-current=true] strong{color:#ffdcb1}
+@media(max-width:600px){
+body{font-size:15px}.metric{grid-template-columns:1fr 113px;font-size:12px}
+#yards{gap:6px}h3{font-size:15px}article p,.legend,#time{font-size:12px}
+.nav{gap:4px;padding:6px}.nav button{padding:6px}#steps{grid-template-columns:repeat(5,1fr)!important}
+}
+</style>
+<header><h1>004-C　换了院子以后</h1><p id="lead"></p></header>
+<section>
+<div class="row"><h2>过去的经验帮了多少</h2>
+<select id="metric" aria-label="比较指标">
+<option value="bout">首段连续操作落果</option>
+<option value="direct">前两下落果</option>
+<option value="fresh">14 天内吃到新落果</option>
+</select>
+<div class="legend"><span><i></i>原规则</span><span><i class="rev"></i>反转</span></div></div>
+<div id="bars"></div>
+<small>每行都是同一批可布置的成长经历，未动手者也计入分母。读取开关只影响第 768 天之前的工具记录。两种机构在动手前看起来一样。</small>
+</section>
+<section>
+<div class="row"><h2>同一个孩子，两条轨迹</h2><select id="pick" aria-label="选择片段"></select></div>
+<p id="note"></p>
+<div class="nav"><button id="prev">← 上一刻</button><b id="time" aria-live="polite"></b><button id="next">下一刻 →</button></div>
+<div id="yards"></div>
+<div class="legend" id="key"></div>
+<small>院图显示行动前的位置和篮况，体力取刻末值，加号表示消化到账。能选工具时列出动作概率。下方两行依次对应左院和右院。点选刻数或按方向键 ← → 回看。</small>
+<div id="steps"></div>
+</section>
+<script>
+const data = {"n": 1137, "lead": "换了装置和两棵树的位置，能读旧记录时，第一段连续操作就让果子落下的经历从 44 条增至 246 条。把轮和柄的有效顺序反过来，这个优势就消失了。", "bars": [{"label": "旧记录全读", "direct": [154, 49], "bout": [246, 64], "fresh": [551, 496]}, {"label": "只读旧亲历", "direct": [161, 47], "bout": [253, 63], "fresh": [551, 490]}, {"label": "只读旧旁观", "direct": [79, 57], "bout": [177, 71], "fresh": [548, 503]}, {"label": "暂停读取旧记录", "direct": [44, 55], "bout": [44, 60], "fresh": [493, 487]}], "cases": [{"title": "同刻动手，走法不同", "note": "面板从第 13 格移到第 22 格。两边都在 10:20 伸手。左边先拉再转，右边连续转了三下。", "who": "46502 批 · 稳定童年 · 45 号", "site": 22, "trees": [9, 15], "start": 110460, "focus": 2, "branches": [{"label": "旧记录全读", "condition": "new", "frames": [{"pos": 18, "full": false, "action": "停留", "energy": 41.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.8644404337186421, "prob": [0.0, 0.0, 0.0]}, {"pos": 18, "full": false, "action": "移步", "energy": 41.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.40757876532507953, "prob": [0.0, 0.0, 0.0]}, {"pos": 17, "full": false, "action": "拉柄", "energy": 40.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.10888915159903412, "prob": [0.012944948323859617, 0.9352752583807018, 0.05177979329543847]}, {"pos": 17, "full": false, "action": "转轮", "energy": 40.0, "drop": true, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.15235564381122235, "prob": [0.47737448253358056, 0.47737448253358056, 0.045251034932838746]}, {"pos": 17, "full": true, "action": "移步", "energy": 39.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.014051604083350266, "prob": [0.0, 0.0, 0.0]}, {"pos": 22, "full": true, "action": "移步", "energy": 39.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.8777031450092293, "prob": [0.0, 0.0, 0.0]}, {"pos": 21, "full": true, "action": "停留", "energy": 38.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.9208987106025983, "prob": [0.0, 0.0, 0.0]}, {"pos": 21, "full": true, "action": "移步", "energy": 38.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.2441342450615671, "prob": [0.0, 0.0, 0.0]}, {"pos": 20, "full": true, "action": "停留", "energy": 37.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.6406464543608646, "prob": [0.0, 0.0, 0.0]}, {"pos": 20, "full": true, "action": "停留", "energy": 37.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.505161920463798, "prob": [0.0, 0.0, 0.0]}]}, {"label": "暂停读取旧记录", "condition": "new_none", "frames": [{"pos": 18, "full": false, "action": "停留", "energy": 41.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.8644404337186421, "prob": [0.0, 0.0, 0.0]}, {"pos": 18, "full": false, "action": "移步", "energy": 41.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.40757876532507953, "prob": [0.0, 0.0, 0.0]}, {"pos": 17, "full": false, "action": "转轮", "energy": 40.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.10888915159903412, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 17, "full": false, "action": "转轮", "energy": 40.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.15235564381122235, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 17, "full": false, "action": "转轮", "energy": 39.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.014051604083350266, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 17, "full": false, "action": "移步", "energy": 39.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.8777031450092293, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 16, "full": false, "action": "停留", "energy": 38.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.9208987106025983, "prob": [0.0, 0.0, 0.0]}, {"pos": 16, "full": false, "action": "移步", "energy": 38.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 1, "draw": 0.2441342450615671, "prob": [0.0, 0.0, 0.0]}, {"pos": 17, "full": false, "action": "停留", "energy": 37.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.6406464543608646, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 17, "full": false, "action": "停留", "energy": 37.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.505161920463798, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}]}]}, {"title": "她也能直接去树下", "note": "左边转、拉之后吃到篮中果。右边拉了一下就停手，转去树下进食。两边获得能量只差一刻。", "who": "46502 批 · 稳定童年 · 20 号", "site": 2, "trees": [9, 15], "start": 110467, "focus": 2, "branches": [{"label": "旧记录全读", "condition": "new", "frames": [{"pos": 11, "full": false, "action": "移步", "energy": 34.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 2, "draw": 0.885022992503985, "prob": [0.0, 0.0, 0.0]}, {"pos": 6, "full": false, "action": "移步", "energy": 33.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 2, "draw": 0.8611076371123296, "prob": [0.0, 0.0, 0.0]}, {"pos": 1, "full": false, "action": "转轮", "energy": 33.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.20611183628400653, "prob": [0.47906884341548883, 0.4790688434154887, 0.041862313169022294]}, {"pos": 1, "full": false, "action": "拉柄", "energy": 32.5, "drop": true, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.838166938859029, "prob": [0.46984522643865023, 0.4882924603923274, 0.041862313169022294]}, {"pos": 1, "full": true, "action": "进食", "energy": 32.0, "drop": false, "gain": 0, "eat": true, "holding": false, "op": -1, "act": 11, "draw": 0.005238023838680994, "prob": [0.0, 0.0, 0.0]}, {"pos": 1, "full": false, "action": "转轮", "energy": 31.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.21995611419388605, "prob": [0.2904370666855384, 0.2904370666855384, 0.419125866628923]}, {"pos": 1, "full": false, "action": "移步", "energy": 59.0, "drop": false, "gain": 28, "eat": false, "holding": false, "op": -1, "act": 1, "draw": 0.9391400093465628, "prob": [0.30438873236595815, 0.30438873236595815, 0.3912225352680837]}, {"pos": 2, "full": false, "action": "移步", "energy": 58.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.7312980674584081, "prob": [0.30879029465318547, 0.30879029465318547, 0.38241941069362895]}, {"pos": 7, "full": false, "action": "移步", "energy": 58.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.7166462872145223, "prob": [0.3221514879259203, 0.3221514879259203, 0.35569702414815946]}, {"pos": 6, "full": false, "action": "移步", "energy": 57.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 2, "draw": 0.3585778153985285, "prob": [0.0, 0.0, 0.0]}]}, {"label": "暂停读取旧记录", "condition": "new_none", "frames": [{"pos": 11, "full": false, "action": "移步", "energy": 34.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 2, "draw": 0.885022992503985, "prob": [0.0, 0.0, 0.0]}, {"pos": 6, "full": false, "action": "移步", "energy": 33.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 2, "draw": 0.8611076371123296, "prob": [0.0, 0.0, 0.0]}, {"pos": 1, "full": false, "action": "拉柄", "energy": 33.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.20611183628400653, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 1, "full": false, "action": "移步", "energy": 32.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 1, "draw": 0.838166938859029, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 2, "full": false, "action": "去树下", "energy": 32.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 14, "draw": 0.005238023838680994, "prob": [0.0, 0.0, 0.0]}, {"pos": 9, "full": false, "action": "吃树果", "energy": 31.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 11, "draw": 0.21995611419388605, "prob": [0.0, 0.0, 0.0]}, {"pos": 9, "full": false, "action": "移步", "energy": 31.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 2, "draw": 0.9391400093465628, "prob": [0.0, 0.0, 0.0]}, {"pos": 4, "full": false, "action": "移步", "energy": 58.5, "drop": false, "gain": 28, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.7312980674584081, "prob": [0.0, 0.0, 0.0]}, {"pos": 9, "full": false, "action": "移步", "energy": 58.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.7166462872145223, "prob": [0.0, 0.0, 0.0]}, {"pos": 8, "full": false, "action": "移步", "energy": 57.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 2, "draw": 0.3585778153985285, "prob": [0.0, 0.0, 0.0]}]}]}, {"title": "单靠旧旁观也能做成", "note": "两边都暂时读不到来这里之前的工具亲历。左边能读旧旁观，连做转、拉、拉、转后落果。右边第一下拉完就走开了。", "who": "46503 批 · 配餐童年 · 111 号", "site": 2, "trees": [9, 15], "start": 110448, "focus": 0, "branches": [{"label": "只读旧旁观", "condition": "new_seen", "frames": [{"pos": 1, "full": false, "action": "转轮", "energy": 43.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.2584497952774093, "prob": [0.47375054678986595, 0.47375054678986595, 0.05249890642026809]}, {"pos": 1, "full": false, "action": "拉柄", "energy": 43.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.9268522678076402, "prob": [0.015428062128870282, 0.9228596893556484, 0.06171224851548113]}, {"pos": 1, "full": false, "action": "拉柄", "energy": 42.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.3217550284801167, "prob": [0.014806554869654565, 0.9259672256517271, 0.05922621947861826]}, {"pos": 1, "full": false, "action": "转轮", "energy": 42.0, "drop": true, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.8779957090789484, "prob": [0.9287272439743589, 0.014254551205128228, 0.05701820482051291]}, {"pos": 1, "full": true, "action": "移步", "energy": 41.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.44250490660815633, "prob": [0.0, 0.0, 0.0]}, {"pos": 6, "full": true, "action": "拿起", "energy": 41.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 9, "draw": 0.9832353362083532, "prob": [0.0, 0.0, 0.0]}, {"pos": 6, "full": true, "action": "移步", "energy": 40.5, "drop": false, "gain": 0, "eat": false, "holding": true, "op": -1, "act": 3, "draw": 0.803897495216295, "prob": [0.0, 0.0, 0.0]}, {"pos": 11, "full": true, "action": "停留", "energy": 40.0, "drop": false, "gain": 0, "eat": false, "holding": true, "op": -1, "act": 10, "draw": 0.9776172286828766, "prob": [0.0, 0.0, 0.0]}, {"pos": 11, "full": true, "action": "停留", "energy": 39.5, "drop": false, "gain": 0, "eat": false, "holding": true, "op": -1, "act": 10, "draw": 0.185047866230988, "prob": [0.0, 0.0, 0.0]}, {"pos": 11, "full": true, "action": "移步", "energy": 39.0, "drop": false, "gain": 0, "eat": false, "holding": true, "op": -1, "act": 3, "draw": 0.08601026002748935, "prob": [0.0, 0.0, 0.0]}]}, {"label": "暂停读取旧记录", "condition": "new_none", "frames": [{"pos": 1, "full": false, "action": "拉柄", "energy": 43.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.2584497952774093, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 1, "full": false, "action": "移步", "energy": 43.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 1, "draw": 0.9268522678076402, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 2, "full": false, "action": "拉柄", "energy": 42.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.3217550284801167, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 2, "full": false, "action": "移步", "energy": 42.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.8779957090789484, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 1, "full": false, "action": "移步", "energy": 41.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.44250490660815633, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 6, "full": false, "action": "拿起", "energy": 41.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 9, "draw": 0.9832353362083532, "prob": [0.0, 0.0, 0.0]}, {"pos": 6, "full": false, "action": "移步", "energy": 40.5, "drop": false, "gain": 0, "eat": false, "holding": true, "op": -1, "act": 3, "draw": 0.803897495216295, "prob": [0.0, 0.0, 0.0]}, {"pos": 11, "full": false, "action": "停留", "energy": 40.0, "drop": false, "gain": 0, "eat": false, "holding": true, "op": -1, "act": 10, "draw": 0.9776172286828766, "prob": [0.0, 0.0, 0.0]}, {"pos": 11, "full": false, "action": "停留", "energy": 39.5, "drop": false, "gain": 0, "eat": false, "holding": true, "op": -1, "act": 10, "draw": 0.185047866230988, "prob": [0.0, 0.0, 0.0]}, {"pos": 11, "full": false, "action": "移步", "energy": 39.0, "drop": false, "gain": 0, "eat": false, "holding": true, "op": -1, "act": 3, "draw": 0.08601026002748935, "prob": [0.0, 0.0, 0.0]}]}]}, {"title": "相同的两下，结果不同", "note": "两边先拉再转，只有左边落果。右边的机构已反转，她移动了一格，随后转、拉成功。", "who": "46503 批 · 稳定童年 · 22 号", "site": 22, "trees": [9, 15], "start": 110457, "focus": 2, "branches": [{"label": "原规则", "condition": "new", "frames": [{"pos": 13, "full": false, "action": "移步", "energy": 39.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.4433888610478647, "prob": [0.0, 0.0, 0.0]}, {"pos": 12, "full": false, "action": "移步", "energy": 38.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.5022236739344612, "prob": [0.0, 0.0, 0.0]}, {"pos": 17, "full": false, "action": "拉柄", "energy": 38.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.6246027438617391, "prob": [0.47840403522630925, 0.47840403522630925, 0.04319192954738139]}, {"pos": 17, "full": false, "action": "转轮", "energy": 37.5, "drop": true, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.007758948121528109, "prob": [0.47859100383870434, 0.47859100383870434, 0.04281799232259125]}, {"pos": 17, "full": true, "action": "移步", "energy": 37.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.4232283347063376, "prob": [0.0, 0.0, 0.0]}, {"pos": 22, "full": true, "action": "停留", "energy": 36.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.4782342794227694, "prob": [0.0, 0.0, 0.0]}, {"pos": 22, "full": true, "action": "移步", "energy": 36.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 1, "draw": 0.4142646602434923, "prob": [0.0, 0.0, 0.0]}, {"pos": 23, "full": true, "action": "移步", "energy": 35.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 2, "draw": 0.9116410272320757, "prob": [0.0, 0.0, 0.0]}, {"pos": 18, "full": true, "action": "移步", "energy": 35.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.5075099583684806, "prob": [0.0, 0.0, 0.0]}, {"pos": 23, "full": true, "action": "移步", "energy": 34.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 2, "draw": 0.5720529700523765, "prob": [0.0, 0.0, 0.0]}]}, {"label": "机构反转", "condition": "reverse", "frames": [{"pos": 13, "full": false, "action": "移步", "energy": 39.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.4433888610478647, "prob": [0.0, 0.0, 0.0]}, {"pos": 12, "full": false, "action": "移步", "energy": 38.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.5022236739344612, "prob": [0.0, 0.0, 0.0]}, {"pos": 17, "full": false, "action": "拉柄", "energy": 38.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.6246027438617391, "prob": [0.47840403522630925, 0.47840403522630925, 0.04319192954738139]}, {"pos": 17, "full": false, "action": "转轮", "energy": 37.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.007758948121528109, "prob": [0.47859100383870434, 0.47859100383870434, 0.04281799232259125]}, {"pos": 17, "full": false, "action": "移步", "energy": 37.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.4232283347063376, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 22, "full": false, "action": "转轮", "energy": 36.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.4782342794227694, "prob": [0.47890194453798224, 0.47890194453798224, 0.04219611092403551]}, {"pos": 22, "full": false, "action": "拉柄", "energy": 36.0, "drop": true, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.4142646602434923, "prob": [0.010966307364737821, 0.9451684631763108, 0.043865229458951285]}, {"pos": 22, "full": true, "action": "移步", "energy": 35.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 2, "draw": 0.9116410272320757, "prob": [0.0, 0.0, 0.0]}, {"pos": 17, "full": true, "action": "移步", "energy": 35.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.5075099583684806, "prob": [0.0, 0.0, 0.0]}, {"pos": 22, "full": true, "action": "移步", "energy": 34.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 2, "draw": 0.5720529700523765, "prob": [0.0, 0.0, 0.0]}]}]}, {"title": "旧经验也会带来失手", "note": "左边先连转两下，走了一格后再次动手才成功。右边第一次就转、拉成功。", "who": "46503 批 · 反复改变童年 · 109 号", "site": 2, "trees": [9, 15], "start": 110466, "focus": 2, "branches": [{"label": "旧记录全读", "condition": "new", "frames": [{"pos": 4, "full": false, "action": "停留", "energy": 38.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.9696410570421039, "prob": [0.0, 0.0, 0.0]}, {"pos": 4, "full": false, "action": "移步", "energy": 38.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.056716379607494205, "prob": [0.0, 0.0, 0.0]}, {"pos": 3, "full": false, "action": "转轮", "energy": 37.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.09821971368944382, "prob": [0.9429811209864203, 0.011408124787015956, 0.04561075422656377]}, {"pos": 3, "full": false, "action": "转轮", "energy": 37.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.20531203314531987, "prob": [0.48065091191320714, 0.4768613422614192, 0.0424877458253738]}, {"pos": 3, "full": false, "action": "移步", "energy": 36.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.9585497623565004, "prob": [0.9445288958043112, 0.011094220839137747, 0.04437688335655099]}, {"pos": 2, "full": false, "action": "转轮", "energy": 36.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.24131891404434258, "prob": [0.9446810609640012, 0.011079252470804383, 0.04423968656519435]}, {"pos": 2, "full": false, "action": "拉柄", "energy": 35.5, "drop": true, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.49841398684804683, "prob": [0.4842450307422956, 0.47362793078112897, 0.042127038476575465]}, {"pos": 2, "full": true, "action": "停留", "energy": 35.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.9162344814711456, "prob": [0.0, 0.0, 0.0]}, {"pos": 2, "full": true, "action": "移步", "energy": 34.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.8734339752185981, "prob": [0.0, 0.0, 0.0]}, {"pos": 7, "full": true, "action": "停留", "energy": 34.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.4095761835572689, "prob": [0.0, 0.0, 0.0]}]}, {"label": "暂停读取旧记录", "condition": "new_none", "frames": [{"pos": 4, "full": false, "action": "停留", "energy": 38.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.9696410570421039, "prob": [0.0, 0.0, 0.0]}, {"pos": 4, "full": false, "action": "移步", "energy": 38.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.056716379607494205, "prob": [0.0, 0.0, 0.0]}, {"pos": 3, "full": false, "action": "转轮", "energy": 37.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": 0, "act": 10, "draw": 0.09821971368944382, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 3, "full": false, "action": "拉柄", "energy": 37.0, "drop": true, "gain": 0, "eat": false, "holding": false, "op": 1, "act": 10, "draw": 0.20531203314531987, "prob": [0.16666666666666666, 0.16666666666666666, 0.6666666666666666]}, {"pos": 3, "full": true, "action": "移步", "energy": 36.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.9585497623565004, "prob": [0.0, 0.0, 0.0]}, {"pos": 2, "full": true, "action": "移步", "energy": 36.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.24131891404434258, "prob": [0.0, 0.0, 0.0]}, {"pos": 7, "full": true, "action": "移步", "energy": 35.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 0, "draw": 0.49841398684804683, "prob": [0.0, 0.0, 0.0]}, {"pos": 6, "full": true, "action": "停留", "energy": 35.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.9162344814711456, "prob": [0.0, 0.0, 0.0]}, {"pos": 6, "full": true, "action": "移步", "energy": 34.5, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 3, "draw": 0.8734339752185981, "prob": [0.0, 0.0, 0.0]}, {"pos": 11, "full": true, "action": "停留", "energy": 34.0, "drop": false, "gain": 0, "eat": false, "holding": false, "op": -1, "act": 10, "draw": 0.4095761835572689, "prob": [0.0, 0.0, 0.0]}]}]}]};
+const el = id => document.getElementById(id);
+const esc = v => String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+el('lead').textContent = data.lead;
+function metric(count,rev){
+  const pct = 100*count/data.n;
+  return `<div class="metric" aria-label="${rev?'反转':'原规则'}">
+    <div class="track"><i class="${rev?'rev':''}" style="width:${pct}%"></i></div>
+    <span>${count}/${data.n}　${pct.toFixed(1)}%</span></div>`;
+}
+function bars(){
+  el('bars').innerHTML = data.bars.map(b => `<div class="pair"><b>${esc(b.label)}</b>
+    <div>${b[el('metric').value].map((count,i)=>metric(count,i===1)).join('')}</div></div>`).join('');
+}
+el('metric').onchange=bars;
+bars();
+const icons = {
+  '孩子':'<circle cx="20" cy="12" r="8" fill="#193b40"/><path d="M8 35Q8 21 20 21T32 35Z" fill="#193b40"/>',
+  '树':'<path stroke="#7d5237" stroke-width="5" d="M20 21V37"/><path fill="#448266" d="M20 3Q45 29 20 29T20 3"/>',
+  '工具':'<g fill="none" stroke="#845230" stroke-width="4"><circle cx="15" cy="20" r="10"/><path d="M5 20H25M15 10V30M33 32V9H28"/></g>',
+  '篮中果':'<circle cx="20" cy="15" r="10" fill="#d55923"/><path fill="#966138" d="M3 21H37L32 34H8Z"/>'
+};
+function icon(name,x,y,size){
+  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 40 40">${icons[name]}</svg>`;
+}
+el('key').innerHTML = Object.keys(icons).map(k=>`<span>${icon(k,0,0,24)}${k}</span>`).join('');
+let scene,index,frameCount;
+function yard(f){
+  let grid = '';
+  for(let p=0;p<25;p++){
+    const items=[];
+    if(scene.trees.includes(p)) items.push('树');
+    if(scene.site===p){
+      items.push('工具');
+      if(f.full) items.push('篮中果');
+    }
+    if(f.pos===p) items.push('孩子');
+    const size=items.length>1?23:34;
+    grid+=`<g transform="translate(${p%5*50} ${Math.floor(p/5)*50})">
+      <rect width="48" height="48" rx="4" fill="${p===f.pos?'#f4d7ad':'#e9eee2'}"/>
+      ${items.map((name,j)=>icon(name,items.length===1?7:j%2*23+1,items.length===1?7:items.length===2?12:j===2?24:1,size)).join('')}</g>`;
+  }
+  return `<svg viewBox="0 0 248 248" role="img" aria-label="孩子在第${Math.floor(f.pos/5)+1}行第${f.pos%5+1}列，${f.full?'篮中有果':'空篮'}">${grid}</svg>`;
+}
+function action(f){
+  return (f.eat?'<strong>吃篮果</strong>':esc(f.action))+(f.drop?'<strong> 落果</strong>':'')+(f.gain?'<strong> +'+f.gain+'</strong>':'');
+}
+function show(i){
+  index=Math.max(0,Math.min(frameCount-1,i));
+  const t=scene.start+index, mins=(480+10*t)%1440;
+  const pad=n=>String(n).padStart(2,'0');
+  el('time').textContent=`${scene.who} · 第 ${Math.floor(t/144)+1} 天 ${pad(Math.floor(mins/60))}:${pad(mins%60)} · 世界刻 ${t}`;
+  el('prev').disabled=index===0;
+  el('next').disabled=index===frameCount-1;
+  el('yards').innerHTML=scene.branches.map(b=>{
+    const f=b.frames[index];
+    const q=f.prob.map(x=>(100*x).toFixed(1)+'%');
+    const chance=f.prob[0]+f.prob[1]>0 ? `<p>转 ${q[0]} · 拉 ${q[1]} · 其他 ${q[2]}</p>`:'';
+    return `<article><h3>${esc(b.label)}</h3>${yard(f)}<b>${action(f)}</b>
+      <p>${f.holding?'手里有东西':'空手'} · ${f.full?'篮中有果':'空篮'}</p><p>体力 ${f.energy}</p>${chance}</article>`;
+  }).join('');
+  Array.from(el('steps').children).forEach((button,j)=>button.setAttribute('aria-current',String(j===index)));
+}
+function selectScene(){
+  scene=data.cases[el('pick').selectedIndex];
+  el('note').textContent=scene.note;
+  frameCount=scene.branches[0].frames.length;
+  const steps=el('steps');
+  steps.replaceChildren();
+  steps.style.gridTemplateColumns=`repeat(${frameCount},minmax(0,1fr))`;
+  for(let j=0;j<frameCount;j++){
+    const button=document.createElement('button');
+    button.innerHTML=`第 ${j+1} 刻`+scene.branches.map(b=>`<span>${action(b.frames[j])}</span>`).join('');
+    button.onclick=()=>show(j);
+    steps.append(button);
+  }
+  show(scene.focus);
+}
+data.cases.forEach(c=>el('pick').add(new Option(c.title)));
+el('pick').onchange=selectScene;
+el('prev').onclick=()=>show(index-1);
+el('next').onclick=()=>show(index+1);
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.altKey||e.metaKey||e.ctrlKey) return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    show(index+(e.key==='ArrowLeft'?-1:1));
+    if(el('steps').contains(e.target)) el('steps').children[index].focus();
+  }
+});
+selectScene();
+</script>
+</html>

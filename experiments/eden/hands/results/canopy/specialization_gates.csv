@@ -1,0 +1,4 @@
+﻿group,n,births,clusters,place_own,place_difference,neighbor_own,neighbor_difference,passed,support
+initial,192,64,32,1,1,1,1,1,1
+replication,384,128,64,1,1,1,1,1,1
+pooled,576,192,96,1,1,1,1,1,1

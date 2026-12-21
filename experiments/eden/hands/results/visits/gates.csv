@@ -1,0 +1,4 @@
+﻿group,n,births,clusters,opportunity,observed,strict,feedback,response,body_gain,tool_gain,helped,improved_tool
+initial,384,128,32,1,1,1,1,1,0,0,0,0
+replication,768,256,64,1,1,1,1,1,0,0,0,0
+pooled,1152,384,96,1,1,1,1,1,0,0,0,0

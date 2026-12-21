@@ -1,0 +1,13 @@
+﻿group,side,count,stay,returned,both_cells
+initial,dark,2,6655,1288,588
+initial,dark,3,4269,1970,633
+initial,all,2,12849,2721,1198
+initial,all,3,7970,3918,1276
+replication,dark,2,12792,2715,1221
+replication,dark,3,7784,3762,1274
+replication,all,2,24810,5408,2421
+replication,all,3,15016,7514,2545
+all,dark,2,19447,4003,1809
+all,dark,3,12053,5732,1907
+all,all,2,37659,8129,3619
+all,all,3,22986,11432,3821

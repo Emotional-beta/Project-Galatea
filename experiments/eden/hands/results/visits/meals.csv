@@ -1,0 +1,10 @@
+﻿group,meal,n,already_low,day_better,day_equal,day_worse,low_better,low_equal,low_worse,visit_better,visit_equal,visit_worse
+initial,earlier,50,4,41,4,5,40,5,5,23,0,27
+initial,same,162,19,9,139,14,10,145,7,69,28,65
+initial,later,60,1,5,4,51,8,5,47,21,0,39
+replication,earlier,110,12,81,6,23,81,15,14,49,0,61
+replication,same,369,41,43,280,46,39,294,36,152,55,162
+replication,later,106,7,19,3,84,18,10,78,42,0,64
+pooled,earlier,160,16,122,10,28,121,20,19,72,0,88
+pooled,same,531,60,52,419,60,49,439,43,221,83,227
+pooled,later,166,8,24,7,135,26,15,125,63,0,103

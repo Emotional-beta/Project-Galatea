@@ -1,0 +1,10 @@
+﻿group,condition,events,histories,main_two,main_four,main_stopped,main_open,main_longer,alt_two,alt_four,alt_stopped,alt_open,alt_longer
+initial,eligible,3238,183,908,446,1878,0,6,889,428,1913,0,8
+initial,paired,314,152,151,163,0,0,0,163,151,0,0,0
+initial,exact,293,146,143,150,0,0,0,150,143,0,0,0
+replication,eligible,6761,390,1973,891,3884,0,13,1876,956,3915,0,14
+replication,paired,599,290,328,271,0,0,0,271,328,0,0,0
+replication,exact,547,272,306,241,0,0,0,241,306,0,0,0
+all,eligible,9999,573,2881,1337,5762,0,19,2765,1384,5828,0,22
+all,paired,913,442,479,434,0,0,0,434,479,0,0,0
+all,exact,840,418,449,391,0,0,0,391,449,0,0,0

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>004-E　相互影响</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f0;color:#22352f;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;
+font-variant-numeric:tabular-nums;--green:#126860;--rust:#984320;--line:#d7d7c9;overflow-wrap:anywhere}
+main{width:min(1000px,92%);margin:4vw auto 80px;border-top:3px solid}
+h1,h2,h3{font-family:"Songti SC",SimSun,serif;line-height:1.4;margin:.5em 0}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:.08em}
+h2{font-size:26px}h3{font-size:21px}
+p{max-width:50em;margin:.55em 0}
+small,.muted,dt{color:#51635c;font-size:14px}
+.bar,#tabs,#stages{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.bar{justify-content:space-between;margin:14px 0}
+.folio{font:18px Georgia;letter-spacing:.09em;color:var(--rust)}
+section{margin-top:32px;padding-top:8px;border-top:1px solid #8c978e}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+article{background:#fffef9;border-top:3px solid var(--accent,#83958c);padding:6px clamp(12px,2vw,24px) 16px}
+dl{margin:12px 0 0}dl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding:4px 0}
+dd{margin:0;text-align:right;font-weight:600}
+.value{font:30px Georgia;color:var(--green);margin-right:10px}
+.loss{color:var(--rust)}
+summary{cursor:pointer;color:var(--green);width:fit-content;padding:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:4px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+.porthole{border-left:3px solid var(--green);padding:.2em .9em;margin:1em 0;background:#e9eee7}
+.porthole p,.porthole small{display:block;margin:0}
+button,select{background:#fffef9;border:1px solid #a3afa5;color:inherit;font:inherit;
+padding:6px 12px;border-radius:5px;cursor:pointer;max-width:100%;min-width:0}
+button:hover:enabled{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+button:disabled{cursor:default;opacity:.45}
+#case{flex:1}
+#stages button{flex:auto;font-size:15px}
+#phase{font-weight:600;color:var(--green);margin:0 auto;text-align:center}
+#stamp{font-weight:500;display:block;font-size:15px}
+#boards article:first-child{--accent:var(--green)}
+#boards article:last-child{--accent:var(--rust)}
+#boards h3,.route{color:var(--accent)}
+svg{display:block;width:min(100%,250px);margin:12px auto;color:var(--accent)}
+#physio{padding-top:1em}
+#chart{width:100%;max-width:none;margin:0;overflow:visible}
+#readings article:first-child{--accent:var(--green)}
+#readings article:last-child{--accent:var(--rust)}
+#readings strong{color:var(--accent)}
+#readings p{margin-bottom:0}
+#readings{margin-top:4px}
+.route{text-align:center;font-size:14px}
+.legend{text-align:center;margin:0 auto}
+aside{padding:14px 18px;border-left:3px solid #b7855d;background:#f3eee1;margin-top:24px}
+@media(max-width:620px){.pair{grid-template-columns:1fr;gap:12px}button,select{padding:6px 8px}
+#phase{order:-1;width:100%}section{margin-top:24px}}
+</style>
+<main>
+<header class="bar"><span class="folio">004-E</span><small>第 822 至 917 天</small></header>
+<h1>相互影响</h1>
+<p id="lead"></p>
+<section>
+<h2>共同生活的 24 天</h2>
+<p>每个孩子有 20 天可以和长辈隔窗相见，再独立生活 4 天。固定回放让孩子看到同一位长辈对她另一条路线的反应。双向相见时，长辈能看见她此刻走到哪里。</p>
+<p>用固定回放时的身体不适减去双向互动时的不适。正值表示双向时更舒适，负值表示更难受。</p>
+<div id="rows" class="pair"></div>
+<p id="note" class="muted"></p>
+<details><summary>从相互看见到改变走向，逐步还剩多少次？</summary>
+<table><thead><tr><th>三刻比较</th><th>初测</th><th>复测</th></tr></thead><tbody id="funnel"></tbody></table>
+<p class="muted">一刻是十分钟，同一对可以有多次机会。下方两种观察分别查看连续三刻的同状态比较和整段相处中的首次分歧。</p></details>
+</section>
+<section>
+<div class="bar"><h2>逐刻观察</h2><div id="tabs" role="group" aria-label="观察方式"></div></div>
+<p id="intro"></p>
+<p id="empty" hidden>这一组暂无可查看的片段。</p>
+<div id="book">
+<div class="bar"><label for="case">片段</label><select id="case"></select></div>
+<div class="porthole"><h3 id="who"></h3><p id="story"></p></div>
+<div id="stages" role="group" aria-label="时间阶段"></div>
+<div class="bar"><button id="prev">← 上一步</button>
+<div id="phase" aria-live="polite"><span id="label"></span><span id="stamp"></span></div>
+<button id="next">下一步 →</button></div>
+<p id="detail"></p>
+<div class="pair" id="boards"></div>
+<p class="legend muted">圆点是起点，色块是落点，圆环表示停留。浅底标出中央九格。左右方向键可翻页。</p>
+<p class="muted">图上方向按走路的人所在的院子画。隔窗看对面时，左右翻转。概率指本人已经决定迈步后，在感觉相同的可选方向中走这一边的概率。</p>
+<div id="physio" hidden>
+<h3>孩子改步以后的 24 小时</h3>
+<p class="muted">从双向相见和固定回放的孩子第一次选了不同方向算起。横轴为经过的小时，阴影是体力低于 34 的时段所在区域。圆点标出下一餐，随后两刻才得到补给。</p>
+<svg id="chart" role="img" aria-label="孩子在双向相见和固定回放的两条路线下，24 小时内的体力变化"></svg>
+<div class="pair" id="readings"></div>
+</div>
+</div>
+<aside>三刻比较先换给孩子看的落点，再把孩子两种走法的落点分别给同一状态的长辈看。整段相处则允许双方沿不同路线继续生活。两人都只按自己的走路习惯选方向，孩子的体力和困意没有传给长辈。</aside>
+</section>
+</main>
+<script type="application/json" id="data">{"lead": "长辈会随孩子的反应改变走向。双向互动没有显示出稳定的额外生理帮助。", "rows": [{"group": "初测", "n": 384, "opportunity": 22157, "strict": 31, "strictPeople": 29, "adjusted": 332, "feedback": 272, "low": -0.00011731148623915512, "high": 7.551385895546517e-05, "gain": -1.9055802233650335e-05}, {"group": "复测", "n": 768, "opportunity": 46009, "strict": 77, "strictPeople": 65, "adjusted": 688, "feedback": 585, "low": -0.00011277081697486419, "high": 1.6432989130609814e-05, "gain": -4.787824123628784e-05}], "note": "每条成长经历只计一次。同一个人的三种童年和同一邻里一起重抽。片段按结果选取，统计包含全部 1,152 条经历。一天从 08:00 开始。", "funnel": [["长辈在窗内迈步，双方可见", 22157, 46009], ["孩子次刻仍看得见", 17956, 37104], ["孩子决定走且可换方向", 5885, 12527], ["孩子的方向概率改变", 5175, 11086], ["孩子实际会改步", 736, 1730], ["两种落点长辈都看得见", 408, 940], ["长辈也决定走普通一步", 187, 446], ["长辈的方向概率改变", 186, 445], ["长辈也会改步，形成严格回传", 31, 77]], "groups": [{"title": "连续三刻", "intro": "每次只换当下看到的落点，查看接收者会怎样选择。右侧是同一起点的比较。", "cases": [{"title": "复测 · 103 号 · 长辈改步", "who": "复测　46503 批的 103 号孩子与 26227 批的 35 号长辈 · 改变童年", "note": "两个落点都看得见，长辈随之改了方向。这时孩子也走出了中央九格。切到「整段相处」，可以接着看这一对后来怎样了。", "steps": [{"label": "长辈先走", "stamp": "第 823 天 10:10", "tick": 118381, "detail": "长辈已决定迈步。右图取同一扇窗内的另一条合法走法，只用来给孩子看。", "size": 5, "left": {"title": "长辈原路", "start": 12, "end": 13, "action": "长辈 · 向右", "probability": 0.2755376398563385, "caption": "对方投影在九格的第 1 行第 3 列。"}, "right": {"title": "另一个可行落点", "start": 12, "end": 7, "action": "长辈 · 向上", "probability": 0.21908602118492126, "caption": "对方投影在九格的第 1 行第 3 列。"}}, {"label": "孩子回应", "stamp": "第 823 天 10:20", "tick": 118382, "detail": "只换眼前这一格，孩子选的方向变了。两边向左的概率分别为 36.67% 和 33.33%。", "size": 5, "left": {"title": "看见原落点", "start": 7, "end": 6, "action": "孩子 · 向左", "probability": 0.3666666666666667, "caption": "对方投影在九格的第 2 行第 1 列。"}, "right": {"title": "看见另一落点", "start": 7, "end": 8, "action": "孩子 · 向右", "probability": 0.3333333333333333, "caption": "对方投影在九格的第 1 行第 2 列。"}}, {"label": "长辈改步", "stamp": "第 823 天 10:30", "tick": 118383, "detail": "让长辈沿原路走到这一步。固定她自己的经历和抽值，把孩子的两个落点分别给她看。两边向下的概率分别为 28.28% 和 18.57%。", "size": 5, "left": {"title": "看见孩子原来的反应", "start": 13, "end": 18, "action": "长辈 · 向下", "probability": 0.28275401069518713, "caption": "对方投影在九格的第 1 行第 3 列。"}, "right": {"title": "看见孩子另一种反应", "start": 13, "end": 8, "action": "长辈 · 向上", "probability": 0.2779126213592233, "caption": "对方投影在九格的第 1 行第 1 列。"}}], "source": {"seed": 46503, "arm": "change", "id": 103, "block": 0, "elder_seed": 26227, "elder_id": 35}}, {"title": "初测 · 2 号 · 长辈改步", "who": "初测　46501 批的 2 号孩子与 12908 批的 957 号长辈 · 回放童年", "note": "两个落点都看得见，长辈随之改了方向。", "steps": [{"label": "长辈先走", "stamp": "第 846 天 12:30", "tick": 121707, "detail": "长辈已决定迈步。右图取同一扇窗内的另一条合法走法，只用来给孩子看。", "size": 5, "left": {"title": "长辈原路", "start": 12, "end": 13, "action": "长辈 · 向右", "probability": 0.17499999701976776, "caption": "对方投影在九格的第 1 行第 1 列。"}, "right": {"title": "另一个可行落点", "start": 12, "end": 7, "action": "长辈 · 向上", "probability": 0.32499998807907104, "caption": "对方投影在九格的第 1 行第 1 列。"}}, {"label": "孩子回应", "stamp": "第 846 天 12:40", "tick": 121708, "detail": "只换眼前这一格，孩子选的方向变了。两边向上的概率分别为 29.17% 和 33.33%。", "size": 5, "left": {"title": "看见原落点", "start": 13, "end": 8, "action": "孩子 · 向上", "probability": 0.29166666666666663, "caption": "对方投影在九格的第 2 行第 1 列。"}, "right": {"title": "看见另一落点", "start": 13, "end": 12, "action": "孩子 · 向左", "probability": 0.3333333333333333, "caption": "对方投影在九格的第 1 行第 2 列。"}}, {"label": "长辈改步", "stamp": "第 846 天 12:50", "tick": 121709, "detail": "让长辈沿原路走到这一步。固定她自己的经历和抽值，把孩子的两个落点分别给她看。两边向下的概率分别为 21.59% 和 19.64%。", "size": 5, "left": {"title": "看见孩子原来的反应", "start": 13, "end": 18, "action": "长辈 · 向下", "probability": 0.2159090909090909, "caption": "对方投影在九格的第 1 行第 1 列。"}, "right": {"title": "看见孩子另一种反应", "start": 13, "end": 8, "action": "长辈 · 向上", "probability": 0.3630952380952381, "caption": "对方投影在九格的第 2 行第 2 列。"}}], "source": {"seed": 46501, "arm": "replay", "id": 2, "block": 1, "elder_seed": 12908, "elder_id": 957}}, {"title": "初测 · 29 号 · 长辈仍走原路", "who": "初测　46501 批的 29 号孩子与 15311 批的 129 号长辈 · 稳定童年", "note": "两个落点都看得见，选向的概率变了。这一次抽值仍落在同一方向。", "steps": [{"label": "长辈先走", "stamp": "第 846 天 18:10", "tick": 121741, "detail": "长辈已决定迈步。右图取同一扇窗内的另一条合法走法，只用来给孩子看。", "size": 5, "left": {"title": "长辈原路", "start": 6, "end": 11, "action": "长辈 · 向下", "probability": 0.3173076808452606, "caption": "对方投影在九格的第 2 行第 1 列。"}, "right": {"title": "另一个可行落点", "start": 6, "end": 7, "action": "长辈 · 向右", "probability": 0.16346153616905212, "caption": "对方投影在九格的第 2 行第 1 列。"}}, {"label": "孩子回应", "stamp": "第 846 天 18:20", "tick": 121742, "detail": "只换眼前这一格，孩子选的方向变了。两边向上的概率分别为 33.33% 和 29.17%。", "size": 5, "left": {"title": "看见原落点", "start": 13, "end": 8, "action": "孩子 · 向上", "probability": 0.3333333333333333, "caption": "对方投影在九格的第 2 行第 3 列。"}, "right": {"title": "看见另一落点", "start": 13, "end": 18, "action": "孩子 · 向下", "probability": 0.41666666666666663, "caption": "对方投影在九格的第 1 行第 2 列。"}}, {"label": "长辈仍走原路", "stamp": "第 846 天 18:30", "tick": 121743, "detail": "让长辈沿原路走到这一步。固定她自己的经历和抽值，把孩子的两个落点分别给她看。两边向上的概率分别为 17.50% 和 18.75%。", "size": 5, "left": {"title": "看见孩子原来的反应", "start": 11, "end": 6, "action": "长辈 · 向上", "probability": 0.175, "caption": "对方投影在九格的第 1 行第 1 列。"}, "right": {"title": "看见孩子另一种反应", "start": 11, "end": 6, "action": "长辈 · 向上", "probability": 0.1875, "caption": "对方投影在九格的第 3 行第 1 列。"}}], "source": {"seed": 46501, "arm": "stable", "id": 29, "block": 1, "elder_seed": 15311, "elder_id": 129}}, {"title": "复测 · 89 号 · 长辈仍走原路", "who": "复测　46502 批的 89 号孩子与 26817 批的 38 号长辈 · 稳定童年", "note": "两个落点都看得见，选向的概率变了。这一次抽值仍落在同一方向。", "steps": [{"label": "长辈先走", "stamp": "第 870 天 10:40", "tick": 125152, "detail": "长辈已决定迈步。右图取同一扇窗内的另一条合法走法，只用来给孩子看。", "size": 5, "left": {"title": "长辈原路", "start": 11, "end": 12, "action": "长辈 · 向右", "probability": 0.2540322542190552, "caption": "对方投影在九格的第 3 行第 2 列。"}, "right": {"title": "另一个可行落点", "start": 11, "end": 6, "action": "长辈 · 向上", "probability": 0.2540322542190552, "caption": "对方投影在九格的第 3 行第 2 列。"}}, {"label": "孩子回应", "stamp": "第 870 天 10:50", "tick": 125153, "detail": "只换眼前这一格，孩子选的方向变了。两边向下的概率分别为 33.33% 和 29.17%。", "size": 5, "left": {"title": "看见原落点", "start": 12, "end": 17, "action": "孩子 · 向下", "probability": 0.3333333333333333, "caption": "对方投影在九格的第 2 行第 2 列。"}, "right": {"title": "看见另一落点", "start": 12, "end": 13, "action": "孩子 · 向右", "probability": 0.29166666666666663, "caption": "对方投影在九格的第 1 行第 3 列。"}}, {"label": "长辈仍走原路", "stamp": "第 870 天 11:00", "tick": 125154, "detail": "让长辈沿原路走到这一步。固定她自己的经历和抽值，把孩子的两个落点分别给她看。两边向上的概率分别为 25.00% 和 32.69%。", "size": 5, "left": {"title": "看见孩子原来的反应", "start": 12, "end": 7, "action": "长辈 · 向上", "probability": 0.25, "caption": "对方投影在九格的第 3 行第 2 列。"}, "right": {"title": "看见孩子另一种反应", "start": 12, "end": 7, "action": "长辈 · 向上", "probability": 0.3269230769230769, "caption": "对方投影在九格的第 2 行第 1 列。"}}], "source": {"seed": 46502, "arm": "stable", "id": 89, "block": 2, "elder_seed": 26817, "elder_id": 38}}]}, {"title": "整段相处", "intro": "这里按事情发生的顺序，跳到各自首次改步和下一餐的时刻。不同片段展示不同后果。", "cases": [{"title": "复测 · 103 号 · 没有传回孩子", "who": "复测　46503 批的 103 号孩子与 26227 批的 35 号长辈 · 改变童年", "note": "见面期有 76 刻，孩子看见的画面不同。双向相见和固定回放下，她 24 天的动作和身体轨迹完全相同。", "steps": [{"label": "孩子先改步", "stamp": "第 823 天 10:20", "tick": 118382, "detail": "同一个孩子，分别见到和没有见到长辈。这是两条路线第一次分开。", "size": 5, "left": {"title": "双向相见", "start": 7, "end": 6, "action": "孩子 · 向左", "probability": 0.36666667461395264, "caption": "对方投影在九格的第 2 行第 1 列。"}, "right": {"title": "没有这次相见", "start": 7, "end": 8, "action": "孩子 · 向右", "probability": 0.3333333432674408, "caption": "这一刻看不见对方。"}}, {"label": "长辈改步", "stamp": "第 823 天 10:30", "tick": 118383, "detail": "左边的长辈看见孩子当下的路线，右边的长辈看孩子没见到她时走的路。这是长辈第一次走向不同的格子。", "size": 5, "left": {"title": "双向相见", "start": 13, "end": 18, "action": "长辈 · 向下", "probability": 0.28275400400161743, "caption": "对方投影在九格的第 1 行第 3 列。"}, "right": {"title": "固定输入", "start": 13, "end": 8, "action": "长辈 · 向上", "probability": 0.27791261672973633, "caption": "对方投影在九格的第 1 行第 1 列。"}}, {"label": "孩子已走出窗前", "stamp": "第 823 天 10:40", "tick": 118384, "detail": "长辈改步的同时，孩子从第 2 行走到第 1 行。现在两条路线上的孩子都看不见长辈。", "size": 5, "left": {"title": "双向相见", "start": 1, "end": 2, "action": "孩子 · 向右", "probability": 1.0, "caption": "这一刻看不见对方。"}, "right": {"title": "固定回放", "start": 1, "end": 2, "action": "孩子 · 向右", "probability": 1.0, "caption": "这一刻看不见对方。"}}, {"label": "再看见差别", "stamp": "第 825 天 17:50", "tick": 118715, "detail": "两边的孩子第一次看见长辈站在不同格。她们都留在了原地。", "size": 5, "left": {"title": "双向相见", "start": 11, "end": 11, "action": "孩子 · 留在原地", "probability": null, "caption": "对方投影在九格的第 1 行第 1 列。"}, "right": {"title": "固定回放", "start": 11, "end": 11, "action": "孩子 · 留在原地", "probability": null, "caption": "对方投影在九格的第 2 行第 1 列。"}}], "source": {"seed": "46503", "arm": "change", "id": "103", "block": "0", "elder_seed": "26227", "elder_id": "35"}}, {"title": "初测 · 76 号 · 下一餐早 60 分钟", "who": "初测　46501 批的 76 号孩子与 15311 批的 84 号长辈 · 稳定童年", "note": "从第一次传回孩子算起，接下来 24 小时内，双向相见时的不适较少。比较整段 24 天，双向相见时的不适较少。", "steps": [{"label": "孩子先改步", "stamp": "第 825 天 14:20", "tick": 118694, "detail": "同一个孩子，分别见到和没有见到长辈。这是两条路线第一次分开。", "size": 5, "left": {"title": "双向相见", "start": 7, "end": 6, "action": "孩子 · 向左", "probability": 0.4166666567325592, "caption": "对方投影在九格的第 2 行第 1 列。"}, "right": {"title": "没有这次相见", "start": 7, "end": 8, "action": "孩子 · 向右", "probability": 0.3333333432674408, "caption": "这一刻看不见对方。"}}, {"label": "长辈改步", "stamp": "第 826 天 10:00", "tick": 118812, "detail": "左边的长辈看见孩子当下的路线，右边的长辈看孩子没见到她时走的路。这是长辈第一次走向不同的格子。", "size": 5, "left": {"title": "双向相见", "start": 13, "end": 12, "action": "长辈 · 向左", "probability": 0.2916666567325592, "caption": "对方投影在九格的第 1 行第 3 列。"}, "right": {"title": "固定输入", "start": 13, "end": 14, "action": "长辈 · 向右", "probability": 0.25, "caption": "对方投影在九格的第 3 行第 3 列。"}}, {"label": "传回孩子", "stamp": "第 826 天 14:10", "tick": 118837, "detail": "现在让孩子看同一位长辈在两种情形下走的路。两边的孩子直到这一步才选了不同方向。", "size": 5, "left": {"title": "双向相见", "start": 11, "end": 16, "action": "孩子 · 向下", "probability": 0.4166666567325592, "caption": "对方投影在九格的第 1 行第 2 列。"}, "right": {"title": "固定回放", "start": 11, "end": 6, "action": "孩子 · 向上", "probability": 0.3333333432674408, "caption": "对方投影在九格的第 3 行第 2 列。"}}, {"label": "先吃的一边", "stamp": "第 826 天 21:10", "tick": 118879, "detail": "双向相见的孩子开始吃这一餐。食物的补给在两刻后到达。", "size": 5, "left": {"title": "双向相见", "start": 19, "end": 19, "action": "孩子 · 吃乙果", "probability": null, "caption": "这一步结束时体力 32.0，本刻消化得到 0。"}, "right": {"title": "固定回放", "start": 3, "end": 3, "action": "孩子 · 留在原地", "probability": null, "caption": "这一步结束时体力 32.0，本刻消化得到 0。"}}, {"label": "后吃的一边", "stamp": "第 826 天 22:10", "tick": 118885, "detail": "看固定回放的孩子开始吃这一餐。食物的补给在两刻后到达。", "size": 5, "left": {"title": "双向相见", "start": 12, "end": 12, "action": "孩子 · 睡觉", "probability": null, "caption": "这一步结束时体力 57.0，本刻消化得到 0。"}, "right": {"title": "固定回放", "start": 19, "end": 19, "action": "孩子 · 吃乙果", "probability": null, "caption": "这一步结束时体力 29.0，本刻消化得到 0。"}}], "source": {"seed": "46501", "arm": "stable", "id": "76", "block": "0", "elder_seed": "15311", "elder_id": "84"}, "profile": [{"name": "双向相见", "energy": [53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5, 37.0, 36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 59.0, 58.5, 58.0, 57.5, 57.0, 56.5, 56.0, 55.5, 55.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5, 37.0, 36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 31.0, 58.5, 58.0, 57.5, 57.0, 56.5, 56.0, 55.5, 55.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5], "meal": 43, "low": 110, "cost": 0.010563880684922216, "caption": "第 826 天 21:10 进食，第 826 天 21:30 得到 28 单位补给。"}, {"name": "固定回放", "energy": [53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5, 37.0, 36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 31.0, 30.5, 30.0, 29.5, 29.0, 28.5, 56.0, 55.5, 55.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5, 37.0, 36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 31.0, 30.5, 30.0, 29.5, 29.0, 28.5, 28.0, 27.5, 27.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5], "meal": 49, "low": 250, "cost": 0.02095548936946109, "caption": "第 826 天 22:10 进食，第 826 天 22:30 得到 28 单位补给。"}]}, {"title": "复测 · 4 号 · 下一餐晚 100 分钟", "who": "复测　46503 批的 4 号孩子与 26404 批的 41 号长辈 · 回放童年", "note": "从第一次传回孩子算起，接下来 24 小时内，双向相见时的不适较多。比较整段 24 天，双向相见时的不适较多。", "steps": [{"label": "孩子先改步", "stamp": "第 851 天 06:50", "tick": 122537, "detail": "同一个孩子，分别见到和没有见到长辈。这是两条路线第一次分开。", "size": 5, "left": {"title": "双向相见", "start": 8, "end": 9, "action": "孩子 · 向右", "probability": 0.5, "caption": "对方投影在九格的第 2 行第 2 列。"}, "right": {"title": "没有这次相见", "start": 8, "end": 3, "action": "孩子 · 向上", "probability": 0.3333333432674408, "caption": "这一刻看不见对方。"}}, {"label": "长辈改步", "stamp": "第 852 天 08:10", "tick": 122545, "detail": "左边的长辈看见孩子当下的路线，右边的长辈看孩子没见到她时走的路。这是长辈第一次走向不同的格子。", "size": 5, "left": {"title": "双向相见", "start": 13, "end": 8, "action": "长辈 · 向上", "probability": 0.3472222089767456, "caption": "对方投影在九格的第 2 行第 1 列。"}, "right": {"title": "固定输入", "start": 13, "end": 18, "action": "长辈 · 向下", "probability": 0.25, "caption": "对方投影在九格的第 2 行第 3 列。"}}, {"label": "传回孩子", "stamp": "第 853 天 18:00", "tick": 122748, "detail": "现在让孩子看同一位长辈在两种情形下走的路。两边的孩子直到这一步才选了不同方向。", "size": 5, "left": {"title": "双向相见", "start": 17, "end": 12, "action": "孩子 · 向上", "probability": 0.4166666567325592, "caption": "对方投影在九格的第 1 行第 3 列。"}, "right": {"title": "固定回放", "start": 17, "end": 18, "action": "孩子 · 向右", "probability": 0.4313725531101227, "caption": "对方投影在九格的第 2 行第 2 列。"}}, {"label": "先吃的一边", "stamp": "第 853 天 21:40", "tick": 122770, "detail": "看固定回放的孩子开始吃这一餐。食物的补给在两刻后到达。", "size": 5, "left": {"title": "双向相见", "start": 15, "end": 15, "action": "孩子 · 留在原地", "probability": null, "caption": "这一步结束时体力 42.5，本刻消化得到 0。"}, "right": {"title": "固定回放", "start": 5, "end": 5, "action": "孩子 · 吃甲果", "probability": null, "caption": "这一步结束时体力 42.5，本刻消化得到 0。"}}, {"label": "后吃的一边", "stamp": "第 853 天 23:20", "tick": 122780, "detail": "双向相见的孩子开始吃这一餐。食物的补给在两刻后到达。", "size": 5, "left": {"title": "双向相见", "start": 5, "end": 5, "action": "孩子 · 吃甲果", "probability": null, "caption": "这一步结束时体力 37.5，本刻消化得到 0。"}, "right": {"title": "固定回放", "start": 5, "end": 5, "action": "孩子 · 睡觉", "probability": null, "caption": "这一步结束时体力 65.5，本刻消化得到 0。"}}], "source": {"seed": "46503", "arm": "replay", "id": "4", "block": "1", "elder_seed": "26404", "elder_id": "41"}, "profile": [{"name": "双向相见", "energy": [54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5, 37.0, 64.5, 64.0, 63.5, 63.0, 62.5, 62.0, 61.5, 61.0, 60.5, 60.0, 59.5, 59.0, 58.5, 58.0, 57.5, 57.0, 56.5, 56.0, 55.5, 55.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5, 37.0, 36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 31.0, 58.5, 58.0, 57.5, 57.0, 56.5, 56.0, 55.5, 55.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0], "meal": 33, "low": 60, "cost": 0.02786835658397989, "caption": "第 853 天 23:20 进食，第 853 天 23:40 得到 28 单位补给。"}, {"name": "固定回放", "energy": [54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 69.5, 69.0, 68.5, 68.0, 67.5, 67.0, 66.5, 66.0, 65.5, 65.0, 64.5, 64.0, 63.5, 63.0, 62.5, 62.0, 61.5, 61.0, 60.5, 60.0, 59.5, 59.0, 58.5, 58.0, 57.5, 57.0, 56.5, 56.0, 55.5, 55.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5, 37.0, 36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 31.0, 58.5, 58.0, 57.5, 57.0, 56.5, 56.0, 55.5, 55.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0], "meal": 23, "low": 60, "cost": 0.011275383357104611, "caption": "第 853 天 21:40 进食，第 853 天 22:00 得到 28 单位补给。"}]}, {"title": "复测 · 91 号 · 下一餐同刻", "who": "复测　46503 批的 91 号孩子与 26303 批的 60 号长辈 · 回放童年", "note": "从第一次传回孩子算起，接下来 24 小时内，双向相见时的不适相同。比较整段 24 天，双向相见时的不适较多。", "steps": [{"label": "孩子先改步", "stamp": "第 895 天 22:40", "tick": 128824, "detail": "同一个孩子，分别见到和没有见到长辈。这是两条路线第一次分开。", "size": 5, "left": {"title": "双向相见", "start": 12, "end": 17, "action": "孩子 · 向下", "probability": 0.46666666865348816, "caption": "对方投影在九格的第 3 行第 1 列。"}, "right": {"title": "没有这次相见", "start": 12, "end": 13, "action": "孩子 · 向右", "probability": 0.3333333432674408, "caption": "这一刻看不见对方。"}}, {"label": "长辈改步", "stamp": "第 896 天 09:40", "tick": 128890, "detail": "左边的长辈看见孩子当下的路线，右边的长辈看孩子没见到她时走的路。这是长辈第一次走向不同的格子。", "size": 5, "left": {"title": "双向相见", "start": 17, "end": 12, "action": "长辈 · 向上", "probability": 0.1850000023841858, "caption": "对方投影在九格的第 3 行第 1 列。"}, "right": {"title": "固定输入", "start": 17, "end": 22, "action": "长辈 · 向下", "probability": 0.2771739065647125, "caption": "对方投影在九格的第 3 行第 2 列。"}}, {"label": "传回孩子", "stamp": "第 896 天 10:30", "tick": 128895, "detail": "现在让孩子看同一位长辈在两种情形下走的路。两边的孩子直到这一步才选了不同方向。", "size": 5, "left": {"title": "双向相见", "start": 17, "end": 16, "action": "孩子 · 向左", "probability": 0.4166666567325592, "caption": "对方投影在九格的第 1 行第 2 列。"}, "right": {"title": "固定回放", "start": 17, "end": 18, "action": "孩子 · 向右", "probability": 0.2666666805744171, "caption": "对方投影在九格的第 3 行第 2 列。"}}, {"label": "下一餐", "stamp": "第 896 天 12:10", "tick": 128905, "detail": "两边在这一刻同时进食。食物的补给在两刻后到达。", "size": 5, "left": {"title": "双向相见", "start": 19, "end": 19, "action": "孩子 · 吃乙果", "probability": null, "caption": "这一步结束时体力 31.0，本刻消化得到 0。"}, "right": {"title": "固定回放", "start": 19, "end": 19, "action": "孩子 · 吃乙果", "probability": null, "caption": "这一步结束时体力 31.0，本刻消化得到 0。"}}], "source": {"seed": "46503", "arm": "replay", "id": "91", "block": "3", "elder_seed": "26303", "elder_id": "60"}, "profile": [{"name": "双向相见", "energy": [36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 31.0, 30.5, 58.0, 57.5, 57.0, 56.5, 56.0, 55.5, 55.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5, 37.0, 36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 59.0, 58.5, 58.0, 57.5, 57.0, 56.5, 56.0, 55.5, 55.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5, 37.0, 36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 31.0, 30.5, 30.0, 29.5, 29.0, 28.5, 28.0, 27.5, 27.0, 26.5, 26.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5], "meal": 11, "low": 280, "cost": 0.01911953969599988, "caption": "第 896 天 12:10 进食，第 896 天 12:30 得到 28 单位补给。"}, {"name": "固定回放", "energy": [36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 31.0, 30.5, 58.0, 57.5, 57.0, 56.5, 56.0, 55.5, 55.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5, 37.0, 36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 59.0, 58.5, 58.0, 57.5, 57.0, 56.5, 56.0, 55.5, 55.0, 54.5, 54.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5, 48.0, 47.5, 47.0, 46.5, 46.0, 45.5, 45.0, 44.5, 44.0, 43.5, 43.0, 42.5, 42.0, 41.5, 41.0, 40.5, 40.0, 39.5, 39.0, 38.5, 38.0, 37.5, 37.0, 36.5, 36.0, 35.5, 35.0, 34.5, 34.0, 33.5, 33.0, 32.5, 32.0, 31.5, 31.0, 30.5, 30.0, 29.5, 29.0, 28.5, 28.0, 27.5, 27.0, 26.5, 26.0, 53.5, 53.0, 52.5, 52.0, 51.5, 51.0, 50.5, 50.0, 49.5, 49.0, 48.5], "meal": 11, "low": 280, "cost": 0.01911953969599988, "caption": "第 896 天 12:10 进食，第 896 天 12:30 得到 28 单位补给。"}]}]}]}</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+function add(parent,tag,text,cls=''){
+  const el=document.createElement(tag);
+  el.textContent=text; el.className=cls; parent.append(el); return el;
+}
+const scaled=x=>(x>0?'+':'')+(x*10000).toFixed(3);
+const count=x=>x.toLocaleString('zh-CN');
+$('lead').textContent=data.lead;
+$('note').textContent=data.note;
+for(const r of data.rows){
+  const card=add($('rows'),'article','');
+  add(card,'h3',r.group);
+  add(card,'span',scaled(r.gain),'value'+(r.gain<0?' loss':''));
+  add(card,'small','每刻平均差 × 10,000');
+  add(card,'p','95% 区间　'+scaled(r.low)+' 至 '+scaled(r.high),'muted');
+  const list=add(card,'dl','');
+  for(const [name,n] of [['共同生活记录',r.n],['可观察的三刻起点',r.opportunity],
+    ['严格回传次数',r.strict],['出现严格回传的记录',r.strictPeople],
+    ['长辈改变动作的记录',r.adjusted],['变化传回孩子的记录',r.feedback]]){
+    const line=add(list,'div','');
+    add(line,'dt',name); add(line,'dd',count(n));
+  }
+}
+for(const row of data.funnel){
+  const tr=add($('funnel'),'tr','');
+  add(tr,'td',row[0]); for(const value of row.slice(1)) add(tr,'td',count(value));
+}
+function board(side,size){
+  const card=add($('boards'),'article','');
+  add(card,'h3',side.title);
+  const {start:a,end:b}=side;
+  const coord=i=>i<0?'格外':(Math.floor(i/size)+1)+' 行 '+(i%size+1)+' 列';
+  const route=coord(a)+' → '+coord(b);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 '+size*40+' '+size*40);
+  svg.setAttribute('role','img'); svg.setAttribute('aria-label',route);
+  card.append(svg);
+  function shape(tag,attrs){
+    const node=document.createElementNS(svg.namespaceURI,tag);
+    for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+    svg.append(node);
+  }
+  const point=i=>[i%size*40+20,Math.floor(i/size)*40+20];
+  for(let i=0;i<size*size;i++){
+    const [x,y]=point(i), middle=Math.max(Math.abs(x-size*20),Math.abs(y-size*20))<=40;
+    shape('rect',{x:x-18.5,y:y-18.5,width:37,height:37,rx:4,
+      fill:i===b?'currentColor':middle?'#e3e9df':'#f3f1e9','fill-opacity':i===b?.28:1});
+  }
+  if(a>=0){
+    const [x,y]=point(a);
+    shape('circle',{cx:x,cy:y,r:5,fill:'currentColor'});
+    if(a===b) shape('circle',{cx:x,cy:y,r:12,stroke:'currentColor','stroke-width':2,fill:'none'});
+    else if(b>=0){
+      const [u,v]=point(b), d=Math.hypot(u-x,v-y), angle=Math.atan2(v-y,u-x)*180/Math.PI;
+      shape('path',{transform:'translate('+x+' '+y+') rotate('+angle+')',
+        d:'M0 0 H'+d+' m-9 -7 9 7 -9 7',stroke:'currentColor','stroke-width':3,fill:'none','stroke-linejoin':'round'});
+    }
+  }
+  add(card,'div',route,'route');
+  add(card,'p',side.action);
+  if(side.probability!=null) add(card,'div','动作概率　'+(side.probability*100).toFixed(2)+'%','muted');
+  add(card,'p',side.caption,'muted');
+}
+let group,story,index;
+function profile(){
+  $('physio').hidden=!story?.profile;
+  const svg=$('chart');
+  svg.replaceChildren();$('readings').replaceChildren();
+  if(!story?.profile)return;
+  const w=Math.max(300,svg.clientWidth),h=225,x=i=>36+i*(w-56)/144,y=e=>h-30-(e-20)*(h-54)/60;
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  function shape(tag,attrs,text){
+    const node=document.createElementNS(svg.namespaceURI,tag);
+    for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+    if(text!=null)node.textContent=text;
+    svg.append(node);
+  }
+  function label(x,y,s,anchor='middle'){
+    shape('text',{x,y,'text-anchor':anchor,fill:'#51635c','font-size':13},s);
+  }
+  shape('rect',{x:x(0),y:y(34),width:x(144)-x(0),height:y(20)-y(34),fill:'#f2e5d9'});
+  label(0,14,'体力','start');
+  for(const e of [20,34,50,65,80]){
+    shape('path',{d:'M'+x(0)+' '+y(e)+' H'+x(144),stroke:e===34?'#bb9173':'#d7d7c9'});
+    label(28,y(e)+4,e,'end');
+  }
+  for(const i of [0,36,72,108,144])label(x(i),h-8,i/6+'h');
+  for(const [i,row] of story.profile.entries()){
+    const color=i?'#984320':'#126860';
+    const points=row.energy.map((e,n)=>x(n)+','+y(e)).join(' ');
+    shape('polyline',{points,fill:'none',stroke:color,'stroke-width':i?2.3:2.8,
+      'stroke-linejoin':'round','stroke-dasharray':i?'6 4':'none'});
+    if(row.meal<=144)shape('circle',{cx:x(row.meal),cy:y(row.energy[row.meal]),r:i?3:5,fill:color});
+    const card=add($('readings'),'article','');
+    add(card,'strong',row.name+(i?' · 虚线':' · 实线'));
+    add(card,'p',row.caption);add(card,'small','低体力 '+row.low+' 分钟，平均每刻不适 '+row.cost.toFixed(5));
+  }
+}
+window.addEventListener('resize',profile);
+function mark(id,selected){
+  Array.from($(id).children).forEach((el,i)=>el.setAttribute('aria-pressed',i===selected));
+}
+function show(i){
+  if(!story||!story.steps[i]) return;
+  index=i;
+  const step=story.steps[i];
+  mark('stages',i);
+  $('prev').disabled=i===0;
+  $('next').disabled=i===story.steps.length-1;
+  $('label').textContent=(i+1)+' / '+story.steps.length+'　'+step.label;
+  $('stamp').textContent='时间　'+step.stamp;
+  $('detail').textContent=step.detail;
+  $('boards').replaceChildren();
+  board(step.left,step.size); board(step.right,step.size);
+}
+function choose(i){
+  story=group.cases[i];
+  profile();
+  const empty=!story?.steps.length;
+  $('empty').hidden=!empty; $('book').hidden=empty;
+  if(empty) return;
+  $('who').textContent=story.who; $('story').textContent=story.note;
+  $('stages').replaceChildren();
+  story.steps.forEach((s,j)=>add($('stages'),'button',s.label).onclick=()=>show(j));
+  show(0);
+}
+function switchGroup(i){
+  group=data.groups[i]; mark('tabs',i);
+  $('intro').textContent=group.intro;
+  $('case').replaceChildren();
+  group.cases.forEach((c,j)=>add($('case'),'option',c.title).value=j);
+  choose(0);
+}
+data.groups.forEach((g,i)=>add($('tabs'),'button',g.title).onclick=()=>switchGroup(i));
+$('case').onchange=e=>choose(e.target.selectedIndex);
+$('prev').onclick=()=>show(index-1);
+$('next').onclick=()=>show(index+1);
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey) return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault(); show(index+(e.key==='ArrowLeft'?-1:1));
+  }
+});
+switchGroup(0);
+</script></html>

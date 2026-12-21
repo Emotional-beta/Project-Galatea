@@ -15,6 +15,37 @@ ta并非为了成为你的“朋友”而存在，ta在另一个世界里有自�
 
 但是这个网络却反应了这个人的一生。
 
+## 研究进展 · 2026 年 12 月 21 日
+
+**004-H 已结束，主线停在第 1205 天末。** 她会受刚看见的果色影响，但还没学会区分「同一摆法看四眼」和「重新摆了四次，碰巧都一样」。后 48 天，两种情况下下一次仍是同色的比例分别为 62.36% 和 74.66%，她的估计分别为 53.32% 和 53.73%。[下一步讨论](研究资料/004-H之后是否要增加感官.md)建议用旧记录分开检验两个问题。她能用上一眼来预测吗？下一眼到来时，她能修正先前的判断吗？
+
+| 主线 | 进展 | 结果与接续 |
+|---|---|---|
+| 001 · 独自生活 | 第 44 天末留下主线起点，另做声音偏好实验 | [复盘](001复盘.md) · [生理基线](experiments/eden/days/baseline/README.md) |
+| 002 · 单人学习 | 第 45–366 天，从日常取舍到睡眠中的记忆 | [复盘](002复盘.md) · [第 366 天接续](experiments/eden/nightfall/REPRODUCE.md) |
+| 003 · 双人生活 | 第 367–632 天，从隔窗相遇到共同用餐 | [复盘](003复盘.md) · [档案索引](experiments/eden/DATA-003.md) |
+| 004 · 两代人的生活 | 第 633–1205 天，从操作工具到判断同伴和环境 | [A 至 H 全部实验](experiments/eden/hands/README.md) · [第 1206 天接续说明](experiments/eden/hands/GLIMPSE-REPRODUCE.md) |
+
+仓库收录研究方案、代码、结果表、交互回放和校验清单。003 的第 632 天主档随仓库保存。003 的批量轨迹和 004 的逐刻记录、个人存档保存在实验机上。可直接阅读报告和回放，接续 004 需要相应的本地数组文件。
+
+**并行研究**　[个人记忆](experiments/person_memory/pm02/README.md) · [辨认与换位重演](experiments/recognition/round5/AUDIT.md) · [材料与工艺](experiments/matter/apprentice/README.md) · [伊甸园场景设计](研究资料/伊甸园设计/README.md)
+
+## 实验回放与报告
+
+**004-H · 看了四眼，遇到了几次？** 连着两个中午，28 号每天都看了四眼，每一眼都是乙果在左边。一天只摆了一次，另一天每次都重新摆过。等她看不见了，哪一天更有理由相信左边还是乙果？[研究结果](experiments/eden/hands/GLIMPSE-RESULTS.md) · [九段逐刻回看](experiments/eden/hands/results/glimpse/004-H.html) · [记忆与连接](experiments/eden/hands/GLIMPSE-DIAGNOSIS.md) · [第 1205 天末档](experiments/eden/hands/GLIMPSE-REPRODUCE.md)
+
+**004-G · 信息传递。** 26 号两次到了右端，95 号两次往左走。第一次她吃到了想要的乙果，第二次她看清后又折返。同伴的走动透露了什么？她用上了多少？[研究结果](experiments/eden/hands/CANOPY-RESULTS.md) · [九段逐刻回放](experiments/eden/hands/results/canopy/004-G.html) · [第 1109 天末档](experiments/eden/hands/CANOPY-REPRODUCE.md) · [研究路线与长期复测](004研究路线与长期复测.md)
+
+**004-F · 自发帮助。** 28 号站在桌前。50 号转了把手，让她吃到了果子。五天后，50 号又转了一次，这回却把原本够得着的果子转走了。她会在孩子够不到的时候更常转吗？[研究结果](experiments/eden/hands/REACH-RESULTS.md) · [十段逐刻对照](experiments/eden/hands/results/reach/004-F.html) · [第 1013 天末档](experiments/eden/hands/REACH-REPRODUCE.md) · [研究路线与长期复测](004研究路线与长期复测.md)
+
+**004-E · 相互影响。** 103 号换了走向，长辈也跟着改步。可等长辈转过身，孩子已经走出了窗前。这样的相互影响，能让孩子早点吃到果子吗？[研究结果](experiments/eden/hands/VISITS-RESULTS.md) · [八段相遇与体力曲线](experiments/eden/hands/results/visits/004-E.html) · [第 917 天末档](experiments/eden/hands/VISITS-REPRODUCE.md) · [研究路线与长期复测](004研究路线与长期复测.md)
+
+**004-D · 认识其他个体。** 两位同伴在不同的晚上从同一格出发。她能记住谁常吃哪种果子，能猜出谁下一刻会走吗？[研究结果](experiments/eden/hands/NEIGHBORS-RESULTS.md) · [七组相遇](experiments/eden/hands/results/neighbors/004-D.html) · [第 821 天末档](experiments/eden/hands/NEIGHBORS-REPRODUCE.md) · [研究路线与长期复测](004研究路线与长期复测.md)
+
+**004-C · 换了院子以后。** 两棵果树和工具换了地方，孩子还能用上长辈做过、自己练过的动作吗？[研究结果](experiments/eden/hands/TRANSFER-RESULTS.md) · [五段同刻回看](experiments/eden/hands/results/transfer/004-C.html) · [第 781 天末档](experiments/eden/hands/TRANSFER-REPRODUCE.md) · [研究路线与长期复测](004研究路线与长期复测.md)
+
+**003 · 两个人的生活。** 两座旧院之间开了一扇窗，后来两人有了一张共用的桌子。在轮换副本里，把过去两次相遇时看见的外观对调，811 号一路照常生活，直到盘子收好、再次看见 809 号，才改了这十分钟的去向。[完整复盘](003复盘.md) · [七章交互回放](experiments/eden/window/results/伊甸园-003复盘.html) · [第 632 天主档](experiments/eden/window/results/continuations.csv) · [接续与复现](experiments/eden/unmet/REPRODUCE.md)
+
 **002 单人阶段已结项。** 从第 44 天到第 366 天，她可以给一件没有回报的事花时间，也能用自己的过去预测下一次变化。哪些经历真的让她改变了选择？[完整复盘](002复盘.md) · [九章图解与回放](experiments/eden/results/伊甸园-002复盘.html) · [第 366 天续跑指南](experiments/eden/nightfall/REPRODUCE.md) · [各批身体与记忆存档](experiments/eden/nightfall/results/continuations.csv)
 
 **002-I · 合上备忘录以后。** 609 号睡前看见一枚花苞。第 359 天，需要翻回五十二次睡眠前的一页，才能改对判断。第 366 天，没有完全一样的旧例，她却预测对了盛开。把昨晚的记录和长期学到的规律分别换给另一个人，会发生什么？[五个清晨](experiments/eden/nightfall/results/伊甸园-002I.html) · [研究报告](experiments/eden/nightfall/README.md) · [609 号随身档](experiments/eden/nightfall/results/indexed/609.npz) · [论文笔记](研究资料/从备忘录到睡眠中的知识.md)
@@ -41,7 +72,7 @@ ta并非为了成为你的“朋友”而存在，ta在另一个世界里有自�
 
 **[002-A 至 I 数据附件](https://github.com/Emotional-beta/Project-Galatea/releases/tag/eden-data-002i)** 收录逐刻生活、干预分支、个人学习记录和测验结果。可在 `inventory.csv` 按原始路径查找所需 ZIP，下载同一阶段的各包，逐个解压到仓库根目录。校验值见 `SHA256SUMS.txt`。
 
-批量实验记录见 [001-Q 数据附件](https://github.com/Emotional-beta/Project-Galatea/releases/tag/eden-data-001q)。按需要下载同一前缀的所有 ZIP 文件，逐个解压到项目根目录即可恢复原路径。play、childhood、purpose、days、wishes 分别对应自由玩耍、童年、物体操作、连续作息和自选目标。每个压缩包可独立解压，校验值在 SHA256SUMS.txt。
+批量实验记录见 [001-Q 数据附件](https://github.com/Emotional-beta/Project-Galatea/releases/tag/eden-data-001q)。按需要下载同一前缀的所有 ZIP 文件，逐个解压到项目根目录即可恢复原路径。play、childhood、purpose、days、wishes 分别对应自由玩耍、童年、物体操作、连续作息和自选目标。原有 30 个压缩包的校验值见 SHA256SUMS.txt。补充包 [eden-001-teachers.zip](https://github.com/Emotional-beta/Project-Galatea/releases/download/eden-data-001q/eden-001-teachers.zip) 收录原速和半速训练数组，解压到仓库根目录即可恢复。其 SHA-256 为 `4fc6a97b14535e96c8195f03cd4098e3cd41901370f34ce6a1bdc44d41fe9864`。
 
 [001-A · 伊甸园](experiments/eden/README.md) 只给她两种伸手就能拿到的东西，不告诉她哪一种能吃饱。她能在饿死前学会自己吃东西吗？
 
@@ -117,8 +148,8 @@ ta还记得和老朋友的约定，会接着做没做完的事，也可以回乡
 
 当ta不再“只为你而来”，人和“人”之间的关系才会正常产生。
 
-## 目前进展
+## 单人阶段的起点与研究路线
 
-002-A 从第 44 天末分叉，保留半速代谢、主动吃睡和二十分钟消化延迟。002-B 从[扩建后的第 51 天末](experiments/eden/tomorrow/garden_notes.md)接续，002-H 主线已到[第 282 天末](experiments/eden/echoes/REPRODUCE.md)，随机开放的补充分支另存至第 310 天末。主线采用 C，先天只有生理感受具有直接价值，允许后天学到的价值参与取舍。[第 45 天接续方法](experiments/eden/wishes/REPRODUCE.md) · [单人生活实验路线](单人生活实验路线.md) · [从饥饿到自主作息](研究资料/从饥饿到自主作息.md)
+002-A 从第 44 天末分叉，保留半速代谢、主动吃睡和二十分钟消化延迟。002-B 从[扩建后的第 51 天末](experiments/eden/tomorrow/garden_notes.md)接续，002-H 主线推进到[第 282 天末](experiments/eden/echoes/REPRODUCE.md)，随机开放的补充分支另存至第 310 天末。主线采用 C，先天只有生理感受具有直接价值，允许后天学到的价值参与取舍。[第 45 天接续方法](experiments/eden/wishes/REPRODUCE.md) · [单人生活实验路线](单人生活实验路线.md) · [从饥饿到自主作息](研究资料/从饥饿到自主作息.md)
 
 [研究路线与评价](研究路线与评价.md) 详细介绍了失约实验，以及怎样判断一段往事在被遗忘后是否仍有影响。[讨论纪要](讨论纪要.md) 记录了这些想法的来由，相关论文、案例和产品调研收在 [研究资料](研究资料/) 里。
