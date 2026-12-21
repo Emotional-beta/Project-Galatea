@@ -1,11 +1,9 @@
-# Preserve exact bytes for the 003 and 004 experiment checksums.
-window/results/** -text
-response/results/** -text
-relay/results/** -text
-table/results/** -text
-recognize/results/** -text
-afterwork/results/** -text
-unmet/results/** -text
-hands/results/** -text
-hands/*.py text eol=lf
-hands/*.md text eol=lf
+# Preserve the exact bytes recorded in the 003 and 004 SHA-256 manifests.
+window/** -text
+response/** -text
+relay/** -text
+table/** -text
+recognize/** -text
+afterwork/** -text
+unmet/** -text
+hands/** -text
